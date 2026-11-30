@@ -14,12 +14,10 @@ export function initMusic() {
       isShuffle = !isShuffle;
       shuffleBtn.setAttribute("aria-pressed", String(isShuffle));
       if (isShuffle) {
-        shuffleBtn.classList.remove("button-secondary");
-        shuffleBtn.classList.add("button");
+        shuffleBtn.classList.add("is-active");
         shuffleBtn.innerHTML = "🔀 Shuffle: ON";
       } else {
-        shuffleBtn.classList.remove("button");
-        shuffleBtn.classList.add("button-secondary");
+        shuffleBtn.classList.remove("is-active");
         shuffleBtn.innerHTML = "🔀 Shuffle: OFF";
       }
     });
