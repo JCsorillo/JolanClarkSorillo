@@ -20,9 +20,10 @@ export function initEntertainmentGames() {
     riddle: ["Riddle Me This", "Solve a short collection of classic riddles."],
     typing: ["Typing Speed", "Type the sample exactly and track your pace and accuracy."],
     hangman: ["Hangman", "Guess the hidden word before the drawing is complete."],
-    spelling: ["Spelling Bee", "Unscramble each set of letters to find the word."],
+    spelling: ["Word Unscramble", "Unscramble each set of letters to find the correct word."],
     words: ["Word Builder", "Build as many different words as you can before time runs out."],
-    memory: ["Memory Match", "Find all six matching pairs in as few moves as you can."]
+    memory: ["Memory Match", "Find all six matching pairs in as few moves as you can."],
+    wordmemory: ["Word Memory Flash", "Memorize the flashed word before it disappears, then type it from memory."]
   };
   const rawParam = new URLSearchParams(window.location.search).get("game") || "";
   const requestedGame = rawParam.toLowerCase().trim().replace(/[^a-z0-9]/g, "");
@@ -32,9 +33,10 @@ export function initEntertainmentGames() {
     riddle: "riddle",
     typing: "typing", typetest: "typing",
     hangman: "hangman",
-    spelling: "spelling", spellingbee: "spelling",
+    spelling: "spelling", spellingbee: "spelling", unscramble: "spelling",
     words: "words", wordbuilder: "words",
-    memory: "memory", memorymatch: "memory"
+    memory: "memory", memorymatch: "memory",
+    wordmemory: "wordmemory", flash: "wordmemory"
   };
   const activeGame = gameAlias[requestedGame] || "bughop";
   const activePanel = panels.find((panel) => panel.dataset.gamePanel === activeGame);
@@ -51,6 +53,7 @@ export function initEntertainmentGames() {
   if (activeGame === "spelling") initSpelling();
   if (activeGame === "words") initWordBuilder();
   if (activeGame === "memory") initMemoryMatch();
+  if (activeGame === "wordmemory") initWordMemory();
 
   const startScreen = activePanel.querySelector("[data-play-screen]");
   const gameContent = activePanel.querySelector("[data-game-content]");
@@ -598,12 +601,23 @@ export function initEntertainmentGames() {
     let word = "";
     let guesses = [];
     let wrong = 0;
+
+    const STAGES = [
+      "  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========",
+      "  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========",
+      "  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========",
+      "  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========",
+      "  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========",
+      "  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========",
+      "  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n========="
+    ];
+
     const render = () => {
       wordEl.textContent = [...word].map((char) => guesses.includes(char) ? char : "_").join(" ");
-      drawing.textContent = ["___", "__|_", "_|_|", "_/|_", "_/|\\_", "_/|\\_ /", "_/|\\_ / \\"][Math.min(wrong, 6)];
+      drawing.textContent = STAGES[Math.min(wrong, 6)];
       [...lettersEl.querySelectorAll("button")].forEach((button) => { button.disabled = guesses.includes(button.textContent.toLowerCase()); });
-      if ([...word].every((char) => guesses.includes(char))) live.textContent = `You got it: ${word}.`;
-      else if (wrong >= 6) live.textContent = `The word was ${word}. Start a new word.`;
+      if ([...word].every((char) => guesses.includes(char))) live.textContent = `You got it: ${word}!`;
+      else if (wrong >= 6) live.textContent = `Game Over! The word was ${word}. Start a new word.`;
     };
     const newWord = () => {
       word = words[Math.floor(Math.random() * words.length)];
@@ -847,6 +861,76 @@ export function initEntertainmentGames() {
 
     reset.addEventListener("click", startRound);
     startRound();
+  }
+
+  function initWordMemory() {
+    const panel = document.querySelector('[data-game-panel="wordmemory"]');
+    if (!panel) return;
+    const wordList = [
+      "DEVELOPER", "NETWORK", "KEYBOARD", "WORKSTATION", "BROADBAND",
+      "JAVASCRIPT", "HARDWARE", "SERVERS", "MONITORING", "SOLUTIONS",
+      "KNOWLEDGE", "INNOVATION", "ANALYTICS", "CREATIVITY", "OPTIMIZATION"
+    ];
+    let activeWord = "";
+    let score = 0;
+    let timerId = null;
+
+    const flashEl = panel.querySelector("[data-wordmemory-flash]");
+    const form = panel.querySelector("[data-wordmemory-form]");
+    const input = panel.querySelector("[data-wordmemory-input]");
+    const live = panel.querySelector("[data-wordmemory-live]");
+    const scoreEl = panel.querySelector("[data-wordmemory-score]");
+    const startBtn = panel.querySelector("[data-wordmemory-start]");
+
+    const startRound = () => {
+      activeWord = wordList[Math.floor(Math.random() * wordList.length)];
+      if (input) {
+        input.value = "";
+        input.disabled = true;
+      }
+      if (live) live.textContent = "Remember the word!";
+      if (flashEl) {
+        flashEl.textContent = activeWord;
+        flashEl.style.opacity = "1";
+      }
+
+      if (timerId) clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        if (flashEl) flashEl.textContent = "❓ ❓ ❓";
+        if (input) {
+          input.disabled = false;
+          input.focus();
+        }
+        if (live) live.textContent = "Type the word from memory!";
+      }, 2500);
+    };
+
+    if (form) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const userGuess = input.value.trim().toUpperCase();
+        if (userGuess === activeWord) {
+          score++;
+          if (scoreEl) scoreEl.textContent = String(score);
+          if (live) live.textContent = "Correct! Get ready for the next word...";
+          setTimeout(startRound, 1200);
+        } else {
+          if (live) live.textContent = `Game Over! The word was "${activeWord}". Final Score: ${score}`;
+          if (flashEl) flashEl.textContent = activeWord;
+          if (input) input.disabled = true;
+          score = 0;
+          if (scoreEl) scoreEl.textContent = "0";
+        }
+      });
+    }
+
+    if (startBtn) {
+      startBtn.addEventListener("click", () => {
+        score = 0;
+        if (scoreEl) scoreEl.textContent = "0";
+        startRound();
+      });
+    }
   }
 }
 
