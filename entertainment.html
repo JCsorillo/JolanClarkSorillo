@@ -30,10 +30,25 @@
   <noscript><nav aria-label="Main navigation"><a href="index.html">Home</a> · <a href="resume.html">Resume</a> · <a href="entertainment.html">Entertainment</a> · <a href="contact.html">Contact</a></nav></noscript>
   <main id="main-content" class="page-main">
     <section class="container page-intro page-intro-tile glass-card reveal">
-      <p class="eyebrow">Entertainment</p>
+      <p class="eyebrow">Entertainment &amp; Relaxation</p>
       <h1>Take a break.</h1>
       <p class="lead">Built-in games and music, no ads, no third-party sites.</p>
-      <a class="entertainment-skip" href="#music">Skip the games</a>
+
+      <!-- ANIMATED DIGITAL CLOCK WITH ILOILO TIME & DYNAMIC GREETING -->
+      <div class="glass-card" style="margin-top: 1.25rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-card); border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: var(--color-surface);">
+        <div>
+          <span class="category-tag">📍 ILOILO CITY, PHILIPPINES (PST)</span>
+          <h2 id="clock-greeting-text" style="font-size: 1.2rem; font-weight: 700; margin: 0.25rem 0 0; color: var(--color-text);">Good Day! Welcome to the Arcade &amp; Soundtrack.</h2>
+        </div>
+        <div style="text-align: right; background: var(--color-raised); padding: 0.65rem 1.25rem; border-radius: var(--radius-control); border: 1px solid var(--color-border);">
+          <div id="digital-clock-time" style="font-family: monospace; font-size: 1.65rem; font-weight: 800; color: var(--color-accent); letter-spacing: 0.05em; line-height: 1;">08:00:00 PM</div>
+          <div style="font-size: 0.72rem; color: var(--color-muted); font-weight: 600; margin-top: 0.25rem;">Philippine Standard Time (UTC+8)</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <a class="entertainment-skip" href="#music">Skip to Music Playlist ↓</a>
+      </div>
     </section>
 
     <section class="container section entertainment-section" id="play" aria-labelledby="play-title">
@@ -111,7 +126,16 @@
       </div>
       <div class="top-music-heading reveal"><p class="eyebrow">2026</p><h3>My Top 27 Music</h3></div>
       <article class="playlist-card local-playlist reveal" data-local-playlist>
-        <div class="local-player-panel"><div class="local-player-status"><span class="local-player-label">NOW PLAYING</span><strong data-now-playing aria-live="polite">Select a track</strong></div><audio data-music-player aria-label="Local music player" controls preload="metadata"></audio></div>
+        <div class="local-player-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div class="local-player-status">
+            <span class="local-player-label">NOW PLAYING</span>
+            <strong data-now-playing aria-live="polite">Select a track</strong>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" class="button button-secondary shuffle-toggle-btn" data-shuffle-btn aria-pressed="false" style="padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 600;">🔀 Shuffle: OFF</button>
+            <audio data-music-player aria-label="Local music player" controls preload="metadata"></audio>
+          </div>
+        </div>
         <div class="music-track-list">
           <button type="button" class="music-track" data-track="1" data-src="media/music/1.%20Buenos%20Dias.mp3"><span class="playlist-number">01</span><span class="music-track-name">Buenos Dias</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="2" data-src="media/music/2.%20Feen.mp3"><span class="playlist-number">02</span><span class="music-track-name">Feen</span><span class="music-track-action">Play</span></button>

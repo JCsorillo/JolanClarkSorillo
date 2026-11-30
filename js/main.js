@@ -1099,6 +1099,46 @@ function initGlobalMediaCoordinator() {
   });
 }
 
+function initAnimatedDigitalClock() {
+  const clockEl = document.querySelector("#digital-clock-time");
+  const greetingEl = document.querySelector("#clock-greeting-text");
+  if (!clockEl) return;
+
+  const updateClockAndGreeting = () => {
+    const now = new Date();
+    const manilaTimeStr = now.toLocaleTimeString("en-US", {
+      timeZone: "Asia/Manila",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    });
+    clockEl.textContent = manilaTimeStr;
+
+    const manilaHour = Number(new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila",
+      hour: "numeric",
+      hour12: false
+    }).format(now));
+
+    let greeting = "🌅 Good Morning! Time for a productive break.";
+    if (manilaHour >= 12 && manilaHour < 17) {
+      greeting = "☀️ Good Afternoon! Hope your day is going great.";
+    } else if (manilaHour >= 17 && manilaHour < 22) {
+      greeting = "🌆 Good Evening! Relax and enjoy the music & games.";
+    } else if (manilaHour >= 22 || manilaHour < 5) {
+      greeting = "🌙 Working Late? Night owl session active.";
+    }
+
+    if (greetingEl && greetingEl.textContent !== greeting) {
+      greetingEl.textContent = greeting;
+    }
+  };
+
+  updateClockAndGreeting();
+  setInterval(updateClockAndGreeting, 1000);
+}
+
 const runModule = () => {
   window.addEventListener("hashchange", alignLocationHash);
   try { initShell(); } catch (e) { console.error("initShell error:", e); }
@@ -1110,6 +1150,7 @@ const runModule = () => {
   try { initConsent(); } catch (e) { console.error("initConsent error:", e); }
   try { initSpotifyFacades(); } catch (e) { console.error("initSpotifyFacades error:", e); }
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
+  try { initAnimatedDigitalClock(); } catch (e) { console.error("initAnimatedDigitalClock error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
   import("./fx.js").then(({ initMotion }) => initMotion()).catch(() => {
     console.warn("Motion module could not be loaded.");

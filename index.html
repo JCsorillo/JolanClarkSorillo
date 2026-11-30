@@ -531,9 +531,15 @@
         <h3>My Top 27 Music</h3>
       </div>
       <article class="playlist-card local-playlist reveal" data-local-playlist>
-        <div class="local-player-panel">
-          <div class="local-player-status"><span class="local-player-label">NOW PLAYING</span><strong data-now-playing aria-live="polite">Select a track</strong></div>
-          <audio data-music-player aria-label="Local music player" controls preload="metadata"></audio>
+        <div class="local-player-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div class="local-player-status">
+            <span class="local-player-label">NOW PLAYING</span>
+            <strong data-now-playing aria-live="polite">Select a track</strong>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" class="button button-secondary shuffle-toggle-btn" data-shuffle-btn aria-pressed="false" style="padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 600;">🔀 Shuffle: OFF</button>
+            <audio data-music-player aria-label="Local music player" controls preload="metadata"></audio>
+          </div>
         </div>
         <div class="music-track-list">
           <button type="button" class="music-track" data-track="1" data-src="media/music/1.%20Buenos%20Dias.mp3"><span class="playlist-number">01</span><span class="music-track-name">Buenos Dias</span><span class="music-track-action">Play</span></button>
