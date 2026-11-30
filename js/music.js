@@ -42,12 +42,7 @@ export function initMusic() {
     if (index >= 0 && tracks[index + 1]) selectTrack(tracks[index + 1]);
   });
 
-  const section = document.querySelector("#music");
-  if (section && "IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting && !player.paused) player.pause();
-    }, { threshold: 0 }).observe(section);
-  }
+  // Continuous playback across scrolling - media stops only if user pauses, changes track, or leaves page
 }
 
 initMusic();
