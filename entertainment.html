@@ -23,7 +23,8 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
-  <link rel="stylesheet" href="css/lively.css?v=3.0.0">
+  <link rel="stylesheet" href="css/motion.css?v=3.0.1">
+  <link rel="stylesheet" href="css/lively.css?v=3.0.1">
 </head>
 <body class="page-home page-inner" data-page="entertainment">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,22 +36,19 @@
       <h1>Take a break.</h1>
       <p class="lead">Built-in games and music, no ads, no third-party sites.</p>
 
-      <!-- GIANT FULL-WIDTH DARK CLOCK PANEL (v3.0.0) -->
       <div class="giant-clock-panel">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div class="clock-panel-meta">
           <span class="clock-pill-info"><span class="live-green-dot"></span> Iloilo City, Philippines</span>
           <span class="clock-pill-info" id="giant-date">Thursday, October 29, 2026</span>
         </div>
-
         <div class="giant-clock-display">
           <span class="giant-clock-digits" id="giant-digits">12<span class="clock-colon">:</span>00</span>
-          <div class="giant-clock-sub">
+          <div class="giant-clock-sub" aria-label="Seconds and time period">
             <span class="giant-clock-seconds" id="giant-seconds">:00</span>
             <span class="giant-clock-ampm" id="giant-ampm">PM</span>
           </div>
         </div>
-
-        <div class="clock-greeting-banner" id="giant-greeting">🌅 Good Day! Welcome to the Arcade &amp; Soundtrack.</div>
+        <p class="clock-greeting-banner" id="giant-greeting">Good day. Welcome to the arcade and soundtrack.</p>
       </div>
 
       <div style="margin-top: 1.25rem;">
@@ -119,30 +117,44 @@
           <p class="game-card-how"><strong>How to play:</strong> Select two cards per turn. Match every pair in as few moves as you can.</p>
           <a class="button game-card-play" href="game.html?game=memory">Enter playground <span aria-hidden="true">→</span></a>
         </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">09 / SNAKE</span>
+          <h3>Snake</h3>
+          <p>Guide the snake to each snack and avoid the walls and your own tail.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Use the arrow keys or WASD.</p>
+          <a class="button game-card-play" href="game.html?game=snake">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">10 / STRATEGY</span>
+          <h3>Tic-Tac-Toe</h3>
+          <p>Take turns with the computer and try to line up three marks.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Choose any open square.</p>
+          <a class="button game-card-play" href="game.html?game=tictactoe">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">11 / QUICK REACTION</span>
+          <h3>Whack-a-Bug</h3>
+          <p>Catch the bugs as they pop up before the round timer runs out.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Tap or click each bug you see.</p>
+          <a class="button game-card-play" href="game.html?game=whack">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">12 / WORD MEMORY</span>
+          <h3>Word Memory Flash</h3>
+          <p>Memorize a word before it disappears, then type it from memory.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Study the flash, then enter the word.</p>
+          <a class="button game-card-play" href="game.html?game=wordmemory">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </section>
 
     <section class="container section entertainment-music" id="music" aria-labelledby="music-title">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">Soundtrack</p><h2 id="music-title">Music</h2><p>Follow my Spotify playlists, then keep listening with my personal Top 15 of 2026.</p></div>
+        <div><p class="eyebrow">Soundtrack</p><h2 id="music-title">Music</h2><p>Listen to locally hosted tracks in the Top 27 player.</p></div>
       </div>
-      <div class="playlist-grid">
-        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">01</span><h3>Playlist 1</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1EIw0ewzGGRaBhkmr3Yk4L?utm_source=generator&amp;si=c6578c038e474ca4"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
-        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">02</span><h3>Playlist 2</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/2Pu1z4MHJCt3JgpvNZsEsM?utm_source=generator&amp;si=35792b9435ec45a6"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
-        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">03</span><h3>Playlist 3</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1csNVGdGEAMhS3sMx7TxbD?utm_source=generator&amp;si=54233c123c014eed"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
-      </div>
-      <div class="top-music-heading reveal"><p class="eyebrow">2026</p><h3>My Top 27 Music</h3></div>
+      <div class="top-music-heading reveal"><p class="eyebrow">2026</p><h3>Top 27</h3></div>
       <article class="playlist-card local-playlist reveal" data-local-playlist>
-        <div class="local-player-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
-          <div class="local-player-status">
-            <span class="local-player-label">NOW PLAYING</span>
-            <strong data-now-playing aria-live="polite">Select a track</strong>
-          </div>
-          <div class="local-player-controls" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <button type="button" class="shuffle-toggle-btn" data-shuffle-btn aria-pressed="false">🔀 Shuffle: OFF</button>
-            <audio data-music-player aria-label="Local music player" controls preload="metadata"></audio>
-          </div>
-        </div>
+        <div class="local-player-panel" data-player-ui></div>
         <div class="music-track-list">
           <button type="button" class="music-track" data-track="1" data-src="media/music/1.%20Buenos%20Dias.mp3"><span class="playlist-number">01</span><span class="music-track-name">Buenos Dias</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="2" data-src="media/music/2.%20Feen.mp3"><span class="playlist-number">02</span><span class="music-track-name">Feen</span><span class="music-track-action">Play</span></button>
@@ -177,14 +189,14 @@
   </main>
   <div id="site-footer"></div>
   <noscript><footer><p><a href="mailto:sorillojolanclark@gmail.com">Email Jolan Clark A. Sorillo</a></p></footer></noscript>
-  <script type="module" src="js/main.js?v=2.2.12"></script>
+  <script type="module" src="js/main.js?v=3.0.1"></script>
   <script type="module">
     const music = document.querySelector("#music");
     if (music) {
       const observer = new IntersectionObserver((entries, instance) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         instance.disconnect();
-        requestAnimationFrame(() => import("./js/music.js"));
+        requestAnimationFrame(() => import("./js/music.js?v=3.0.1"));
       }, { rootMargin: "300px 0px" });
       observer.observe(music);
     }

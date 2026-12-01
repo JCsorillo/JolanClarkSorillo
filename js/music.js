@@ -2,81 +2,258 @@ export function initMusic() {
   const playlist = document.querySelector("[data-local-playlist]");
   if (!playlist) return;
 
-  const player = playlist.querySelector("[data-music-player]");
-  const nowPlaying = playlist.querySelector("[data-now-playing]");
-  const shuffleBtn = playlist.querySelector("[data-shuffle-btn]");
+  const playerUI = playlist.querySelector("[data-player-ui]");
   const tracks = [...playlist.querySelectorAll("[data-src]")];
+  if (!playerUI || tracks.length === 0) return;
 
-  let isShuffle = false;
+  const icon = {
+    shuffle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20l5.5-5.5M21 3l-7.5 7.5M14 14l2 2 5 5m0-5v5h-5M4 4l5 5"/></svg>',
+    previous: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6l-9 6 9 6z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l9 6-9 6z"/></svg>',
+    repeat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg>',
+  };
+  playerUI.classList.add("rebuilt-player-container");
+  playerUI.innerHTML = `
+    <div class="rebuilt-player-top">
+      <div class="vinyl-disc-wrapper" data-vinyl aria-hidden="true"><span class="vinyl-center-badge"></span></div>
+      <div class="player-track-info">
+        <span class="local-player-label">NOW PLAYING</span>
+        <strong class="player-track-title" data-player-title>Choose a track</strong>
+        <span class="player-track-subtitle" data-player-track-number>Track — of ${tracks.length}</span>
+      </div>
+      <div class="equalizer-wrapper" data-equalizer aria-hidden="true">${"<span class=\"eq-bar\"></span>".repeat(7)}</div>
+    </div>
+    <div class="player-seekbar-row">
+      <span class="player-time-text" data-player-current>0:00</span>
+      <input class="player-seekbar" data-player-seek type="range" min="0" max="1000" value="0" aria-label="Seek through track" disabled>
+      <span class="player-time-text" data-player-duration>0:00</span>
+    </div>
+    <div class="player-btn-controls" role="group" aria-label="Music controls">
+      <button class="icon-btn-toggle" type="button" data-shuffle-btn aria-label="Shuffle off" aria-pressed="false">${icon.shuffle}</button>
+      <button class="player-skip-button" type="button" data-player-previous aria-label="Previous track">${icon.previous}</button>
+      <button class="round-btn-main" type="button" data-player-toggle aria-label="Play">${icon.play}</button>
+      <button class="player-skip-button" type="button" data-player-next aria-label="Next track">${icon.next}</button>
+      <button class="icon-btn-toggle" type="button" data-repeat-btn data-mode="all" aria-label="Repeat all" aria-pressed="true">${icon.repeat}</button>
+      <label class="player-volume-control">
+        <span class="visually-hidden">Volume</span>
+        <span class="player-volume-icon">${icon.volume}</span>
+        <input type="range" min="0" max="1" step="0.01" value="0.8" data-player-volume aria-label="Volume">
+      </label>
+    </div>
+    <p class="player-live-status" data-player-status aria-live="polite">Choose a track to start listening.</p>
+    <audio data-music-player aria-label="Local music playback" preload="metadata" hidden></audio>
+  `;
 
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener("click", () => {
-      isShuffle = !isShuffle;
-      shuffleBtn.setAttribute("aria-pressed", String(isShuffle));
-      if (isShuffle) {
-        shuffleBtn.classList.add("is-active");
-        shuffleBtn.innerHTML = "🔀 Shuffle: ON";
-      } else {
-        shuffleBtn.classList.remove("is-active");
-        shuffleBtn.innerHTML = "🔀 Shuffle: OFF";
-      }
-    });
-  }
+  const audio = playerUI.querySelector("[data-music-player]");
+  const title = playerUI.querySelector("[data-player-title]");
+  const trackNumber = playerUI.querySelector("[data-player-track-number]");
+  const playButton = playerUI.querySelector("[data-player-toggle]");
+  const shuffleButton = playerUI.querySelector("[data-shuffle-btn]");
+  const repeatButton = playerUI.querySelector("[data-repeat-btn]");
+  const seek = playerUI.querySelector("[data-player-seek]");
+  const currentTime = playerUI.querySelector("[data-player-current]");
+  const duration = playerUI.querySelector("[data-player-duration]");
+  const volume = playerUI.querySelector("[data-player-volume]");
+  const vinyl = playerUI.querySelector("[data-vinyl]");
+  const equalizer = playerUI.querySelector("[data-equalizer]");
+  const status = playerUI.querySelector("[data-player-status]");
+  const trackList = playlist.querySelector(".music-track-list");
 
-  const selectTrack = (track, autoplay = true) => {
-    tracks.forEach((item) => item.classList.remove("is-playing"));
-    track.classList.add("is-playing");
-    nowPlaying.textContent = track.querySelector(".music-track-name")?.textContent.trim() || "Unknown track";
-    playlist.querySelectorAll(".music-track-action").forEach((label) => { label.textContent = "Play"; });
-    const actionEl = track.querySelector(".music-track-action");
-    if (actionEl) actionEl.textContent = "Playing";
-    player.dataset.activeTrack = track.dataset.track;
-    player.src = track.dataset.src;
-    player.load();
-    if (autoplay) player.play().catch(() => {});
+  audio.volume = Number(volume.value);
+  let shuffle = false;
+  let repeatMode = "all";
+  let activeIndex = -1;
+  let previousIndex = -1;
+
+  const formatTime = (seconds) => {
+    if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
   };
 
-  tracks.forEach((track) => {
-    track.addEventListener("click", () => {
-      if (player.dataset.activeTrack === track.dataset.track) {
-        if (player.paused) player.play().catch(() => {});
-        else player.pause();
-        return;
+  const syncPlaybackState = () => {
+    const isPlaying = !audio.paused && !audio.ended;
+    playButton.innerHTML = isPlaying ? icon.pause : icon.play;
+    playButton.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+    vinyl.classList.toggle("is-spinning", isPlaying);
+    equalizer.classList.toggle("is-active", isPlaying);
+    playlist.dataset.playing = String(isPlaying);
+    if (activeIndex >= 0) {
+      const activeTrack = tracks[activeIndex];
+      activeTrack.querySelector(".music-track-action").textContent = isPlaying ? "Playing" : "Play";
+    }
+  };
+
+  const updateMediaSession = () => {
+    if (!("mediaSession" in navigator) || activeIndex < 0) return;
+    if ("MediaMetadata" in window) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: tracks[activeIndex].querySelector(".music-track-name").textContent.trim(),
+        artist: "Jolan Clark A. Sorillo",
+        album: "Top 27",
+      });
+    }
+    const handlers = {
+      play: () => { void startPlayback(); },
+      pause: () => audio.pause(),
+      previoustrack: () => playPrevious(),
+      nexttrack: () => playNext(),
+    };
+    Object.entries(handlers).forEach(([action, handler]) => {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch {
+        // Browsers may not implement every Media Session action.
       }
-      selectTrack(track);
+    });
+  };
+
+  const startPlayback = () => {
+    audio.play().then(() => {
+      status.textContent = "Now playing.";
+    }).catch((error) => {
+      if (error.name !== "AbortError") {
+        status.textContent = "Playback could not start. Try pressing play again.";
+      }
+    });
+  };
+
+  const selectTrack = (index, autoplay = true) => {
+    if (index < 0 || index >= tracks.length) return;
+    if (activeIndex !== index) previousIndex = activeIndex;
+    activeIndex = index;
+    const track = tracks[index];
+    tracks.forEach((item, trackIndex) => {
+      const selected = trackIndex === activeIndex;
+      item.classList.toggle("is-playing", selected);
+      item.setAttribute("aria-current", selected ? "true" : "false");
+      item.querySelector(".music-track-action").textContent = selected && !audio.paused ? "Playing" : "Play";
+    });
+    title.textContent = track.querySelector(".music-track-name").textContent.trim();
+    trackNumber.textContent = `Track ${index + 1} of ${tracks.length}`;
+    audio.dataset.activeTrack = track.dataset.track;
+    audio.src = track.dataset.src;
+    audio.load();
+    seek.value = "0";
+    seek.disabled = false;
+    currentTime.textContent = "0:00";
+    duration.textContent = "0:00";
+    playButton.disabled = false;
+    status.textContent = autoplay ? "Loading track…" : "Track ready.";
+    updateMediaSession();
+    if (autoplay) startPlayback();
+    else syncPlaybackState();
+  };
+
+  const playPrevious = () => {
+    if (activeIndex < 0) return selectTrack(0);
+    if (audio.currentTime > 3) {
+      audio.currentTime = 0;
+      if (audio.paused) startPlayback();
+      return;
+    }
+    const index = previousIndex >= 0 ? previousIndex : (activeIndex - 1 + tracks.length) % tracks.length;
+    selectTrack(index);
+  };
+
+  const playNext = () => {
+    if (activeIndex < 0) return selectTrack(0);
+    if (shuffle && tracks.length > 1) {
+      const candidates = tracks.map((_, index) => index).filter((index) => index !== activeIndex);
+      selectTrack(candidates[Math.floor(Math.random() * candidates.length)]);
+      return;
+    }
+    selectTrack((activeIndex + 1) % tracks.length);
+  };
+
+  shuffleButton.addEventListener("click", () => {
+    shuffle = !shuffle;
+    shuffleButton.setAttribute("aria-pressed", String(shuffle));
+    shuffleButton.setAttribute("aria-label", `Shuffle ${shuffle ? "on" : "off"}`);
+    shuffleButton.classList.toggle("is-active", shuffle);
+  });
+
+  repeatButton.addEventListener("click", () => {
+    repeatMode = repeatMode === "all" ? "one" : repeatMode === "one" ? "off" : "all";
+    repeatButton.dataset.mode = repeatMode;
+    repeatButton.setAttribute("aria-pressed", String(repeatMode !== "off"));
+    repeatButton.setAttribute("aria-label", `Repeat ${repeatMode}`);
+    repeatButton.classList.toggle("is-active", repeatMode !== "off");
+  });
+
+  playerUI.querySelector("[data-player-previous]").addEventListener("click", playPrevious);
+  playerUI.querySelector("[data-player-next]").addEventListener("click", playNext);
+  playButton.addEventListener("click", () => {
+    if (activeIndex < 0) return selectTrack(0);
+    if (audio.paused) startPlayback();
+    else audio.pause();
+  });
+  volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
+  seek.addEventListener("input", () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+    }
+  });
+
+  tracks.forEach((track, index) => {
+    track.setAttribute("aria-current", "false");
+    track.addEventListener("click", () => {
+      if (activeIndex === index) {
+        if (audio.paused) startPlayback();
+        else audio.pause();
+      } else {
+        selectTrack(index);
+      }
     });
   });
 
-  player.addEventListener("pause", () => {
-    const active = playlist.querySelector(`[data-track="${player.dataset.activeTrack || ""}"]`);
-    if (active) {
-      const actionEl = active.querySelector(".music-track-action");
-      if (actionEl) actionEl.textContent = "Play";
+  audio.addEventListener("loadedmetadata", () => {
+    duration.textContent = formatTime(audio.duration);
+    seek.disabled = false;
+  });
+  audio.addEventListener("timeupdate", () => {
+    currentTime.textContent = formatTime(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0 && !seek.matches(":active")) {
+      seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
     }
   });
-
-  player.addEventListener("play", () => {
-    const active = playlist.querySelector(`[data-track="${player.dataset.activeTrack || ""}"]`);
-    if (active) {
-      const actionEl = active.querySelector(".music-track-action");
-      if (actionEl) actionEl.textContent = "Playing";
-    }
-  });
-
-  player.addEventListener("ended", () => {
-    const currentIndex = tracks.findIndex((track) => track.dataset.track === player.dataset.activeTrack);
-    if (isShuffle && tracks.length > 1) {
-      let nextIndex;
-      do {
-        nextIndex = Math.floor(Math.random() * tracks.length);
-      } while (nextIndex === currentIndex);
-      selectTrack(tracks[nextIndex]);
+  audio.addEventListener("play", syncPlaybackState);
+  audio.addEventListener("pause", syncPlaybackState);
+  audio.addEventListener("ended", () => {
+    if (repeatMode === "one") {
+      audio.currentTime = 0;
+      startPlayback();
+    } else if (repeatMode === "all" || shuffle) {
+      playNext();
     } else {
-      // Sequential playback with ENDLESS LOOP back to Track 01
-      const nextIndex = (currentIndex + 1) % tracks.length;
-      selectTrack(tracks[nextIndex]);
+      status.textContent = "Track finished.";
+      syncPlaybackState();
     }
   });
+  audio.addEventListener("error", () => {
+    status.textContent = "This local track could not be loaded.";
+    syncPlaybackState();
+  });
+
+  if (trackList) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "music-list-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = `Show all ${tracks.length} tracks`;
+    trackList.before(toggle);
+    trackList.classList.add("is-collapsed");
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "Show fewer tracks" : `Show all ${tracks.length} tracks`;
+      trackList.classList.toggle("is-expanded", expanded);
+      trackList.classList.toggle("is-collapsed", !expanded);
+    });
+  }
 }
 
 initMusic();

@@ -1,4 +1,4 @@
-/* lively.js - v3.0.0 Interactive Polish & Controls */
+/* lively.js - v3.0.1 Interactive Polish & Controls */
 
 export function initLivelyEffects() {
   initScrollProgressBar();
@@ -58,7 +58,7 @@ function initGiantClockPanel() {
       second: "2-digit",
       hour12: true
     };
-    const timeParts = new Intl.DateTimeFormat("en-US", timeOptions).formatToParts(now);
+    const timeParts = new Intl.DateTimeFormat("en-PH", timeOptions).formatToParts(now);
 
     let hours = "12", minutes = "00", seconds = "00", dayPeriod = "AM";
     timeParts.forEach(part => {
@@ -75,19 +75,19 @@ function initGiantClockPanel() {
     if (ampmEl) ampmEl.textContent = dayPeriod;
 
     // Manila Hour Greeting
-    const manilaHour = Number(new Intl.DateTimeFormat("en-US", {
+    const manilaHour = Number(new Intl.DateTimeFormat("en-PH", {
       timeZone: "Asia/Manila",
       hour: "numeric",
-      hour12: false
+      hourCycle: "h23"
     }).format(now));
 
-    let greeting = "🌅 Good Morning! Time for a productive break.";
+    let greeting = "Good morning.";
     if (manilaHour >= 12 && manilaHour < 17) {
-      greeting = "☀️ Good Afternoon! Hope your day is going great.";
+      greeting = "Good afternoon.";
     } else if (manilaHour >= 17 && manilaHour < 22) {
-      greeting = "🌆 Good Evening! Relax and enjoy the music & games.";
+      greeting = "Good evening.";
     } else if (manilaHour >= 22 || manilaHour < 5) {
-      greeting = "🌙 Working Late? Night owl session active.";
+      greeting = "Good night.";
     }
 
     if (greetingEl) greetingEl.textContent = greeting;
@@ -119,7 +119,7 @@ function initMagneticButtons() {
 function initCardCursorGlare() {
   if (window.innerWidth < 900 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  document.querySelectorAll(".glass-card, .card, .interest-card, .store-card, .project-card").forEach((card) => {
+  document.querySelectorAll(".glass-card, .card, .interest-card, .store-card, .project-card, .game-catalogue-card, .game-arcade-preview, .local-playlist").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;

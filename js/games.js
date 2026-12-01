@@ -23,7 +23,10 @@ export function initEntertainmentGames() {
     spelling: ["Word Unscramble", "Unscramble each set of letters to find the correct word."],
     words: ["Word Builder", "Build as many different words as you can before time runs out."],
     memory: ["Memory Match", "Find all six matching pairs in as few moves as you can."],
-    wordmemory: ["Word Memory Flash", "Memorize the flashed word before it disappears, then type it from memory."]
+    wordmemory: ["Word Memory Flash", "Memorize the flashed word before it disappears, then type it from memory."],
+    snake: ["Snake", "Eat the snacks, grow your snake, and avoid the edges and your tail."],
+    tictactoe: ["Tic-Tac-Toe", "Line up three marks before the computer does."],
+    whack: ["Whack-a-Bug", "Catch the bugs before the 30-second round ends."]
   };
   const rawParam = new URLSearchParams(window.location.search).get("game") || "";
   const requestedGame = rawParam.toLowerCase().trim().replace(/[^a-z0-9]/g, "");
@@ -36,10 +39,14 @@ export function initEntertainmentGames() {
     spelling: "spelling", spellingbee: "spelling", unscramble: "spelling",
     words: "words", wordbuilder: "words",
     memory: "memory", memorymatch: "memory",
-    wordmemory: "wordmemory", flash: "wordmemory"
+    wordmemory: "wordmemory", flash: "wordmemory",
+    snake: "snake",
+    tictactoe: "tictactoe", ttt: "tictactoe",
+    whack: "whack", whackabug: "whack"
   };
   const activeGame = gameAlias[requestedGame] || "bughop";
   const activePanel = panels.find((panel) => panel.dataset.gamePanel === activeGame);
+  if (!activePanel || !gameInfo[activeGame]) return;
   panels.forEach((panel) => { panel.hidden = panel !== activePanel; });
   document.querySelector("[data-game-title]").textContent = gameInfo[activeGame][0];
   document.querySelector("[data-game-description]").textContent = gameInfo[activeGame][1];
@@ -54,6 +61,40 @@ export function initEntertainmentGames() {
   if (activeGame === "words") initWordBuilder();
   if (activeGame === "memory") initMemoryMatch();
   if (activeGame === "wordmemory") initWordMemory();
+  if (activeGame === "snake") initSnake();
+  if (activeGame === "tictactoe") initTicTacToe();
+  if (activeGame === "whack") initWhackABug();
+
+  function showResult(panel, won, detail, retry) {
+    panel.querySelector(".game-result-overlay")?.remove();
+    const overlay = document.createElement("div");
+    overlay.className = "game-result-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "game-result-title");
+    const heading = document.createElement("h2");
+    heading.className = "game-result-title";
+    heading.id = "game-result-title";
+    heading.textContent = won ? "You Win!" : "Game Over";
+    const message = document.createElement("p");
+    message.className = "game-result-detail";
+    message.textContent = detail;
+    const button = document.createElement("button");
+    button.className = "button";
+    button.type = "button";
+    button.textContent = "Try again";
+    button.disabled = true;
+    overlay.append(heading, message, button);
+    panel.append(overlay);
+    window.setTimeout(() => {
+      button.disabled = false;
+      button.focus();
+    }, 500);
+    button.addEventListener("click", () => {
+      overlay.remove();
+      retry();
+    });
+  }
 
   const startScreen = activePanel.querySelector("[data-play-screen]");
   const gameContent = activePanel.querySelector("[data-game-content]");
@@ -67,7 +108,11 @@ export function initEntertainmentGames() {
       typing: "[data-typing-start]",
       hangman: "[data-hangman-reset]",
       words: "[data-words-start]",
-      memory: "[data-memory-reset]"
+      memory: "[data-memory-reset]",
+      wordmemory: "[data-wordmemory-start]",
+      snake: "[data-snake-start]",
+      tictactoe: "[data-ttt-reset]",
+      whack: "[data-whack-start]"
     }[activeGame];
     if (starter) activePanel.querySelector(starter).click();
     else activePanel.querySelector("input")?.focus();
@@ -138,6 +183,7 @@ export function initEntertainmentGames() {
 
     const jump = () => {
       if (performance.now() < lockUntil) return;
+      if (state === "gameover" && shell.querySelector(".game-result-overlay")) return;
       if (state === "idle" || state === "gameover") {
         reset();
         startLoop();
@@ -210,6 +256,7 @@ export function initEntertainmentGames() {
           }
           bestLabel.textContent = String(best);
           live.textContent = `Game over. Score ${finalScore}. Best ${best}. Press Space or tap to retry.`;
+          showResult(shell, false, `Score ${finalScore}. Best ${best}.`, jump);
           break;
         }
       }
@@ -448,6 +495,7 @@ export function initEntertainmentGames() {
       live.textContent = `Round over. Score ${score}. Best ${best}. Accuracy ${accuracy} percent.`;
       startButton.hidden = false;
       startButton.textContent = "Play again";
+      showResult(panel, false, `Score ${score}. Best ${best}. Accuracy ${accuracy}%.`, () => startButton.click());
     };
 
     const tick = () => {
@@ -498,21 +546,61 @@ export function initEntertainmentGames() {
       ["What goes up but never comes down?", ["age"]]
     ];
     let index = 0;
+    let lives = 3;
+    let score = 0;
     const question = panel.querySelector("[data-riddle-question]");
     const form = panel.querySelector("[data-riddle-form]");
     const input = panel.querySelector("[data-riddle-input]");
     const live = panel.querySelector("[data-riddle-live]");
-    const show = () => { question.textContent = riddles[index][0]; live.textContent = ""; input.value = ""; input.focus(); };
+    const livesLabel = panel.querySelector("[data-riddle-lives]");
+    const scoreLabel = panel.querySelector("[data-riddle-score]");
+    const show = () => {
+      question.textContent = riddles[index][0];
+      input.value = "";
+      input.disabled = false;
+      form.querySelector("button").disabled = false;
+      input.focus();
+    };
+    const restart = () => {
+      index = 0;
+      lives = 3;
+      score = 0;
+      livesLabel.textContent = "3";
+      scoreLabel.textContent = "0 / 5";
+      live.textContent = "Solve five riddles. You have three lives.";
+      show();
+    };
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const value = input.value.trim().toLowerCase();
       if (riddles[index][1].includes(value)) {
-        index = (index + 1) % riddles.length;
-        show();
+        score += 1;
+        scoreLabel.textContent = `${score} / ${riddles.length}`;
+        if (score === riddles.length) {
+          live.textContent = "All five riddles solved.";
+          input.disabled = true;
+          form.querySelector("button").disabled = true;
+          showResult(panel, true, "You solved all five riddles.", restart);
+          return;
+        }
+        index += 1;
         live.textContent = "Correct! Here is the next one.";
-      } else live.textContent = "Try again.";
+        show();
+      } else {
+        lives -= 1;
+        livesLabel.textContent = String(lives);
+        input.value = "";
+        if (lives === 0) {
+          input.disabled = true;
+          form.querySelector("button").disabled = true;
+          live.textContent = `Out of lives. The answer was ${riddles[index][1][0]}.`;
+          showResult(panel, false, `The answer was ${riddles[index][1][0]}.`, restart);
+        } else {
+          live.textContent = `Not quite. ${lives} ${lives === 1 ? "life" : "lives"} left.`;
+        }
+      }
     });
-    show();
+    restart();
   }
 
   function initTyping() {
@@ -555,6 +643,7 @@ export function initEntertainmentGames() {
         input.disabled = true;
         live.textContent = `Complete. ${wpm.textContent} words per minute with ${accuracy.textContent} accuracy.`;
         start.textContent = "Try again";
+        showResult(panel, true, `${wpm.textContent} words per minute with ${accuracy.textContent} accuracy.`, () => start.click());
       }
     };
     const startTimer = () => {
@@ -596,43 +685,56 @@ export function initEntertainmentGames() {
     const wordEl = panel.querySelector("[data-hangman-word]");
     const lettersEl = panel.querySelector("[data-hangman-letters]");
     const drawing = panel.querySelector("[data-hangman-drawing]");
+    const missesEl = panel.querySelector("[data-hangman-misses]");
     const live = panel.querySelector("[data-hangman-live]");
     const reset = panel.querySelector("[data-hangman-reset]");
     let word = "";
     let guesses = [];
     let wrong = 0;
-
-    const STAGES = [
-      "  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========",
-      "  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========",
-      "  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========",
-      "  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========",
-      "  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========",
-      "  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========",
-      "  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n========="
-    ];
+    let finished = false;
 
     const render = () => {
       wordEl.textContent = [...word].map((char) => guesses.includes(char) ? char : "_").join(" ");
-      drawing.textContent = STAGES[Math.min(wrong, 6)];
-      [...lettersEl.querySelectorAll("button")].forEach((button) => { button.disabled = guesses.includes(button.textContent.toLowerCase()); });
-      if ([...word].every((char) => guesses.includes(char))) live.textContent = `You got it: ${word}!`;
-      else if (wrong >= 6) live.textContent = `Game Over! The word was ${word}. Start a new word.`;
+      drawing.querySelectorAll("[data-hangman-part]").forEach((part, index) => {
+        part.classList.toggle("is-visible", index < wrong);
+      });
+      drawing.classList.toggle("is-lost", wrong >= 6);
+      const missedLetters = guesses.filter((letter) => !word.includes(letter)).map((letter) => letter.toUpperCase());
+      missesEl.textContent = `Misses: ${wrong} / 6${missedLetters.length ? ` · ${missedLetters.join(", ")}` : ""}`;
+      [...lettersEl.querySelectorAll("button")].forEach((button) => {
+        const letter = button.dataset.letter;
+        const guessed = guesses.includes(letter);
+        button.disabled = guessed || finished;
+        button.setAttribute("aria-pressed", String(guessed));
+        button.classList.toggle("is-hit", guessed && word.includes(letter));
+        button.classList.toggle("is-miss", guessed && !word.includes(letter));
+      });
+      if (!finished && [...word].every((char) => guesses.includes(char))) {
+        finished = true;
+        live.textContent = `You got it: ${word}!`;
+        showResult(panel, true, `The word was ${word}.`, newWord);
+      } else if (!finished && wrong >= 6) {
+        finished = true;
+        live.textContent = `Game over. The word was ${word}.`;
+        showResult(panel, false, `The word was ${word}.`, newWord);
+      }
     };
     const newWord = () => {
       word = words[Math.floor(Math.random() * words.length)];
       guesses = [];
       wrong = 0;
+      finished = false;
+      drawing.classList.remove("is-lost");
       live.textContent = "Guess the word.";
       lettersEl.replaceChildren(..."abcdefghijklmnopqrstuvwxyz".split("").map((letter) => {
         const button = document.createElement("button");
         button.type = "button";
+        button.dataset.letter = letter;
         button.textContent = letter.toUpperCase();
         button.addEventListener("click", () => {
-          const char = letter;
-          if (guesses.includes(char) || wrong >= 6) return;
-          guesses.push(char);
-          if (!word.includes(char)) wrong++;
+          if (finished || guesses.includes(letter)) return;
+          guesses.push(letter);
+          if (!word.includes(letter)) wrong++;
           render();
         });
         return button;
@@ -640,6 +742,12 @@ export function initEntertainmentGames() {
       render();
     };
     reset.addEventListener("click", newWord);
+    window.addEventListener("keydown", (event) => {
+      if (panel.hidden || panel.querySelector("[data-game-content]").inert || finished) return;
+      if (!/^[a-z]$/i.test(event.key)) return;
+      const button = lettersEl.querySelector(`[data-letter="${event.key.toLowerCase()}"]`);
+      button?.click();
+    });
     newWord();
   }
 
@@ -648,26 +756,64 @@ export function initEntertainmentGames() {
     if (!panel) return;
     const words = ["garden", "planet", "rhythm", "castle", "camera", "silver", "puzzle", "orange"];
     let word = "";
+    let lives = 3;
+    let score = 0;
+    let finished = false;
     const letters = panel.querySelector("[data-spelling-letters]");
     const form = panel.querySelector("[data-spelling-form]");
     const input = panel.querySelector("[data-spelling-input]");
     const live = panel.querySelector("[data-spelling-live]");
+    const livesLabel = panel.querySelector("[data-spelling-lives]");
+    const scoreLabel = panel.querySelector("[data-spelling-score]");
     const next = () => {
       word = words[Math.floor(Math.random() * words.length)];
       letters.textContent = [...word].sort(() => Math.random() - 0.5).join(" ");
       input.value = "";
-      live.textContent = "Unscramble the letters.";
+      input.disabled = false;
+      form.querySelector("button").disabled = false;
       input.focus();
+    };
+    const restart = () => {
+      lives = 3;
+      score = 0;
+      finished = false;
+      livesLabel.textContent = "3";
+      scoreLabel.textContent = "0 / 5";
+      live.textContent = "Unscramble five words. You have three lives.";
+      next();
     };
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (finished) return;
       if (input.value.trim().toLowerCase() === word) {
-        next();
+        score += 1;
+        scoreLabel.textContent = `${score} / 5`;
+        if (score === 5) {
+          finished = true;
+          input.disabled = true;
+          form.querySelector("button").disabled = true;
+          live.textContent = "Five words solved.";
+          showResult(panel, true, "You solved all five words.", restart);
+          return;
+        }
         live.textContent = "Correct! Here is the next scramble.";
+        next();
+      } else {
+        lives -= 1;
+        livesLabel.textContent = String(lives);
+        input.value = "";
+        if (lives === 0) {
+          finished = true;
+          input.disabled = true;
+          form.querySelector("button").disabled = true;
+          live.textContent = `Out of lives. The word was ${word}.`;
+          showResult(panel, false, `The word was ${word}.`, restart);
+        } else {
+          live.textContent = `Not quite. ${lives} ${lives === 1 ? "life" : "lives"} left.`;
+        }
       }
-      else live.textContent = "Not quite. Try again.";
     });
-    next();
+    restart();
   }
 
   function initWordBuilder() {
@@ -722,6 +868,7 @@ export function initEntertainmentGames() {
         start.hidden = false;
         start.textContent = "Play again";
         live.textContent = `Time. You built ${used.size} words.`;
+        showResult(panel, used.size > 0, `You built ${used.size} words.`, startRound);
       }
     };
     document.addEventListener("visibilitychange", () => {
@@ -836,7 +983,10 @@ export function initEntertainmentGames() {
         });
         pairsLabel.textContent = `${matched.size / 2} / 6`;
         flipped = [];
-        if (matched.size === cards.length) live.textContent = `All pairs found in ${moves} moves. Play again or try to beat your score.`;
+        if (matched.size === cards.length) {
+          live.textContent = `All pairs found in ${moves} moves.`;
+          showResult(panel, true, `All six pairs found in ${moves} moves.`, startRound);
+        }
         else live.textContent = `Match found. ${matched.size / 2} of 6 pairs found.`;
         return;
       }
@@ -863,6 +1013,249 @@ export function initEntertainmentGames() {
     startRound();
   }
 
+  function initSnake() {
+    const panel = document.querySelector('[data-game-panel="snake"]');
+    if (!panel) return;
+    const canvas = panel.querySelector("[data-snake-canvas]");
+    const context = canvas.getContext("2d");
+    const scoreLabel = panel.querySelector("[data-snake-score]");
+    const live = panel.querySelector("[data-snake-live]");
+    const startButton = panel.querySelector("[data-snake-start]");
+    const size = 18;
+    let snake = [];
+    let food = { x: 10, y: 8 };
+    let direction = { x: 1, y: 0 };
+    let nextDirection = { x: 1, y: 0 };
+    let score = 0;
+    let timer = 0;
+    let active = false;
+
+    const draw = () => {
+      const ink = getComputedStyle(document.body).color || "#161616";
+      const paper = getComputedStyle(canvas).backgroundColor || "#f5f5f5";
+      context.fillStyle = paper;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = ink;
+      snake.forEach((segment, index) => {
+        context.fillRect(segment.x * size + 1, segment.y * size + 1, size - 2, size - 2);
+        if (index === 0) {
+          context.fillStyle = paper;
+          context.fillRect(segment.x * size + 5, segment.y * size + 5, 3, 3);
+          context.fillRect(segment.x * size + 11, segment.y * size + 5, 3, 3);
+          context.fillStyle = ink;
+        }
+      });
+      context.fillRect(food.x * size + 4, food.y * size + 4, size - 8, size - 8);
+    };
+
+    const placeFood = () => {
+      do {
+        food = { x: Math.floor(Math.random() * size), y: Math.floor(Math.random() * size) };
+      } while (snake.some((segment) => segment.x === food.x && segment.y === food.y));
+    };
+
+    const finish = () => {
+      active = false;
+      window.clearInterval(timer);
+      timer = 0;
+      live.textContent = `Game over. Score ${score}.`;
+      showResult(panel, false, `Score ${score}.`, startRound);
+    };
+
+    const step = () => {
+      direction = nextDirection;
+      const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+      const eating = head.x === food.x && head.y === food.y;
+      if (head.x < 0 || head.x >= size || head.y < 0 || head.y >= size ||
+          snake.slice(0, eating ? undefined : -1).some((segment) => segment.x === head.x && segment.y === head.y)) {
+        finish();
+        return;
+      }
+      snake.unshift(head);
+      if (eating) {
+        score += 1;
+        scoreLabel.textContent = String(score);
+        placeFood();
+      } else {
+        snake.pop();
+      }
+      draw();
+    };
+
+    const startRound = () => {
+      window.clearInterval(timer);
+      snake = [{ x: 5, y: 8 }, { x: 4, y: 8 }, { x: 3, y: 8 }];
+      direction = { x: 1, y: 0 };
+      nextDirection = { x: 1, y: 0 };
+      score = 0;
+      scoreLabel.textContent = "0";
+      active = true;
+      live.textContent = "Use the arrow keys or WASD.";
+      placeFood();
+      draw();
+      timer = window.setInterval(step, 140);
+    };
+
+    window.addEventListener("keydown", (event) => {
+      if (!active || panel.hidden || panel.querySelector("[data-game-content]").inert) return;
+      const key = event.key.toLowerCase();
+      const directions = {
+        arrowup: { x: 0, y: -1 }, w: { x: 0, y: -1 },
+        arrowdown: { x: 0, y: 1 }, s: { x: 0, y: 1 },
+        arrowleft: { x: -1, y: 0 }, a: { x: -1, y: 0 },
+        arrowright: { x: 1, y: 0 }, d: { x: 1, y: 0 },
+      };
+      const chosen = directions[key];
+      if (!chosen) return;
+      event.preventDefault();
+      if (chosen.x !== -direction.x || chosen.y !== -direction.y) nextDirection = chosen;
+    });
+
+    startButton.addEventListener("click", startRound);
+    draw();
+  }
+
+  function initTicTacToe() {
+    const panel = document.querySelector('[data-game-panel="tictactoe"]');
+    if (!panel) return;
+    const board = panel.querySelector("[data-ttt-board]");
+    const live = panel.querySelector("[data-ttt-live]");
+    const reset = panel.querySelector("[data-ttt-reset]");
+    const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+    let cells = [];
+    let finished = false;
+
+    const winner = (mark) => lines.some((line) => line.every((index) => cells[index] === mark));
+    const render = () => {
+      board.replaceChildren(...cells.map((mark, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = mark;
+        button.disabled = Boolean(mark) || finished;
+        button.setAttribute("aria-label", `Square ${index + 1}${mark ? `, ${mark}` : ", empty"}`);
+        return button;
+      }));
+    };
+
+    const end = (won, message) => {
+      finished = true;
+      live.textContent = message;
+      render();
+      showResult(panel, won, message, startRound);
+    };
+
+    const chooseComputerMove = () => {
+      const open = cells.map((value, index) => value ? -1 : index).filter((index) => index >= 0);
+      for (const mark of ["O", "X"]) {
+        for (const index of open) {
+          cells[index] = mark;
+          const canWin = winner(mark);
+          cells[index] = "";
+          if (canWin) return index;
+        }
+      }
+      if (open.includes(4)) return 4;
+      const corners = open.filter((index) => [0, 2, 6, 8].includes(index));
+      const choices = corners.length ? corners : open;
+      return choices[Math.floor(Math.random() * choices.length)];
+    };
+
+    const startRound = () => {
+      cells = Array(9).fill("");
+      finished = false;
+      live.textContent = "Your move.";
+      render();
+    };
+
+    board.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button || finished) return;
+      const index = [...board.children].indexOf(button);
+      if (index < 0 || cells[index]) return;
+      cells[index] = "X";
+      if (winner("X")) return end(true, "You lined up three Xs.");
+      if (cells.every(Boolean)) return end(false, "The board is full. It is a draw.");
+      cells[chooseComputerMove()] = "O";
+      if (winner("O")) return end(false, "The computer lined up three Os.");
+      if (cells.every(Boolean)) return end(false, "The board is full. It is a draw.");
+      live.textContent = "Your move.";
+      render();
+    });
+    reset.addEventListener("click", startRound);
+    startRound();
+  }
+
+  function initWhackABug() {
+    const panel = document.querySelector('[data-game-panel="whack"]');
+    if (!panel) return;
+    const board = panel.querySelector("[data-whack-board]");
+    const scoreLabel = panel.querySelector("[data-whack-score]");
+    const timeLabel = panel.querySelector("[data-whack-time]");
+    const live = panel.querySelector("[data-whack-live]");
+    const start = panel.querySelector("[data-whack-start]");
+    let buttons = [];
+    let score = 0;
+    let remaining = 30;
+    let active = false;
+    let timer = 0;
+    let bugTimer = 0;
+    let bugIndex = -1;
+
+    const showBug = () => {
+      buttons.forEach((button, index) => button.classList.toggle("is-bug", index === bugIndex));
+    };
+    const finish = () => {
+      active = false;
+      window.clearInterval(timer);
+      window.clearInterval(bugTimer);
+      timer = 0;
+      bugTimer = 0;
+      bugIndex = -1;
+      showBug();
+      const won = score >= 10;
+      live.textContent = `Round over. Score ${score}.`;
+      showResult(panel, won, `You caught ${score} bugs.`, startRound);
+    };
+    const startRound = () => {
+      window.clearInterval(timer);
+      window.clearInterval(bugTimer);
+      score = 0;
+      remaining = 30;
+      active = true;
+      scoreLabel.textContent = "0";
+      timeLabel.textContent = "30";
+      live.textContent = "Catch ten bugs to win.";
+      bugIndex = Math.floor(Math.random() * buttons.length);
+      showBug();
+      bugTimer = window.setInterval(() => {
+        bugIndex = Math.floor(Math.random() * buttons.length);
+        showBug();
+      }, 720);
+      timer = window.setInterval(() => {
+        remaining -= 1;
+        timeLabel.textContent = String(remaining);
+        if (remaining <= 0) finish();
+      }, 1000);
+    };
+
+    buttons = Array.from({ length: 9 }, (_, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `Bug target ${index + 1}`);
+      button.addEventListener("click", () => {
+        if (!active || index !== bugIndex) return;
+        score += 1;
+        scoreLabel.textContent = String(score);
+        bugIndex = Math.floor(Math.random() * buttons.length);
+        showBug();
+        if (score >= 10) finish();
+      });
+      return button;
+    });
+    board.replaceChildren(...buttons);
+    start.addEventListener("click", startRound);
+  }
+
   function initWordMemory() {
     const panel = document.querySelector('[data-game-panel="wordmemory"]');
     if (!panel) return;
@@ -873,7 +1266,8 @@ export function initEntertainmentGames() {
     ];
     let activeWord = "";
     let score = 0;
-    let timerId = null;
+    let timerId = 0;
+    let finished = false;
 
     const flashEl = panel.querySelector("[data-wordmemory-flash]");
     const form = panel.querySelector("[data-wordmemory-form]");
@@ -881,56 +1275,65 @@ export function initEntertainmentGames() {
     const live = panel.querySelector("[data-wordmemory-live]");
     const scoreEl = panel.querySelector("[data-wordmemory-score]");
     const startBtn = panel.querySelector("[data-wordmemory-start]");
+    const submit = form.querySelector("button");
 
     const startRound = () => {
+      window.clearTimeout(timerId);
+      if (finished) {
+        score = 0;
+        scoreEl.textContent = "0";
+      }
+      finished = false;
       activeWord = wordList[Math.floor(Math.random() * wordList.length)];
-      if (input) {
-        input.value = "";
-        input.disabled = true;
-      }
-      if (live) live.textContent = "Remember the word!";
-      if (flashEl) {
-        flashEl.textContent = activeWord;
-        flashEl.style.opacity = "1";
-      }
-
-      if (timerId) clearTimeout(timerId);
-      timerId = setTimeout(() => {
-        if (flashEl) flashEl.textContent = "❓ ❓ ❓";
-        if (input) {
-          input.disabled = false;
-          input.focus();
-        }
-        if (live) live.textContent = "Type the word from memory!";
+      input.value = "";
+      input.disabled = true;
+      submit.disabled = true;
+      live.textContent = "Remember the word!";
+      flashEl.textContent = activeWord;
+      flashEl.classList.remove("is-hidden");
+      timerId = window.setTimeout(() => {
+        flashEl.textContent = "•••";
+        flashEl.classList.add("is-hidden");
+        input.disabled = false;
+        submit.disabled = false;
+        input.focus();
+        live.textContent = "Type the word from memory.";
       }, 2500);
     };
 
-    if (form) {
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const userGuess = input.value.trim().toUpperCase();
-        if (userGuess === activeWord) {
-          score++;
-          if (scoreEl) scoreEl.textContent = String(score);
-          if (live) live.textContent = "Correct! Get ready for the next word...";
-          setTimeout(startRound, 1200);
-        } else {
-          if (live) live.textContent = `Game Over! The word was "${activeWord}". Final Score: ${score}`;
-          if (flashEl) flashEl.textContent = activeWord;
-          if (input) input.disabled = true;
-          score = 0;
-          if (scoreEl) scoreEl.textContent = "0";
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (finished || input.disabled) return;
+      const userGuess = input.value.trim().toUpperCase();
+      input.disabled = true;
+      submit.disabled = true;
+      if (userGuess === activeWord) {
+        score += 1;
+        scoreEl.textContent = String(score);
+        if (score === 5) {
+          finished = true;
+          live.textContent = "Five words remembered.";
+          flashEl.textContent = activeWord;
+          flashEl.classList.remove("is-hidden");
+          showResult(panel, true, "You remembered five words.", startRound);
+          return;
         }
-      });
-    }
+        live.textContent = "Correct. Get ready for the next word.";
+        timerId = window.setTimeout(startRound, 650);
+      } else {
+        finished = true;
+        live.textContent = `Game over. The word was "${activeWord}".`;
+        flashEl.textContent = activeWord;
+        flashEl.classList.remove("is-hidden");
+        showResult(panel, false, `The word was "${activeWord}". Score ${score}.`, startRound);
+      }
+    });
 
-    if (startBtn) {
-      startBtn.addEventListener("click", () => {
-        score = 0;
-        if (scoreEl) scoreEl.textContent = "0";
-        startRound();
-      });
-    }
+    startBtn.addEventListener("click", () => {
+      score = 0;
+      scoreEl.textContent = "0";
+      startRound();
+    });
   }
 }
 

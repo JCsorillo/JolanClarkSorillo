@@ -32,9 +32,6 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -43,7 +40,7 @@
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/showcase.css">
   <link rel="stylesheet" href="css/motion.css?v=2.2.1">
-  <link rel="stylesheet" href="css/lively.css?v=3.0.0">
+  <link rel="stylesheet" href="css/lively.css?v=3.0.1">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -509,39 +506,16 @@
       <div class="section-heading reveal">
         <div>
           <p class="eyebrow">SOUNDTRACK FOR THE BUILD</p>
-          <h2 id="playlists-title">My Spotify Playlists</h2>
-          <p>Follow the mixes below, then check out my Top 27 music of 2026.</p>
+          <h2 id="playlists-title">Music, on repeat.</h2>
+          <p>A locally hosted soundtrack you can play right here.</p>
         </div>
-      </div>
-      <div class="playlist-grid">
-        <article class="playlist-card reveal">
-          <div class="playlist-card-heading"><span class="playlist-number">01</span><h3>Playlist 1</h3></div>
-          <div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1EIw0ewzGGRaBhkmr3Yk4L?utm_source=generator&amp;si=c6578c038e474ca4"><span>Spotify players appear automatically after you accept media cookies.</span></div>
-        </article>
-        <article class="playlist-card reveal">
-          <div class="playlist-card-heading"><span class="playlist-number">02</span><h3>Playlist 2</h3></div>
-          <div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/2Pu1z4MHJCt3JgpvNZsEsM?utm_source=generator&amp;si=35792b9435ec45a6"><span>Spotify players appear automatically after you accept media cookies.</span></div>
-        </article>
-        <article class="playlist-card reveal">
-          <div class="playlist-card-heading"><span class="playlist-number">03</span><h3>Playlist 3</h3></div>
-          <div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1csNVGdGEAMhS3sMx7TxbD?utm_source=generator&amp;si=54233c123c014eed"><span>Spotify players appear automatically after you accept media cookies.</span></div>
-        </article>
       </div>
       <div class="top-music-heading reveal">
         <p class="eyebrow">2026</p>
-        <h3>My Top 27 Music</h3>
+        <h3>Top 27</h3>
       </div>
       <article class="playlist-card local-playlist reveal" data-local-playlist>
-        <div class="local-player-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
-          <div class="local-player-status">
-            <span class="local-player-label">NOW PLAYING</span>
-            <strong data-now-playing aria-live="polite">Select a track</strong>
-          </div>
-          <div class="local-player-controls" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <button type="button" class="shuffle-toggle-btn" data-shuffle-btn aria-pressed="false">🔀 Shuffle: OFF</button>
-            <audio data-music-player aria-label="Local music player" controls preload="metadata"></audio>
-          </div>
-        </div>
+        <div class="local-player-panel" data-player-ui></div>
         <div class="music-track-list">
           <button type="button" class="music-track" data-track="1" data-src="media/music/1.%20Buenos%20Dias.mp3"><span class="playlist-number">01</span><span class="music-track-name">Buenos Dias</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="2" data-src="media/music/2.%20Feen.mp3"><span class="playlist-number">02</span><span class="music-track-name">Feen</span><span class="music-track-action">Play</span></button>
@@ -572,7 +546,6 @@
           <button type="button" class="music-track" data-track="27" data-src="media/music/27.%20ako%20ang%20bagyo%20-%20SHEAN.mp3"><span class="playlist-number">27</span><span class="music-track-name">ako ang bagyo — SHEAN</span><span class="music-track-action">Play</span></button>
         </div>
       </article>
-      <p class="playlist-caption">Log in to Spotify in this browser and allow third-party cookies for full, ad-free playback.</p>
     </section>
 
     <section class="container section home-interests" id="interests" aria-labelledby="interests-title">
@@ -583,7 +556,7 @@
           <p>Competition, a quiet day by the water, a good film, and a library of worlds to explore.</p>
         </div>
       </div>
-      <div class="interest-bento" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem;">
+      <div class="interest-bento">
         <!-- Card 1: Anime Showcase (Span 6) -->
         <article class="interest-card glass-card reveal span-6" style="padding: 1.5rem;">
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
@@ -658,17 +631,9 @@
           <span class="interest-note" style="margin-top: 1rem; display: block;">Ocean Air · Patient Focus · Quiet Recharge</span>
         </article>
 
-        <!-- Card 5: Badminton Court (Span 4) -->
-        <article class="interest-card interest-card-badminton reveal span-4">
-          <p class="interest-kicker">05 / ON COURT</p>
-          <h3>Badminton, with purpose.</h3>
-          <p>Competitive badminton has shaped my discipline, quick decisions, and team-first mindset. I also coach and take on a leadership role with Saber Badminton Club.</p>
-          <span class="interest-note">Compete · Coach · Lead</span>
-        </article>
-
-        <!-- Card 6: Top Seven Movies (Span 4) -->
-        <article class="interest-card interest-card-movies reveal span-4">
-          <p class="interest-kicker">06 / CINEMA</p>
+        <!-- Card 5: Top Seven Movies -->
+        <article class="interest-card interest-card-movies reveal span-6">
+          <p class="interest-kicker">05 / CINEMA</p>
           <h3>Top seven movies</h3>
           <ul class="movie-list">
             <li><span>Ready Player One</span><span>01</span></li>
@@ -681,11 +646,11 @@
           </ul>
         </article>
 
-        <!-- Card 7: Game Library (Span 4) -->
-        <article class="interest-card interest-card-games reveal span-4" id="game-library">
+        <!-- Card 6: Game Library -->
+        <article class="interest-card interest-card-games reveal span-6" id="game-library">
           <div class="game-library-heading">
             <div>
-              <p class="interest-kicker">07 / GAME LIBRARY</p>
+              <p class="interest-kicker">06 / GAME LIBRARY</p>
               <h3>Worlds I keep coming back to.</h3>
             </div>
             <span class="game-library-count" aria-label="Three filters">03 FILTERS</span>
@@ -767,38 +732,36 @@
         </article>
       </div>
     </section>
-    <section class="game-arcade-preview" id="arcade-preview" aria-labelledby="arcade-preview-title">
-        <div class="game-arcade-heading">
-          <div>
-            <p class="eyebrow">A little arcade</p>
-            <h3 id="arcade-preview-title">Pick a game. Take a quick break.</h3>
-            <p>Small, self-contained games made for this page. No ads, accounts, or downloads.</p>
-          </div>
-          <a class="game-arcade-all-link" href="entertainment.html">Explore all games <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="game-carousel" data-game-carousel aria-roledescription="carousel" aria-label="Game previews">
-          <div class="game-preview-screen">
-            <canvas width="720" height="320" data-game-preview-canvas aria-hidden="true"></canvas>
-            <div class="game-preview-caption" aria-live="polite">
-              <span data-game-preview-number>01 / 08</span>
-              <div><h4 data-game-preview-title>Bug Hop</h4><p data-game-preview-description>Jump over pixel bugs. See how long you can last.</p></div>
-            </div>
-          </div>
-          <div class="game-preview-actions">
-            <a class="game-preview-play" data-game-preview-play href="game.html?game=bughop" aria-label="Play Bug Hop">
-              <span aria-hidden="true">▶</span><span data-game-preview-play-label>Play Bug Hop</span>
-            </a>
-          </div>
-          <div class="game-carousel-controls">
-            <p data-game-preview-instructions>Press Space, ↑, or W to jump.</p>
-            <div class="game-carousel-buttons">
-              <button type="button" data-game-preview-prev aria-label="Previous game preview">←</button>
-              <div class="game-carousel-dots" role="group" aria-label="Choose a game preview" data-game-preview-dots></div>
-              <button type="button" data-game-preview-next aria-label="Next game preview">→</button>
-            </div>
+    <section class="container game-arcade-preview" id="arcade-preview" aria-labelledby="arcade-preview-title">
+      <div class="game-arcade-copy">
+        <p class="eyebrow">A little arcade</p>
+        <h3 id="arcade-preview-title">Pick a game. Take a quick break.</h3>
+        <p>Small games for a quick reset.</p>
+        <a class="game-arcade-all-link" href="entertainment.html">Explore all games <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="game-carousel" data-game-carousel aria-roledescription="carousel" aria-label="Game previews">
+        <div class="game-preview-screen">
+          <canvas width="720" height="320" data-game-preview-canvas aria-hidden="true"></canvas>
+          <div class="game-preview-caption" aria-live="polite">
+            <span data-game-preview-number>01 / 08</span>
+            <div><h4 data-game-preview-title>Bug Hop</h4><p data-game-preview-description>Jump over pixel bugs. See how long you can last.</p></div>
           </div>
         </div>
-      </section>
+        <div class="game-preview-actions">
+          <a class="game-preview-play" data-game-preview-play href="game.html?game=bughop" aria-label="Play Bug Hop">
+            <span aria-hidden="true">▶</span><span data-game-preview-play-label>Play Bug Hop</span>
+          </a>
+        </div>
+        <div class="game-carousel-controls">
+          <p data-game-preview-instructions>Press Space, ↑, or W to jump.</p>
+          <div class="game-carousel-buttons">
+            <button type="button" data-game-preview-prev aria-label="Previous game preview">←</button>
+            <div class="game-carousel-dots" role="group" aria-label="Choose a game preview" data-game-preview-dots></div>
+            <button type="button" data-game-preview-next aria-label="Next game preview">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 7. FREQUENTLY ASKED QUESTIONS (FAQ) -->
     <section class="container section" id="faq-section" aria-labelledby="faq-title">
@@ -842,7 +805,7 @@
         <details class="faq-item glass-card">
           <summary class="faq-summary">What are your personal hobbies outside of coding?</summary>
           <div class="faq-answer">
-            <p>Playing competitive badminton, fishing to recharge offline, and gaming — a balance of active competition, quiet downtime, and exploring new worlds.</p>
+            <p>Anime (#1: Naruto and Naruto Shippuden), basketball, walking, badminton, occasional gym and cycling, hiking when time allows, long motorcycle rides, beach days, fishing, movies, and games.</p>
           </div>
         </details>
 
@@ -877,7 +840,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script type="module" src="js/main.js?v=2.2.12"></script>
+  <script type="module" src="js/main.js?v=3.0.1"></script>
   <script type="module" src="js/showcase.js" defer></script>
   <script type="module">
     const loadWhenNear = (selector, loader) => {
@@ -892,7 +855,7 @@
     };
     const carousel = document.querySelector("[data-game-carousel]");
     if (carousel) loadWhenNear("[data-game-carousel]", () => import("./js/game-lobby.js?v=2.2.8"));
-    loadWhenNear("#playlists", () => import("./js/music.js"));
+    loadWhenNear("#playlists", () => import("./js/music.js?v=3.0.1"));
   </script>
 </body>
 </html>
