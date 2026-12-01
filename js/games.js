@@ -256,7 +256,10 @@ export function initEntertainmentGames() {
           }
           bestLabel.textContent = String(best);
           live.textContent = `Game over. Score ${finalScore}. Best ${best}. Press Space or tap to retry.`;
-          showResult(shell, false, `Score ${finalScore}. Best ${best}.`, jump);
+          showResult(shell, false, `Score ${finalScore}. Best ${best}.`, () => {
+            lockUntil = 0;
+            jump();
+          });
           break;
         }
       }

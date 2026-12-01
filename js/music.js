@@ -13,6 +13,7 @@ export function initMusic() {
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>',
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l9 6-9 6z"/></svg>',
     repeat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>',
+    repeatOne: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3M12 10v5m-1-4 1-1"/></svg>',
     volume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg>',
   };
   playerUI.classList.add("rebuilt-player-container");
@@ -179,6 +180,7 @@ export function initMusic() {
   repeatButton.addEventListener("click", () => {
     repeatMode = repeatMode === "all" ? "one" : repeatMode === "one" ? "off" : "all";
     repeatButton.dataset.mode = repeatMode;
+    repeatButton.innerHTML = repeatMode === "one" ? icon.repeatOne : icon.repeat;
     repeatButton.setAttribute("aria-pressed", String(repeatMode !== "off"));
     repeatButton.setAttribute("aria-label", `Repeat ${repeatMode}`);
     repeatButton.classList.toggle("is-active", repeatMode !== "off");
@@ -226,7 +228,7 @@ export function initMusic() {
     if (repeatMode === "one") {
       audio.currentTime = 0;
       startPlayback();
-    } else if (repeatMode === "all" || shuffle) {
+    } else if (repeatMode === "all") {
       playNext();
     } else {
       status.textContent = "Track finished.";

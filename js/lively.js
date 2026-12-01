@@ -119,7 +119,7 @@ function initMagneticButtons() {
 function initCardCursorGlare() {
   if (window.innerWidth < 900 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  document.querySelectorAll(".glass-card, .card, .interest-card, .store-card, .project-card, .game-catalogue-card, .game-arcade-preview, .local-playlist").forEach((card) => {
+  document.querySelectorAll(".glass-card, .card, .interest-card, .store-card, .project-card, .game-catalogue-card, .game-stage-panel, .game-arcade-preview, .local-playlist").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
