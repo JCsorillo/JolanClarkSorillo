@@ -1155,6 +1155,7 @@ const runModule = () => {
   import("./fx.js").then(({ initMotion }) => initMotion()).catch(() => {
     console.warn("Motion module could not be loaded.");
   });
+  import("./lively.js").catch(() => {});
 };
 
 if (document.readyState === "loading") {

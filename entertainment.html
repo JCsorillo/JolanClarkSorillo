@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
+  <link rel="stylesheet" href="css/lively.css?v=3.0.0">
 </head>
 <body class="page-home page-inner" data-page="entertainment">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -34,19 +35,25 @@
       <h1>Take a break.</h1>
       <p class="lead">Built-in games and music, no ads, no third-party sites.</p>
 
-      <!-- ANIMATED DIGITAL CLOCK WITH ILOILO TIME & DYNAMIC GREETING -->
-      <div class="glass-card" style="margin-top: 1.25rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-card); border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: var(--color-surface);">
-        <div>
-          <span class="category-tag">📍 ILOILO CITY, PHILIPPINES (PST)</span>
-          <h2 id="clock-greeting-text" style="font-size: 1.2rem; font-weight: 700; margin: 0.25rem 0 0; color: var(--color-text);">Good Day! Welcome to the Arcade &amp; Soundtrack.</h2>
+      <!-- GIANT FULL-WIDTH DARK CLOCK PANEL (v3.0.0) -->
+      <div class="giant-clock-panel">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+          <span class="clock-pill-info"><span class="live-green-dot"></span> Iloilo City, Philippines</span>
+          <span class="clock-pill-info" id="giant-date">Thursday, October 29, 2026</span>
         </div>
-        <div style="text-align: right; background: var(--color-raised); padding: 0.65rem 1.25rem; border-radius: var(--radius-control); border: 1px solid var(--color-border);">
-          <div id="digital-clock-time" style="font-family: monospace; font-size: 1.65rem; font-weight: 800; color: var(--color-accent); letter-spacing: 0.05em; line-height: 1;">08:00:00 PM</div>
-          <div style="font-size: 0.72rem; color: var(--color-muted); font-weight: 600; margin-top: 0.25rem;">Philippine Standard Time (UTC+8)</div>
+
+        <div class="giant-clock-display">
+          <span class="giant-clock-digits" id="giant-digits">12<span class="clock-colon">:</span>00</span>
+          <div class="giant-clock-sub">
+            <span class="giant-clock-seconds" id="giant-seconds">:00</span>
+            <span class="giant-clock-ampm" id="giant-ampm">PM</span>
+          </div>
         </div>
+
+        <div class="clock-greeting-banner" id="giant-greeting">🌅 Good Day! Welcome to the Arcade &amp; Soundtrack.</div>
       </div>
 
-      <div style="margin-top: 1rem;">
+      <div style="margin-top: 1.25rem;">
         <a class="entertainment-skip" href="#music">Skip to Music Playlist ↓</a>
       </div>
     </section>

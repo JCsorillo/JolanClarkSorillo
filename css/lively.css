@@ -1,0 +1,364 @@
+/* lively.css - v3.0.0 Enhancements */
+
+/* Top Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--color-accent, #3b82f6);
+  box-shadow: 0 0 10px var(--color-accent, #3b82f6);
+  z-index: 1000;
+  transition: width 0.1s ease-out;
+}
+
+/* Entertainment Hero Giant Clock Panel */
+.giant-clock-panel {
+  width: 100%;
+  background: #0a0c14 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: var(--radius-card, 1.5rem) !important;
+  padding: clamp(1.5rem, 4vw, 3rem) !important;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.25rem;
+}
+
+.giant-clock-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+
+.giant-clock-digits {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.6), 0 0 50px rgba(255, 255, 255, 0.2);
+  animation: clock-pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes clock-pulse {
+  from { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.2); }
+  to { text-shadow: 0 0 35px rgba(255, 255, 255, 0.8), 0 0 70px rgba(90, 169, 255, 0.5); }
+}
+
+.clock-colon {
+  display: inline-block;
+  animation: blink-colon 1s step-start infinite;
+}
+
+@keyframes blink-colon {
+  50% { opacity: 0.2; }
+}
+
+.giant-clock-sub {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: clamp(1rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--color-accent, #5aa9ff);
+}
+
+.giant-clock-seconds {
+  font-size: 0.7em;
+  opacity: 0.9;
+}
+
+.giant-clock-ampm {
+  font-size: 0.6em;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.05em;
+}
+
+.clock-pill-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill, 999px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.live-green-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4aae58;
+  box-shadow: 0 0 10px #4aae58;
+  animation: live-dot-pulse 2s infinite;
+}
+
+@keyframes live-dot-pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 174, 88, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(74, 174, 88, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 174, 88, 0); }
+}
+
+.clock-greeting-banner {
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Anime Infinite Marquee Rows */
+.anime-marquee-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow: hidden;
+  margin-top: 1rem;
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.anime-marquee-track {
+  display: flex;
+  gap: 0.65rem;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.anime-marquee-track.track-left {
+  animation: marquee-left 25s linear infinite;
+}
+
+.anime-marquee-track.track-right {
+  animation: marquee-right 28s linear infinite;
+}
+
+.anime-tag {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-raised, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+  color: var(--color-text, #fff);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.anime-tag-badge {
+  background: rgba(235, 87, 87, 0.2);
+  border-color: #eb5757;
+  color: #ff6b6b;
+}
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* Rebuilt Music Player Styling */
+.rebuilt-player-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-card, 1.25rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.rebuilt-player-top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.vinyl-disc-wrapper {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #222 18%, #111 20%, #333 40%, #111 60%, #222 80%);
+  border: 3px solid var(--color-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vinyl-disc-wrapper.is-spinning {
+  animation: spin-vinyl 4s linear infinite;
+}
+
+.vinyl-center-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-accent, #3b82f6);
+  border: 3px solid #111;
+}
+
+@keyframes spin-vinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Equalizer Bars */
+.equalizer-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.eq-bar {
+  width: 4px;
+  height: 20%;
+  background: var(--color-accent, #3b82f6);
+  border-radius: 2px;
+}
+
+.equalizer-wrapper.is-active .eq-bar:nth-child(1) { animation: eq-anim 0.6s ease-in-out infinite alternate; }
+.equalizer-wrapper.is-active .eq-bar:nth-child(2) { animation: eq-anim 0.8s ease-in-out 0.2s infinite alternate; }
+.equalizer-wrapper.is-active .eq-bar:nth-child(3) { animation: eq-anim 0.5s ease-in-out 0.4s infinite alternate; }
+.equalizer-wrapper.is-active .eq-bar:nth-child(4) { animation: eq-anim 0.7s ease-in-out 0.1s infinite alternate; }
+
+@keyframes eq-anim {
+  0% { height: 15%; }
+  100% { height: 100%; }
+}
+
+/* Seekbar & Controls */
+.player-seekbar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-block: 0.5rem;
+}
+
+.player-time-text {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  min-width: 40px;
+}
+
+.player-seekbar {
+  flex: 1;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-raised);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.player-seekbar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+}
+
+.player-btn-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.round-btn-main {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(29, 99, 224, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.round-btn-main:hover {
+  transform: scale(1.08);
+}
+
+.icon-btn-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-raised);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-btn-toggle.is-active {
+  background: var(--color-accent) !important;
+  color: var(--color-accent-contrast) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 16px var(--color-accent);
+}
+
+/* Shared Game Over / Win Overlay */
+.game-result-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 12, 20, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.game-result-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar,
+  .giant-clock-digits,
+  .clock-colon,
+  .live-green-dot,
+  .anime-marquee-track,
+  .vinyl-disc-wrapper.is-spinning,
+  .equalizer-wrapper.is-active .eq-bar {
+    animation: none !important;
+  }
+}
