@@ -93,7 +93,7 @@ export function initMusic() {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: tracks[activeIndex].querySelector(".music-track-name").textContent.trim(),
         artist: "Jolan Clark A. Sorillo",
-        album: "Top 27",
+        album: "Top 30",
       });
     }
     const handlers = {
