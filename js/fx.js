@@ -58,18 +58,6 @@ function initPointerAccents() {
   });
 }
 
-function initLocalTime() {
-  const time = document.querySelector("[data-live-local-time]");
-  if (!time) return;
-  const update = () => {
-    const now = new Date();
-    time.dateTime = now.toISOString();
-    time.textContent = formatManilaTime({ hour: "numeric", minute: "2-digit", hour12: true });
-  };
-  update();
-  window.setInterval(update, 30000);
-}
-
 function initHeroMarquee() {
   const hero = document.querySelector(".home-hero");
   const watermark = document.querySelector(".home-hero-watermark");
@@ -238,7 +226,6 @@ export function initMotion() {
   if (motionInitialized) return;
   motionInitialized = true;
   initPointerAccents();
-  initLocalTime();
   initCctvDemo();
   initHeroMarquee();
 }

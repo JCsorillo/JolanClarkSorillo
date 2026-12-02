@@ -1094,37 +1094,6 @@ function initGlobalMediaCoordinator() {
   });
 }
 
-function initIloiloBigClock() {
-  const clockEl = document.getElementById("iloilo-big-clock");
-  const dateEl = document.getElementById("iloilo-big-date");
-  if (!clockEl) return;
-
-  const updateClock = () => {
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString("en-US", {
-      timeZone: "Asia/Manila",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    });
-    const dateStr = now.toLocaleDateString("en-US", {
-      timeZone: "Asia/Manila",
-      weekday: "long",
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    });
-    clockEl.textContent = timeStr;
-    if (dateEl) {
-      dateEl.innerHTML = `📅 <strong>${dateStr}</strong> &nbsp;·&nbsp; Iloilo City, Philippines (PHT / UTC+8)`;
-    }
-  };
-
-  updateClock();
-  setInterval(updateClock, 1000);
-}
-
 const runModule = () => {
   window.addEventListener("hashchange", alignLocationHash);
   try { initShell(); } catch (e) { console.error("initShell error:", e); }
@@ -1136,8 +1105,6 @@ const runModule = () => {
   try { initConsent(); } catch (e) { console.error("initConsent error:", e); }
   try { initSpotifyFacades(); } catch (e) { console.error("initSpotifyFacades error:", e); }
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
-  try { initAnimatedDigitalClock(); } catch (e) { console.error("initAnimatedDigitalClock error:", e); }
-  try { initIloiloBigClock(); } catch (e) { console.error("initIloiloBigClock error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
   import("./fx.js").then(({ initMotion }) => initMotion()).catch(() => {
     console.warn("Motion module could not be loaded.");

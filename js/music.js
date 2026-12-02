@@ -74,6 +74,14 @@ export function initMusic() {
     return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
   };
 
+  const updateSeekProgress = () => {
+    const min = Number(seek.min) || 0;
+    const max = Number(seek.max);
+    const value = Number(seek.value);
+    const progress = max > min ? ((value - min) / (max - min)) * 100 : 0;
+    seek.style.setProperty("--seek-progress", `${progress}%`);
+  };
+
   const syncPlaybackState = () => {
     const isPlaying = !audio.paused && !audio.ended;
     playButton.innerHTML = isPlaying ? icon.pause : icon.play;
@@ -138,6 +146,7 @@ export function initMusic() {
     audio.src = track.dataset.src;
     audio.load();
     seek.value = "0";
+    updateSeekProgress();
     seek.disabled = false;
     currentTime.textContent = "0:00";
     duration.textContent = "0:00";
@@ -194,6 +203,7 @@ export function initMusic() {
   });
   volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
   seek.addEventListener("input", () => {
+    updateSeekProgress();
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
       audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
     }
@@ -214,12 +224,14 @@ export function initMusic() {
   audio.addEventListener("loadedmetadata", () => {
     duration.textContent = formatTime(audio.duration);
     seek.disabled = false;
+    updateSeekProgress();
   });
   audio.addEventListener("timeupdate", () => {
     currentTime.textContent = formatTime(audio.currentTime);
     if (Number.isFinite(audio.duration) && audio.duration > 0 && !seek.matches(":active")) {
       seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
     }
+    updateSeekProgress();
   });
   audio.addEventListener("play", syncPlaybackState);
   audio.addEventListener("pause", syncPlaybackState);

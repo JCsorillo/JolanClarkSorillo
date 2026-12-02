@@ -563,7 +563,7 @@
   }
 }
 
-/* Contact band follows the palette (v3.4.0) */
+/* Keep the contact band neutral while its controls follow the accent palette. */
 @media screen {
   html[data-accent] { --contact-bg: #0a1626; }
   html[data-accent="indigo"] { --contact-bg: #12122b; }
@@ -584,3 +584,79 @@
   html[data-accent] .page-home .home-contact .contact-availability { border-color: var(--accent); color: var(--accent); }
 }
 @media print { .home-contact { display: none !important; } }
+
+@media screen {
+  html[data-accent] {
+    --home-bg: #ecebe8;
+    --home-text: #191816;
+    --home-muted: #6b6963;
+    --home-line: #d6d3cc;
+    --home-card: #e4e2dd;
+    --inner-bg: #ecebe8;
+    --inner-text: #191816;
+    --inner-muted: #6b6963;
+    --inner-line: #d6d3cc;
+    --inner-card: #e4e2dd;
+    --color-bg: #ecebe8;
+    --color-surface: #e4e2dd;
+    --color-raised: #e4e2dd;
+    --color-surface-fallback: #e4e2dd;
+    --color-border: #d6d3cc;
+    --color-border-strong: #c5c2bb;
+    --color-card-top: rgba(255, 255, 255, 0.42);
+    --color-text: #191816;
+    --color-muted: #6b6963;
+    --color-nav: rgba(236, 235, 232, 0.9);
+    --color-nav-scrolled: rgba(236, 235, 232, 0.97);
+    --color-footer: #e4e2dd;
+    --contact-bg: #0b0b0d;
+    --aurora-base: #ecebe8;
+    --aurora-sky: rgba(156, 211, 255, 0.5);
+    --aurora-lavender: rgba(196, 181, 253, 0.42);
+    --aurora-mint: rgba(167, 243, 208, 0.38);
+    --aurora-peach: rgba(255, 214, 194, 0.24);
+    --aurora-static-sky: rgba(156, 211, 255, 0.36);
+    --aurora-static-lavender: rgba(196, 181, 253, 0.3);
+    --aurora-static-mint: rgba(167, 243, 208, 0.26);
+    --aurora-static-peach: rgba(255, 214, 194, 0.18);
+  }
+
+  html[data-accent][data-theme="dark"] {
+    --home-bg: #0b0b0d;
+    --home-text: #f4f3f1;
+    --home-muted: #a09e99;
+    --home-line: #26262b;
+    --home-card: #141417;
+    --inner-bg: #0b0b0d;
+    --inner-text: #f4f3f1;
+    --inner-muted: #a09e99;
+    --inner-line: #26262b;
+    --inner-card: #141417;
+    --color-bg: #0b0b0d;
+    --color-surface: #141417;
+    --color-raised: #141417;
+    --color-surface-fallback: #141417;
+    --color-border: #26262b;
+    --color-border-strong: #3a3a40;
+    --color-card-top: rgba(255, 255, 255, 0.06);
+    --color-text: #f4f3f1;
+    --color-muted: #a09e99;
+    --color-nav: rgba(11, 11, 13, 0.86);
+    --color-nav-scrolled: rgba(11, 11, 13, 0.95);
+    --color-footer: #141417;
+    --contact-bg: #0b0b0d;
+    --aurora-base: #0b0b0d;
+    --aurora-sky: rgba(34, 184, 207, 0.4);
+    --aurora-lavender: rgba(91, 108, 255, 0.38);
+    --aurora-mint: rgba(45, 212, 191, 0.22);
+    --aurora-peach: rgba(139, 92, 246, 0.28);
+    --aurora-static-sky: rgba(34, 184, 207, 0.26);
+    --aurora-static-lavender: rgba(91, 108, 255, 0.24);
+    --aurora-static-mint: rgba(45, 212, 191, 0.14);
+    --aurora-static-peach: rgba(139, 92, 246, 0.18);
+  }
+
+  html[data-accent] body.page-home::before {
+    background: none;
+  }
+}

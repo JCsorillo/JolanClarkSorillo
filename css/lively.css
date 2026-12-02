@@ -1,4 +1,4 @@
-/* lively.css - v3.0.7 Enhancements */
+/* lively.css - v3.1.2 Enhancements */
 
 /* Top Scroll Progress Bar */
 .scroll-progress-bar {
@@ -238,10 +238,13 @@
 }
 
 .eq-bar {
+  display: block;
   width: 4px;
-  height: 20%;
+  height: 100%;
   background: var(--color-accent, #3b82f6);
   border-radius: 2px;
+  transform: scaleY(0.18);
+  transform-origin: bottom;
 }
 
 .equalizer-wrapper.is-active .eq-bar:nth-child(1) { animation: eq-anim 0.6s ease-in-out infinite alternate; }
@@ -253,8 +256,8 @@
 .equalizer-wrapper.is-active .eq-bar:nth-child(7) { animation: eq-anim 0.65s ease-in-out 0.15s infinite alternate; }
 
 @keyframes eq-anim {
-  0% { height: 15%; }
-  100% { height: 100%; }
+  0% { transform: scaleY(0.18); }
+  100% { transform: scaleY(1); }
 }
 
 /* Seekbar & Controls */
@@ -392,6 +395,7 @@
   border-color: var(--color-accent, #5aa9ff);
 }
 
+@media (prefers-reduced-motion: reduce) {
   .live-green-dot,
   .anime-marquee-track,
   .vinyl-disc-wrapper.is-spinning,
@@ -623,7 +627,7 @@
   }
 }
 
-/* Local Top 27 music player */
+/* Local Top 30 music player */
 .local-playlist {
   width: 100%;
   max-width: none;
@@ -704,7 +708,7 @@
 
 .eq-bar {
   width: 4px;
-  height: 20%;
+  height: 100%;
   background: var(--home-text, var(--inner-text, var(--color-text)));
 }
 
@@ -718,8 +722,32 @@
 }
 
 .player-seekbar {
+  height: 0.85rem;
+  background: transparent;
+}
+
+.player-seekbar::-webkit-slider-runnable-track {
   height: 0.35rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--home-text, var(--inner-text, var(--color-text))) 0,
+    var(--home-text, var(--inner-text, var(--color-text))) var(--seek-progress, 0%),
+    var(--home-line, var(--inner-line, var(--color-border))) var(--seek-progress, 0%),
+    var(--home-line, var(--inner-line, var(--color-border))) 100%
+  );
+}
+
+.player-seekbar::-moz-range-track {
+  height: 0.35rem;
+  border-radius: 999px;
   background: var(--home-line, var(--inner-line, var(--color-border)));
+}
+
+.player-seekbar::-moz-range-progress {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--home-text, var(--inner-text, var(--color-text)));
 }
 
 .player-seekbar:disabled {
@@ -729,6 +757,7 @@
 .player-seekbar::-webkit-slider-thumb {
   width: 0.85rem;
   height: 0.85rem;
+  margin-top: -0.25rem;
   background: var(--home-text, var(--inner-text, var(--color-text)));
 }
 

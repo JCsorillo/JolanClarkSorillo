@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
-  <link rel="stylesheet" href="css/lively.css?v=3.0.0">
+  <link rel="stylesheet" href="css/lively.css?v=3.1.2">
   <link rel="stylesheet" href="css/showcase.css">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
 </head>
@@ -52,7 +52,6 @@
       </div>
 
       <nav class="arcade-jump" aria-label="Jump to a section">
-        <a class="button" href="#play">Play a game <span aria-hidden="true">↓</span></a>
         <a class="button button-text-underline" href="#music">Open the soundtrack <span aria-hidden="true">↓</span></a>
       </nav>
     </section>
@@ -206,7 +205,7 @@
       const observer = new IntersectionObserver((entries, instance) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         instance.disconnect();
-        requestAnimationFrame(() => import("./js/music.js"));
+        requestAnimationFrame(() => import("./js/music.js?v=3.1.0"));
       }, { rootMargin: "300px 0px" });
       observer.observe(music);
     }
