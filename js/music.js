@@ -61,7 +61,6 @@ export function initMusic() {
   const vinyl = playerUI.querySelector("[data-vinyl]");
   const equalizer = playerUI.querySelector("[data-equalizer]");
   const status = playerUI.querySelector("[data-player-status]");
-  const trackList = playlist.querySelector(".music-track-list");
 
   audio.volume = Number(volume.value);
   let shuffle = false;
@@ -240,22 +239,6 @@ export function initMusic() {
     syncPlaybackState();
   });
 
-  if (trackList) {
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "music-list-toggle";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.textContent = `Show all ${tracks.length} tracks`;
-    trackList.before(toggle);
-    trackList.classList.add("is-collapsed");
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(expanded));
-      toggle.textContent = expanded ? "Show fewer tracks" : `Show all ${tracks.length} tracks`;
-      trackList.classList.toggle("is-expanded", expanded);
-      trackList.classList.toggle("is-collapsed", !expanded);
-    });
-  }
 }
 
 initMusic();

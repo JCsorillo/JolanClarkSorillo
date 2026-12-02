@@ -1,10 +1,50 @@
-/* lively.js - v3.0.1 Interactive Polish & Controls */
+/* lively.js - v3.0.2 Interactive Polish & Controls */
 
 export function initLivelyEffects() {
   initScrollProgressBar();
   initGiantClockPanel();
   initMagneticButtons();
   initCardCursorGlare();
+  initGamePreviewCarousel();
+}
+
+function initGamePreviewCarousel() {
+  const carousel = document.querySelector("[data-game-carousel]");
+  if (!carousel) return;
+
+  import("./game-lobby.js?v=2.2.8").then(() => {
+    const next = carousel.querySelector("[data-game-preview-next]");
+    if (!next) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = 0;
+    let isVisible = false;
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = 0;
+    };
+    const sync = () => {
+      const shouldRotate = isVisible && !document.hidden && !reducedMotion.matches &&
+        !carousel.contains(document.activeElement);
+      if (!shouldRotate) {
+        stop();
+      } else if (!timer) {
+        timer = window.setInterval(() => next.click(), 5000);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.15 });
+    observer.observe(carousel);
+    document.addEventListener("visibilitychange", sync);
+    reducedMotion.addEventListener?.("change", sync);
+    carousel.addEventListener("focusin", stop);
+    carousel.addEventListener("focusout", () => requestAnimationFrame(sync));
+  }).catch((error) => {
+    console.error("Could not load game preview carousel.", error);
+  });
 }
 
 /* 1. Scroll Progress Bar */

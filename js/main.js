@@ -1155,7 +1155,7 @@ const runModule = () => {
   import("./fx.js").then(({ initMotion }) => initMotion()).catch(() => {
     console.warn("Motion module could not be loaded.");
   });
-  import("./lively.js").catch((error) => {
+  import("./lively.js?v=3.0.2").catch((error) => {
     console.error("Could not load interactive page enhancements.", error);
   });
 };

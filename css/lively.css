@@ -1,4 +1,4 @@
-/* lively.css - v3.0.1 Enhancements */
+/* lively.css - v3.0.7 Enhancements */
 
 /* Top Scroll Progress Bar */
 .scroll-progress-bar {
@@ -442,6 +442,10 @@
   transform: translateY(-2px);
 }
 
+.page-home .game-arcade-all-link {
+  color: var(--home-bg);
+}
+
 .game-carousel {
   display: grid;
   min-width: 0;
@@ -601,6 +605,10 @@
   background: var(--home-card, var(--inner-card, var(--color-surface)));
 }
 
+.local-player-panel.rebuilt-player-container {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .rebuilt-player-top {
   display: flex;
   min-width: 0;
@@ -700,6 +708,7 @@
 
 .player-btn-controls {
   gap: clamp(0.35rem, 1.5vw, 1rem);
+  flex-wrap: nowrap;
 }
 
 .player-btn-controls button,
@@ -788,37 +797,11 @@
   accent-color: var(--home-text, var(--inner-text, var(--color-text)));
 }
 
-.music-list-toggle {
-  display: block;
-  margin: 0.9rem auto;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--home-line, var(--inner-line, var(--color-border)));
-  border-radius: 999px;
-  background: transparent;
-  color: var(--home-text, var(--inner-text, var(--color-text)));
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .music-track-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
-  overflow: hidden;
-  transition: max-height 220ms ease;
-}
-
-.music-track-list.is-collapsed {
-  max-height: 15.8rem;
-}
-
-.music-track-list.is-expanded {
-  max-height: 30rem;
-  overflow-y: auto;
-  padding-right: 0.2rem;
-  scrollbar-width: thin;
+  overflow: visible;
 }
 
 .music-track {
@@ -850,12 +833,16 @@
   font-size: 0.72rem;
 }
 
-.music-track-name {
-  overflow: hidden;
+.page-home .music-track-name,
+.entertainment-music .music-track-name {
+  min-width: 0;
+  overflow: visible;
   font-size: 0.84rem;
   font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
 }
 
 @media (max-width: 700px) {
@@ -890,9 +877,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .music-track-list.is-collapsed {
-    max-height: 16.25rem;
-  }
 }
 
 /* Manila clock and game panels */
@@ -1200,27 +1184,84 @@ body.page-inner .game-panel {
   margin-bottom: 0;
 }
 
-.page-home #arcade-preview {
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1rem, 2.5vw, 1.6rem);
-  margin-top: 0;
-  padding: clamp(1rem, 2.5vw, 1.6rem);
-  border: 1px solid var(--home-line);
-  border-radius: 1.75rem;
-  background: var(--home-card);
+.page-home .page-main > #playlists {
+  order: 8;
+  padding-bottom: clamp(1.5rem, 3vw, 2rem) !important;
 }
 
-.page-home #arcade-preview .game-preview-screen {
-  aspect-ratio: 16 / 8;
+.page-home .page-main > #arcade-preview {
+  order: 9;
 }
 
-@media (min-width: 960px) {
-  .page-home #arcade-preview {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
+.page-home .page-main > section.container#arcade-preview {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.page-home .page-main > #faq-section {
+  order: 10;
+}
+
+.page-home .page-main > #contact-section {
+  order: 11;
+}
+
+.home-music-more {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.home-music-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 0;
+  padding: 0;
+  color: var(--home-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.home-music-more a:hover {
+  color: var(--home-muted);
+  text-decoration: underline;
 }
 
 @media (max-width: 700px) {
+  .game-carousel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-preview-actions,
+  .game-carousel-controls {
+    grid-column: 1;
+    justify-content: center;
+  }
+
+  .game-preview-play,
+  .game-arcade-all-link {
+    min-height: 2.35rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .game-carousel-buttons > button {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+
+  .game-carousel-dots {
+    gap: 0.2rem;
+  }
+
+  .game-carousel-dots button {
+    width: 0.38rem;
+    height: 0.38rem;
+  }
+
   .giant-clock-display {
     flex-direction: column;
   }
