@@ -1094,44 +1094,35 @@ function initGlobalMediaCoordinator() {
   });
 }
 
-function initAnimatedDigitalClock() {
-  const clockEl = document.querySelector("#digital-clock-time");
-  const greetingEl = document.querySelector("#clock-greeting-text");
+function initIloiloBigClock() {
+  const clockEl = document.getElementById("iloilo-big-clock");
+  const dateEl = document.getElementById("iloilo-big-date");
   if (!clockEl) return;
 
-  const updateClockAndGreeting = () => {
+  const updateClock = () => {
     const now = new Date();
-    const manilaTimeStr = now.toLocaleTimeString("en-US", {
+    const timeStr = now.toLocaleTimeString("en-US", {
       timeZone: "Asia/Manila",
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
       hour12: true
     });
-    clockEl.textContent = manilaTimeStr;
-
-    const manilaHour = Number(new Intl.DateTimeFormat("en-US", {
+    const dateStr = now.toLocaleDateString("en-US", {
       timeZone: "Asia/Manila",
-      hour: "numeric",
-      hour12: false
-    }).format(now));
-
-    let greeting = "🌅 Good Morning! Time for a productive break.";
-    if (manilaHour >= 12 && manilaHour < 17) {
-      greeting = "☀️ Good Afternoon! Hope your day is going great.";
-    } else if (manilaHour >= 17 && manilaHour < 22) {
-      greeting = "🌆 Good Evening! Relax and enjoy the music & games.";
-    } else if (manilaHour >= 22 || manilaHour < 5) {
-      greeting = "🌙 Working Late? Night owl session active.";
-    }
-
-    if (greetingEl && greetingEl.textContent !== greeting) {
-      greetingEl.textContent = greeting;
+      weekday: "long",
+      year: "numeric",
+      month: "short",
+      day: "numeric"
+    });
+    clockEl.textContent = timeStr;
+    if (dateEl) {
+      dateEl.innerHTML = `📅 <strong>${dateStr}</strong> &nbsp;·&nbsp; Iloilo City, Philippines (PHT / UTC+8)`;
     }
   };
 
-  updateClockAndGreeting();
-  setInterval(updateClockAndGreeting, 1000);
+  updateClock();
+  setInterval(updateClock, 1000);
 }
 
 const runModule = () => {
@@ -1146,6 +1137,7 @@ const runModule = () => {
   try { initSpotifyFacades(); } catch (e) { console.error("initSpotifyFacades error:", e); }
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
   try { initAnimatedDigitalClock(); } catch (e) { console.error("initAnimatedDigitalClock error:", e); }
+  try { initIloiloBigClock(); } catch (e) { console.error("initIloiloBigClock error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
   import("./fx.js").then(({ initMotion }) => initMotion()).catch(() => {
     console.warn("Motion module could not be loaded.");
