@@ -906,11 +906,6 @@ async function loadDynamicProjectsGrid() {
 
     const carousel = createProjectCarousel(container);
     carousel.setProjects(orderedProjects);
-    import("./fx.js").then(({ initProjectPreview }) => {
-      initProjectPreview(orderedProjects, carousel);
-    }).catch(() => {
-      console.warn("Project preview module could not be loaded.");
-    });
   } catch (err) {
     container.innerHTML = `<p class="empty-results">Could not load projects.</p>`;
     console.warn("loadDynamicProjectsGrid:", err);
