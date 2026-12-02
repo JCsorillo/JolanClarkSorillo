@@ -1,0 +1,22 @@
+# Jolan Clark A. Sorillo
+
+> Information Technology graduate and IT support/web development professional based in Iloilo City, Philippines (UTC+8).
+
+## About
+
+Jolan Clark A. Sorillo is available for remote roles and works in IT support, broadband and Wi-Fi optimization, CCTV and network setup, customer support, and front-end web development.
+
+## Pages
+
+- [Home](https://jolanclarksorillo.site/)
+- [About](https://jolanclarksorillo.site/about.html)
+- [Resume](https://jolanclarksorillo.site/resume.html)
+- [Portfolio](https://jolanclarksorillo.site/portfolio.html)
+- [Contact](https://jolanclarksorillo.site/contact.html)
+- [Entertainment](https://jolanclarksorillo.site/entertainment.html)
+- [Games](https://jolanclarksorillo.site/game.html)
+- [Shop](https://jolanclarksorillo.site/shop.html)
+
+## Site
+
+The site is a static HTML, CSS, and JavaScript portfolio.

@@ -30,6 +30,7 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
+  <script>try{var a=localStorage.getItem("jcs_accent");document.documentElement.dataset.accent=/^(navy|indigo|emerald|orange|crimson|mono)$/.test(a)?a:"navy"}catch(e){document.documentElement.dataset.accent="navy"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,6 +41,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
+  <link rel="stylesheet" href="css/lively.css?v=3.0.7">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -59,8 +61,23 @@
       }
     }
   </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "name": "Resume — Jolan Clark A. Sorillo",
+      "url": "https://jolanclarksorillo.site/resume.html",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://jolanclarksorillo.site/#person",
+        "name": "Jolan Clark A. Sorillo",
+        "url": "https://jolanclarksorillo.site/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/theme.css?v=3.1.0">
 </head>
-<body data-page="resume">
+<body class="page-home page-inner" data-page="resume">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="aurora-background" aria-hidden="true">
     <span class="aurora-blob aurora-blob-sky"></span>
@@ -189,6 +206,6 @@
   </main>
 
   <div id="site-footer"></div>
-  <script type="module" src="js/main.js?v=2.2.12"></script>
+  <script type="module" src="js/main.js?v=3.1.0"></script>
 </body>
 </html>

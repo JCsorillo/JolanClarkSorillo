@@ -1,0 +1,335 @@
+@media screen {
+  html[data-accent="navy"] {
+    --accent: #0e7490;
+    --accent-ink: #fff;
+    --accent-soft: rgba(14, 116, 144, 0.12);
+    --glow: rgba(14, 116, 144, 0.45);
+    --home-bg: #edf2f7;
+    --home-text: #0b1b2b;
+    --home-muted: #566678;
+    --home-line: #cdd8e3;
+    --home-card: #e1e9f1;
+    --color-bg: #edf2f7;
+    --color-surface: rgba(246, 249, 252, 0.8);
+    --color-raised: rgba(225, 233, 241, 0.9);
+    --color-surface-fallback: #f3f7fb;
+    --color-border: rgba(11, 27, 43, 0.12);
+    --color-border-strong: rgba(11, 27, 43, 0.22);
+    --color-card-top: rgba(255, 255, 255, 0.5);
+    --color-text: #0b1b2b;
+    --color-muted: #566678;
+    --color-nav: rgba(237, 242, 247, 0.9);
+    --color-nav-scrolled: rgba(237, 242, 247, 0.97);
+    --color-footer: #e1e9f1;
+  }
+
+  html[data-accent="navy"][data-theme="dark"] {
+    --accent: #22d3ee;
+    --accent-ink: #021417;
+    --accent-soft: rgba(34, 211, 238, 0.14);
+    --glow: rgba(34, 211, 238, 0.5);
+    --home-bg: #060b14;
+    --home-text: #eaf3fb;
+    --home-muted: #93a4b6;
+    --home-line: #1a283a;
+    --home-card: #0b1420;
+    --color-bg: #060b14;
+    --color-surface: rgba(11, 20, 32, 0.82);
+    --color-raised: rgba(16, 28, 44, 0.9);
+    --color-surface-fallback: #0b1420;
+    --color-border: rgba(147, 180, 214, 0.14);
+    --color-border-strong: rgba(147, 180, 214, 0.26);
+    --color-card-top: rgba(147, 180, 214, 0.06);
+    --color-text: #eaf3fb;
+    --color-muted: #93a4b6;
+    --color-nav: rgba(6, 11, 20, 0.86);
+    --color-nav-scrolled: rgba(6, 11, 20, 0.95);
+    --color-footer: #04080f;
+  }
+
+  html[data-accent="indigo"] { --accent: #4f46e5; --accent-ink: #fff; --accent-soft: rgba(79, 70, 229, 0.12); --glow: rgba(79, 70, 229, 0.45); }
+  html[data-accent="indigo"][data-theme="dark"] { --accent: #818cf8; --accent-ink: #0b0b0d; --accent-soft: rgba(129, 140, 248, 0.16); --glow: rgba(129, 140, 248, 0.5); }
+  html[data-accent="emerald"] { --accent: #047857; --accent-ink: #fff; --accent-soft: rgba(4, 120, 87, 0.12); --glow: rgba(4, 120, 87, 0.45); }
+  html[data-accent="emerald"][data-theme="dark"] { --accent: #34d399; --accent-ink: #06140e; --accent-soft: rgba(52, 211, 153, 0.15); --glow: rgba(52, 211, 153, 0.5); }
+  html[data-accent="orange"] { --accent: #c2410c; --accent-ink: #fff; --accent-soft: rgba(194, 65, 12, 0.12); --glow: rgba(194, 65, 12, 0.45); }
+  html[data-accent="orange"][data-theme="dark"] { --accent: #fb923c; --accent-ink: #1a0a02; --accent-soft: rgba(251, 146, 60, 0.15); --glow: rgba(251, 146, 60, 0.5); }
+  html[data-accent="crimson"] { --accent: #be123c; --accent-ink: #fff; --accent-soft: rgba(190, 18, 60, 0.11); --glow: rgba(190, 18, 60, 0.42); }
+  html[data-accent="crimson"][data-theme="dark"] { --accent: #fb7185; --accent-ink: #1a0309; --accent-soft: rgba(251, 113, 133, 0.15); --glow: rgba(251, 113, 133, 0.5); }
+  html[data-accent="mono"] { --accent: #191816; --accent-ink: #fff; --accent-soft: rgba(25, 24, 22, 0.08); --glow: rgba(25, 24, 22, 0.3); }
+  html[data-accent="mono"][data-theme="dark"] { --accent: #f6f5f7; --accent-ink: #0b0b0d; --accent-soft: rgba(246, 245, 247, 0.1); --glow: rgba(255, 255, 255, 0.45); }
+
+  html[data-accent] {
+    --color-accent: var(--accent);
+    --color-link: var(--accent);
+    --color-button-bg: var(--accent);
+    --color-accent-contrast: var(--accent-ink);
+    --color-focus: var(--accent);
+  }
+
+  html[data-accent="navy"] body.page-home {
+    --home-bg: #edf2f7;
+    --home-text: #0b1b2b;
+    --home-muted: #566678;
+    --home-line: #cdd8e3;
+    --home-card: #e1e9f1;
+    --color-bg: #edf2f7;
+    --color-text: #0b1b2b;
+    --color-muted: #566678;
+    --color-border: rgba(11, 27, 43, 0.12);
+    --color-surface: rgba(246, 249, 252, 0.8);
+    --color-raised: rgba(225, 233, 241, 0.9);
+    --color-footer: #e1e9f1;
+  }
+
+  html[data-accent="navy"][data-theme="dark"] body.page-home {
+    --home-bg: #060b14;
+    --home-text: #eaf3fb;
+    --home-muted: #93a4b6;
+    --home-line: #1a283a;
+    --home-card: #0b1420;
+    --color-bg: #060b14;
+    --color-text: #eaf3fb;
+    --color-muted: #93a4b6;
+    --color-border: rgba(147, 180, 214, 0.14);
+    --color-surface: rgba(11, 20, 32, 0.82);
+    --color-raised: rgba(16, 28, 44, 0.9);
+    --color-footer: #04080f;
+  }
+
+  html[data-accent] body.page-inner.page-home {
+    --inner-bg: #eeece9;
+    --inner-text: #191816;
+    --inner-muted: #6b6862;
+    --inner-line: #d7d4ce;
+    --inner-card: #e5e2dd;
+  }
+
+  html[data-theme="dark"] body.page-inner.page-home {
+    --inner-bg: #0b0b0d;
+    --inner-text: #f6f5f7;
+    --inner-muted: #a4a2a8;
+    --inner-line: #303034;
+    --inner-card: #17171a;
+  }
+
+  html[data-accent="navy"] body.page-inner.page-home {
+    --inner-bg: #edf2f7;
+    --inner-text: #0b1b2b;
+    --inner-muted: #566678;
+    --inner-line: #cdd8e3;
+    --inner-card: #e1e9f1;
+  }
+
+  html[data-accent="navy"][data-theme="dark"] body.page-inner.page-home {
+    --inner-bg: #060b14;
+    --inner-text: #eaf3fb;
+    --inner-muted: #93a4b6;
+    --inner-line: #1a283a;
+    --inner-card: #0b1420;
+  }
+
+  html[data-accent] body.page-inner.page-home {
+    --color-bg: var(--inner-bg);
+    --color-text: var(--inner-text);
+    --color-muted: var(--inner-muted);
+    --color-border: var(--inner-line);
+    --color-surface: var(--inner-card);
+    --color-raised: var(--inner-card);
+    --color-footer: var(--inner-bg);
+    background: var(--inner-bg);
+    color: var(--inner-text);
+  }
+
+  html[data-accent] body.page-home {
+    --color-accent: var(--accent);
+    --color-link: var(--accent);
+    --color-button-bg: var(--accent);
+    --color-accent-contrast: var(--accent-ink);
+    --color-focus: var(--accent);
+  }
+  html[data-accent] ::selection { background: var(--accent-soft); }
+  html[data-accent] :focus-visible { outline-color: var(--accent); }
+
+  html[data-accent] .button {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  html[data-accent] .button:hover,
+  html[data-accent] .button:focus-visible {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 12px 26px -12px var(--glow);
+  }
+
+  html[data-accent] .button-secondary {
+    border-color: var(--home-line, var(--inner-line, var(--color-border)));
+    background: transparent;
+    color: var(--home-text, var(--inner-text, var(--color-text)));
+    box-shadow: none;
+  }
+
+  html[data-accent] .button-secondary:hover {
+    border-color: var(--accent);
+    background: transparent;
+    color: var(--accent);
+    box-shadow: none;
+  }
+
+  html[data-accent] a:not(.button):hover,
+  html[data-accent] .nav-menu a[aria-current="page"],
+  html[data-accent] .footer-nav-link:hover,
+  html[data-accent] .footer-legal-links a:hover { color: var(--accent); }
+
+  html[data-accent] .page-home .home-text-link:not(.is-muted) { border-color: var(--accent); }
+  html[data-accent] .page-home .home-text-link:hover { color: var(--accent); }
+  html[data-accent] .page-home .eyebrow::before { color: var(--accent); }
+  html[data-accent] .interest-kicker,
+  html[data-accent] .game-card-index,
+  html[data-accent] .game-start-kicker { color: var(--accent); }
+  html[data-accent] .theme-toggle:hover,
+  html[data-accent] .menu-toggle:hover,
+  html[data-accent] .accent-toggle:hover { border-color: var(--accent); }
+
+  html[data-accent] .interest-card:hover,
+  html[data-accent] .game-catalogue-card:hover,
+  html[data-accent] .page-inner .glass-card:hover,
+  html[data-accent] .page-inner .project-card:hover,
+  html[data-accent] .page-inner .skill-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--home-line, var(--inner-line, var(--color-border))));
+    box-shadow: 0 12px 30px -18px var(--glow);
+  }
+
+  html[data-accent] .scroll-progress-bar {
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--home-text, var(--color-text))));
+    box-shadow: 0 0 10px var(--glow);
+  }
+
+  html[data-accent] .music-track.is-playing {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 8px 22px -12px var(--glow);
+  }
+
+  html[data-accent] .giant-clock-display {
+    text-shadow: 0 0 0.16em rgba(255, 255, 255, 0.55), 0 0 0.45em var(--glow), 0 0 1em var(--glow);
+  }
+
+  html[data-accent] .giant-clock-panel { box-shadow: inset 0 0 3rem var(--accent-soft); }
+  html[data-accent] .anime-tag-badge { border-color: var(--accent); color: var(--accent); }
+  html[data-accent] .anime-tag:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  html[data-accent] .anime-tag-badge,
+  html[data-accent] .interest-card:hover { box-shadow: 0 0 1.25rem -0.5rem var(--glow); }
+  html[data-accent] .game-catalogue-card:hover,
+  html[data-accent] .hangman-letters button.is-hit,
+  html[data-accent] .game-result-title { color: var(--accent); }
+  html[data-accent] .hangman-letters button.is-hit { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  html[data-accent] .game-result-title { text-shadow: 0 0 1.2rem var(--glow); }
+
+  .at-a-glance {
+    max-width: 38rem;
+    margin: 1.25rem 0 0;
+    color: var(--home-muted, var(--color-muted));
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .job-entry.span-4,
+  .job-entry.span-4 + .job-entry.span-4 {
+    margin-top: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+    min-width: 0;
+  }
+
+  @media (max-width: 900px) {
+    #resume-experience-grid,
+    .job-entry.span-4 { grid-column: 1 / -1; }
+  }
+
+  .nav-actions { position: relative; }
+
+  .accent-toggle {
+    display: inline-grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    padding: 0;
+    place-items: center;
+    border: 1px solid var(--home-line, var(--inner-line, var(--color-border)));
+    border-radius: var(--radius-control, 0.9rem);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.18s ease;
+  }
+
+  .accent-toggle:hover { transform: translateY(-1px); }
+
+  .accent-toggle i {
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: conic-gradient(from 200deg, var(--accent), color-mix(in srgb, var(--accent) 35%, var(--home-text, var(--color-text))), var(--accent));
+    box-shadow: 0 0 0 2px var(--home-bg, var(--inner-bg, var(--color-bg))), 0 0 0 3px var(--accent), 0 0 14px -2px var(--glow);
+  }
+
+  .accent-pop {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    right: 0;
+    z-index: 1300;
+    width: min(15rem, calc(100vw - 2rem));
+    padding: 0.85rem;
+    border: 1px solid var(--home-line, var(--inner-line, var(--color-border)));
+    border-radius: 1.25rem;
+    background: var(--home-bg, var(--inner-bg, var(--color-bg)));
+    color: var(--home-text, var(--inner-text, var(--color-text)));
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.55);
+    animation: accent-pop-in 0.18s ease-out both;
+  }
+
+  .accent-pop[hidden] { display: none; }
+  @keyframes accent-pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+  .accent-pop h2 {
+    margin: 0 0 0.6rem;
+    color: var(--home-muted, var(--inner-muted, var(--color-muted)));
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .accent-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+
+  .accent-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--home-line, var(--inner-line, var(--color-border)));
+    border-radius: 0.85rem;
+    background: transparent;
+    color: var(--home-text, var(--inner-text, var(--color-text)));
+    font: 600 0.8rem/1.2 var(--font-body, sans-serif);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .accent-opt i { flex: none; width: 1rem; height: 1rem; border-radius: 50%; background: var(--sw); }
+  .accent-opt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .accent-opt:hover { border-color: var(--home-text, var(--inner-text, var(--color-text))); }
+  .accent-opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .accent-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accent-pop { animation: none; }
+    .accent-toggle { transition: none; }
+  }
+}
