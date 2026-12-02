@@ -119,6 +119,15 @@
   margin-top: 0.5rem;
 }
 
+.clock-location {
+  margin: 0;
+  color: var(--color-muted, #a4aec4);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
 /* Anime Infinite Marquee Rows */
 .anime-marquee-wrapper {
   display: flex;
