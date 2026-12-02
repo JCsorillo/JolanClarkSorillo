@@ -24,78 +24,34 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
-  <link rel="stylesheet" href="css/motion.css?v=3.0.1">
-  <link rel="stylesheet" href="css/lively.css?v=3.0.7">
-  <link rel="stylesheet" href="css/theme.css?v=3.1.0">
+  <link rel="stylesheet" href="css/lively.css?v=3.0.0">
+  <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/theme.css?v=1.1.0">
 </head>
 <body class="page-home page-inner" data-page="entertainment">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="site-header"></div>
   <noscript><nav aria-label="Main navigation"><a href="index.html">Home</a> · <a href="resume.html">Resume</a> · <a href="entertainment.html">Entertainment</a> · <a href="contact.html">Contact</a></nav></noscript>
   <main id="main-content" class="page-main">
-    <section class="container page-intro page-intro-tile glass-card reveal">
+    <section class="container page-intro arcade-hero reveal" aria-labelledby="arcade-title">
       <p class="eyebrow">Entertainment &amp; Relaxation</p>
-      <h1>Take a break.</h1>
-      <p class="lead">Built-in games and music, no ads, no third-party sites.</p>
+      <h1 id="arcade-title">Take a break.</h1>
+      <p class="lead">Twelve built-in games and a local soundtrack. No ads, no accounts, no third-party sites.</p>
 
-      <div class="giant-clock-panel">
-        <div class="clock-panel-meta">
-          <span class="clock-pill-info"><span class="live-green-dot"></span> Iloilo City, Philippines</span>
-          <span class="clock-pill-info" id="giant-date">Thursday, October 29, 2026</span>
-        </div>
-        <div class="giant-clock-display">
-          <span class="giant-clock-digits" id="giant-digits">12<span class="clock-colon">:</span>00</span>
-          <div class="giant-clock-sub" aria-label="Seconds and time period">
-            <span class="giant-clock-seconds" id="giant-seconds">:00</span>
-            <span class="giant-clock-ampm" id="giant-ampm">PM</span>
-          </div>
-        </div>
-        <p class="clock-greeting-banner" id="giant-greeting">Good day. Welcome to the arcade and soundtrack.</p>
+      <div class="arcade-clock" data-arcade-clock>
+        <span class="arcade-clock-tag"><i aria-hidden="true"></i>Iloilo City, Philippines</span>
+        <time class="arcade-clock-time" data-clock-time aria-label="Current time in Iloilo City">
+          <span class="clk-digit" data-clock-h>07</span><span class="arcade-clock-colon" aria-hidden="true">:</span><span class="clk-digit" data-clock-m>00</span>
+          <span class="arcade-clock-side" aria-hidden="true"><span data-clock-s>00</span><span data-clock-ampm>AM</span></span>
+        </time>
+        <p class="arcade-clock-date" data-clock-date>Philippine Standard Time</p>
+        <p class="arcade-clock-greet" data-clock-greet>Time for a productive break.</p>
       </div>
 
-      <div style="margin-top: 1.25rem;">
-        <a class="entertainment-skip" href="#music">Skip to Music Playlist ↓</a>
-      </div>
-    </section>
-
-    <section class="container section entertainment-preview" id="game-showcase" aria-labelledby="entertainment-preview-title">
-      <div class="section-heading reveal">
-        <div>
-          <p class="eyebrow">THE ARCADE</p>
-          <h2 id="entertainment-preview-title">Games, on repeat.</h2>
-          <p>Take a quick look at the games before choosing one to play.</p>
-        </div>
-      </div>
-      <div class="game-arcade-preview">
-        <div class="game-arcade-copy">
-          <p class="eyebrow">FEATURED PREVIEW</p>
-          <h3 id="entertainment-preview-card-title">Choose a game.</h3>
-          <p>Watch the preview, then enter the full arcade.</p>
-          <a class="game-arcade-all-link" href="#play">Explore all games <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="game-carousel" data-game-carousel aria-roledescription="carousel" aria-label="Game previews">
-          <div class="game-preview-screen">
-            <canvas width="720" height="320" data-game-preview-canvas aria-hidden="true"></canvas>
-            <div class="game-preview-caption" aria-live="polite">
-              <span data-game-preview-number>01 / 08</span>
-              <div><h4 data-game-preview-title>Bug Hop</h4><p data-game-preview-description>Jump over pixel bugs. See how long you can last.</p></div>
-            </div>
-          </div>
-          <div class="game-preview-actions">
-            <a class="game-preview-play" data-game-preview-play href="game.html?game=bughop" aria-label="Play Bug Hop">
-              <span aria-hidden="true">▶</span><span data-game-preview-play-label>Play Bug Hop</span>
-            </a>
-          </div>
-          <div class="game-carousel-controls">
-            <p data-game-preview-instructions>Press Space, ↑, or W to jump.</p>
-            <div class="game-carousel-buttons">
-              <button type="button" data-game-preview-prev aria-label="Previous game preview">←</button>
-              <div class="game-carousel-dots" role="group" aria-label="Choose a game preview" data-game-preview-dots></div>
-              <button type="button" data-game-preview-next aria-label="Next game preview">→</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <nav class="arcade-jump" aria-label="Jump to a section">
+        <a class="button" href="#play">Play a game <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="#music">Open the soundtrack <span aria-hidden="true">↓</span></a>
+      </nav>
     </section>
 
     <section class="container section entertainment-section" id="play" aria-labelledby="play-title">
@@ -160,31 +116,31 @@
           <a class="button game-card-play" href="game.html?game=memory">Enter playground <span aria-hidden="true">→</span></a>
         </article>
         <article class="game-catalogue-card">
-          <span class="game-card-index">09 / SNAKE</span>
+          <span class="game-card-index">09 / ARCADE</span>
           <h3>Snake</h3>
-          <p>Guide the snake to each snack and avoid the walls and your own tail.</p>
-          <p class="game-card-how"><strong>How to play:</strong> Use the arrow keys or WASD.</p>
+          <p>Guide a glowing snake across the grid, eat the bits, and never bite your own tail.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Arrow keys or WASD; swipe or use the on-screen pad on a phone.</p>
           <a class="button game-card-play" href="game.html?game=snake">Enter playground <span aria-hidden="true">→</span></a>
         </article>
         <article class="game-catalogue-card">
-          <span class="game-card-index">10 / STRATEGY</span>
+          <span class="game-card-index">10 / DUEL</span>
           <h3>Tic-Tac-Toe</h3>
-          <p>Take turns with the computer and try to line up three marks.</p>
-          <p class="game-card-how"><strong>How to play:</strong> Choose any open square.</p>
+          <p>A classic three-in-a-row duel against the computer. You play X.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Tap an empty square. Block the computer and line up three.</p>
           <a class="button game-card-play" href="game.html?game=tictactoe">Enter playground <span aria-hidden="true">→</span></a>
         </article>
         <article class="game-catalogue-card">
-          <span class="game-card-index">11 / QUICK REACTION</span>
+          <span class="game-card-index">11 / REFLEX</span>
           <h3>Whack-a-Bug</h3>
-          <p>Catch the bugs as they pop up before the round timer runs out.</p>
-          <p class="game-card-how"><strong>How to play:</strong> Tap or click each bug you see.</p>
+          <p>Squash the bugs as they pop out of their holes. They get faster as you score.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Tap or click a bug the moment it appears. You have 30 seconds.</p>
           <a class="button game-card-play" href="game.html?game=whack">Enter playground <span aria-hidden="true">→</span></a>
         </article>
         <article class="game-catalogue-card">
-          <span class="game-card-index">12 / WORD MEMORY</span>
+          <span class="game-card-index">12 / MEMORY</span>
           <h3>Word Memory Flash</h3>
-          <p>Memorize a word before it disappears, then type it from memory.</p>
-          <p class="game-card-how"><strong>How to play:</strong> Study the flash, then enter the word.</p>
+          <p>A word flashes for a moment. Remember it, then type it back.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Read the word, wait for the question marks, then type it and press Enter.</p>
           <a class="button game-card-play" href="game.html?game=wordmemory">Enter playground <span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -192,11 +148,16 @@
 
     <section class="container section entertainment-music" id="music" aria-labelledby="music-title">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">Soundtrack</p><h2 id="music-title">Music</h2><p>Listen to locally hosted tracks in the Top 30 player.</p></div>
+        <div><p class="eyebrow">Soundtrack</p><h2 id="music-title">Music</h2><p>Follow my Spotify playlists, then keep listening with my personal Top 27 of 2026.</p></div>
       </div>
-      <div class="top-music-heading reveal"><p class="eyebrow">2026</p><h3>Top 30</h3></div>
+      <div class="playlist-grid">
+        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">01</span><h3>Playlist 1</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1EIw0ewzGGRaBhkmr3Yk4L?utm_source=generator&amp;si=c6578c038e474ca4"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
+        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">02</span><h3>Playlist 2</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/2Pu1z4MHJCt3JgpvNZsEsM?utm_source=generator&amp;si=35792b9435ec45a6"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
+        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">03</span><h3>Playlist 3</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1csNVGdGEAMhS3sMx7TxbD?utm_source=generator&amp;si=54233c123c014eed"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
+      </div>
+      <div class="top-music-heading reveal"><p class="eyebrow">2026</p><h3>My Top 27 Music</h3></div>
       <article class="playlist-card local-playlist reveal" data-local-playlist>
-        <div class="local-player-panel" data-player-ui></div>
+        <div class="local-player-panel" data-player-mount></div>
         <div class="music-track-list">
           <button type="button" class="music-track" data-track="1" data-src="media/music/1.%20Buenos%20Dias.mp3"><span class="playlist-number">01</span><span class="music-track-name">Buenos Dias</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="2" data-src="media/music/2.%20Feen.mp3"><span class="playlist-number">02</span><span class="music-track-name">Feen</span><span class="music-track-action">Play</span></button>
@@ -213,28 +174,37 @@
           <button type="button" class="music-track" data-track="13" data-src="media/music/13.%20Babaero.mp3"><span class="playlist-number">13</span><span class="music-track-name">Babaero</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="14" data-src="media/music/14.%20BbY%20WOW.mp3"><span class="playlist-number">14</span><span class="music-track-name">BbY WOW</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="15" data-src="media/music/15.%20Wyw%20my%20sweetie%20%23JerseyClub%20-%20Slowed.mp3"><span class="playlist-number">15</span><span class="music-track-name">Wyw my sweetie · JerseyClub · Slowed</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="16" data-src="media/music/16.%20APT.mp3"><span class="playlist-number">16</span><span class="music-track-name">APT</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="17" data-src="media/music/17.%20Beautiful%20Mistakes.mp3"><span class="playlist-number">17</span><span class="music-track-name">Beautiful Mistakes</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="18" data-src="media/music/18.%20Cha%20Cha%20Cha.mp3"><span class="playlist-number">18</span><span class="music-track-name">Cha Cha Cha</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="19" data-src="media/music/19.%20DJ%20Got%20Us%20Fallin'%20In%20Love.mp3"><span class="playlist-number">19</span><span class="music-track-name">DJ Got Us Fallin' In Love</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="20" data-src="media/music/20.%20Hips%20Don't%20Lie%20(Anniversary%20Version).mp3"><span class="playlist-number">20</span><span class="music-track-name">Hips Don't Lie (Anniversary Version)</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="21" data-src="media/music/21.%20I%20Wanna%20Love%20You.mp3"><span class="playlist-number">21</span><span class="music-track-name">I Wanna Love You</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="22" data-src="media/music/22.%20I'm%20Good%20(Blue).mp3"><span class="playlist-number">22</span><span class="music-track-name">I'm Good (Blue)</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="23" data-src="media/music/23.%20LOVE%20ME%20RIGHT.mp3"><span class="playlist-number">23</span><span class="music-track-name">LOVE ME RIGHT</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="24" data-src="media/music/24.%20My%20Universe.mp3"><span class="playlist-number">24</span><span class="music-track-name">My Universe</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="25" data-src="media/music/25.%20Na%20Para%20Bang.mp3"><span class="playlist-number">25</span><span class="music-track-name">Na Para Bang</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="26" data-src="media/music/26.%20Sugar.mp3"><span class="playlist-number">26</span><span class="music-track-name">Sugar</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="27" data-src="media/music/27.%20ako%20ang%20bagyo.mp3"><span class="playlist-number">27</span><span class="music-track-name">ako ang bagyo</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="28" data-src="media/music/28.%20We%20Don't%20Talk%20Anymore.mp3"><span class="playlist-number">28</span><span class="music-track-name">We Don't Talk Anymore</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="29" data-src="media/music/29.%20Confident.mp3"><span class="playlist-number">29</span><span class="music-track-name">Confident</span><span class="music-track-action">Play</span></button>
-          <button type="button" class="music-track" data-track="30" data-src="media/music/30.%20So%20Sick.mp3"><span class="playlist-number">30</span><span class="music-track-name">So Sick</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="16" data-src="media/music/16.%20APT.%20-%20ROS%C3%89.mp3"><span class="playlist-number">16</span><span class="music-track-name">APT. — ROSÉ &amp; Bruno Mars</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="17" data-src="media/music/17.%20Beautiful%20Mistakes%20-%20Maroon%205.mp3"><span class="playlist-number">17</span><span class="music-track-name">Beautiful Mistakes — Maroon 5</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="18" data-src="media/music/18.%20Cha%20Cha%20Cha%20-%20Bruno%20Mars.mp3"><span class="playlist-number">18</span><span class="music-track-name">Cha Cha Cha — Bruno Mars</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="19" data-src="media/music/19.%20DJ%20Got%20Us%20Fallin'%20In%20Love%20-%20USHER.mp3"><span class="playlist-number">19</span><span class="music-track-name">DJ Got Us Fallin' In Love — USHER</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="20" data-src="media/music/20.%20Hips%20Don't%20Lie%20(Anniversary%20Version)%20-%20Shakira.mp3"><span class="playlist-number">20</span><span class="music-track-name">Hips Don't Lie — Shakira</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="21" data-src="media/music/21.%20I%20Wanna%20Love%20You%20-%20Akon.mp3"><span class="playlist-number">21</span><span class="music-track-name">I Wanna Love You — Akon</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="22" data-src="media/music/22.%20I'm%20Good%20(Blue)%20-%20David%20Guetta.mp3"><span class="playlist-number">22</span><span class="music-track-name">I'm Good (Blue) — David Guetta</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="23" data-src="media/music/23.%20LOVE%20ME%20RIGHT%20-%20EXO.mp3"><span class="playlist-number">23</span><span class="music-track-name">LOVE ME RIGHT — EXO</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="24" data-src="media/music/24.%20My%20Universe%20-%20Coldplay.mp3"><span class="playlist-number">24</span><span class="music-track-name">My Universe — Coldplay</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="25" data-src="media/music/25.%20Na%20Para%20Bang%20-%20Mariah%20Deborah.mp3"><span class="playlist-number">25</span><span class="music-track-name">Na Para Bang — Mariah Deborah</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="26" data-src="media/music/26.%20Sugar%20-%20Maroon%205.mp3"><span class="playlist-number">26</span><span class="music-track-name">Sugar — Maroon 5</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="27" data-src="media/music/27.%20ako%20ang%20bagyo%20-%20SHEAN.mp3"><span class="playlist-number">27</span><span class="music-track-name">ako ang bagyo — SHEAN</span><span class="music-track-action">Play</span></button>
         </div>
       </article>
     </section>
-  </main>
+  <section class="container section home-contact" id="contact-section" aria-labelledby="contact-heading"><div class="card contact-form-panel"><div class="home-contact-layout"><div class="home-contact-copy"><div class="section-heading"><div><p class="eyebrow">AVAILABLE FOR REMOTE WORK</p><h2 id="contact-heading">Have a problem to solve?</h2><p>Need assistance with web development, vibe coding project execution, IT support, SEO analytics monitoring, or virtual assistant operations?</p></div></div><span class="contact-availability">Available for remote work</span></div><div class="contact-stack-mount"></div></div></div></section>
+</main>
   <div id="site-footer"></div>
   <noscript><footer><p><a href="mailto:sorillojolanclark@gmail.com">Email Jolan Clark A. Sorillo</a></p></footer></noscript>
-  <script type="module" src="js/main.js?v=3.1.0"></script>
-  <script type="module" src="js/music.js?v=3.0.5"></script>
+  <script type="module" src="js/main.js?v=2.2.12"></script>
+  <script type="module">
+    const music = document.querySelector("#music");
+    if (music) {
+      const observer = new IntersectionObserver((entries, instance) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        instance.disconnect();
+        requestAnimationFrame(() => import("./js/music.js"));
+      }, { rootMargin: "300px 0px" });
+      observer.observe(music);
+    }
+  </script>
+  <script type="module" src="js/showcase.js" defer></script>
 </body>
 </html>

@@ -41,15 +41,39 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
-  <link rel="stylesheet" href="css/lively.css?v=3.0.7">
+  <link rel="stylesheet" href="css/lively.css?v=3.0.1">
+  <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/theme.css?v=1.1.0">
   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://jolanclarksorillo.site/#person",
       "name": "Jolan Clark A. Sorillo",
-      "jobTitle": "Virtual Assistant, Vibe Coder, Customer Service Representative, IT Specialist",
-      "email": "mailto:sorillojolanclark@gmail.com",
-      "telephone": "+639287328109",
+      "description": "Information Technology graduate in Iloilo City, Philippines, working in IT support, broadband and Wi-Fi optimization, CCTV and network setup, customer support, and front-end web development. Available for remote roles.",
+      "jobTitle": "IT Support Specialist and Web Developer",
+      "url": "https://jolanclarksorillo.site/",
+      "image": "https://jolanclarksorillo.site/img/intro-bg.webp",
+      "knowsAbout": [
+        "IT support",
+        "Broadband and Wi-Fi optimization",
+        "LTE and 5G cell locking",
+        "Openline modem setup",
+        "Custom PC assembly and hardware advising",
+        "CCTV installation and network setup",
+        "Front-end web development",
+        "SEO and Google Analytics",
+        "Customer support",
+        "Data encoding"
+      ],
+      "sameAs": [
+        "https://github.com/JCsorillo",
+        "https://www.linkedin.com/in/jolan-clark-sorillo-011197256/",
+        "https://www.facebook.com/larck.sorillo/",
+        "https://www.instagram.com/larck.sorillo/"
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Iloilo City",
@@ -59,23 +83,23 @@
         "@type": "EducationalOrganization",
         "name": "Northern Iloilo State University"
       }
-    }
-  </script>
-  <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "name": "Resume — Jolan Clark A. Sorillo",
+      "@id": "https://jolanclarksorillo.site/resume.html#page",
       "url": "https://jolanclarksorillo.site/resume.html",
+      "name": "Resume of Jolan Clark A. Sorillo",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://jolanclarksorillo.site/#website"
+      },
       "mainEntity": {
-        "@type": "Person",
-        "@id": "https://jolanclarksorillo.site/#person",
-        "name": "Jolan Clark A. Sorillo",
-        "url": "https://jolanclarksorillo.site/"
+        "@id": "https://jolanclarksorillo.site/#person"
       }
     }
+  ]
+}
   </script>
-  <link rel="stylesheet" href="css/theme.css?v=3.1.0">
 </head>
 <body class="page-home page-inner" data-page="resume">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -203,9 +227,11 @@
 
       </div>
     </article>
-  </main>
+  <section class="container section home-contact" id="contact-section" aria-labelledby="contact-heading"><div class="card contact-form-panel"><div class="home-contact-layout"><div class="home-contact-copy"><div class="section-heading"><div><p class="eyebrow">AVAILABLE FOR REMOTE WORK</p><h2 id="contact-heading">Have a problem to solve?</h2><p>Need assistance with web development, vibe coding project execution, IT support, SEO analytics monitoring, or virtual assistant operations?</p></div></div><span class="contact-availability">Available for remote work</span></div><div class="contact-stack-mount"></div></div></div></section>
+</main>
 
   <div id="site-footer"></div>
-  <script type="module" src="js/main.js?v=3.1.0"></script>
+  <script type="module" src="js/main.js?v=2.2.12"></script>
+  <script type="module" src="js/showcase.js" defer></script>
 </body>
 </html>
