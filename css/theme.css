@@ -562,3 +562,25 @@
     outline-offset: 2px;
   }
 }
+
+/* Contact band follows the palette (v3.4.0) */
+@media screen {
+  html[data-accent] { --contact-bg: #0a1626; }
+  html[data-accent="indigo"] { --contact-bg: #12122b; }
+  html[data-accent="emerald"] { --contact-bg: #0b2019; }
+  html[data-accent="orange"] { --contact-bg: #24150a; }
+  html[data-accent="crimson"] { --contact-bg: #2a0b13; }
+  html[data-accent="mono"] { --contact-bg: #09090a; }
+  html[data-accent][data-theme="dark"] { --contact-bg: var(--home-card, #0b1420); }
+  html[data-accent="mono"][data-theme="dark"] { --contact-bg: #09090a; }
+  html[data-accent] .page-home .home-contact { position: relative; overflow: hidden; background: var(--contact-bg); color: #fff; border-top: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); }
+  html[data-accent] .page-home .home-contact::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50rem 24rem at 85% 0%, var(--accent-soft), transparent 70%); }
+  html[data-accent] .page-home .home-contact .contact-form-panel { position: relative; z-index: 1; }
+  html[data-accent] .page-home .home-contact .eyebrow,
+  html[data-accent] .page-home .home-contact .section-heading p:last-child { color: rgba(255, 255, 255, 0.68); }
+  html[data-accent] .page-home .home-contact .eyebrow::before { color: var(--accent); }
+  html[data-accent] .page-home .home-contact .button { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  html[data-accent] .page-home .home-contact .button-secondary { border-color: rgba(255, 255, 255, 0.28); background: transparent; color: #fff; }
+  html[data-accent] .page-home .home-contact .contact-availability { border-color: var(--accent); color: var(--accent); }
+}
+@media print { .home-contact { display: none !important; } }
