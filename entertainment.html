@@ -38,14 +38,17 @@
       <h1 id="arcade-title">Take a break.</h1>
       <p class="lead">Twelve built-in games and a local soundtrack. No ads, no accounts, no third-party sites.</p>
 
-      <div class="arcade-clock" data-arcade-clock>
-        <span class="arcade-clock-tag"><i aria-hidden="true"></i>Iloilo City, Philippines</span>
-        <time class="arcade-clock-time" data-clock-time aria-label="Current time in Iloilo City">
-          <span class="clk-digit" data-clock-h>07</span><span class="arcade-clock-colon" aria-hidden="true">:</span><span class="clk-digit" data-clock-m>00</span>
-          <span class="arcade-clock-side" aria-hidden="true"><span data-clock-s>00</span><span data-clock-ampm>AM</span></span>
-        </time>
-        <p class="arcade-clock-date" data-clock-date>Philippine Standard Time</p>
-        <p class="arcade-clock-greet" data-clock-greet>Time for a productive break.</p>
+      <div class="giant-clock-panel reveal">
+        <div class="clock-pill-info"><span class="live-green-dot" aria-hidden="true"></span><span>Iloilo City, Philippines (PHT / UTC+8)</span></div>
+        <div class="giant-clock-display" aria-label="Current Iloilo Time">
+          <span class="giant-clock-digits" id="giant-digits">00<span class="clock-colon">:</span>00</span>
+          <div class="giant-clock-sub">
+            <span class="giant-clock-seconds" id="giant-seconds">:00</span>
+            <span class="giant-clock-ampm" id="giant-ampm">AM</span>
+          </div>
+        </div>
+        <p class="clock-greeting-banner" id="giant-date">Loading Philippine Standard Time…</p>
+        <p class="clock-greeting-banner" id="giant-greeting" style="color: var(--color-accent); font-weight: 600; margin-top: 0.25rem;">Time for a productive break.</p>
       </div>
 
       <nav class="arcade-jump" aria-label="Jump to a section">
