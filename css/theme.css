@@ -477,6 +477,9 @@
     box-shadow: 0 8px 22px -12px var(--glow);
   }
 
+  html[data-accent] .music-track.is-playing .music-track-action,
+  html[data-accent] .music-track.is-playing .playlist-number { color: var(--accent-ink); opacity: 0.85; }
+
   html[data-accent] .giant-clock-display {
     text-shadow: 0 0 0.16em rgba(255, 255, 255, 0.55), 0 0 0.45em var(--glow), 0 0 1em var(--glow);
   }
@@ -609,7 +612,6 @@
     --color-nav: rgba(236, 235, 232, 0.9);
     --color-nav-scrolled: rgba(236, 235, 232, 0.97);
     --color-footer: #e4e2dd;
-    --contact-bg: #0b0b0d;
     --aurora-base: #ecebe8;
     --aurora-sky: rgba(156, 211, 255, 0.5);
     --aurora-lavender: rgba(196, 181, 253, 0.42);
