@@ -101,6 +101,7 @@
     }
   </script>
   <link rel="stylesheet" href="css/theme.css?v=3.1.1">
+  <link rel="stylesheet" href="css/modern.css?v=4.0.0">
 </head>
 <body class="page-home" data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -119,6 +120,12 @@
         <p class="home-hero-name">Jolan Clark A. Sorillo</p>
         <h1 id="home-title">IT Support<br>Web Developer</h1>
         <p class="home-hero-summary">I make technology easier to use — from helping people solve everyday IT problems to building useful digital tools.</p>
+        <ul class="hero-chips" aria-label="What I do">
+          <li>Vibe coding &amp; AI prompting</li>
+          <li>IT support</li>
+          <li>Virtual assistant</li>
+          <li>Broadband &amp; networks</li>
+        </ul>
         <div class="home-hero-links">
           <a class="home-text-link" href="#contact-section">Let's talk <span aria-hidden="true">↗</span></a>
           <a class="home-text-link is-muted" href="resume.pdf" download="Resume - Jolan Clark A. Sorillo.pdf">Download resume <span aria-hidden="true">↓</span></a>
@@ -147,6 +154,31 @@
           <div class="home-hero-watermark-track"><div class="home-hero-watermark-group"><span>Improve</span><span>Improve</span><span>Improve</span></div><div class="home-hero-watermark-group"><span>Improve</span><span>Improve</span><span>Improve</span></div></div>
         </div>
       </div>
+    </section>
+
+    <!-- 1b. HOW I WORK -->
+    <section class="container section how-ai" id="how-i-work" aria-labelledby="how-ai-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">How I work</p>
+          <h2 id="how-ai-title">Vibe coding, with checks.</h2>
+          <p>I build with AI tools and I stay in charge of the result. I can read the code, so I know what I'm shipping.</p>
+        </div>
+      </div>
+      <ol class="how-ai-grid">
+        <li class="how-ai-step">
+          <h3>Understand the problem</h3>
+          <p>I start with what you need and who will use it, then write it down in plain language before anything gets built.</p>
+        </li>
+        <li class="how-ai-step">
+          <h3>Prompt, build, review</h3>
+          <p>I write detailed prompts, let AI do the heavy typing, and review every change myself instead of pasting and hoping.</p>
+        </li>
+        <li class="how-ai-step">
+          <h3>Test, fix, deliver</h3>
+          <p>I test on real phones and browsers, fix what breaks, and tell you straight when something is outside what I can do.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- 2. VA & REMOTE WORKSTATION SPECS -->
@@ -879,5 +911,6 @@
     };
     loadWhenNear("#playlists", () => import("./js/music.js?v=3.1.0"));
   </script>
+  <script type="module" src="js/modern.js?v=4.0.0"></script>
 </body>
 </html>

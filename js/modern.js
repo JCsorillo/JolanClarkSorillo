@@ -1,0 +1,107 @@
+/* modern.js v4.0.0 — motion + mobile polish. Safe to fail: nothing here is required for content. */
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const doc = document.documentElement;
+  const SPOT = ".glass-card, .card, .skill-card, .inner-card-index, .inner-feature-card, .inner-study-card, .interest-card, .home-gear-card, .store-card, .product-card, .collection-card, .how-ai-step";
+
+  /* 1. Scroll progress bar + aurora parallax (one rAF-throttled listener) */
+  const bar = document.createElement("div");
+  bar.className = "mx-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const max = doc.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      doc.style.setProperty("--mx-progress", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      if (!reduce) doc.style.setProperty("--mx-py", `${Math.round(y * -0.08)}px`);
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
+
+  /* 2. Spotlight that follows the pointer / finger on cards */
+  const mark = (root) => root.querySelectorAll(SPOT).forEach((el) => el.classList.add("mx-spot"));
+  mark(document);
+  new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => {
+    if (n.nodeType !== 1) return;
+    if (n.matches?.(SPOT)) n.classList.add("mx-spot");
+    mark(n);
+  }))).observe(document.body, { childList: true, subtree: true });
+
+  let lit = null;
+  const light = (e) => {
+    const card = e.target.closest?.(".mx-spot");
+    if (lit && lit !== card) lit.classList.remove("mx-lit");
+    lit = card || null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--mx-y", `${e.clientY - r.top}px`);
+    card.classList.add("mx-lit");
+  };
+  document.addEventListener("pointermove", light, { passive: true });
+  document.addEventListener("pointerdown", light, { passive: true });
+  document.addEventListener("pointerup", (e) => { if (e.pointerType === "touch" && lit) setTimeout(() => lit && lit.classList.remove("mx-lit"), 500); }, { passive: true });
+  document.addEventListener("pointerleave", () => lit && lit.classList.remove("mx-lit"));
+
+  /* 3. Staggered reveal for anything that isn't already a .reveal tile */
+  if (!reduce && "IntersectionObserver" in window) {
+    const targets = [...document.querySelectorAll("main .section-heading, main .glass-card, main .card, main .skill-card, main .inner-feature-card, main .inner-study-card, main .interest-card, main .faq-item, main .timeline-entry, main .job-entry, main .how-ai-step, main .home-gear-card")]
+      .filter((el) => !el.classList.contains("reveal") && !el.closest(".reveal"));
+    const vh = window.innerHeight;
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("mx-in");
+      en.target.classList.remove("mx-pre");
+      io.unobserve(en.target);
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    const seen = new Map();
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.95) return; // already on screen: leave alone
+      const parent = el.parentElement;
+      const i = seen.get(parent) || 0;
+      seen.set(parent, i + 1);
+      el.style.setProperty("--mx-delay", `${Math.min(i, 5) * 70}ms`);
+      el.classList.add("mx-pre");
+      io.observe(el);
+    });
+  }
+
+  /* 4. Subtle portrait tilt (desktop pointers only) */
+  const portrait = document.querySelector(".home-hero-portrait");
+  if (portrait && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    portrait.addEventListener("pointermove", (e) => {
+      const r = portrait.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      portrait.style.transform = `perspective(900px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
+    });
+    portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
+  }
+
+  /* 5. Mobile action dock: appears after the hero, hides near the contact band / footer */
+  const page = document.body.dataset.page || "";
+  if (page !== "contact") {
+    const dock = document.createElement("nav");
+    dock.className = "mx-dock";
+    dock.setAttribute("aria-label", "Quick actions");
+    dock.innerHTML = '<a href="resume.html">Resume</a><a class="is-primary" href="#contact-section">Message me</a>';
+    document.body.appendChild(dock);
+    document.body.classList.add("has-dock");
+    const contact = document.getElementById("contact-section");
+    if (!contact) dock.querySelector(".is-primary").setAttribute("href", "contact.html");
+    let inContact = false;
+    const update = () => { dock.classList.toggle("is-on", window.scrollY > window.innerHeight * 0.6 && !inContact); };
+    if (contact && "IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => { inContact = en.isIntersecting; update(); }, { threshold: 0.25 }).observe(contact);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+})();
