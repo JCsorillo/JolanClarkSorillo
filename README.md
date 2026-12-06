@@ -8,11 +8,15 @@ A lightweight shop and recommendations hub hosted on GitHub Pages. It uses plain
 
 ### Workflow
 
-1. Create or switch to the `redesign` branch: `git switch -c redesign` (or `git switch redesign` if it already exists).
-2. Make and check changes, then commit them on `redesign`.
-3. Push the branch: `git push -u origin redesign`.
-4. Preview the branch locally or through the repository's configured preview workflow.
-5. When the preview is approved, merge `redesign` into `main`. GitHub Pages deploys the content from `main`.
+Work happens directly on `main`; GitHub Pages deploys from `main` within a minute or two. After changing a CSS or JS file, bump its `?v=` number in the HTML pages so visitors get the new file.
+
+### Structure
+
+- `css/modern.css` and `js/modern.js` are the design and motion layer. They load last and use the palette tokens from `css/theme.css`, so the footer color switcher and light/dark mode keep working.
+- `js/boot.js` applies the saved theme and accent before paint. There are no inline scripts; pages declare a content security policy that only allows scripts from this site.
+- `sw.js` and `js/pwa.js` make the site installable as an app (network-first, so updates show right away). The install prompt is shown once.
+- `privacy.html` and `legal.html` are the privacy policy and terms. Update them if storage, analytics or third-party embeds change.
+- SEO and AI discovery: structured data lives in each page, plus `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` and `.well-known/security.txt`. Keep these in sync with the resume when the facts change.
 
 ### Main pages
 

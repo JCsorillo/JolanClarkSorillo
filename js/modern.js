@@ -104,4 +104,20 @@
     window.addEventListener("scroll", update, { passive: true });
     update();
   }
+
+  /* 6. Live Philippine time tile */
+  const clock = document.querySelector("[data-mx-clock]");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("en-PH", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Manila" });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 15000);
+  }
+
+  /* 7. "Cookie preferences" in the footer: pages without the banner send you to the policy */
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest?.("[data-open-cookie-preferences]")) return;
+    if (document.querySelector("[data-spotify-facade]")) return; // main.js handles it here
+    location.href = "privacy.html#cookies";
+  });
 })();

@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy policy for jolanclarksorillo.site covering data handling, browser caching, and external service practices.">
-  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jolan">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Privacy policy for jolanclarksorillo.site: no tracking, no accounts, what is stored in your browser, cookies, third-party links and your rights under the Philippine Data Privacy Act. External service practices.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#EDF1FA">
   <title>Privacy Policy — Jolan Clark A. Sorillo</title>
   <link rel="canonical" href="https://jolanclarksorillo.site/privacy.html">
@@ -17,20 +21,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Privacy Policy — Jolan Clark A. Sorillo">
   <meta name="twitter:description" content="Privacy policy covering data handling, browser caching, and external links.">
-  <script>
-    (() => {
-      let theme = null;
-      try { theme = localStorage.getItem("theme"); } catch {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <script>try{var a=localStorage.getItem("jcs_accent");document.documentElement.dataset.accent=/^(navy|indigo|emerald|orange|crimson|mono)$/.test(a)?a:"navy"}catch(e){document.documentElement.dataset.accent="navy"}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/boot.js?v=4.1.0"></script>
   <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -40,7 +31,50 @@
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
   <link rel="stylesheet" href="css/lively.css?v=3.0.7">
   <link rel="stylesheet" href="css/theme.css?v=3.1.1">
-  <link rel="stylesheet" href="css/modern.css?v=4.0.0">
+  <link rel="stylesheet" href="css/modern.css?v=4.1.2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://jolanclarksorillo.site/privacy.html#webpage",
+      "url": "https://jolanclarksorillo.site/privacy.html",
+      "name": "Privacy Policy — Jolan Clark A. Sorillo",
+      "description": "Privacy policy for jolanclarksorillo.site: no tracking, no accounts, what is stored in your browser, cookies, third-party links and your rights under the Philippine Data Privacy Act. External service practices.",
+      "inLanguage": "en-PH",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@id": "https://jolanclarksorillo.site/#website"
+      },
+      "about": {
+        "@id": "https://jolanclarksorillo.site/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://jolanclarksorillo.site/privacy.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jolanclarksorillo.site/privacy.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jolanclarksorillo.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy Policy",
+          "item": "https://jolanclarksorillo.site/privacy.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="page-home page-inner" data-page="privacy">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -58,7 +92,7 @@
       <div class="page-intro-tile glass-card reveal">
         <p class="eyebrow">Privacy &amp; Data Transparency</p>
         <h1>Privacy Policy</h1>
-        <p class="lead">This policy outlines how data is handled, stored, and processed across jolanclarksorillo.site and its associated web showcases.</p>
+        <p class="lead">What this site does and does not do with your information, in plain language.</p>
       </div>
     </section>
 
@@ -66,48 +100,79 @@
       <!-- Table of Contents Sidebar -->
       <aside class="document-toc glass-card reveal">
         <h2>Contents</h2>
-        <a class="document-toc-link" href="#data-collection">1. Data Collection</a>
-        <a class="document-toc-link" href="#browser-caching">2. Browser Caching</a>
-        <a class="document-toc-link" href="#external-links">3. External Links</a>
-        <a class="document-toc-link" href="#policy-updates">4. Updates &amp; Contact</a>
+        <a class="document-toc-link" href="#who">1. Who runs this site</a>
+        <a class="document-toc-link" href="#what-i-collect">2. What I collect</a>
+        <a class="document-toc-link" href="#messages">3. Messages you send me</a>
+        <a class="document-toc-link" href="#cookies">4. Cookies &amp; browser storage</a>
+        <a class="document-toc-link" href="#third-parties">5. Third parties</a>
+        <a class="document-toc-link" href="#your-rights">6. Your rights</a>
+        <a class="document-toc-link" href="#security">7. Security</a>
+        <a class="document-toc-link" href="#your-choices">8. Your choices</a>
+        <a class="document-toc-link" href="#policy-updates">9. Updates &amp; contact</a>
       </aside>
 
-      <!-- Main Document Body -->
       <article class="document-content glass-card reveal">
-        <section id="data-collection" class="document-section">
-          <h2>1. Data Collection &amp; Privacy</h2>
-          <p>This website is a static developer portfolio. Its essential browser storage is limited to the theme preference (<code>theme</code>) and the cookie choice (<code>jcs_cookie_consent</code>). The site does not use a visitor counter.</p>
+        <section id="who" class="document-section">
+          <h2>1. Who runs this site</h2>
+          <p>jolanclarksorillo.site is the personal portfolio and resume of Jolan Clark A. Sorillo, based in Iloilo City, Philippines. I am the person responsible for the information handled on this site. You can reach me at <a href="mailto:sorillojolanclark@gmail.com">sorillojolanclark@gmail.com</a>.</p>
         </section>
 
-        <section id="browser-caching" class="document-section">
-          <h2>2. Browser Caching &amp; Performance</h2>
-          <p>To deliver fast load times and smooth page transitions, your web browser may temporarily cache static assets locally on your device, including:</p>
-          <ul>
-            <li>JavaScript modules (<code>main.js</code> and lazy motion modules)</li>
-            <li>CSS stylesheets (<code>style.css</code>, <code>motion.css</code>, and <code>tokens.css</code>)</li>
-            <li>Web fonts, SVG icons, and webp graphics</li>
-          </ul>
-          <p>This is standard web behavior managed directly by your browser. You can clear cached files at any time through your browser settings.</p>
+        <section id="what-i-collect" class="document-section">
+          <h2>2. What I collect</h2>
+          <p>Nothing automatically. The site has no accounts, no sign-up, no advertising, no analytics scripts, no tracking pixels and no visitor counter. I do not run a server or database that stores information about visitors.</p>
+          <p>The site is hosted on GitHub Pages. Like any web host, GitHub may process technical data such as your IP address and browser details when you load a page. I do not receive or control that data; it is covered by GitHub&rsquo;s own privacy statement.</p>
+          <p>My phone number is shown masked on this site. The full number is only used if you tap a WhatsApp or Viber button to message me, and the full number is available in my downloadable resume.</p>
         </section>
 
-        <section id="external-links" class="document-section">
-          <h2>3. External Links &amp; Third-Party Services</h2>
-          <p>This portfolio contains links to external platforms and services, including:</p>
+        <section id="messages" class="document-section">
+          <h2>3. Messages you send me</h2>
+          <p>The contact form does not send anything to a server. When you submit it, it opens a draft in your own email app, and nothing leaves your device until you send that email yourself. If you message me by email, WhatsApp, Viber, LinkedIn or Facebook, I use what you send only to reply and to discuss work with you. It stays in that app&rsquo;s normal message history. You can ask me to delete it at any time.</p>
+        </section>
+
+        <section id="cookies" class="document-section">
+          <h2>4. Cookies &amp; browser storage</h2>
+          <p>This site does not set its own cookies. It saves a few small settings in your browser&rsquo;s local storage so the site remembers you. They never leave your device:</p>
           <ul>
-            <li>GitHub and GitHub Pages live deployments (`jcsorillo.github.io`)</li>
-            <li>Direct messaging channels (WhatsApp, Viber, Email)</li>
-            <li>Professional networking profiles (LinkedIn, Facebook, Instagram)</li>
-            <li>Google Fonts for typography styling</li>
-            <li>Spotify embeds load automatically after you choose “Accept all”; Spotify may then use cookies</li>
+            <li><code>theme</code> &mdash; light or dark mode</li>
+            <li><code>jcs_accent</code> &mdash; the color palette you picked in the footer</li>
+            <li><code>jcs_cookie_consent</code> &mdash; your choice on the cookie banner</li>
+            <li><code>jcs_install_prompt</code> &mdash; remembers that you have already been asked about installing the site as an app</li>
+            <li><code>jcs_best_bughop</code>, <code>jcs_best_math</code> &mdash; your best scores in the built-in games</li>
           </ul>
-          <p>When navigating to third-party platforms via these external links, your interactions are governed by the privacy policies and terms of those respective platforms. I do not have control over data handled by third-party services.</p>
+          <p>If you install the site as an app or it works offline, your browser also keeps a cached copy of pages, styles and scripts so they can open without a connection. Music and video files are not cached. Clear this any time in your browser settings or use the buttons in section 8.</p>
+          <p>Spotify players load only if you choose &ldquo;Accept all&rdquo; on the cookie banner. Spotify may then set its own cookies. If you choose &ldquo;Essential only&rdquo;, no Spotify content loads.</p>
+        </section>
+
+        <section id="third-parties" class="document-section">
+          <h2>5. Third parties</h2>
+          <p>Some links take you to other services: GitHub and GitHub Pages demos (<code>jcsorillo.github.io</code>), WhatsApp, Viber, Gmail, LinkedIn, Facebook, Instagram and Spotify. Once you follow a link, that service&rsquo;s own privacy policy applies and I do not control it. Fonts and icons on this site are served from this site itself, not from Google.</p>
+        </section>
+
+        <section id="your-rights" class="document-section">
+          <h2>6. Your rights</h2>
+          <p>This policy follows the principles of the Philippine Data Privacy Act of 2012 (Republic Act 10173). If I hold personal information about you (for example, a message you sent me), you may ask to see it, correct it, or have it deleted, and you may object to how it is used. Email me and I will respond. You may also contact the National Privacy Commission of the Philippines (privacy.gov.ph). This page is a plain-language statement, not legal advice.</p>
+        </section>
+
+        <section id="security" class="document-section">
+          <h2>7. Security</h2>
+          <p>The site is served over HTTPS and is built as static pages with no login and no stored visitor data, which keeps what can go wrong small. Pages declare a content security policy that only allows scripts from this site. If you find a security problem, please tell me using the contact details in <a href="/.well-known/security.txt">security.txt</a>.</p>
+        </section>
+
+        <section id="your-choices" class="document-section">
+          <h2>8. Your choices</h2>
+          <p>You can reset what this site saved in your browser:</p>
+          <p class="privacy-actions">
+            <button type="button" class="button button-secondary" data-reset-cookie-choice>Reset cookie choice</button>
+            <button type="button" class="button button-secondary" data-clear-site-settings>Clear all saved settings</button>
+          </p>
+          <p role="status" aria-live="polite" data-privacy-status></p>
         </section>
 
         <section id="policy-updates" class="document-section">
-          <h2>4. Updates &amp; Contact Information</h2>
-          <p>This privacy policy may be updated periodically to reflect improvements to website functionality or hosting requirements.</p>
-          <p><strong>Last Updated:</strong> November 26, 2026</p>
-          <p>This policy follows the principles of the Philippine Data Privacy Act. Questions may be sent to <a href="mailto:sorillojolanclark@gmail.com">sorillojolanclark@gmail.com</a>.</p>
+          <h2>9. Updates &amp; contact</h2>
+          <p>I will update this page when the site&rsquo;s features change, for example if analytics or a counter is ever added. The date below always shows the latest version.</p>
+          <p><strong>Last updated:</strong> December 6, 2026</p>
+          <p>Questions: <a href="mailto:sorillojolanclark@gmail.com">sorillojolanclark@gmail.com</a>.</p>
         </section>
       </article>
     </section>
@@ -115,6 +180,8 @@
 
   <div id="site-footer"></div>
   <script type="module" src="js/main.js?v=3.1.0"></script>
-  <script type="module" src="js/modern.js?v=4.0.0"></script>
+  <script type="module" src="js/modern.js?v=4.1.0"></script>
+  <script src="js/pwa.js?v=4.1.0" defer></script>
+  <script src="js/privacy-tools.js?v=4.1.0" defer></script>
 </body>
 </html>

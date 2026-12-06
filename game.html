@@ -3,20 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jolan">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Play a small, built-in game. No ads, accounts, or downloads.">
   <meta name="author" content="Jolan Clark A. Sorillo">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#EDF1FA">
   <title>Play | Entertainment</title>
-  <script>
-    (() => {
-      let theme = null;
-      try { theme = localStorage.getItem("theme"); } catch {}
-      if (theme !== "light" && theme !== "dark") theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <script>try{var a=localStorage.getItem("jcs_accent");document.documentElement.dataset.accent=/^(navy|indigo|emerald|orange|crimson|mono)$/.test(a)?a:"navy"}catch(e){document.documentElement.dataset.accent="navy"}</script>
+  <script src="js/boot.js?v=4.1.0"></script>
   <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -27,7 +23,7 @@
   <link rel="stylesheet" href="css/motion.css?v=3.0.1">
   <link rel="stylesheet" href="css/lively.css?v=3.0.7">
   <link rel="stylesheet" href="css/theme.css?v=3.1.1">
-  <link rel="stylesheet" href="css/modern.css?v=4.0.0">
+  <link rel="stylesheet" href="css/modern.css?v=4.1.2">
 </head>
 <body class="page-home page-inner" data-page="game">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -170,48 +166,9 @@
   <div id="site-footer"></div>
   <noscript><footer><p><a href="entertainment.html">Back to Entertainment</a></p></footer></noscript>
   <script type="module" src="js/main.js?v=3.1.0"></script>
-  <script>
-    const gamePanels = [...document.querySelectorAll("[data-game-panel]")];
-    const rawParam = new URLSearchParams(window.location.search).get("game") || "";
-    const requestedGame = rawParam.toLowerCase().trim().replace(/[^a-z0-9]/g, "");
-    const gameAlias = {
-      bughop: "bughop", bug: "bughop", hop: "bughop",
-      math: "math", quickmath: "math",
-      riddle: "riddle",
-      typing: "typing", typetest: "typing",
-      hangman: "hangman",
-      spelling: "spelling", spellingbee: "spelling",
-      words: "words", wordbuilder: "words",
-      memory: "memory", memorymatch: "memory",
-      wordmemory: "wordmemory", flash: "wordmemory",
-      snake: "snake", tictactoe: "tictactoe", ttt: "tictactoe",
-      whack: "whack", whackabug: "whack"
-    };
-    const activeGame = gameAlias[requestedGame] || "bughop";
-    const selectedGamePanel = gamePanels.find((panel) => panel.dataset.gamePanel === activeGame) || gamePanels[0];
-    gamePanels.forEach((panel) => { panel.hidden = panel !== selectedGamePanel; });
-    const selectedGameTitle = selectedGamePanel.querySelector("[data-play-screen] h2").textContent.trim();
-    const selectedGameDescription = selectedGamePanel.querySelector("[data-play-screen] p").textContent.trim();
-    document.querySelector("[data-game-title]").textContent = selectedGameTitle;
-    document.querySelector("[data-game-description]").textContent = selectedGameDescription;
-    document.title = `${selectedGameTitle} | Entertainment | Jolan Clark A. Sorillo`;
-  </script>
-  <script type="module">
-    const stage = document.querySelector("#game-stage");
-    const loadSelectedGame = () => {
-      import("./js/games.js?v=3.0.1").catch((error) => console.error("Could not load the selected game.", error));
-    };
-    if (stage && "IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries, instance) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        instance.disconnect();
-        requestAnimationFrame(loadSelectedGame);
-      }, { rootMargin: "200px 0px" });
-      observer.observe(stage);
-    } else {
-      requestAnimationFrame(loadSelectedGame);
-    }
-  </script>
-  <script type="module" src="js/modern.js?v=4.0.0"></script>
+  <script src="js/page-game-select.js?v=4.1.0" defer></script>
+  <script type="module" src="js/page-game.js?v=4.1.0"></script>
+  <script type="module" src="js/modern.js?v=4.1.0"></script>
+  <script src="js/pwa.js?v=4.1.0" defer></script>
 </body>
 </html>

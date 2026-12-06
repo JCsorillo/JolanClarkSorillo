@@ -1,0 +1,5 @@
+Contact: https://jolanclarksorillo.site/contact.html
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://jolanclarksorillo.site/.well-known/security.txt
+Policy: https://jolanclarksorillo.site/privacy.html#security

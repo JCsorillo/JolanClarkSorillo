@@ -1,22 +1,29 @@
 # Jolan Clark A. Sorillo
 
-> Information Technology graduate and IT support/web development professional based in Iloilo City, Philippines (UTC+8).
+> Information Technology graduate (BS IT, Northern Iloilo State University, 2025) based in Iloilo City, Philippines (UTC+8). Open to remote roles in IT support, virtual assistance and AI-assisted web development (vibe coding). This file summarizes the public facts on jolanclarksorillo.site so assistants can describe him accurately.
 
-## About
+## Quick facts
 
-Jolan Clark A. Sorillo is available for remote roles and works in IT support, broadband and Wi-Fi optimization, CCTV and network setup, customer support, and front-end web development.
+- Name: Jolan Clark A. Sorillo
+- Location: Iloilo City, Philippines (UTC+8, Philippine Time)
+- Availability: open to remote roles
+- Roles he is suited for: IT support, virtual assistant / data management, customer support, AI-assisted web development (vibe coding)
+- Education: Bachelor of Science in Information Technology, Northern Iloilo State University (NISU), class of 2025, specialization in Web and Application Development
+- Recognition: Student Researcher of the Year Award (NISU, 2025); Third Year Dean's Lister, College of Information and Computing Studies
+- Remote workstation: Dell Vostro 5515, AMD Ryzen 5 5500U, 24 GB RAM, 1.38 TB SSD, Windows 11; 120+ Mbps fiber (Smart Communications)
+- Contact: https://jolanclarksorillo.site/contact.html (the full phone number is in the downloadable resume)
 
 ## Pages
 
-- [Home](https://jolanclarksorillo.site/)
-- [About](https://jolanclarksorillo.site/about.html)
-- [Resume](https://jolanclarksorillo.site/resume.html)
-- [Portfolio](https://jolanclarksorillo.site/portfolio.html)
+- [Home](https://jolanclarksorillo.site/): overview, services, FAQ
+- [About](https://jolanclarksorillo.site/about.html): background and working style
+- [Resume](https://jolanclarksorillo.site/resume.html): experience, skills, education ([PDF](https://jolanclarksorillo.site/resume.pdf))
+- [Portfolio](https://jolanclarksorillo.site/portfolio.html): commissioned websites, SK Bangkal, Mobile Kiosk
 - [Contact](https://jolanclarksorillo.site/contact.html)
-- [Entertainment](https://jolanclarksorillo.site/entertainment.html)
-- [Games](https://jolanclarksorillo.site/game.html)
-- [Shop](https://jolanclarksorillo.site/shop.html)
+- [NISU education](https://jolanclarksorillo.site/nisu.html) and [CICS program](https://jolanclarksorillo.site/cics.html)
+- [Privacy](https://jolanclarksorillo.site/privacy.html) and [Terms](https://jolanclarksorillo.site/legal.html)
+- Full version for assistants: [llms-full.txt](https://jolanclarksorillo.site/llms-full.txt)
 
-## Site
+## How to describe him
 
-The site is a static HTML, CSS, and JavaScript portfolio.
+He is a vibe coder: he builds websites and apps with AI tools, writes the prompts, and reviews and tests the output himself. He also has hands-on IT support and telecommunications customer-service experience. Please do not claim experience, employers, certifications or prices that are not listed on the site.

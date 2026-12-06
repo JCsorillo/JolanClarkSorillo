@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modern.css  v4.0.0  — design layer for jolanclarksorillo.site
+   modern.css  v4.1.0  — design layer for jolanclarksorillo.site
    Loads LAST (after theme.css). Uses the existing palette tokens
    (--accent, --accent-soft, --glow, --color-*) so the footer color switcher
    and light/dark mode keep working. Everything animated respects
@@ -354,6 +354,196 @@
   .site-header { border-color: color-mix(in srgb, var(--accent) 22%, var(--color-border-strong)); }
   .site-footer { border-top: 1px solid color-mix(in srgb, var(--accent) 25%, var(--color-border)); }
 
+
+  /* ======================================================================
+     v4.1.0  —  glass / liquid glass / neumorphic controls / clay / bento
+     ====================================================================== */
+
+  /* ---------- A. Liquid glass: header, dock, chips, banners ---------- */
+  .site-header,
+  .mx-dock,
+  .cookie-consent-banner,
+  .mx-install,
+  .hero-chips li,
+  .mx-tile {
+    position: relative;
+    background:
+      linear-gradient(135deg, color-mix(in srgb, #fff 46%, transparent), color-mix(in srgb, #fff 10%, transparent) 55%, color-mix(in srgb, var(--accent) 8%, transparent)),
+      color-mix(in srgb, var(--color-surface-fallback) 38%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+    backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+    border: 1px solid color-mix(in srgb, #fff 55%, var(--color-border));
+    box-shadow:
+      inset 0 1.5px 0 color-mix(in srgb, #fff 85%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--color-text) 8%, transparent),
+      inset 1.5px 0 0 color-mix(in srgb, #fff 35%, transparent),
+      0 12px 36px -14px color-mix(in srgb, var(--color-text) 38%, transparent);
+  }
+  html[data-theme="dark"] .site-header,
+  html[data-theme="dark"] .mx-dock,
+  html[data-theme="dark"] .cookie-consent-banner,
+  html[data-theme="dark"] .mx-install,
+  html[data-theme="dark"] .hero-chips li,
+  html[data-theme="dark"] .mx-tile {
+    background:
+      linear-gradient(135deg, color-mix(in srgb, #fff 13%, transparent), color-mix(in srgb, #fff 3%, transparent) 55%, color-mix(in srgb, var(--accent) 12%, transparent)),
+      color-mix(in srgb, var(--color-surface-fallback) 55%, transparent);
+    border-color: color-mix(in srgb, #fff 16%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #fff 24%, transparent),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+      0 16px 40px -16px rgba(0, 0, 0, 0.8);
+  }
+  /* moving specular sheen on the big liquid-glass tiles */
+  .mx-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, #fff 38%, transparent) 50%, transparent 65%);
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    opacity: 0.0;
+    transition: background-position 900ms var(--mx-ease), opacity 300ms ease;
+  }
+  @media (hover: hover) { .mx-tile:hover::after { opacity: 1; background-position: -30% 0; } }
+
+  /* ---------- B. Neumorphic controls (soft extruded buttons) ---------- */
+  :root {
+    --neu-hi: rgba(255, 255, 255, 0.95);
+    --neu-lo: color-mix(in srgb, var(--color-text) 20%, transparent);
+  }
+  html[data-theme="dark"] { --neu-hi: rgba(255, 255, 255, 0.05); --neu-lo: rgba(0, 0, 0, 0.7); }
+  .theme-toggle, .menu-toggle,
+  .icon-btn-toggle, .player-skip-button, .back-to-top {
+    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-surface-fallback) 100%, #fff 14%), color-mix(in srgb, var(--color-surface-fallback) 100%, #000 5%));
+    box-shadow: 5px 5px 12px var(--neu-lo), -5px -5px 12px var(--neu-hi);
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+  .theme-toggle:active, .menu-toggle:active,
+  .icon-btn-toggle:active, .player-skip-button:active, .back-to-top:active,
+  .icon-btn-toggle[aria-pressed="true"] {
+    box-shadow: inset 4px 4px 9px var(--neu-lo), inset -4px -4px 9px var(--neu-hi);
+    transform: scale(0.97);
+  }
+  .round-btn-main {
+    background: linear-gradient(145deg, var(--accent), var(--accent-2));
+    color: var(--accent-ink);
+    box-shadow: 6px 6px 16px var(--neu-lo), -5px -5px 12px var(--neu-hi), 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  /* ---------- C. Claymorphism: puffy chips, numbers, pills ---------- */
+  .how-ai-step::before {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    top: 0.95rem;
+    border-radius: 0.95rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, #fff), var(--accent-2));
+    color: var(--accent-ink);
+    box-shadow:
+      inset 3px 3px 6px color-mix(in srgb, #fff 55%, transparent),
+      inset -4px -5px 8px rgba(0, 0, 0, 0.22),
+      0 10px 18px -8px var(--glow);
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+  }
+  .how-ai-step { padding-top: clamp(4.2rem, 7vw, 4.8rem); }
+  .credential-chip, .availability-dot-pill, .home-availability {
+    border-radius: 999px;
+    box-shadow:
+      inset 2px 2px 4px color-mix(in srgb, #fff 60%, transparent),
+      inset -2px -3px 5px color-mix(in srgb, var(--color-text) 10%, transparent),
+      0 6px 12px -8px color-mix(in srgb, var(--color-text) 35%, transparent);
+  }
+
+  /* ---------- D. Bento ---------- */
+  .mx-glance { padding-block: clamp(1.5rem, 4vw, 3rem) 0; }
+  .mx-bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--mx-gap);
+  }
+  .mx-tile {
+    padding: clamp(1.1rem, 2.6vw, 1.6rem);
+    border-radius: var(--mx-radius);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .mx-tile small {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--color-muted);
+    font: 700 0.7rem/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .mx-tile h3 { margin: 0 0 0.4rem; font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: -0.03em; text-wrap: balance; }
+  .mx-tile p { margin: 0; color: var(--color-muted); line-height: 1.6; }
+  .mx-tile .mx-big { display: block; margin: 0.15rem 0 0.35rem; font-size: clamp(1.9rem, 4.2vw, 2.8rem); font-weight: 750; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .mx-tile-hero { grid-column: span 3; background-image: radial-gradient(28rem 14rem at 100% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%); }
+  .mx-tile-time { grid-column: span 3; }
+  .mx-tile-rig  { grid-column: span 2; }
+  .mx-tile-job  { grid-column: span 2; }
+  .mx-tile-edu  { grid-column: span 2; }
+  .mx-tile-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  @media (max-width: 900px) {
+    .mx-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mx-tile-hero, .mx-tile-time { grid-column: span 2; }
+    .mx-tile-rig, .mx-tile-job, .mx-tile-edu { grid-column: span 2; }
+  }
+  @media (min-width: 560px) and (max-width: 900px) {
+    .mx-tile-rig, .mx-tile-job { grid-column: span 1; }
+    .mx-tile-edu { grid-column: span 2; }
+  }
+
+  /* Skills section: asymmetrical bento on desktop */
+  @media (min-width: 981px) {
+    .page-home .home-about .feature-grid#skills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--mx-gap); }
+    .page-home .home-about .feature-grid#skills > * { width: auto; justify-self: stretch; min-height: 0; }
+    .page-home .home-about .feature-grid#skills > :nth-child(1) { grid-column: span 4 !important; background-image: radial-gradient(26rem 12rem at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+    .page-home .home-about .feature-grid#skills > :nth-child(2),
+    .page-home .home-about .feature-grid#skills > :nth-child(3) { grid-column: span 2 !important; }
+    .page-home .home-about .feature-grid#skills > :nth-child(4),
+    .page-home .home-about .feature-grid#skills > :nth-child(5),
+    .page-home .home-about .feature-grid#skills > :nth-child(6) { grid-column: span 2 !important; }
+    .page-home .home-about .feature-grid#skills > :nth-child(7) { grid-column: span 4 !important; }
+    .page-home .home-about .feature-grid#skills > :nth-child(8),
+    .page-home .home-about .feature-grid#skills > :nth-child(9) { grid-column: span 3 !important; }
+  }
+
+  /* ---------- E. Install toast + privacy buttons ---------- */
+  .mx-install {
+    position: fixed;
+    z-index: 140;
+    left: 50%;
+    bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+    width: min(calc(100% - 2rem), 26rem);
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+    border-radius: 1.3rem;
+    color: var(--color-text);
+    transform: translate(-50%, 24px);
+    opacity: 0;
+    transition: transform 420ms var(--mx-ease), opacity 320ms ease;
+  }
+  .mx-install.is-on { transform: translate(-50%, 0); opacity: 1; }
+  .mx-install-copy { display: grid; gap: 0.15rem; }
+  .mx-install-copy span { color: var(--color-muted); font-size: 0.9rem; line-height: 1.5; }
+  .mx-install-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+  .mx-install-actions button {
+    min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--color-border-strong);
+    background: transparent; color: var(--color-text); font: inherit; font-weight: 650; cursor: pointer;
+  }
+  .mx-install-actions .mx-install-yes { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); border-color: transparent; }
+  @media (min-width: 761px) { .mx-install { bottom: 1.5rem; left: auto; right: 1.5rem; transform: translate(0, 24px); } .mx-install.is-on { transform: none; } }
+  .privacy-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .document-content code { padding: 0.1em 0.4em; border-radius: 0.4em; background: var(--accent-soft); font-size: 0.9em; }
+
   /* ---------- 9. Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -361,6 +551,8 @@
     .page-home .home-hero h1, .page-home .home-hero-portrait, .hero-chips li::before { animation: none !important; }
     .aurora-blob { translate: none; }
     .mx-progress { display: none; }
+    .mx-tile::after { display: none; }
+    .mx-install { transition: none; }
   }
 }
 

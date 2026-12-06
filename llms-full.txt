@@ -1,0 +1,45 @@
+# Jolan Clark A. Sorillo — full profile
+
+Source: https://jolanclarksorillo.site/ (last updated 2026-12-06). Everything below is taken from the public pages of that site.
+
+## Summary
+
+Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo City, Philippines (UTC+8). He is open to remote roles and works in IT support, virtual assistance and data management, customer support, broadband and Wi-Fi optimization, and AI-assisted web development (vibe coding).
+
+## Work experience
+
+- Customer Service Representative, Transcom, Iloilo City (telecom account), Oct 2025 – Apr 2026. Inbound technical support, account and billing enquiries; used internal CRM tools and logged customer notes; guided users through account and connectivity troubleshooting.
+- Data Encoder / Office Assistant, Northern Iloilo State University Supply Office, Jan – May 2025 (on-the-job training, 478 hours). Tracked inventory stock levels and supply records; encoded, digitized and archived office records; supported daily office operations.
+- Freelance IT and technical support, 2023 – present, remote and on-site. PC, laptop and smartphone hardware and OS troubleshooting; broadband signal and connection optimization; Google Search Console and Analytics monitoring; web development.
+- Client projects: broadband and network optimization (Globe At Home Wi-Fi, LTE/5G cell locking, MNC/PLMN settings, openline modems, 2.4 GHz / 5 GHz band steering); PC building and technical hardware advice.
+
+## Skills
+
+- Vibe coding and AI: AI-driven app and website implementation, prompt writing, feature iteration, reviewing and testing AI output
+- Front-end web: HTML5, CSS3, JavaScript, responsive design, GitHub Pages deployment, Search Console and Analytics monitoring
+- Customer service: inbound support, telecommunications account and billing enquiries, CRM tools
+- IT support and data: PC and mobile hardware diagnostics, broadband optimization, CCTV and network setup, inventory tracking, digital archiving
+- Tools: Visual Studio Code, Git and GitHub, Microsoft Office, Canva, CapCut
+
+## Education
+
+- BS Information Technology, Northern Iloilo State University (NISU), College of Information and Computing Studies, graduated 2025, Web and Application Development
+- Student Researcher of the Year Award (2025); Third Year Dean's Lister
+- Senior High School diploma 2021 (Balasan National High School); Junior High School diploma 2019 (Cawayan National High School)
+
+## Projects
+
+- Mobile Kiosk: Android kiosk application with first-time setup wizard, PIN-protected admin settings, automated rental session countdown and app allow-list
+- SK Bangkal (Bancal SK): public information website for a barangay Sangguniang Kabataan, https://jcsorillo.github.io/Bancal-SK-WebApp/
+- This portfolio site, built with AI assistance in plain HTML, CSS and JavaScript
+
+## Remote workstation
+
+Dell Vostro 5515, AMD Ryzen 5 5500U (6 cores / 12 threads), 24 GB DDR4 RAM, 1.38 TB SSD, Windows 11 Home; 120+ Mbps fiber (Smart Communications) with about 18 Mbps upload and 26 ms ping.
+
+## Contact
+
+- Contact page: https://jolanclarksorillo.site/contact.html
+- LinkedIn: https://www.linkedin.com/in/jolan-clark-sorillo-011197256/
+- GitHub: https://github.com/JCsorillo
+- Resume PDF (includes the full phone number and email): https://jolanclarksorillo.site/resume.pdf

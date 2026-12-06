@@ -1,0 +1,16 @@
+/* privacy-tools.js — lets visitors reset the choices this site stores in their own browser. */
+(() => {
+  const status = document.querySelector("[data-privacy-status]");
+  const say = (msg) => { if (status) status.textContent = msg; };
+  const remove = (keys) => {
+    try { keys.forEach((k) => localStorage.removeItem(k)); return true; } catch (e) { return false; }
+  };
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-reset-cookie-choice]")) {
+      say(remove(["jcs_cookie_consent"]) ? "Cookie choice reset. You will be asked again on the home page." : "Your browser blocks site storage, so there is nothing saved to reset.");
+    }
+    if (e.target.closest("[data-clear-site-settings]")) {
+      say(remove(["theme", "jcs_accent", "jcs_cookie_consent", "jcs_install_prompt", "jcs_best_bughop", "jcs_best_math"]) ? "Saved settings cleared (theme, color, cookie choice, install prompt, game best scores)." : "Your browser blocks site storage, so there is nothing saved to clear.");
+    }
+  });
+})();

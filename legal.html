@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jolan">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Legal disclaimer and terms of use for jolanclarksorillo.site, covering portfolio projects, software showcases, and liability limits.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#EDF1FA">
-  <title>Legal Disclaimer — Jolan Clark A. Sorillo</title>
+  <title>Terms of Use &amp; Legal Disclaimer — Jolan Clark A. Sorillo</title>
   <link rel="canonical" href="https://jolanclarksorillo.site/legal.html">
   <meta property="og:title" content="Legal Disclaimer — Jolan Clark A. Sorillo">
   <meta property="og:type" content="website">
@@ -17,20 +21,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Legal Disclaimer — Jolan Clark A. Sorillo">
   <meta name="twitter:description" content="Legal disclaimer covering liability limits, software showcases, and project terms.">
-  <script>
-    (() => {
-      let theme = null;
-      try { theme = localStorage.getItem("theme"); } catch {}
-      if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <script>try{var a=localStorage.getItem("jcs_accent");document.documentElement.dataset.accent=/^(navy|indigo|emerald|orange|crimson|mono)$/.test(a)?a:"navy"}catch(e){document.documentElement.dataset.accent="navy"}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/boot.js?v=4.1.0"></script>
   <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -40,7 +31,50 @@
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
   <link rel="stylesheet" href="css/lively.css?v=3.0.7">
   <link rel="stylesheet" href="css/theme.css?v=3.1.1">
-  <link rel="stylesheet" href="css/modern.css?v=4.0.0">
+  <link rel="stylesheet" href="css/modern.css?v=4.1.2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://jolanclarksorillo.site/legal.html#webpage",
+      "url": "https://jolanclarksorillo.site/legal.html",
+      "name": "Terms of Use & Legal Disclaimer — Jolan Clark A. Sorillo",
+      "description": "Legal disclaimer and terms of use for jolanclarksorillo.site, covering portfolio projects, software showcases, and liability limits.",
+      "inLanguage": "en-PH",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@id": "https://jolanclarksorillo.site/#website"
+      },
+      "about": {
+        "@id": "https://jolanclarksorillo.site/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://jolanclarksorillo.site/legal.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jolanclarksorillo.site/legal.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jolanclarksorillo.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terms of Use & Legal Disclaimer",
+          "item": "https://jolanclarksorillo.site/legal.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="page-home page-inner" data-page="legal">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,7 +91,7 @@
     <section class="container page-intro">
       <div class="page-intro-tile glass-card reveal">
         <p class="eyebrow">Terms &amp; Disclaimers</p>
-        <h1>Legal Disclaimer</h1>
+        <h1>Terms of Use &amp; Legal Disclaimer</h1>
         <p class="lead">Terms of use, software usage disclaimers, and liability limitations for jolanclarksorillo.site and featured portfolio projects.</p>
       </div>
     </section>
@@ -66,48 +100,70 @@
       <!-- Table of Contents Sidebar -->
       <aside class="document-toc glass-card reveal">
         <h2>Contents</h2>
-        <a class="document-toc-link" href="#general-terms">1. General Terms</a>
-        <a class="document-toc-link" href="#software-provision">2. Software "As Is"</a>
-        <a class="document-toc-link" href="#external-links">3. External Links</a>
-        <a class="document-toc-link" href="#intellectual-property">4. IP &amp; Licensing</a>
-        <a class="document-toc-link" href="#disclaimer-updates">5. Updates &amp; Contact</a>
+        <a class="document-toc-link" href="#general-terms">1. Using this site</a>
+        <a class="document-toc-link" href="#accuracy">2. Accuracy &amp; AI-assisted work</a>
+        <a class="document-toc-link" href="#services">3. Services &amp; availability</a>
+        <a class="document-toc-link" href="#software">4. Software &ldquo;as is&rdquo;</a>
+        <a class="document-toc-link" href="#acceptable-use">5. Acceptable use</a>
+        <a class="document-toc-link" href="#external-links">6. Third-party links &amp; content</a>
+        <a class="document-toc-link" href="#ip">7. IP &amp; licensing</a>
+        <a class="document-toc-link" href="#liability">8. Liability &amp; law</a>
+        <a class="document-toc-link" href="#legal-updates">9. Updates &amp; contact</a>
       </aside>
 
-      <!-- Main Document Body -->
       <article class="document-content glass-card reveal">
         <section id="general-terms" class="document-section">
-          <h2>1. General Terms of Use</h2>
-          <p>The information and content provided on this website are for general informational, educational, and professional showcase purposes. While I endeavor to keep project details, software descriptions, and links accurate and up to date, I make no warranties of any kind regarding completeness or absolute reliability.</p>
-          <p>Your use of this website and reliance on any presented material is at your own discretion and risk.</p>
+          <h2>1. Using this site</h2>
+          <p>By using jolanclarksorillo.site you agree to these terms. The site is a personal portfolio and resume. Its content is for general information and to show my work to people considering me for a role or a project. If you do not agree, please do not use the site.</p>
         </section>
 
-        <section id="software-provision" class="document-section">
-          <h2>2. Software Showcase &amp; Code Provided "As Is"</h2>
-          <p>All software applications, mobile kiosk demos (such as Bebet Mobile Kiosk), web tools, and repositories presented on this portfolio are provided <strong>"as is"</strong> for evaluation and demonstration purposes, without warranty of any kind, express or implied.</p>
-          <p>I am not liable for:</p>
+        <section id="accuracy" class="document-section">
+          <h2>2. Accuracy &amp; AI-assisted work</h2>
+          <p>I keep the details on this site as accurate as I can, but things change and mistakes happen. Please confirm anything important with me directly before relying on it.</p>
+          <p>I build this site and my projects with AI tools (vibe coding). I write the prompts and I review and test the results, and I am responsible for what is published under my name.</p>
+        </section>
+
+        <section id="services" class="document-section">
+          <h2>3. Services &amp; availability</h2>
+          <p>Descriptions of my skills and services are not an offer or a contract. Any work is agreed with you directly and in writing (scope, price, timeline) before it starts. Being listed as available for remote work does not guarantee that I can take every request.</p>
+        </section>
+
+        <section id="software" class="document-section">
+          <h2>4. Software showcase &amp; code provided &ldquo;as is&rdquo;</h2>
+          <p>Apps, kiosk demos (such as Bebet Mobile Kiosk), web tools and repositories shown here are provided &ldquo;as is&rdquo; for evaluation and demonstration, without warranty of any kind. I am not liable for:</p>
           <ul>
-            <li>Performance variations across different device operating systems or hardware specifications</li>
-            <li>Loss or interruption of data arising from test environments or interactive demo frames</li>
-            <li>Bugs, unexpected behavior, or compatibility limits in demonstration builds</li>
+            <li>Differences in performance across devices, operating systems or hardware</li>
+            <li>Loss or interruption of data in test environments or interactive demo frames</li>
+            <li>Bugs, unexpected behavior or compatibility limits in demonstration builds</li>
           </ul>
-          <p>Demonstration versions may include feature limits designed specifically for interactive browser previews.</p>
+          <p>Demo versions may have feature limits that exist only for browser previews.</p>
+        </section>
+
+        <section id="acceptable-use" class="document-section">
+          <h2>5. Acceptable use</h2>
+          <p>Please do not try to disrupt or attack the site, scrape it in a way that overloads it, or copy it and present it as your own. If you find a security issue, report it through <a href="/.well-known/security.txt">security.txt</a> or the contact page instead of exploiting it.</p>
         </section>
 
         <section id="external-links" class="document-section">
-          <h2>3. Third-Party Links &amp; Deployments</h2>
-          <p>This website links to external third-party platforms, including GitHub (`jcsorillo.github.io`), social networks, and direct communication services. I am not responsible for the availability, terms, content, or privacy practices of these external sites.</p>
+          <h2>6. Third-party links &amp; content</h2>
+          <p>The site links to services I do not run, including GitHub and GitHub Pages demos (<code>jcsorillo.github.io</code>), social networks, messaging apps and Spotify. I am not responsible for their availability, content or privacy practices. Posters, photos and logos from client or community projects, such as the Bancal SK site, belong to their respective owners.</p>
         </section>
 
-        <section id="intellectual-property" class="document-section">
-          <h2>4. Intellectual Property &amp; Portfolio Assets</h2>
-          <p>The design, layout, branding, portrait photography, custom graphics, and code written specifically for this portfolio website are owned by Jolan Clark A. Sorillo, unless otherwise credited or licensed under open-source repository terms on GitHub.</p>
+        <section id="ip" class="document-section">
+          <h2>7. Intellectual property &amp; portfolio assets</h2>
+          <p>The design, layout, branding, portrait photography, custom graphics and code written for this site are owned by Jolan Clark A. Sorillo unless credited otherwise or released under an open-source license. You may link to the site and quote short excerpts with credit. Please ask before reusing anything else.</p>
         </section>
 
-        <section id="disclaimer-updates" class="document-section">
-          <h2>5. Updates &amp; Inquiries</h2>
-          <p>This legal disclaimer may be updated periodically to reflect updates to hosting infrastructure or portfolio projects.</p>
-          <p><strong>Last Updated:</strong> October 2026</p>
-          <p>For any legal or technical inquiries regarding this website or its projects, please reach out via the <a href="contact.html">Contact page</a>.</p>
+        <section id="liability" class="document-section">
+          <h2>8. Liability &amp; governing law</h2>
+          <p>To the extent the law allows, I am not liable for losses that come from using or relying on this site. Nothing here limits rights you have under law that cannot be waived. These terms are governed by the laws of the Republic of the Philippines. This page is a plain-language statement, not legal advice.</p>
+        </section>
+
+        <section id="legal-updates" class="document-section">
+          <h2>9. Updates &amp; contact</h2>
+          <p>I may update these terms when the site or my projects change. The date below shows the latest version. See also the <a href="privacy.html">Privacy Policy</a>.</p>
+          <p><strong>Last updated:</strong> December 6, 2026</p>
+          <p>Questions: <a href="mailto:sorillojolanclark@gmail.com">sorillojolanclark@gmail.com</a> or the <a href="contact.html">Contact page</a>.</p>
         </section>
       </article>
     </section>
@@ -115,6 +171,7 @@
 
   <div id="site-footer"></div>
   <script type="module" src="js/main.js?v=3.1.0"></script>
-  <script type="module" src="js/modern.js?v=4.0.0"></script>
+  <script type="module" src="js/modern.js?v=4.1.0"></script>
+  <script src="js/pwa.js?v=4.1.0" defer></script>
 </body>
 </html>

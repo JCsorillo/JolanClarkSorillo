@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jolan">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Jolan Clark A. Sorillo's NISU education: BS Information Technology, 2025 recognition, CICS specialization, and 478-hour Supply Office OJT.">
   <meta name="author" content="Jolan Clark A. Sorillo">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#EDF1FA">
   <title>My NISU Education &amp; Recognition — Jolan Clark A. Sorillo</title>
   <link rel="canonical" href="https://jolanclarksorillo.site/nisu.html">
@@ -14,25 +18,58 @@
   <meta property="og:url" content="https://jolanclarksorillo.site/nisu.html">
   <meta property="og:description" content="BS Information Technology at NISU, academic recognition, CICS specialization, and applied Supply Office experience.">
   <meta property="og:site_name" content="Jolan Clark A. Sorillo">
-  <script>
-    (() => {
-      let theme = null;
-      try { theme = localStorage.getItem("theme"); } catch {}
-      if (theme !== "light" && theme !== "dark") theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <script>try{var a=localStorage.getItem("jcs_accent");document.documentElement.dataset.accent=/^(navy|indigo|emerald|orange|crimson|mono)$/.test(a)?a:"navy"}catch(e){document.documentElement.dataset.accent="navy"}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/boot.js?v=4.1.0"></script>
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
   <link rel="stylesheet" href="css/lively.css?v=3.0.1">
   <link rel="stylesheet" href="css/showcase.css">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
-  <link rel="stylesheet" href="css/modern.css?v=4.0.0">
+  <link rel="stylesheet" href="css/modern.css?v=4.1.2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://jolanclarksorillo.site/nisu.html#webpage",
+      "url": "https://jolanclarksorillo.site/nisu.html",
+      "name": "My NISU Education & Recognition — Jolan Clark A. Sorillo",
+      "description": "Jolan Clark A. Sorillo's NISU education: BS Information Technology, 2025 recognition, CICS specialization, and 478-hour Supply Office OJT.",
+      "inLanguage": "en-PH",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@id": "https://jolanclarksorillo.site/#website"
+      },
+      "about": {
+        "@id": "https://jolanclarksorillo.site/#person"
+      },
+      "breadcrumb": {
+        "@id": "https://jolanclarksorillo.site/nisu.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jolanclarksorillo.site/nisu.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jolanclarksorillo.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NISU education",
+          "item": "https://jolanclarksorillo.site/nisu.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="page-home page-inner" data-page="nisu">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -128,6 +165,7 @@
   <div id="site-footer"></div>
   <script type="module" src="js/main.js?v=2.2.12"></script>
   <script type="module" src="js/showcase.js" defer></script>
-  <script type="module" src="js/modern.js?v=4.0.0"></script>
+  <script type="module" src="js/modern.js?v=4.1.0"></script>
+  <script src="js/pwa.js?v=4.1.0" defer></script>
 </body>
 </html>

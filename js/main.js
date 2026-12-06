@@ -91,7 +91,7 @@ function renderFooter() {
 
           <nav class="footer-legal-links" aria-label="Legal links">
             <a href="privacy.html">Privacy Policy</a>
-            <a href="legal.html">Legal Disclaimer</a>
+            <a href="legal.html">Terms &amp; Disclaimer</a>
             <button class="cookie-preferences-button" type="button" data-open-cookie-preferences>Cookie preferences</button>
           </nav>
         </div>

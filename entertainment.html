@@ -3,20 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jolan">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Built-in games and music for a quiet break.">
   <meta name="author" content="Jolan Clark A. Sorillo">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#EDF1FA">
   <title>Entertainment | Jolan Clark A. Sorillo</title>
-  <script>
-    (() => {
-      let theme = null;
-      try { theme = localStorage.getItem("theme"); } catch {}
-      if (theme !== "light" && theme !== "dark") theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <script>try{var a=localStorage.getItem("jcs_accent");document.documentElement.dataset.accent=/^(navy|indigo|emerald|orange|crimson|mono)$/.test(a)?a:"navy"}catch(e){document.documentElement.dataset.accent="navy"}</script>
+  <script src="js/boot.js?v=4.1.0"></script>
   <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -27,7 +23,7 @@
   <link rel="stylesheet" href="css/lively.css?v=3.1.2">
   <link rel="stylesheet" href="css/showcase.css">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
-  <link rel="stylesheet" href="css/modern.css?v=4.0.0">
+  <link rel="stylesheet" href="css/modern.css?v=4.1.2">
 </head>
 <body class="page-home page-inner" data-page="entertainment">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -200,18 +196,9 @@
   <div id="site-footer"></div>
   <noscript><footer><p><a href="mailto:sorillojolanclark@gmail.com">Email Jolan Clark A. Sorillo</a></p></footer></noscript>
   <script type="module" src="js/main.js?v=2.2.12"></script>
-  <script type="module">
-    const music = document.querySelector("#music");
-    if (music) {
-      const observer = new IntersectionObserver((entries, instance) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        instance.disconnect();
-        requestAnimationFrame(() => import("./js/music.js?v=3.1.0"));
-      }, { rootMargin: "300px 0px" });
-      observer.observe(music);
-    }
-  </script>
+  <script type="module" src="js/page-entertainment.js?v=4.1.0"></script>
   <script type="module" src="js/showcase.js" defer></script>
-  <script type="module" src="js/modern.js?v=4.0.0"></script>
+  <script type="module" src="js/modern.js?v=4.1.0"></script>
+  <script src="js/pwa.js?v=4.1.0" defer></script>
 </body>
 </html>
