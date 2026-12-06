@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://gngthfsnqsjynribsbsv.supabase.co; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jolan">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
   <link rel="stylesheet" href="css/lively.css?v=3.0.7">
   <link rel="stylesheet" href="css/theme.css?v=3.1.1">
-  <link rel="stylesheet" href="css/modern.css?v=4.2.0">
+  <link rel="stylesheet" href="css/modern.css?v=4.3.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,8 +119,10 @@
 
         <section id="what-i-collect" class="document-section">
           <h2>2. What I collect</h2>
-          <p>Nothing automatically. The site has no accounts, no sign-up, no advertising, no analytics scripts, no tracking pixels and no visitor counter. I do not run a server or database that stores information about visitors.</p>
-          <p>The site is hosted on GitHub Pages. Like any web host, GitHub may process technical data such as your IP address and browser details when you load a page. I do not receive or control that data; it is covered by GitHub&rsquo;s own privacy statement.</p>
+          <p>The site has no accounts, no advertising, no analytics scripts and no tracking pixels. Two small features do store data, described below.</p>
+          <p><strong>Visitor counter.</strong> The footer shows how many visitors and page views the site has had. To count each browser once, your browser keeps a random ID (not linked to your name or identity) and the site sends that ID to my database on Supabase. I store only the random ID and the time it was last counted. You can reset it with the cookie preferences button.</p>
+          <p><strong>Reviews.</strong> If you submit a review, I store the name you type, your rating, your message and the same random ID (used only to limit spam). Reviews are hidden until I approve them. Please do not include contact details or anything private. To have a review removed, email me.</p>
+<p>The site is hosted on GitHub Pages. Like any web host, GitHub may process technical data such as your IP address and browser details when you load a page. I do not receive or control that data; it is covered by GitHub&rsquo;s own privacy statement.</p>
           <p>My phone number is shown masked on this site. The full number is only used if you tap a WhatsApp or Viber button to message me, and the full number is available in my downloadable resume.</p>
         </section>
 
@@ -146,6 +148,7 @@
         <section id="third-parties" class="document-section">
           <h2>5. Third parties</h2>
           <p>Some links take you to other services: GitHub and GitHub Pages demos (<code>jcsorillo.github.io</code>), WhatsApp, Viber, Gmail, LinkedIn, Facebook, Instagram and Spotify. Once you follow a link, that service&rsquo;s own privacy policy applies and I do not control it. Fonts and icons on this site are served from this site itself, not from Google.</p>
+          <p>Supabase hosts the database for the visitor counter and reviews (data stored in the Asia-Pacific region). The site connects to it directly from your browser only on pages that show the counter or reviews.</p>
         </section>
 
         <section id="your-rights" class="document-section">
@@ -155,7 +158,7 @@
 
         <section id="security" class="document-section">
           <h2>7. Security</h2>
-          <p>The site is served over HTTPS and is built as static pages with no login and no stored visitor data, which keeps what can go wrong small. Pages declare a content security policy that only allows scripts from this site. If you find a security problem, please tell me using the contact details in <a href="/.well-known/security.txt">security.txt</a>.</p>
+          <p>The site is served over HTTPS and is built as static pages with no login. The counter and reviews write to a database only through restricted functions, protected by row-level security, so visitors cannot read or change anyone else&rsquo;s data. Pages declare a content security policy that only allows scripts from this site. If you find a security problem, please tell me using the contact details in <a href="/.well-known/security.txt">security.txt</a>.</p>
         </section>
 
         <section id="your-choices" class="document-section">
@@ -171,7 +174,7 @@
         <section id="policy-updates" class="document-section">
           <h2>9. Updates &amp; contact</h2>
           <p>I will update this page when the site&rsquo;s features change, for example if analytics or a counter is ever added. The date below always shows the latest version.</p>
-          <p><strong>Last updated:</strong> December 6, 2026</p>
+          <p><strong>Last updated:</strong> December 7, 2026</p>
           <p>Questions: <a href="mailto:sorillojolanclark@gmail.com">sorillojolanclark@gmail.com</a>.</p>
         </section>
       </article>
@@ -179,9 +182,10 @@
   </main>
 
   <div id="site-footer"></div>
-  <script type="module" src="js/main.js?v=3.1.0"></script>
+  <script type="module" src="js/main.js?v=2.3.0"></script>
+  <script type="module" src="js/community.js?v=1.0.0"></script>
   <script type="module" src="js/modern.js?v=4.2.0"></script>
   <script src="js/pwa.js?v=4.1.0" defer></script>
-  <script src="js/privacy-tools.js?v=4.1.0" defer></script>
+  <script src="js/privacy-tools.js?v=4.3.0" defer></script>
 </body>
 </html>

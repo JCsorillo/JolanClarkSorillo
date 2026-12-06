@@ -10,7 +10,7 @@
       say(remove(["jcs_cookie_consent"]) ? "Cookie choice reset. You will be asked again on the home page." : "Your browser blocks site storage, so there is nothing saved to reset.");
     }
     if (e.target.closest("[data-clear-site-settings]")) {
-      say(remove(["theme", "jcs_accent", "jcs_cookie_consent", "jcs_install_prompt", "jcs_best_bughop", "jcs_best_math"]) ? "Saved settings cleared (theme, color, cookie choice, install prompt, game best scores)." : "Your browser blocks site storage, so there is nothing saved to clear.");
+      say(remove(["theme", "jcs_accent", "jcs_cookie_consent", "jcs_install_prompt", "jcs_best_bughop", "jcs_best_math", "jcs_vid", "jcs_visit_day", "jcs_review_ts"]) ? "Saved settings cleared (theme, color, cookie choice, install prompt, game best scores, visitor ID)." : "Your browser blocks site storage, so there is nothing saved to clear.");
     }
   });
 })();
