@@ -31,7 +31,7 @@
       const stats = store.get("jcs_visit_day") === day ? await rpc("get_stats") : await rpc("record_visit", { p_visitor: vid() });
       store.set("jcs_visit_day", day);
       slots().forEach((el) => {
-        el.innerHTML = '<span class="vc-dot" aria-hidden="true"></span>' + fmt(stats.unique_visitors) + " visitors · " + fmt(stats.total_views) + " views";
+        el.innerHTML = '<span class="vc-dot" aria-hidden="true"></span>' + fmt(stats.unique_visitors) + (stats.unique_visitors === 1 ? " visitor" : " visitors") + " · " + fmt(stats.total_views) + (stats.total_views === 1 ? " view" : " views");
         el.hidden = false;
       });
     } catch { /* counter is optional; stay hidden */ }

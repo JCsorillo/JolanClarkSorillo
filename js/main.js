@@ -73,9 +73,12 @@ function renderFooter() {
   return `
     <footer class="site-footer">
       <div class="container">
-        <nav class="footer-primary-nav" aria-label="Footer navigation">
-          ${footerNav}
-        </nav>
+        <div class="footer-top-row">
+          <nav class="footer-primary-nav" aria-label="Footer navigation">
+            ${footerNav}
+          </nav>
+          <span class="visit-count" data-visit-count hidden></span>
+        </div>
 
         <div class="footer-divider" style="height: 1px; background: var(--color-border); margin-block: 1rem;"></div>
 
@@ -85,7 +88,7 @@ function renderFooter() {
             <a href="https://www.instagram.com/larck.sorillo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${iconSvg("instagram", 18)}</a>
             <a href="https://www.linkedin.com/in/jolan-clark-sorillo-011197256/?originalSubdomain=ph" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${iconSvg("linkedin", 18)}</a>
             <a href="https://github.com/JCsorillo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${iconSvg("github", 18)}</a>
-            <a class="footer-text-link" href="https://www.onlinejobs.ph/jobseekers/info/5161950" target="_blank" rel="noopener noreferrer" aria-label="OnlineJobs.ph profile">OnlineJobs.ph</a>
+            <a class="footer-olj" href="https://www.onlinejobs.ph/jobseekers/info/5161950" target="_blank" rel="noopener noreferrer" aria-label="OnlineJobs.ph profile" title="OnlineJobs.ph profile">OLJ</a>
             <a href="https://wa.me/639287328109" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${iconSvg("whatsapp", 18)}</a>
             <a href="viber://chat?number=%2B639287328109" aria-label="Viber">${iconSvg("viber", 18)}</a>
           </nav>
@@ -97,7 +100,7 @@ function renderFooter() {
           </nav>
         </div>
 
-        <p class="footer-bottom" style="margin-top: 0.75rem; border-top: none; padding: 0;">© ${new Date().getFullYear()} Jolan Clark A. Sorillo. All rights reserved. <span class="visit-count" data-visit-count hidden></span></p>
+        <p class="footer-bottom" style="margin-top: 0.75rem; border-top: none; padding: 0;">© ${new Date().getFullYear()} Jolan Clark A. Sorillo. All rights reserved.</p>
       </div>
     </footer>`;
 }
