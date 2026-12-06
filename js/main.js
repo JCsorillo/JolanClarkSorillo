@@ -74,11 +74,11 @@ function renderFooter() {
     <footer class="site-footer">
       <div class="container">
         <div class="footer-top-row">
-          <nav class="footer-primary-nav" aria-label="Footer navigation">
-            ${footerNav}
-          </nav>
           <span class="visit-count" data-visit-count hidden></span>
         </div>
+        <nav class="footer-primary-nav" aria-label="Footer navigation">
+          ${footerNav}
+        </nav>
 
         <div class="footer-divider" style="height: 1px; background: var(--color-border); margin-block: 1rem;"></div>
 
