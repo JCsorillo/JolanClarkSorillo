@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modern.css  v4.1.0  — design layer for jolanclarksorillo.site
+   modern.css  v4.2.0  — design layer for jolanclarksorillo.site
    Loads LAST (after theme.css). Uses the existing palette tokens
    (--accent, --accent-soft, --glow, --color-*) so the footer color switcher
    and light/dark mode keep working. Everything animated respects
@@ -549,6 +549,234 @@
   .privacy-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .document-content code { padding: 0.1em 0.4em; border-radius: 0.4em; background: var(--accent-soft); font-size: 0.9em; }
 
+
+  /* ======================================================================
+     v4.2.0  —  menu fix, living background, marquee, borders, tilt, text
+     ====================================================================== */
+
+  /* ---------- F. Hamburger menu: readable in BOTH themes (old rule forced white text) ---------- */
+  html body .site-header .nav-menu {
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 25%, var(--color-border-strong));
+  }
+  html body .site-header .nav-menu a:not([href="contact.html"]) {
+    color: var(--color-text) !important;
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: opacity 360ms ease, transform 420ms var(--mx-ease), background 180ms ease, border-color 180ms ease;
+  }
+  html body .site-header.menu-open .nav-menu a { opacity: 1; transform: none; transition-delay: calc(var(--mi, 0) * 45ms + 60ms); }
+  html body .site-header .nav-menu a:nth-child(1) { --mi: 0; }
+  html body .site-header .nav-menu a:nth-child(2) { --mi: 1; }
+  html body .site-header .nav-menu a:nth-child(3) { --mi: 2; }
+  html body .site-header .nav-menu a:nth-child(4) { --mi: 3; }
+  html body .site-header .nav-menu a:nth-child(5) { --mi: 4; }
+  html body .site-header .nav-menu a:nth-child(6) { --mi: 5; }
+  html body .site-header .nav-menu a:nth-child(7) { --mi: 6; }
+  html body .site-header .nav-menu a:nth-child(8) { --mi: 7; }
+  html body .site-header .nav-menu a:nth-child(9) { --mi: 8; }
+  html body .site-header .nav-menu a:not([href="contact.html"]):hover,
+  html body .site-header .nav-menu a:not([href="contact.html"]):focus-visible {
+    background: var(--accent-soft) !important;
+    color: var(--color-text) !important;
+  }
+  html body .site-header .nav-menu a[aria-current="page"] {
+    background: var(--accent-soft) !important;
+    color: var(--color-text) !important;
+    border-left-color: var(--accent) !important;
+  }
+  html body .site-header .nav-menu a[href="contact.html"] {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+    color: var(--accent-ink) !important;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 0 12px 26px -12px var(--glow);
+  }
+
+  /* ---------- G. Living background (injected by modern.js) ---------- */
+  .mx-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .mx-bg .blob {
+    position: absolute;
+    width: 52vmax;
+    height: 52vmax;
+    border-radius: 50%;
+    opacity: 0.55;
+    will-change: transform;
+    animation: mx-drift 28s ease-in-out infinite alternate;
+  }
+  .mx-bg .b1 { top: -16vmax; left: -12vmax; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 62%); }
+  .mx-bg .b2 { top: 18vh; right: -18vmax; background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 30%, transparent) 0%, transparent 62%); animation-duration: 36s; animation-direction: alternate-reverse; }
+  .mx-bg .b3 { bottom: -22vmax; left: 22vw; width: 44vmax; height: 44vmax; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, var(--accent-2) 12%) 0%, transparent 62%); animation-duration: 44s; }
+  @keyframes mx-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(7vmax, 5vmax, 0) scale(1.12); }
+    100% { transform: translate3d(-5vmax, 9vmax, 0) scale(0.96); }
+  }
+  .mx-bg .dots {
+    position: absolute;
+    inset: -60px;
+    background-image: radial-gradient(color-mix(in srgb, var(--color-text) 20%, transparent) 1px, transparent 1.6px);
+    background-size: 30px 30px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 25%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 25%, #000 0%, transparent 75%);
+    opacity: 0.55;
+    animation: mx-pan 50s linear infinite;
+  }
+  @keyframes mx-pan { to { transform: translate3d(30px, 30px, 0); } }
+  .mx-bg .shape {
+    position: absolute;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    opacity: 0.55;
+    animation: mx-bob 11s ease-in-out infinite alternate, mx-rot 40s linear infinite;
+  }
+  .mx-bg .s1 { width: 3.2rem; height: 3.2rem; border-radius: 50%; top: 22vh; left: 7vw; }
+  .mx-bg .s2 { width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; top: 62vh; right: 9vw; animation-delay: -4s, 0s; border-color: color-mix(in srgb, var(--accent-2) 42%, transparent); }
+  .mx-bg .s3 { width: 1.6rem; height: 1.6rem; border-radius: 50%; top: 80vh; left: 18vw; animation-delay: -7s, 0s; background: color-mix(in srgb, var(--accent) 22%, transparent); border: 0; }
+  .mx-bg .s4 { width: 2.8rem; height: 2.8rem; border-radius: 0.5rem; top: 12vh; right: 20vw; animation-delay: -2s, 0s; }
+  @keyframes mx-bob { from { translate: 0 -14px; } to { translate: 0 18px; } }
+  @keyframes mx-rot { to { rotate: 360deg; } }
+
+  .mx-cursor {
+    position: fixed;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    width: 34rem;
+    height: 34rem;
+    margin: -17rem 0 0 -17rem;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 17%, transparent) 0%, transparent 62%);
+    opacity: 0;
+    transition: opacity 400ms ease;
+    will-change: transform;
+  }
+  .mx-cursor.is-on { opacity: 1; }
+  @media (hover: none) { .mx-cursor { display: none; } }
+
+  /* ---------- H. Hero entrance + glowing chips + pulsing portrait ---------- */
+  .home-hero-copy > * { animation: mx-rise 900ms var(--mx-ease) both; }
+  .home-hero-copy > :nth-child(1) { animation-delay: 80ms; }
+  .home-hero-copy > :nth-child(2) { animation-delay: 170ms; }
+  .home-hero-copy > :nth-child(3) { animation-delay: 270ms; }
+  .home-hero-copy > :nth-child(4) { animation-delay: 360ms; }
+  .home-hero-copy > :nth-child(5) { animation-delay: 450ms; }
+  .home-hero-copy > :nth-child(6) { animation-delay: 540ms; }
+  @keyframes mx-rise { from { opacity: 0; translate: 0 26px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+
+  .hero-chips li { animation: mx-chip 7s ease-in-out infinite; }
+  .hero-chips li:nth-child(2) { animation-delay: 1.4s; }
+  .hero-chips li:nth-child(3) { animation-delay: 2.8s; }
+  .hero-chips li:nth-child(4) { animation-delay: 4.2s; }
+  @keyframes mx-chip {
+    0%, 70%, 100% { border-color: color-mix(in srgb, var(--accent) 30%, var(--color-border-strong)); transform: none; }
+    80% { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 24px -10px var(--glow); }
+  }
+
+  .page-home .home-hero-portrait {
+    animation: mx-float 7s ease-in-out infinite, mx-halo 3.8s ease-out infinite;
+  }
+  @keyframes mx-halo {
+    0%   { box-shadow: 0 40px 80px -36px var(--glow), 0 0 0 0 color-mix(in srgb, var(--accent) 38%, transparent); }
+    100% { box-shadow: 0 40px 80px -36px var(--glow), 0 0 0 30px transparent; }
+  }
+
+  /* ---------- I. Skills marquee ---------- */
+  .mx-marquee {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    overflow: hidden;
+  }
+  .mx-marquee-row { display: flex; width: max-content; gap: 0.75rem; animation: mx-scroll 46s linear infinite; }
+  .mx-marquee-row.rev { animation-direction: reverse; animation-duration: 58s; }
+  .mx-marquee:hover .mx-marquee-row { animation-play-state: paused; }
+  .mx-marquee-row span {
+    flex: none;
+    padding: 0.55rem 1.05rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--color-border-strong));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface-fallback) 80%, transparent);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .mx-marquee-row span::before { content: "✦"; margin-right: 0.55rem; color: var(--accent); }
+  @keyframes mx-scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- J. Animated gradient border (rotating light) ---------- */
+  @property --mx-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .mx-ring { position: relative; }
+  .mx-ring::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.6px;
+    background: conic-gradient(from var(--mx-ang), transparent 0 52%, var(--accent) 72%, var(--accent-2) 88%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: mx-spin 5s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes mx-spin { to { --mx-ang: 360deg; } }
+
+  /* ---------- K. 3D tilt on hover (angles set by modern.js) ---------- */
+  @media (hover: hover) {
+    :where(.glass-card, .card, .skill-card, .inner-card-index, .inner-feature-card, .inner-study-card,
+           .interest-card, .home-gear-card, .store-card, .product-card, .collection-card, .mx-tile, .how-ai-step).mx-spot:hover {
+      transform: translateY(-5px) perspective(900px) rotateX(var(--mx-rx, 0deg)) rotateY(var(--mx-ry, 0deg));
+    }
+  }
+
+  /* ---------- L. Headings, links, buttons ---------- */
+  .mx-split .mx-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+  .mx-split .mx-w > span { display: inline-block; transform: translateY(115%); opacity: 0; transition: transform 800ms var(--mx-ease), opacity 600ms ease; transition-delay: calc(var(--w, 0) * 55ms); }
+  .mx-split.mx-in .mx-w > span { transform: none; opacity: 1; }
+
+  main p > a:not(.button), .document-content a, .home-text-link {
+    background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 380ms var(--mx-ease), color 200ms ease;
+    text-decoration: none;
+  }
+  main p > a:not(.button):hover, .document-content a:hover, .home-text-link:hover { background-size: 100% 2px; }
+
+  .button { position: relative; overflow: hidden; }
+  .mx-ripple { position: absolute; border-radius: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: color-mix(in srgb, #fff 55%, transparent); transform: scale(0); animation: mx-rip 650ms ease-out forwards; pointer-events: none; }
+  @keyframes mx-rip { to { transform: scale(34); opacity: 0; } }
+
+  /* Section dividers draw themselves as they scroll in (Chromium/Safari 26+; others see them static) */
+  @supports (animation-timeline: view()) {
+    main .section + .section::before, main .home-hero + .section::before {
+      transform-origin: 0 50%;
+      animation: mx-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes mx-draw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 0.8; } }
+  }
+
+  /* Pause everything when the tab is hidden; calmer mode for low-power devices */
+  html.mx-hidden .mx-bg *, html.mx-hidden .hero-chips li, html.mx-hidden .mx-marquee-row, html.mx-hidden .mx-ring::before { animation-play-state: paused !important; }
+  html.mx-lite .mx-bg .blob, html.mx-lite .mx-bg .shape, html.mx-lite .mx-bg .dots, html.mx-lite .mx-marquee-row, html.mx-lite .mx-ring::before { animation: none !important; }
+  html.mx-lite .mx-cursor { display: none; }
+
+  @media (max-width: 760px) {
+    .mx-bg .blob { opacity: 0.5; }
+    .mx-bg .s2, .mx-bg .s4 { display: none; }
+  }
+
   /* ---------- 9. Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -557,6 +785,9 @@
     .aurora-blob { translate: none; }
     .mx-progress { display: none; }
     .mx-tile::after { display: none; }
+    .mx-bg *, .mx-marquee-row, .mx-ring::before, .home-hero-copy > *, .hero-chips li, .mx-cursor { animation: none !important; }
+    .mx-split .mx-w > span { transform: none !important; opacity: 1 !important; transition: none !important; }
+    .mx-cursor { display: none; }
     .mx-install { transition: none; }
   }
 }

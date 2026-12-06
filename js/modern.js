@@ -120,4 +120,97 @@
     if (document.querySelector("[data-spotify-facade]")) return; // main.js handles it here
     location.href = "privacy.html#cookies";
   });
+
+  /* 8. Living background, cursor glow, tilt, ripple, split headings, count-up (v4.2.0) */
+  const root = document.documentElement;
+  const weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+  if (weak) root.classList.add("mx-lite");
+
+  if (!reduce && !document.querySelector(".mx-bg")) {
+    const bg = document.createElement("div");
+    bg.className = "mx-bg";
+    bg.setAttribute("aria-hidden", "true");
+    bg.innerHTML = '<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i><i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i><i class="shape s4"></i>';
+    document.body.prepend(bg);
+  }
+  document.addEventListener("visibilitychange", () => root.classList.toggle("mx-hidden", document.hidden));
+
+  // Soft cursor glow (mouse only)
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    const glow = document.createElement("div");
+    glow.className = "mx-cursor";
+    glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    let gx = 0, gy = 0, raf = 0;
+    window.addEventListener("pointermove", (e) => {
+      gx = e.clientX; gy = e.clientY;
+      glow.classList.add("is-on");
+      if (!raf) raf = requestAnimationFrame(() => { glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)"; raf = 0; });
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
+
+    // 3D tilt angles on cards
+    document.addEventListener("pointermove", (e) => {
+      const c = e.target.closest?.(".mx-spot");
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.setProperty("--mx-ry", (x * 6).toFixed(2) + "deg");
+      c.style.setProperty("--mx-rx", (-y * 6).toFixed(2) + "deg");
+    }, { passive: true });
+    document.addEventListener("pointerout", (e) => {
+      const c = e.target.closest?.(".mx-spot");
+      if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--mx-rx", "0deg"); c.style.setProperty("--mx-ry", "0deg"); }
+    });
+  }
+
+  // Button ripple
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest?.(".button");
+    if (!b || reduce) return;
+    const r = b.getBoundingClientRect();
+    const d = document.createElement("span");
+    d.className = "mx-ripple";
+    d.style.left = (e.clientX - r.left) + "px";
+    d.style.top = (e.clientY - r.top) + "px";
+    b.appendChild(d);
+    setTimeout(() => d.remove(), 700);
+  });
+
+  // Word-by-word heading reveal (plain-text headings only, so markup is never broken)
+  if (!reduce && "IntersectionObserver" in window) {
+    const heads = document.querySelectorAll("main .section > h2, main h2.section-title, .page-hero h1");
+    const io = new IntersectionObserver((list) => {
+      list.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("mx-in"); io.unobserve(en.target); } });
+    }, { threshold: 0.4 });
+    heads.forEach((h) => {
+      if (h.children.length || h.classList.contains("mx-split")) return;
+      const words = h.textContent.trim().split(/\s+/);
+      if (!words.length || words.length > 14) return;
+      h.setAttribute("aria-label", h.textContent.trim());
+      h.innerHTML = words.map((w, i) => '<span class="mx-w" aria-hidden="true" style="--w:' + i + '"><span>' + w.replace(/[&<>]/g, "") + '</span></span>').join(" ");
+      h.classList.add("mx-split");
+      io.observe(h);
+    });
+  }
+
+  // Count-up numbers
+  const counts = document.querySelectorAll("[data-count]");
+  if (counts.length && !reduce && "IntersectionObserver" in window) {
+    const cio = new IntersectionObserver((list) => {
+      list.forEach((en) => {
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        const el = en.target, end = Number(el.dataset.count) || 0, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 1400);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counts.forEach((el) => cio.observe(el));
+  }
 })();
