@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modern.css  v4.3.1  — design layer for jolanclarksorillo.site
+   modern.css  v4.4.0  — design layer for jolanclarksorillo.site
    Loads LAST (after theme.css). Uses the existing palette tokens
    (--accent, --accent-soft, --glow, --color-*) so the footer color switcher
    and light/dark mode keep working. Everything animated respects
@@ -834,6 +834,29 @@
     .dream-grid, .reviews-layout, .dream-bike { grid-template-columns: 1fr; }
   }
 
+
+  /* ---------- v4.4.0: video showcase + beyond the screen ---------- */
+  .video-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .video-tabs button { font: inherit; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--color-border-strong); background: color-mix(in srgb, var(--color-surface-fallback) 80%, transparent); color: var(--color-text); cursor: pointer; transition: background 180ms ease, transform 180ms var(--mx-ease); }
+  .video-tabs button:hover { transform: translateY(-2px); }
+  .video-tabs button[aria-pressed="true"] { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); border-color: transparent; }
+  .video-grid { display: grid; gap: var(--mx-gap, 1rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .video-card { border-radius: 1.2rem; overflow: hidden; border: 1px solid var(--color-border-strong); background: color-mix(in srgb, var(--color-surface-fallback) 85%, transparent); display: grid; grid-template-rows: auto 1fr; animation: mx-rise 600ms var(--mx-ease) both; }
+  .video-thumb, .video-card iframe { aspect-ratio: 16 / 9; width: 100%; display: block; border: 0; padding: 0; background: #000; position: relative; cursor: pointer; overflow: hidden; }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms var(--mx-ease), opacity 300ms ease; }
+  .video-thumb:hover img { transform: scale(1.06); opacity: 0.85; }
+  .video-play { position: absolute; inset: 0; margin: auto; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 88%, #000); box-shadow: 0 10px 28px -8px var(--glow); transition: transform 250ms var(--mx-ease); }
+  .video-play::after { content: ""; position: absolute; left: 54%; top: 50%; translate: -50% -50%; border-left: 0.95rem solid var(--accent-ink); border-top: 0.6rem solid transparent; border-bottom: 0.6rem solid transparent; }
+  .video-thumb:hover .video-play { transform: scale(1.12); }
+  .video-thumb:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .video-meta { padding: 0.85rem 1rem 1rem; }
+  .video-meta h3 { font-size: 1rem; margin: 0 0 0.35rem; overflow-wrap: anywhere; }
+  .video-meta p { margin: 0; font-size: 0.82rem; opacity: 0.8; }
+  .beyond-grid { display: grid; gap: var(--mx-gap, 1rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beyond-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.9rem; }
+  .beyond-note { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+  @media (max-width: 760px) { .beyond-grid { grid-template-columns: 1fr; } }
+
   /* ---------- 9. Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -845,6 +868,7 @@
     .mx-bg *, .mx-marquee-row, .mx-ring::before, .home-hero-copy > *, .hero-chips li, .mx-cursor { animation: none !important; }
     .mx-split .mx-w > span { transform: none !important; opacity: 1 !important; transition: none !important; }
     .mx-cursor { display: none; }
+    .video-card { animation: none !important; }
     .vc-dot, .dream-bike-stage img, .dream-bike-stage::before { animation: none !important; }
     .mx-install { transition: none; }
   }

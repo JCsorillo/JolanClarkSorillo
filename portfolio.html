@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://gngthfsnqsjynribsbsv.supabase.co; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://gngthfsnqsjynribsbsv.supabase.co; frame-src https://www.youtube-nocookie.com https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; manifest-src 'self'; worker-src 'self'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jolan">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
   <link rel="stylesheet" href="css/lively.css?v=3.0.1">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
-  <link rel="stylesheet" href="css/modern.css?v=4.3.1">
+  <link rel="stylesheet" href="css/modern.css?v=4.4.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -278,12 +278,25 @@
       <div id="dynamic-projects-grid" class="project-grid"></div>
       <noscript><p class="noscript-panel card">Projects load from projects.json when JavaScript is enabled.</p></noscript>
     </section>
+  <section class="container section video-section" id="video-edits" data-videos aria-labelledby="video-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">Video editing</p>
+          <h2 id="video-title">Old edits from my first YouTube channel.</h2>
+          <p>Edited around 2018 to 2020, some for school projects and some for people who paid me. I leaned heavily on templates back then and stopped editing in 2020. I can still edit when a project needs it. Newer work exists but is private, so it is not shown here.</p>
+        </div>
+      </div>
+      <div class="video-tabs" data-video-tabs role="group" aria-label="Filter videos by year"></div>
+      <div class="video-grid" data-video-grid><p>Loading videos…</p></div>
+      <noscript><p class="noscript-panel card">The video list needs JavaScript. You can find the channel on YouTube as JC Playz.</p></noscript>
+    </section>
   <section class="container section home-contact" id="contact-section" aria-labelledby="contact-heading"><div class="card contact-form-panel"><div class="home-contact-layout"><div class="home-contact-copy"><div class="section-heading"><div><p class="eyebrow">AVAILABLE FOR REMOTE WORK</p><h2 id="contact-heading">Have a problem to solve?</h2><p>Need assistance with web development, vibe coding project execution, IT support, SEO analytics monitoring, or virtual assistant operations?</p></div></div><span class="contact-availability">Available for remote work</span></div><div class="contact-stack-mount"></div></div></div></section>
 </main>
 
   <div id="site-footer"></div>
   <script type="module" src="js/main.js?v=2.3.1"></script>
   <script type="module" src="js/showcase.js" defer></script>
+  <script type="module" src="js/videos.js?v=1.0.0"></script>
   <script type="module" src="js/community.js?v=1.0.1"></script>
   <script type="module" src="js/modern.js?v=4.2.0"></script>
   <script src="js/pwa.js?v=4.1.0" defer></script>
