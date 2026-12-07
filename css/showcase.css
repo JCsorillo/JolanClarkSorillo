@@ -381,6 +381,28 @@
   border-color: #e3e1e7;
   background: #f5f4f6;
   color: #121214;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Google/Gmail four-colour line: red, yellow, green, blue */
+.contact-stack-card.is-gmail::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, #ea4335 0 25%, #fbbc05 25% 50%, #34a853 50% 75%, #4285f4 75% 100%);
+  pointer-events: none;
+}
+
+/* signature line under the compose box */
+.gmail-compose::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: 0.45rem 0 0.1rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ea4335 0 25%, #fbbc05 25% 50%, #34a853 50% 75%, #4285f4 75% 100%);
 }
 
 .contact-stack-card.is-linkedin {
