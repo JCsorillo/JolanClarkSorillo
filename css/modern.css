@@ -335,11 +335,12 @@
     }
     .mx-dock a.is-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-ink);
+      color: #04141a !important;
     }
     body.has-dock .back-to-top { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
     body.has-dock .cookie-consent-banner { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
-    body.has-dock { padding-bottom: 5rem; }
+    body.has-dock { padding-bottom: 0; }
+    body.has-dock .site-footer { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)); }
 
     .page-home .home-hero h1 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
     .home-hero { padding-top: 6.5rem; }

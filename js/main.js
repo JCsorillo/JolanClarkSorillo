@@ -99,7 +99,6 @@ function renderFooter() {
 
         <div class="footer-bottom-row">
           <p class="footer-bottom" style="margin: 0; border-top: none; padding: 0;">© ${new Date().getFullYear()} Jolan Clark A. Sorillo. All rights reserved.</p>
-          <span class="visit-count" data-visit-count hidden></span>
         </div>
       </div>
     </footer>`;
