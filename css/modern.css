@@ -302,7 +302,7 @@
   @media (max-width: 760px) {
     .mx-dock {
       display: flex;
-      position: fixed;
+      position: fixed !important;
       z-index: 120;
       left: 50%;
       bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
@@ -340,7 +340,7 @@
     body.has-dock .back-to-top { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
     body.has-dock .cookie-consent-banner { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
     body.has-dock { padding-bottom: 0; }
-    body.has-dock .site-footer { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)); }
+    body.has-dock .site-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
 
     .page-home .home-hero h1 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
     .home-hero { padding-top: 6.5rem; }
