@@ -49,23 +49,41 @@
       new Date(r.created_at || Date.now()).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) + "</footer></article>";
     const readPending = () => { try { return JSON.parse(store.get("jcs_pending_review") || "null"); } catch { return null; } };
 
+    const PAGE = 12;
+    const fetchRows = async (mode, offset) => {
+      const q = mode === "top"
+        ? "order=rating.desc,created_at.desc&limit=3"
+        : "order=created_at.desc&limit=" + PAGE + "&offset=" + offset;
+      const res = await fetch(URL + "/rest/v1/reviews?select=name,rating,message,created_at&" + q, { headers: H });
+      return res.ok ? res.json() : [];
+    };
+
     const load = async () => {
-      let rows = [], s = null;
-      try {
-        const res = await fetch(URL + "/rest/v1/reviews?select=name,rating,message,created_at&order=created_at.desc&limit=12", { headers: H });
-        rows = res.ok ? await res.json() : [];
-        s = await rpc("get_review_summary");
-      } catch { /* shown below */ }
-      let pending = readPending();
-      if (pending && rows.some((r) => r.message === pending.message && r.name === pending.name)) { store.set("jcs_pending_review", ""); pending = null; }
-      roots.forEach((root) => {
+      let s = null;
+      try { s = await rpc("get_review_summary"); } catch { /* shown below */ }
+      for (const root of roots) {
+        const mode = root.dataset.reviewMode || "all";
         const list = root.querySelector("[data-review-list]");
         const sum = root.querySelector("[data-review-summary]");
+        const more = root.querySelector("[data-review-more]");
         if (sum) sum.textContent = s === null ? "Reviews could not load right now." : s.count ? s.average + " / 5 from " + s.count + (s.count === 1 ? " review" : " reviews") : "No approved reviews yet.";
-        if (!list) return;
-        const html = (pending ? card(pending, true) : "") + rows.map((r) => card(r, false)).join("");
-        list.innerHTML = html || '<p class="review-empty">Nothing here yet. Be the first to leave a review.</p>';
-      });
+        if (!list) continue;
+        let rows = [];
+        try { rows = await fetchRows(mode, 0); } catch { /* empty */ }
+        let pending = mode === "all" ? readPending() : null;
+        if (pending && rows.some((r) => r.message === pending.message && r.name === pending.name)) { store.set("jcs_pending_review", ""); pending = null; }
+        const draw = (all) => { list.innerHTML = (pending ? card(pending, true) : "") + all.map((r) => card(r, false)).join("") || '<p class="review-empty">Nothing here yet. Be the first to leave a review.</p>'; };
+        let shown = rows.slice();
+        draw(shown);
+        if (more) {
+          more.hidden = rows.length < PAGE;
+          more.onclick = async () => {
+            more.disabled = true;
+            try { const next = await fetchRows(mode, shown.length); shown = shown.concat(next); draw(shown); more.hidden = next.length < PAGE; } catch { /* keep button */ }
+            more.disabled = false;
+          };
+        }
+      }
     };
 
     const form = document.querySelector("[data-reviews] form");

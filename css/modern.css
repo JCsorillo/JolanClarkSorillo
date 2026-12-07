@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modern.css  v4.6.0  — design layer for jolanclarksorillo.site
+   modern.css  v4.7.0  — design layer for jolanclarksorillo.site
    Loads LAST (after theme.css). Uses the existing palette tokens
    (--accent, --accent-soft, --glow, --color-*) so the footer color switcher
    and light/dark mode keep working. Everything animated respects
@@ -879,7 +879,19 @@
   .review-empty { margin: 0; opacity: 0.8; padding: 1rem 0; }
   .review-card.is-pending { border-style: dashed; border-color: var(--accent); }
   .review-badge { display: inline-block; margin-top: 0.4rem; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); }
-  .reviews-wall .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+
+
+  /* ---------- v4.7.0: reviews layout ---------- */
+  html body .reviews-section .reviews-head { display: flex; width: 100%; margin: 0 0 1.5rem; padding: 0; grid-template-columns: none; text-align: left; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; }
+  html body .reviews-section .reviews-head > div { flex: 1 1 18rem; min-width: 0; margin: 0; padding: 0; }
+  .reviews-head h2, .reviews-head p { margin-inline: 0; }
+  html body .reviews-section .reviews-head h2 { font-size: clamp(2rem, 6.5vw, 3.6rem); line-height: 1.02; letter-spacing: -0.04em; margin-block: 0.4rem 0.75rem; }
+  .review-form { max-width: 40rem; }
+  .reviews-all { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .review-more { margin-top: 1.25rem; }
+  .review-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 1.25rem 0 0; font-weight: 600; }
+  .review-links a { text-decoration: none; }
+  .reviews-section .visit-count { align-self: flex-start; }
 
   /* ---------- 9. Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {

@@ -271,7 +271,7 @@
 }
   </script>
   <link rel="stylesheet" href="css/theme.css?v=3.1.1">
-  <link rel="stylesheet" href="css/modern.css?v=4.6.2">
+  <link rel="stylesheet" href="css/modern.css?v=4.7.2">
 </head>
 <body class="page-home" data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1005,16 +1005,17 @@
       </div>
     </section>
 
-    <section class="container section reviews-section reviews-wall" id="reviews" data-reviews aria-labelledby="reviews-title">
-      <div class="section-heading reveal">
+    <section class="container section reviews-section reviews-wall" id="reviews" data-reviews data-review-mode="top" aria-labelledby="reviews-title">
+      <div class="reviews-head reveal">
         <div>
           <p class="eyebrow">Reviews</p>
           <h2 id="reviews-title">What people say.</h2>
           <p data-review-summary>Loading reviews…</p>
         </div>
-        <a class="button button-secondary" href="about.html#reviews">Leave a review <span aria-hidden="true">→</span></a>
+        <span class="visit-count" data-visit-count hidden></span>
       </div>
       <div class="review-list review-list-wide" data-review-list></div>
+      <p class="review-links"><a href="about.html#all-reviews">See all reviews <span aria-hidden="true">→</span></a> <a href="about.html#write-review">Write a review <span aria-hidden="true">→</span></a></p>
     </section>
 
     <!-- 7. CONTACT & GET IN TOUCH -->
@@ -1042,7 +1043,7 @@
   <script type="module" src="js/main.js?v=2.3.3"></script>
   <script type="module" src="js/showcase.js" defer></script>
   <script type="module" src="js/page-index.js?v=4.1.0"></script>
-  <script type="module" src="js/community.js?v=1.1.0"></script>
+  <script type="module" src="js/community.js?v=1.2.0"></script>
   <script type="module" src="js/modern.js?v=4.2.0"></script>
   <script src="js/pwa.js?v=4.1.0" defer></script>
 </body>
