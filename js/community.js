@@ -37,45 +37,60 @@
     } catch { /* counter is optional; stay hidden */ }
   };
 
-  /* ---- Reviews (about page) ---- */
+  /* ---- Reviews: wall on the home and About pages, form on About ---- */
   const reviews = () => {
-    const root = document.querySelector("[data-reviews]");
-    if (!root) return;
-    const list = root.querySelector("[data-review-list]");
-    const sum = root.querySelector("[data-review-summary]");
-    const form = root.querySelector("form");
-    const status = root.querySelector("[data-review-status]");
-
+    const roots = document.querySelectorAll("[data-reviews]");
+    if (!roots.length) return;
     const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+    const card = (r, pending) =>
+      '<article class="review-card' + (pending ? " is-pending" : "") + '"><div class="review-stars" aria-label="' + r.rating + ' out of 5">' + stars(r.rating) + "</div>" +
+      (pending ? '<span class="review-badge">Waiting for approval · only you can see this</span>' : "") +
+      "<p>" + esc(r.message) + "</p><footer>" + esc(r.name) + " · " +
+      new Date(r.created_at || Date.now()).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) + "</footer></article>";
+    const readPending = () => { try { return JSON.parse(store.get("jcs_pending_review") || "null"); } catch { return null; } };
+
     const load = async () => {
+      let rows = [], s = null;
       try {
         const res = await fetch(URL + "/rest/v1/reviews?select=name,rating,message,created_at&order=created_at.desc&limit=12", { headers: H });
-        const rows = res.ok ? await res.json() : [];
-        const s = await rpc("get_review_summary");
-        sum.textContent = s.count ? s.average + " / 5 from " + s.count + (s.count === 1 ? " review" : " reviews") : "No reviews yet. Be the first.";
-        list.innerHTML = rows.map((r) =>
-          '<article class="review-card mx-pre"><div class="review-stars" aria-label="' + r.rating + ' out of 5">' + stars(r.rating) + "</div><p>" + esc(r.message) +
-          '</p><footer>' + esc(r.name) + " · " + new Date(r.created_at).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) + "</footer></article>").join("");
-        list.querySelectorAll(".mx-pre").forEach((el) => el.classList.remove("mx-pre"));
-      } catch { sum.textContent = "Reviews could not load right now."; }
+        rows = res.ok ? await res.json() : [];
+        s = await rpc("get_review_summary");
+      } catch { /* shown below */ }
+      let pending = readPending();
+      if (pending && rows.some((r) => r.message === pending.message && r.name === pending.name)) { store.set("jcs_pending_review", ""); pending = null; }
+      roots.forEach((root) => {
+        const list = root.querySelector("[data-review-list]");
+        const sum = root.querySelector("[data-review-summary]");
+        if (sum) sum.textContent = s === null ? "Reviews could not load right now." : s.count ? s.average + " / 5 from " + s.count + (s.count === 1 ? " review" : " reviews") : "No approved reviews yet.";
+        if (!list) return;
+        const html = (pending ? card(pending, true) : "") + rows.map((r) => card(r, false)).join("");
+        list.innerHTML = html || '<p class="review-empty">Nothing here yet. Be the first to leave a review.</p>';
+      });
     };
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const f = new FormData(form);
-      if (f.get("website")) return; // honeypot
-      const last = Number(store.get("jcs_review_ts") || 0);
-      if (Date.now() - last < 30000) { status.textContent = "Please wait a few seconds before sending again."; return; }
-      const btn = form.querySelector("button[type=submit]");
-      btn.disabled = true; status.textContent = "Sending…";
-      try {
-        await rpc("submit_review", { p_name: f.get("name"), p_rating: Number(f.get("rating")), p_message: f.get("message"), p_visitor: vid() });
-        store.set("jcs_review_ts", String(Date.now()));
-        form.reset();
-        status.textContent = "Thank you! Your review was received and will appear after I approve it.";
-      } catch (err) { status.textContent = "Could not send: " + err.message; }
-      btn.disabled = false;
-    });
+    const form = document.querySelector("[data-reviews] form");
+    if (form) {
+      const status = form.querySelector("[data-review-status]");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = new FormData(form);
+        if (f.get("website")) return; // honeypot
+        const last = Number(store.get("jcs_review_ts") || 0);
+        if (Date.now() - last < 30000) { status.textContent = "Please wait a few seconds before sending again."; return; }
+        const btn = form.querySelector("button[type=submit]");
+        btn.disabled = true; status.textContent = "Sending…";
+        try {
+          const rec = { name: String(f.get("name")).trim(), rating: Number(f.get("rating")), message: String(f.get("message")).trim() };
+          await rpc("submit_review", { p_name: rec.name, p_rating: rec.rating, p_message: rec.message, p_visitor: vid() });
+          store.set("jcs_review_ts", String(Date.now()));
+          store.set("jcs_pending_review", JSON.stringify({ ...rec, created_at: new Date().toISOString() }));
+          form.reset();
+          status.textContent = "Thank you! Your review was received. It shows publicly once I approve it, and you can see it below until then.";
+          load();
+        } catch (err) { status.textContent = "Could not send: " + err.message; }
+        btn.disabled = false;
+      });
+    }
     load();
   };
 

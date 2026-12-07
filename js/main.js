@@ -5,7 +5,7 @@ import { createProjectCarousel } from "./showcase.js";
 document.documentElement.classList.add("has-js");
 
 const pages = [
-  ["index.html", "Home", "home"],
+  ["/", "Home", "home"],
   ["portfolio.html", "Portfolio", "portfolio"],
   ["about.html", "About", "about"],
   ["resume.html", "Resume", "resume"],
@@ -25,7 +25,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 }[char]));
 
 const themeIcon = (theme) => iconSvg(theme === "dark" ? "sun" : "moon");
-const homeAnchor = (id) => `${document.body?.dataset.page === "home" ? "" : "index.html"}#${id}`;
+const homeAnchor = (id) => `${document.body?.dataset.page === "home" ? "" : "/"}#${id}`;
 
 function renderHeader() {
   const currentTheme = document.documentElement.dataset.theme;
@@ -35,7 +35,7 @@ function renderHeader() {
   return `
     <header class="site-header">
       <div class="nav-shell">
-        <a class="brand" href="index.html#home" aria-label="Jolan Clark A. Sorillo home"><span>Jolan</span></a>
+        <a class="brand" href="/#home" aria-label="Jolan Clark A. Sorillo home"><span>Jolan</span></a>
         <div class="nav-actions">
           <button class="theme-toggle" type="button" aria-label="Switch to ${currentTheme === "dark" ? "light" : "dark"} theme" aria-pressed="${currentTheme === "dark"}">${themeIcon(currentTheme)}</button>
           <button class="menu-toggle" type="button" aria-label="Open page navigation" aria-expanded="false" aria-controls="primary-navigation">
@@ -55,7 +55,7 @@ function renderQuickNavigation() {
 
 function renderFooter() {
   const links = [
-    ["Home", "index.html", "house"],
+    ["Home", "/", "house"],
     ["Portfolio", "portfolio.html", "briefcase"],
     ["Entertainment", "entertainment.html", "sparkles"],
     ["About", "about.html", "file-text"],
@@ -73,9 +73,6 @@ function renderFooter() {
   return `
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-top-row">
-          <span class="visit-count" data-visit-count hidden></span>
-        </div>
         <nav class="footer-primary-nav" aria-label="Footer navigation">
           ${footerNav}
         </nav>
@@ -100,7 +97,10 @@ function renderFooter() {
           </nav>
         </div>
 
-        <p class="footer-bottom" style="margin-top: 0.75rem; border-top: none; padding: 0;">© ${new Date().getFullYear()} Jolan Clark A. Sorillo. All rights reserved.</p>
+        <div class="footer-bottom-row">
+          <p class="footer-bottom" style="margin: 0; border-top: none; padding: 0;">© ${new Date().getFullYear()} Jolan Clark A. Sorillo. All rights reserved.</p>
+          <span class="visit-count" data-visit-count hidden></span>
+        </div>
       </div>
     </footer>`;
 }
@@ -240,7 +240,7 @@ function initCommandPalette() {
   const commands = [
     ...pages.map(([href, label]) => ({ label, description: "Page", href })),
     { label: "Contact", description: "Page", href: "contact.html" },
-    { label: "Bebet Mobile Kiosk", description: "Featured App Showcase", href: "index.html#featured-app" },
+    { label: "Bebet Mobile Kiosk", description: "Featured App Showcase", href: "/#featured-app" },
     { label: "Portfolio & Deployed Work", description: "Portfolio", href: "portfolio.html" },
     { label: "Resume & Background", description: "Resume", href: "resume.html" },
   ];

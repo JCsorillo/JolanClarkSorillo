@@ -36,7 +36,7 @@ function buildAccentBar() {
   const footerContainer = document.querySelector(".site-footer .container");
   if (!footerContainer || footerContainer.querySelector(".accent-bar")) return;
 
-  const bottomEl = footerContainer.querySelector(".footer-bottom");
+  const bottomEl = footerContainer.querySelector(".footer-bottom-row") || footerContainer.querySelector(".footer-bottom");
   const bar = document.createElement("div");
   bar.className = "accent-bar";
   bar.setAttribute("role", "radiogroup");
