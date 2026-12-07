@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modern.css  v4.7.0  — design layer for jolanclarksorillo.site
+   modern.css  v4.8.0  — design layer for jolanclarksorillo.site
    Loads LAST (after theme.css). Uses the existing palette tokens
    (--accent, --accent-soft, --glow, --color-*) so the footer color switcher
    and light/dark mode keep working. Everything animated respects
@@ -893,6 +893,84 @@
   .review-links a { text-decoration: none; }
   .reviews-section .visit-count { align-self: flex-start; }
 
+
+  /* ======================================================================
+     v4.8.0  —  richer background (always on) + tighter spacing
+     ====================================================================== */
+  html[data-theme="dark"] { --mx-glow: 0.95; --mx-line: 9%; }
+  html[data-theme="light"] { --mx-glow: 0.8; --mx-line: 7%; }
+  html:not([data-theme]) { --mx-glow: 0.85; --mx-line: 8%; }
+
+  html body .mx-bg .blob { opacity: var(--mx-glow); width: 62vmax; height: 62vmax; }
+  html body .mx-bg .b1 { background: radial-gradient(circle, color-mix(in srgb, var(--accent) 58%, transparent) 0%, transparent 64%); }
+  html body .mx-bg .b2 { background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 52%, transparent) 0%, transparent 64%); }
+  html body .mx-bg .b3 { background: radial-gradient(circle, color-mix(in srgb, var(--accent) 40%, var(--accent-2) 30%) 0%, transparent 64%); width: 56vmax; height: 56vmax; }
+  html:not([data-theme="dark"]) body .mx-bg .b1 { background: radial-gradient(circle, color-mix(in srgb, var(--accent) 38%, transparent) 0%, transparent 64%); }
+  html:not([data-theme="dark"]) body .mx-bg .b2 { background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 34%, transparent) 0%, transparent 64%); }
+  html:not([data-theme="dark"]) body .mx-bg .b3 { background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, var(--accent-2) 20%) 0%, transparent 64%); }
+
+  /* faint engineering grid, fading toward the edges */
+  .mx-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-text) var(--mx-line, 8%), transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-text) var(--mx-line, 8%), transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 0%, transparent 78%);
+  }
+  /* concentric rings, top-right */
+  .mx-bg::after {
+    content: "";
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    top: -28vmax;
+    right: -26vmax;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 46px, color-mix(in srgb, var(--accent) 22%, transparent) 46px 47px);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 0%, transparent 70%);
+    animation: mx-rot 120s linear infinite;
+  }
+  /* slow aurora ribbon */
+  .mx-bg .ribbon {
+    position: absolute;
+    left: -20vw;
+    right: -20vw;
+    top: 38vh;
+    height: 46vh;
+    background: conic-gradient(from 90deg at 50% 50%, transparent 0deg, color-mix(in srgb, var(--accent) 30%, transparent) 90deg, color-mix(in srgb, var(--accent-2) 26%, transparent) 180deg, transparent 270deg);
+    filter: blur(64px);
+    opacity: 0.55;
+    transform: rotate(-8deg);
+    animation: mx-ribbon 26s ease-in-out infinite alternate;
+  }
+  @keyframes mx-ribbon { from { transform: rotate(-8deg) translateX(-4vw); } to { transform: rotate(-3deg) translateX(5vw); } }
+  .mx-bg .dots { opacity: 0.35; }
+
+  /* make sure nothing paints a flat colour over the background */
+  html body .page-main, html body main { background: transparent; }
+
+
+  /* The page colour moves onto the background layer so html's own colour can't cover it. */
+  html body, html[data-accent] body, html[data-accent] body.page-home, html[data-accent] body.page-inner, html[data-accent] body.page-inner.page-home, html[data-accent][data-theme] body[class] { background: transparent !important; background-image: none !important; }
+  .mx-bg { background-color: var(--inner-bg, var(--color-bg)); }
+
+  /* ---------- tighter spacing under the header and between sections ---------- */
+  html body.page-inner .page-main,
+  html body:not(.page-home) .page-main { padding-top: clamp(2.75rem, 4.5vw, 3.75rem); }
+  html body.page-inner .page-main > section.hero-bento { padding-top: 0; margin-top: 0; }
+  html body.page-inner .page-main > section.container,
+  html body:not(.page-home) .page-main > section.container { padding-block: clamp(2.25rem, 5.5vw, 4.5rem); }
+  html body.page-home .page-main > section.container:not(.home-contact):not(.home-hero) { padding-block: clamp(2.75rem, 6.5vw, 5.5rem); }
+  @media (max-width: 760px) {
+    .mx-bg .ribbon { top: 30vh; filter: blur(48px); }
+    html body .mx-bg .blob { width: 78vmax; height: 78vmax; }
+  }
+
   /* ---------- 9. Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -904,7 +982,7 @@
     .mx-bg *, .mx-marquee-row, .mx-ring::before, .home-hero-copy > *, .hero-chips li, .mx-cursor { animation: none !important; }
     .mx-split .mx-w > span { transform: none !important; opacity: 1 !important; transition: none !important; }
     .mx-cursor { display: none; }
-    .video-card { animation: none !important; }
+    .video-card, .mx-bg::after, .mx-bg .ribbon { animation: none !important; }
     .vc-dot, .dream-bike-stage img, .dream-bike-stage::before { animation: none !important; }
     .mx-install { transition: none; }
   }

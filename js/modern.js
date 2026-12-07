@@ -126,11 +126,11 @@
   const weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   if (weak) root.classList.add("mx-lite");
 
-  if (!reduce && !document.querySelector(".mx-bg")) {
+  if (!document.querySelector(".mx-bg")) {
     const bg = document.createElement("div");
     bg.className = "mx-bg";
     bg.setAttribute("aria-hidden", "true");
-    bg.innerHTML = '<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i><i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i><i class="shape s4"></i>';
+    bg.innerHTML = '<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i><i class="ribbon"></i><i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i><i class="shape s4"></i>';
     document.body.prepend(bg);
   }
   document.addEventListener("visibilitychange", () => root.classList.toggle("mx-hidden", document.hidden));
