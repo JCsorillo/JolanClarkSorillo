@@ -34,7 +34,7 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ### v2.9.0
 - Rebuilt the resume as a clean, single-column, ATS-readable professional document.
-- Added a refreshed PDF resume and aligned recruiter profile and AI discovery text with documented experience.
+- Added a refreshed printable resume page and aligned recruiter profile and AI discovery text with documented experience.
 - Removed unsupported numerical project-count and outcome claims from the resume presentation; clarified self-reported remote setup details.
 
 
