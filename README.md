@@ -24,7 +24,7 @@ Work happens directly on `main`; GitHub Pages deploys from `main` within a minut
 - `shop.html` is the full catalog for apps, recommendations, and collections.
 - `portfolio.html` contains personal background, experience, projects, and education.
 - `resume.html` is the printable resume.
-- `contact.html` contains contact links and the mailto form.
+- `contact.html` routes professional enquiries through LinkedIn without publishing personal email or phone details.
 
 Update app details in `js/products.js` and recommendations and collections in `js/stores.js`. Preserve the light/dark theme, affiliate disclosure and link rules, and reduced-motion behavior when e[...]
 
