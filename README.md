@@ -32,6 +32,11 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v2.6.0
+- Repositioned the homepage around AI-assisted website and app development, practical SEO, and IT support.
+- Strengthened portfolio messaging to explain AI-assisted planning, coding, debugging, and iteration without overstating automation.
+- Clarified resume skills across SEO fundamentals, Google Search Console, Google Analytics, and AI-assisted development.
+
 ### v2.5.0
 - Redesigned the admin sign-in screen with a responsive dark authentication layout and clearer security messaging.
 - Refined admin dashboard surfaces and chart styling while preserving the existing server-validated passphrase flow.
