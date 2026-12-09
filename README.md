@@ -32,6 +32,14 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v3.1.0 — Privacy-first public contact
+- Removed public phone and email exposure from the homepage, resume pages, recruiter profile, legal/privacy pages and shared navigation.
+- Replaced public WhatsApp/Viber/email actions with LinkedIn contact routing.
+- Removed the public resume PDF pending a privacy-safe export; HTML resume pages remain available.
+- Updated privacy disclosures to reflect the actual contact flow and hosting limitations.
+
+
+
 ### v3.0.0
 - Replaced the previous resume draft with content based on the latest resume supplied for active job applications.
 - Restored the current resume's SeaCraft and Tricycle project details, leadership history, credentials, and language information.
