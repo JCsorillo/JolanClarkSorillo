@@ -32,6 +32,10 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v2.5.0
+- Redesigned the admin sign-in screen with a responsive dark authentication layout and clearer security messaging.
+- Refined admin dashboard surfaces and chart styling while preserving the existing server-validated passphrase flow.
+
 ### v2.4.0
 - Added a shared visual refinement layer across all site pages.
 - Refined homepage hero hierarchy, portrait presentation, calls to action, section rhythm and card surfaces.
