@@ -18,42 +18,108 @@
   const when = (iso) => new Date(iso).toLocaleString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" });
   const say = (msg, ok) => { const m = $("adm-msg"); m.textContent = msg || ""; m.className = "adm-msg" + (ok ? " ok" : ""); };
 
-  const render = (d) => {
-    const tiles = $("adm-tiles"); tiles.replaceChildren();
-    const days = d.daily || [];
-    const today = days.length ? days[days.length - 1] : null;
-    const pending = (d.reviews || []).filter((r) => !r.approved).length;
-    [[d.stats?.unique_visitors, "Unique visitors"], [d.stats?.total_views, "Total views"], [today ? today.new_visitors : 0, "New today"], [pending, "Reviews waiting"]].forEach(([n, l]) => {
-      const t = el("div", "adm-tile"); t.append(el("b", "", fmt(n)), el("span", "", l)); tiles.append(t);
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+  const ICONS = {
+    users: '<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3 3 0 0 1 0 5.6"/>',
+    eye: '<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  };
+  const icon = (name) => { const w = el("span", "adm-ico"); const s = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }); s.innerHTML = ICONS[name]; w.append(s); return w; };
+  let reviews = [], filter = "all", last30 = [];
+
+  const delta = (now, prev) => {
+    const d = el("span", "adm-delta");
+    if (prev == null) { d.className = "adm-delta flat"; d.textContent = "Today so far"; return d; }
+    const diff = now - prev;
+    d.className = "adm-delta " + (diff > 0 ? "" : diff < 0 ? "down" : "flat");
+    d.textContent = (diff > 0 ? "▲ +" : diff < 0 ? "▼ " : "• ") + diff + " vs yesterday";
+    return d;
+  };
+
+  const lineChart = (rows) => {
+    const box = $("adm-chart"); box.replaceChildren();
+    const W = 640, Hh = 280, L = 34, R = 10, T = 12, B = 26;
+    const max = Math.max(4, ...rows.map((r) => r.views));
+    const top = Math.ceil(max / 4) * 4;
+    const x = (i) => L + (i * (W - L - R)) / (rows.length - 1);
+    const y = (v) => T + (Hh - T - B) * (1 - v / top);
+    const s = svg("svg", { viewBox: `0 0 ${W} ${Hh}`, preserveAspectRatio: "none" }, box);
+    for (let g = 0; g <= 4; g++) { const gy = y((top * g) / 4); svg("line", { class: "grid", x1: L, x2: W - R, y1: gy, y2: gy }, s); const t = svg("text", { class: "ax", x: L - 6, y: gy + 3, "text-anchor": "end" }, s); t.textContent = Math.round((top * g) / 4); }
+    [0, 7, 14, 21, 29].forEach((i) => { const t = svg("text", { class: "ax", x: x(i), y: Hh - 8, "text-anchor": i === 0 ? "start" : i === 29 ? "end" : "middle" }, s); t.textContent = rows[i].key.slice(5).replace("-", "/"); });
+    const mk = (field, color, fill) => {
+      const pts = rows.map((r, i) => [x(i), y(r[field])]);
+      const path = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      if (fill) svg("path", { d: path + ` L ${x(rows.length - 1)} ${y(0)} L ${x(0)} ${y(0)} Z`, fill: color, opacity: ".14" }, s);
+      svg("path", { d: path, fill: "none", stroke: color, "stroke-width": "2.4", "stroke-linejoin": "round", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }, s);
+    };
+    mk("views", "var(--accent)", true); mk("new", "#a78bfa", false);
+    const tip = el("div", "adm-tip"); box.append(tip);
+    rows.forEach((r, i) => {
+      const hit = svg("circle", { class: "hit", cx: x(i), cy: y(r.views), r: 9, tabindex: "0" }, s);
+      svg("circle", { class: "pt", cx: x(i), cy: y(r.views), r: 4, stroke: "var(--accent)" }, s);
+      const show = () => { tip.textContent = r.key + ": " + r.views + " views, " + r.new + " new"; tip.style.left = (x(i) / W) * 100 + "%"; tip.style.top = (y(r.views) / Hh) * 100 + "%"; tip.classList.add("on"); };
+      hit.addEventListener("mouseenter", show); hit.addEventListener("focus", show); hit.addEventListener("click", show);
+      hit.addEventListener("mouseleave", () => tip.classList.remove("on")); hit.addEventListener("blur", () => tip.classList.remove("on"));
     });
+  };
 
-    const chart = $("adm-chart"); chart.replaceChildren();
-    const byDay = new Map(days.map((x) => [x.day, x]));
-    const out = [];
-    for (let i = 29; i >= 0; i--) {
-      const dt = new Date(Date.now() + 8 * 3600e3 - i * 86400e3); const key = dt.toISOString().slice(0, 10);
-      out.push([key, byDay.get(key)?.new_visitors || 0]);
-    }
-    const max = Math.max(1, ...out.map((x) => x[1]));
-    out.forEach(([k, v]) => { const b = el("i", "adm-bar" + (v ? "" : " is-empty")); b.style.height = Math.max(2, Math.round((v / max) * 130)) + "px"; b.title = k + ": " + v; chart.append(b); });
+  const donut = (list) => {
+    const wrap = $("adm-donut"); wrap.replaceChildren();
+    const live = list.filter((r) => r.approved).length, wait = list.length - live;
+    const avg = list.length ? (list.reduce((a, r) => a + r.rating, 0) / list.length).toFixed(1) : "–";
+    const box = el("div", "adm-donut"); const s = svg("svg", { viewBox: "0 0 36 36" }, box);
+    const C = 2 * Math.PI * 15.9;
+    svg("circle", { cx: 18, cy: 18, r: 15.9, fill: "none", stroke: "var(--line)", "stroke-width": 4 }, s);
+    let off = 0;
+    [[live, "var(--ok)"], [wait, "#f59e0b"]].forEach(([n, c]) => { if (!n) return; const len = (n / list.length) * C; svg("circle", { cx: 18, cy: 18, r: 15.9, fill: "none", stroke: c, "stroke-width": 4, "stroke-dasharray": len + " " + (C - len), "stroke-dashoffset": -off }, s); off += len; });
+    const c = el("div", "c"); c.append(el("b", "", avg), el("span", "", "avg rating")); box.append(c);
+    const rows = el("div", "adm-dlist");
+    [["var(--ok)", "Live", live], ["#f59e0b", "Waiting", wait], ["var(--muted)", "Total", list.length]].forEach(([col, l, n]) => { const r = el("div"); const lab = el("span"); const i = el("i"); i.style.background = col; lab.append(i, l); r.append(lab, el("b", "", String(n))); rows.append(r); });
+    wrap.append(box, rows);
+  };
 
-    $("adm-pending").textContent = pending ? pending + " waiting" : "";
+  const drawReviews = () => {
+    const tabs = $("adm-tabs"); tabs.replaceChildren();
+    const counts = { all: reviews.length, wait: reviews.filter((r) => !r.approved).length, live: reviews.filter((r) => r.approved).length };
+    [["all", "All"], ["wait", "Waiting"], ["live", "Live"]].forEach(([k, l]) => { const b = el("button", "", l + " " + counts[k]); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(filter === k)); b.addEventListener("click", () => { filter = k; drawReviews(); }); tabs.append(b); });
     const list = $("adm-reviews"); list.replaceChildren();
-    if (!(d.reviews || []).length) { list.append(el("p", "adm-empty", "No reviews yet.")); return; }
-    d.reviews.forEach((r) => {
+    const shown = reviews.filter((r) => filter === "all" || (filter === "wait" ? !r.approved : r.approved));
+    if (!shown.length) { list.append(el("p", "adm-empty", reviews.length ? "Nothing in this tab." : "No reviews yet.")); return; }
+    shown.forEach((r) => {
       const row = el("div", "adm-rev");
+      row.append(el("span", "adm-avatar", (r.name || "?").trim().slice(0, 2).toUpperCase()));
       const head = el("div", "adm-rev-head");
       const left = el("div"); left.append(el("strong", "", r.name + " "), el("span", "adm-stars", "★".repeat(r.rating) + "☆".repeat(5 - r.rating)));
       const right = el("div"); right.append(el("span", "adm-status " + (r.approved ? "live" : "pend"), r.approved ? "Live" : "Waiting"), el("span", "adm-meta", " " + when(r.created_at)));
       head.append(left, right);
       const btns = el("div", "adm-btns");
       const mk = (label, action, cls) => { const b = el("button", cls, label); b.type = "button"; b.addEventListener("click", () => act(r, action, b)); return b; };
-      btns.append(r.approved ? mk("Hide", "hide") : mk("Approve", "approve"));
-      const del = mk("Delete", "delete", "del");
-      btns.append(del);
+      btns.append(r.approved ? mk("Hide", "hide") : mk("Approve", "approve"), mk("Delete", "delete", "del"));
       row.append(head, el("p", "adm-text", r.message), btns);
       list.append(row);
     });
+  };
+
+  const render = (d) => {
+    const days = d.daily || [];
+    const byDay = new Map(days.map((x) => [x.day, x]));
+    last30 = [];
+    for (let i = 29; i >= 0; i--) { const key = new Date(Date.now() + 8 * 3600e3 - i * 86400e3).toISOString().slice(0, 10); const x = byDay.get(key); last30.push({ key, views: x ? x.views : 0, new: x ? x.new_visitors : 0 }); }
+    const today = last30[29], yday = last30[28];
+    reviews = d.reviews || [];
+    const pending = reviews.filter((r) => !r.approved).length;
+    const tiles = $("adm-tiles"); tiles.replaceChildren();
+    [["users", "var(--accent)", d.stats?.unique_visitors, "Unique visitors", null], ["eye", "#a78bfa", d.stats?.total_views, "Total views", null], ["spark", "var(--ok)", today.new, "New today", yday.new], ["chat", "#f59e0b", pending, "Reviews waiting", null]].forEach(([ic, col, n, l, prev]) => {
+      const t = el("div", "adm-tile"); t.style.setProperty("--tile", col);
+      t.append(el("b", "", fmt(n)), icon(ic), el("span", "l", l));
+      if (prev !== null) t.append(delta(n, prev));
+      tiles.append(t);
+    });
+    lineChart(last30); donut(reviews);
+    $("adm-pending").textContent = pending ? pending + " waiting" : "";
+    drawReviews();
   };
 
   const act = async (r, action, btn) => {

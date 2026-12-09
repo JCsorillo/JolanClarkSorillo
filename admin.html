@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://gngthfsnqsjynribsbsv.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0b0d">
 <title>Admin — Jolan Clark A. Sorillo</title><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="stylesheet" href="css/admin.css?v=1.1.0"><link rel="stylesheet" href="css/polish.css?v=1.0.0">
+<link rel="stylesheet" href="css/admin.css?v=1.1.0"><link rel="stylesheet" href="css/polish.css?v=1.0.0"><link rel="stylesheet" href="css/admin-dash.css?v=1.0.1">
 </head>
 <body><main class="adm">
 <header class="adm-top"><div class="adm-brand"><span class="adm-brand-mark" aria-hidden="true">JC</span><div><p class="adm-eyebrow">Jolan Clark A. Sorillo</p><h1>Admin console</h1></div></div>
@@ -15,5 +15,12 @@
 <p class="adm-eyebrow">Private access</p><h2>Welcome back.</h2><p class="adm-login-copy">Sign in to manage site activity and community reviews.</p>
 <label for="adm-pass">Admin passphrase</label><input id="adm-pass" type="password" autocomplete="current-password" placeholder="Enter your passphrase" required>
 <button type="submit"><span>Unlock console</span><span aria-hidden="true">→</span></button><p class="adm-msg" id="adm-login-msg" role="alert" aria-live="polite"></p><p class="adm-secure-note"><span aria-hidden="true">●</span> Protected admin access</p></form>
-<section id="adm-panel" hidden><div class="adm-tiles" id="adm-tiles"></div><div class="adm-card"><h2>Visitors, last 30 days</h2><div id="adm-chart" class="adm-chart" role="img" aria-label="Bar chart of daily visitors"></div><p class="adm-note">Bars are new visitors per day (Manila time).</p></div><div class="adm-card"><h2>Reviews <span id="adm-pending" class="adm-badge"></span></h2><div id="adm-reviews" class="adm-reviews"></div></div><p class="adm-msg" id="adm-msg" role="status"></p></section>
-</main><script src="js/admin.js?v=1.0.1"></script></body></html>
+<section id="adm-panel" hidden>
+<div class="adm-tiles" id="adm-tiles"></div>
+<div class="adm-grid">
+<div class="adm-card adm-wide"><div class="adm-card-head"><h2>Visitors, last 30 days</h2><div class="adm-legend"><span><i class="dot-a"></i>Views</span><span><i class="dot-b"></i>New visitors</span></div></div><div id="adm-chart" class="adm-linechart" role="img" aria-label="Line chart of daily views and new visitors"></div><p class="adm-note">Manila time. Tap or hover a point to see the day.</p></div>
+<div class="adm-card"><h2>Reviews overview</h2><div id="adm-donut" class="adm-donut-wrap"></div></div>
+</div>
+<div class="adm-card"><div class="adm-card-head"><h2>Reviews <span id="adm-pending" class="adm-badge"></span></h2><div class="adm-tabs" id="adm-tabs" role="tablist" aria-label="Filter reviews"></div></div><div id="adm-reviews" class="adm-reviews"></div></div>
+<p class="adm-msg" id="adm-msg" role="status"></p></section>
+</main><script src="js/admin.js?v=1.2.0"></script></body></html>
