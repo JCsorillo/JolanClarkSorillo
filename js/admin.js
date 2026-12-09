@@ -6,7 +6,6 @@
   const H = { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY };
   const $ = (id) => document.getElementById(id);
   let pass = "";
-  const ss = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } }, del(k) { try { sessionStorage.removeItem(k); } catch { /* ignore */ } } };
   try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch { /* ignore */ }
 
   const rpc = async (fn, body) => {
@@ -79,10 +78,8 @@
   $("adm-login").addEventListener("submit", async (e) => {
     e.preventDefault(); const m = $("adm-login-msg"); m.textContent = "";
     pass = $("adm-pass").value.trim();
-    try { await load(); ss.set("jcs_adm", pass); $("adm-pass").value = ""; } catch (err) { m.textContent = err.message; pass = ""; }
+    try { await load(); $("adm-pass").value = ""; } catch (err) { m.textContent = err.message; pass = ""; }
   });
   $("adm-refresh").addEventListener("click", () => { say("", true); load().catch((e) => say(e.message)); });
-  $("adm-lock").addEventListener("click", () => { pass = ""; ss.del("jcs_adm"); location.reload(); });
-  const saved = ss.get("jcs_adm");
-  if (saved) { pass = saved; load().catch(() => { pass = ""; ss.del("jcs_adm"); }); }
+  $("adm-lock").addEventListener("click", () => { pass = ""; location.reload(); });
 })();
