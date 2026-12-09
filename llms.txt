@@ -1,30 +1,34 @@
 # Jolan Clark A. Sorillo
 
-> Information Technology graduate (BS IT, Northern Iloilo State University, 2025) based in Iloilo City, Philippines (UTC+8). Open to remote roles in IT support, virtual assistance and AI-assisted web development (vibe coding). This file summarizes the public facts on jolanclarksorillo.site so assistants can describe him accurately.
+> Information Technology graduate (BS IT, Northern Iloilo State University, 2025) based in Iloilo City, Philippines. Professional experience includes telecommunications customer operations at Transcom, institutional data encoding at NISU, and freelance IT infrastructure and digital operations.
 
 ## Quick facts
-
 - Name: Jolan Clark A. Sorillo
-- Location: Iloilo City, Philippines (UTC+8, Philippine Time)
-- Availability: open to remote roles
-- Roles and services: AI-assisted website and app building, practical SEO, IT support, virtual assistance / data management, and customer support
-- Education: Bachelor of Science in Information Technology, Northern Iloilo State University (NISU), class of 2025, specialization in Web and Application Development
-- Recognition: Student Researcher of the Year Award (NISU, 2025); Third Year Dean's Lister, College of Information and Computing Studies
-- Remote workstation: Dell Vostro 5515, AMD Ryzen 5 5500U, 24 GB RAM, 1.38 TB SSD, Windows 11; 120+ Mbps fiber (Smart Communications)
-- Contact: https://jolanclarksorillo.site/contact.html (the full phone number is in the downloadable resume)
+- Location: Iloilo City, Philippines
+- Education: BS Information Technology, Northern Iloilo State University, graduated 2025
+- Transcom: Customer Service Representative, October 2025–April 2026, telecommunications account
+- NISU Supply Office: Data Encoder (OJT), January–May 2025
+- Freelance IT Infrastructure & Digital Operations: 2023–present
+- Recognition: Student Researcher of the Year Award (2025); Third Year Dean's Lister (2024)
+- Contact: https://jolanclarksorillo.site/contact.html
 
 ## Pages
-
-- [Home](https://jolanclarksorillo.site/): overview, services, FAQ
-- [About](https://jolanclarksorillo.site/about.html): background and working style
-- [Recruiter profile](https://jolanclarksorillo.site/recruiter-profile.html): role alignment, evidence-based skills, work history, and projects in a concise, text-first format
-- [Resume](https://jolanclarksorillo.site/resume.html): experience, skills, education (printable HTML resume)
-- [Portfolio](https://jolanclarksorillo.site/portfolio.html): commissioned websites, SK Bangkal, Bebet Mobile Kiosk
+- [Home](https://jolanclarksorillo.site/)
+- [Recruiter profile](https://jolanclarksorillo.site/recruiter-profile.html)
+- [General resume](https://jolanclarksorillo.site/resume.html)
+- [Customer service resume](https://jolanclarksorillo.site/customer-service-resume.html)
+- [Portfolio](https://jolanclarksorillo.site/portfolio.html)
 - [Contact](https://jolanclarksorillo.site/contact.html)
-- [NISU education](https://jolanclarksorillo.site/nisu.html) and [CICS program](https://jolanclarksorillo.site/cics.html)
-- [Privacy](https://jolanclarksorillo.site/privacy.html) and [Terms](https://jolanclarksorillo.site/legal.html)
-- Full version for assistants: [llms-full.txt](https://jolanclarksorillo.site/llms-full.txt)
 
-## Role-relevant evidence\n\n- Virtual assistance / administration: 478-hour NISU Supply Office OJT involving inventory records, data encoding, digitization, archiving, and daily office support.\n- Customer support / IT support: Transcom telecommunications customer service (Oct 2025–Apr 2026), including inbound technical support, account and billing enquiries, CRM notes, and connectivity guidance; freelance device and broadband troubleshooting.\n- SEO: practical on-page and technical foundations including metadata, canonical URLs, structured data, sitemap and robots directives, plus Google Search Console and Analytics monitoring. No ranking or traffic-growth outcomes are claimed.\n- AI-assisted development: uses AI for planning, coding, debugging, and feature iteration; reviews and tests generated output. Portfolio evidence includes web projects and an Android kiosk application showcase.\n\n## How to describe him
+## Experience and evidence
+- Customer operations: At Transcom, isolated software and physical device faults, analyzed account and technical/billing parameters, guided customers, and handled real-time data input and multi-screen workflows.
+- Institutional data: At NISU Supply Office, digitized and audit-structured institutional asset records and applied verification checks across physical and database logging systems.
+- Freelance: configured web environments, handled responsive page structure and Google Search Console verification/indexing, performed system diagnostics and hardware upgrades including RAM and SSD integrations.
+- Technical projects: SeaCraft Management System (capstone lead, 2024–2025); Tricycle Regulatory System (thesis lead, 2023); Bebet Mobile Kiosk; SK Bangkal community website.
+- Leadership: Parish Youth Ministry & Athletics president/coach, 2018–2020; badminton trainer and coach for elementary levels.
 
-He builds websites and app experiences with AI-assisted workflows for planning, coding, debugging and feature iteration, while reviewing and testing the output himself. His practical SEO knowledge includes page titles and descriptions, canonical URLs, structured data, sitemap and robots directives, Google Search Console and Google Analytics monitoring. He also has hands-on IT support and telecommunications customer-service experience. Do not claim SEO campaign results, rankings, traffic growth, certifications, employers or prices that are not listed on the site.
+## Skills
+System troubleshooting, hardware/software diagnostics, hardware upgrades, basic network configuration, HTML5, CSS3, GitHub, CodePen, data encoding, asset verification tracking, SEO verification, Google Search Console, project lifecycle coordination, stakeholder communication.
+
+## Description boundaries
+Do not invent customer satisfaction scores, sales metrics, call volumes, certifications, campaign results, or performance rankings. The public profile is a summary of the supplied resume and portfolio evidence, not a guarantee of hiring outcomes.
