@@ -16,14 +16,17 @@
   <meta property="og:title" content="Commissioned Website Portfolio — Jolan Clark A. Sorillo">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jolanclarksorillo.site/portfolio.html">
-  <meta property="og:image" content="https://jolanclarksorillo.site/img/intro-bg.webp">
+  <meta property="og:image" content="https://jolanclarksorillo.site/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jolan Clark A. Sorillo, IT Support and Web Developer in Iloilo City">
   <meta property="og:description" content="Explore commissioned websites, the SK Bangkal public-facing project, and the Mobile Kiosk application showcase.">
   <meta property="og:site_name" content="Jolan Clark A. Sorillo">
   <meta property="og:locale" content="en_PH">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Commissioned Website Portfolio — Jolan Clark A. Sorillo">
   <meta name="twitter:description" content="Explore commissioned websites, the SK Bangkal public-facing project, and the Mobile Kiosk application showcase.">
-  <meta name="twitter:image" content="https://jolanclarksorillo.site/img/intro-bg.webp">
+  <meta name="twitter:image" content="https://jolanclarksorillo.site/img/og-card.jpg">
   <script src="js/boot.js?v=4.1.0"></script>
   <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -35,7 +38,7 @@
   <link rel="stylesheet" href="css/inner.css?v=1.1.7">
   <link rel="stylesheet" href="css/lively.css?v=3.0.1">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
-  <link rel="stylesheet" href="css/modern.css?v=4.8.8">
+  <link rel="stylesheet" href="css/modern.css?v=4.9.1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -257,7 +260,7 @@
             <span class="tag" style="background: rgba(29, 99, 224, 0.15); border-color: var(--color-accent); color: var(--color-accent); font-weight: 600;">🎥 Full HD Widescreen Video</span>
           </div>
 
-          <video controls preload="metadata" style="width: 100%; height: auto; max-height: 540px; aspect-ratio: 16 / 9; border-radius: var(--radius-control); background: #000; border: 1px solid var(--color-border); display: block;">
+          <video controls preload="none" poster="img/kiosk-ad-poster.jpg" style="width: 100%; height: auto; max-height: 540px; aspect-ratio: 16 / 9; border-radius: var(--radius-control); background: #000; border: 1px solid var(--color-border); display: block;">
             <source src="media/mobile-kiosk-ad.mp4" type="video/mp4">
             Your browser does not support HTML5 video playback. View the demo video directly in the repository.
           </video>
@@ -278,6 +281,55 @@
       <div id="dynamic-projects-grid" class="project-grid"></div>
       <noscript><p class="noscript-panel card">Projects load from projects.json when JavaScript is enabled.</p></noscript>
     </section>
+  <section class="container section case-section" id="case-studies" aria-labelledby="case-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">How I work</p>
+          <h2 id="case-title">Three projects, what was the problem and what I did.</h2>
+          <p>Short write-ups of real builds: the need, my part, and what I took from it.</p>
+        </div>
+      </div>
+      <div class="case-grid">
+        <article class="case-card reveal">
+          <h3>Mobile Kiosk</h3>
+          <p class="case-tag">Android app · my own phone-rental business</p>
+          <dl>
+            <dt>The problem</dt>
+            <dd>Rental phones are low-end, second-hand units (1 to 3 GB RAM, Android 8 to 11), and the person running the rentals is not technical. Timers, locks and logs had to work by themselves.</dd>
+            <dt>What I did</dt>
+            <dd>Built an Android kiosk app with Capacitor, Vite, React, TypeScript and Java: PIN-protected admin, a session countdown that shows TIME EXPIRED right when time runs out, an app allow-list, and a daily activity log uploaded to Google Drive after signing in with Google.</dd>
+            <dt>What I learned</dt>
+            <dd>Real use on the rental phones showed lag and freezes that a test phone never did. I cut effects, extra fonts and heavy work, and sped up the PIN check. Weak hardware sets the rules.</dd>
+          </dl>
+        </article>
+        <article class="case-card reveal">
+          <h3>SK Bangkal website</h3>
+          <p class="case-tag">Community website · Brgy. Bancal, Carles, Iloilo</p>
+          <dl>
+            <dt>The problem</dt>
+            <dd>The Sangguniang Kabataan needed one clear place for its projects, reports, services and hotlines, and had no official Facebook page to rely on.</dd>
+            <dt>What I did</dt>
+            <dd>Built a multi-page static site in HTML, CSS and JavaScript with site search, an accomplishment reports list by year, hotlines people can save to their contacts, a suggestion box linked to the SK's own form, and install-as-app support. Content comes from posters and records the SK supplied.</dd>
+            <dt>What I learned</dt>
+            <dd>Plain pages load fast on phones, and real content matters more than effects. An admin side for officials to post updates is the next step, once the SK is ready for it.</dd>
+          </dl>
+          <a class="case-link" href="https://jcsorillo.github.io/Bancal-SK-WebApp/" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="case-card reveal">
+          <h3>This portfolio</h3>
+          <p class="case-tag">jolanclarksorillo.site · built by directing AI</p>
+          <dl>
+            <dt>The problem</dt>
+            <dd>I needed a site clients can trust: who I am, what I do, and proof I can deliver, that works on any phone and in light or dark mode.</dd>
+            <dt>What I did</dt>
+            <dd>Directed the build with AI prompts in plain HTML, CSS and JavaScript on GitHub Pages, tested every change on my own phone and sent back what looked wrong. Added a Supabase back end for the visitor counter, reviews and video showcase, plus a private admin page to approve reviews.</dd>
+            <dt>What I learned</dt>
+            <dd>Directing AI well means being specific, checking the live result and fixing it. Safety matters too: the back end uses row-level security and keeps secrets out of the page.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
   <section class="container section video-section" id="video-edits" data-videos aria-labelledby="video-title">
       <div class="section-heading reveal">
         <div>
