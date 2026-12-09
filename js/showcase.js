@@ -296,42 +296,14 @@ export function createProjectCarousel(container) {
 
 const contactCards = [
   {
-    id: "whatsapp",
-    name: "WhatsApp",
-    icon: "whatsapp",
-    className: "is-whatsapp",
-    detail: `<p class="contact-card-number">+63 9** *** ****</p><div class="contact-typing" aria-hidden="true"><i></i><i></i><i></i></div><p class="contact-typing-copy">Jolan is typing... say hi first.</p>`,
-    link: "https://wa.me/639287328109",
-    linkText: "Message",
-    newTab: true,
-  },
-  {
-    id: "gmail",
-    name: "Gmail",
-    icon: "mail",
-    className: "is-gmail",
-    detail: `<div class="gmail-compose"><p><span>To:</span> Jolan Clark A. Sorillo</p><p>Remote work inquiry</p><p>Hi Jolan, are you open<span class="gmail-caret" aria-hidden="true"></span></p></div>`,
-    link: "mailto:sorillojolanclark@gmail.com?subject=Remote%20work%20inquiry",
-    linkText: "Write",
-  },
-  {
     id: "linkedin",
     name: "LinkedIn",
     icon: "linkedin",
     className: "is-linkedin",
-    detail: `<p class="contact-card-person">Jolan Clark A. Sorillo</p><p>IT Support and Web Developer</p>`,
-    link: "https://www.linkedin.com/in/jolan-clark-sorillo-011197256/?originalSubdomain=ph",
+    detail: `<p class="contact-card-person">Jolan Clark A. Sorillo</p><p>Professional enquiries · Remote opportunities</p>`,
+    link: "https://www.linkedin.com/in/jolan-clark-sorillo-011197256/",
     linkText: "View profile",
     newTab: true,
-  },
-  {
-    id: "viber",
-    name: "Viber",
-    icon: "viber",
-    className: "is-viber",
-    detail: `<p class="contact-card-number">+63 9** *** ****</p><p>Open a chat</p>`,
-    link: "viber://chat?number=%2B639287328109",
-    linkText: "Open Viber",
   },
 ];
 
