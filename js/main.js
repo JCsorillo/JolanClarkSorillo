@@ -692,28 +692,7 @@ function initStoreCatalog() {
 }
 
 function initContactForm() {
-  const form = document.querySelector("#contact-form");
-  if (!form) return;
-  const productId = new URLSearchParams(window.location.search).get("product");
-  const product = products.find((item) => item.id === productId);
-  if (product) {
-    const subject = form.querySelector('[name="subject"]');
-    const message = form.querySelector('[name="message"]');
-    if (subject) subject.value = "Buy an app";
-    if (message) message.value = `I'm interested in ${product.name}. Please send me the purchase details.`;
-  }
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(form);
-    const subject = `Website enquiry: ${formData.get("subject")}`;
-    const body = [
-      `Name: ${formData.get("name")}`,
-      `Email: ${formData.get("email")}`,
-      "",
-      formData.get("message"),
-    ].join("\n");
-    window.location.href = `mailto:sorillojolanclark@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+  // Public contact is routed through LinkedIn; no personal email or phone is embedded here.
 }
 
 /* --- Dynamic products.json loader & demo modal handling --- */
