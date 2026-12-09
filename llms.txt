@@ -18,7 +18,7 @@
 - [Home](https://jolanclarksorillo.site/): overview, services, FAQ
 - [About](https://jolanclarksorillo.site/about.html): background and working style
 - [Recruiter profile](https://jolanclarksorillo.site/recruiter-profile.html): role alignment, evidence-based skills, work history, and projects in a concise, text-first format
-- [Resume](https://jolanclarksorillo.site/resume.html): experience, skills, education ([PDF](https://jolanclarksorillo.site/resume.pdf))
+- [Resume](https://jolanclarksorillo.site/resume.html): experience, skills, education (printable HTML resume)
 - [Portfolio](https://jolanclarksorillo.site/portfolio.html): commissioned websites, SK Bangkal, Bebet Mobile Kiosk
 - [Contact](https://jolanclarksorillo.site/contact.html)
 - [NISU education](https://jolanclarksorillo.site/nisu.html) and [CICS program](https://jolanclarksorillo.site/cics.html)
