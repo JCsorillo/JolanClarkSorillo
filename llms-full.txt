@@ -1,47 +1,38 @@
 # Jolan Clark A. Sorillo — full profile
 
-Source: https://jolanclarksorillo.site/ (last updated 2026-12-09). Everything below is taken from the public pages of that site.
+Source: public resume and portfolio content on https://jolanclarksorillo.site/.
 
-## Recruiter profile\n\nA concise, role-oriented profile is available at https://jolanclarksorillo.site/recruiter-profile.html. It separates virtual assistant and administrative support, customer and IT support, SEO and website support, and AI-assisted website and app development, with supporting work history and project links.\n\n## Summary
-
-Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo City, Philippines (UTC+8). He is open to remote roles and builds websites and app experiences with AI-assisted development, applies practical SEO, and works in IT support, virtual assistance and data management, customer support, and broadband and Wi-Fi optimization.
+## Professional summary
+Information Technology graduate with professional experience spanning technical customer operations, digital data systems, and freelance IT infrastructure and digital operations. Work includes troubleshooting hardware and software faults, supporting customer account and billing concerns, institutional record digitization and verification, web environment configuration, SEO verification, and technical project coordination.
 
 ## Work experience
+- Customer Service Representative, Transcom, Iloilo City, telecommunications account, October 2025–April 2026. Isolated software and physical device faults; analyzed account structures and technical and billing system parameters; translated information into customer guidance; balanced real-time data input, multi-screen navigation, and time-management requirements.
+- Data Encoder, NISU Supply Office, January–May 2025, internship/OJT. Digitized and audit-structured institutional asset records; applied verification checks across physical and database logging systems.
+- Freelance IT Infrastructure & Digital Operations, remote/on-site, 2023–present. Configured web environments, managed responsive page structure, handled platform verification and property indexing through Google Search Console, performed system diagnostics, and completed RAM and SSD hardware integrations.
 
-- Customer Service Representative, Transcom, Iloilo City (telecom account), Oct 2025 – Apr 2026. Inbound technical support, account and billing enquiries; used internal CRM tools and logged customer notes; guided users through account and connectivity troubleshooting.
-- Data Encoder / Office Assistant, Northern Iloilo State University Supply Office, Jan – May 2025 (on-the-job training, 478 hours). Tracked inventory stock levels and supply records; encoded, digitized and archived office records; supported daily office operations.
-- Freelance IT and technical support, 2023 – present, remote and on-site. PC, laptop and smartphone hardware and OS troubleshooting; broadband signal and connection optimization; website-related work and practical SEO implementation.
-- Client projects: broadband and network optimization (Globe At Home Wi-Fi, LTE/5G cell locking, MNC/PLMN settings, openline modems, 2.4 GHz / 5 GHz band steering); PC building and technical hardware advice.
+## Core competencies
+- Technical infrastructure: hardware/software troubleshooting, component retrofits and hardware upgrades, basic network configuration, performance optimization.
+- Web systems: HTML5, CSS3, basic code integration and customization, GitHub repository management, CodePen.
+- Data and search: institutional data encoding, asset verification tracking, SEO verification, Google Search Console.
+- Operational coordination: agile project lifecycle coordination, SLA awareness, cross-functional stakeholder communication.
 
-## Skills
+## Projects and leadership
+- SeaCraft Management System, capstone lead (2024–2025): coordinated technical design of a multi-user platform with automated interaction logging. The supplied resume associates this work with the department-wide Student Researcher of the Year Award (2025).
+- Tricycle Regulatory System, thesis lead (2023): designed user interaction flows and data schema mapping blueprints.
+- Bebet Mobile Kiosk: Android kiosk app concept with PIN-protected administration, rental session countdown, and app allow-list controls. Real-device testing has identified standby battery efficiency as an unresolved improvement priority.
+- SK Bangkal: public-facing community information website built with HTML, CSS, and JavaScript.
+- Parish Youth Ministry & Athletics, president/coach (2018–2020): formulated volunteer programs, managed cross-functional team allocations, and served as badminton trainer and coach for elementary levels.
 
-- AI-assisted website and app development: requirements-to-plan workflows, prompt design, AI-assisted coding, debugging, feature iteration, reviewing and testing generated output
-- Practical SEO: page titles and meta descriptions, canonical URLs, structured data, XML sitemap and robots directives, Google Search Console and Google Analytics monitoring; no specific ranking or traffic outcomes are claimed
-- Front-end web: HTML5, CSS3, JavaScript, responsive design, GitHub Pages deployment
-- Customer service: inbound support, telecommunications account and billing enquiries, CRM tools
-- IT support and data: PC and mobile hardware diagnostics, broadband optimization, CCTV and network setup, inventory tracking, digital archiving
-- Tools: Visual Studio Code, Git and GitHub, Microsoft Office, Canva, CapCut
+## Education and credentials
+- Bachelor of Science in Information Technology, Northern Iloilo State University, graduated 2025.
+- Third Year Dean's Lister (2024).
+- Senior High School Diploma, Balasan National High School (2021), Humanities & Social Sciences; graduated with Honors.
+- Professional Driver's License, restrictions A, A1, B, B1.
+- BERT Disaster Risk Reduction and Red Cross Youth training certificates (2018).
+- Languages: Hiligaynon and Bisaya (native); English and Tagalog (conversational).
 
-## Education
-
-- BS Information Technology, Northern Iloilo State University (NISU), College of Information and Computing Studies, graduated 2025, Web and Application Development
-- Student Researcher of the Year Award (2025); Third Year Dean's Lister
-- Senior High School diploma 2021 (Balasan National High School); Junior High School diploma 2019 (Cawayan National High School)
-
-## Projects
-
-- Bebet Mobile Kiosk: Android kiosk application with first-time setup wizard, PIN-protected admin settings, automated rental session countdown and app allow-list
-- SK Bangkal (Bancal SK): public information website for a barangay Sangguniang Kabataan, https://jcsorillo.github.io/Bancal-SK-WebApp/
-- This portfolio site, built with AI assistance in plain HTML, CSS and JavaScript
-
-## Remote workstation
-
-Dell Vostro 5515, AMD Ryzen 5 5500U (6 cores / 12 threads), 24 GB DDR4 RAM, 1.38 TB SSD, Windows 11 Home; 120+ Mbps fiber (Smart Communications) with about 18 Mbps upload and 26 ms ping.
-
-## Role-specific evidence and boundaries\n\n- Virtual assistant / administrative support: documented OJT work includes data encoding, inventory records, digitization, archiving, and office operations.\n- Customer support: Transcom telecommunications role includes inbound technical support, account and billing enquiries, CRM notes, and customer connectivity guidance.\n- SEO: practical foundations include titles and descriptions, canonical URLs, structured data, XML sitemap and robots directives, and Search Console / Analytics monitoring. No verified ranking, traffic-growth, or conversion outcomes are claimed.\n- AI-assisted development: AI is used for planning, code generation and review, debugging, and iteration. The developer reviews and tests the output; AI use should not be described as fully autonomous development.\n\n## Contact
-
-- Contact page: https://jolanclarksorillo.site/contact.html
+## Contact
+- Website: https://jolanclarksorillo.site/
 - LinkedIn: https://www.linkedin.com/in/jolan-clark-sorillo-011197256/
 - GitHub: https://github.com/JCsorillo
-- OnlineJobs.ph profile: https://www.onlinejobs.ph/jobseekers/info/5161950
-- Resume page (includes contact details): https://jolanclarksorillo.site/resume.html
+- Email: sorillojolanclark@gmail.com
