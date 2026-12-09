@@ -1,10 +1,16 @@
 ## Jolan Clark A. Sorillo Portfolio
 
+**Current version:** 3.2.0
+
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
 **Typical response time:** ~24 hours
 
 A lightweight shop and recommendations hub hosted on GitHub Pages. It uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
+
+### Changelog
+
+- **v3.2.0** — Restored the original stacked WhatsApp, Gmail, Viber, and optional LinkedIn contact cards across pages that share the contact component. The contact details are intentionally public again at the owner's request.
 
 ### Workflow
 
