@@ -32,6 +32,13 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v3.0.0
+- Replaced the previous resume draft with content based on the latest resume supplied for active job applications.
+- Restored the current resume's SeaCraft and Tricycle project details, leadership history, credentials, and language information.
+- Added a separate customer service-focused resume page for telecommunications and customer support applications.
+- Aligned recruiter profile, sitemap, and AI discovery files with the latest submitted resume and current portfolio projects.
+- Kept the resume pages as printable, single-column HTML; no existing hosted PDF binary was replaced.
+
 ### v2.9.0
 - Rebuilt the resume as a clean, single-column, ATS-readable professional document.
 - Added a refreshed printable resume page and aligned recruiter profile and AI discovery text with documented experience.
