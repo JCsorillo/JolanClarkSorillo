@@ -32,6 +32,13 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v2.9.0
+- Rebuilt the resume as a clean, single-column, ATS-readable professional document.
+- Added a refreshed PDF resume and aligned recruiter profile and AI discovery text with documented experience.
+- Removed unsupported numerical project-count and outcome claims from the resume presentation; clarified self-reported remote setup details.
+
+
+
 ### v2.8.0\n- Added a dedicated, text-first recruiter profile with role alignment, experience, searchable skills, and project evidence.\n- Added homepage pathways for Virtual Assistant, IT/Customer Support, and SEO/AI-assisted development roles.\n- Expanded llms.txt and llms-full.txt with grounded role evidence and explicit limits on unverified SEO outcomes and AI claims.\n- Added the recruiter profile to the XML sitemap.\n\n### v2.7.0
 - Strengthened professional positioning around AI-assisted website and app building, practical SEO, and technical judgment.
 - Expanded the About page with clearer AI development and SEO capability sections and FAQs.
