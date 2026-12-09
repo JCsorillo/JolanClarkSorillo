@@ -2,7 +2,7 @@
 
 Source: https://jolanclarksorillo.site/ (last updated 2026-12-06). Everything below is taken from the public pages of that site.
 
-## Summary
+## Recruiter profile\n\nA concise, role-oriented profile is available at https://jolanclarksorillo.site/recruiter-profile.html. It separates virtual assistant and administrative support, customer and IT support, SEO and website support, and AI-assisted website and app development, with supporting work history and project links.\n\n## Summary
 
 Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo City, Philippines (UTC+8). He is open to remote roles and builds websites and app experiences with AI-assisted development, applies practical SEO, and works in IT support, virtual assistance and data management, customer support, and broadband and Wi-Fi optimization.
 
@@ -38,7 +38,7 @@ Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo Cit
 
 Dell Vostro 5515, AMD Ryzen 5 5500U (6 cores / 12 threads), 24 GB DDR4 RAM, 1.38 TB SSD, Windows 11 Home; 120+ Mbps fiber (Smart Communications) with about 18 Mbps upload and 26 ms ping.
 
-## Contact
+## Role-specific evidence and boundaries\n\n- Virtual assistant / administrative support: documented OJT work includes data encoding, inventory records, digitization, archiving, and office operations.\n- Customer support: Transcom telecommunications role includes inbound technical support, account and billing enquiries, CRM notes, and customer connectivity guidance.\n- SEO: practical foundations include titles and descriptions, canonical URLs, structured data, XML sitemap and robots directives, and Search Console / Analytics monitoring. No verified ranking, traffic-growth, or conversion outcomes are claimed.\n- AI-assisted development: AI is used for planning, code generation and review, debugging, and iteration. The developer reviews and tests the output; AI use should not be described as fully autonomous development.\n\n## Contact
 
 - Contact page: https://jolanclarksorillo.site/contact.html
 - LinkedIn: https://www.linkedin.com/in/jolan-clark-sorillo-011197256/
