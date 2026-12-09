@@ -32,6 +32,12 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v2.4.0
+- Added a shared visual refinement layer across all site pages.
+- Refined homepage hero hierarchy, portrait presentation, calls to action, section rhythm and card surfaces.
+- Improved shared navigation, focus-visible states, responsive spacing and reduced-motion handling.
+- Kept the existing HTML/CSS/vanilla JavaScript architecture and theme/accent controls.
+
 ### v2.3.0
 - Refined homepage and resume search/social metadata around IT support and web development.
 - Strengthened the Mobile Kiosk case study with real-device constraints and standby power-efficiency priorities.
