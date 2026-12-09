@@ -1,6 +1,6 @@
 # Jolan Clark A. Sorillo — full profile
 
-Source: https://jolanclarksorillo.site/ (last updated 2026-12-06). Everything below is taken from the public pages of that site.
+Source: https://jolanclarksorillo.site/ (last updated 2026-12-09). Everything below is taken from the public pages of that site.
 
 ## Recruiter profile\n\nA concise, role-oriented profile is available at https://jolanclarksorillo.site/recruiter-profile.html. It separates virtual assistant and administrative support, customer and IT support, SEO and website support, and AI-assisted website and app development, with supporting work history and project links.\n\n## Summary
 
@@ -10,7 +10,7 @@ Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo Cit
 
 - Customer Service Representative, Transcom, Iloilo City (telecom account), Oct 2025 – Apr 2026. Inbound technical support, account and billing enquiries; used internal CRM tools and logged customer notes; guided users through account and connectivity troubleshooting.
 - Data Encoder / Office Assistant, Northern Iloilo State University Supply Office, Jan – May 2025 (on-the-job training, 478 hours). Tracked inventory stock levels and supply records; encoded, digitized and archived office records; supported daily office operations.
-- Freelance IT and technical support, 2023 – present, remote and on-site. PC, laptop and smartphone hardware and OS troubleshooting; broadband signal and connection optimization; Google Search Console and Analytics monitoring; web development.
+- Freelance IT and technical support, 2023 – present, remote and on-site. PC, laptop and smartphone hardware and OS troubleshooting; broadband signal and connection optimization; website-related work and practical SEO implementation.
 - Client projects: broadband and network optimization (Globe At Home Wi-Fi, LTE/5G cell locking, MNC/PLMN settings, openline modems, 2.4 GHz / 5 GHz band steering); PC building and technical hardware advice.
 
 ## Skills
@@ -30,7 +30,7 @@ Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo Cit
 
 ## Projects
 
-- Mobile Kiosk: Android kiosk application with first-time setup wizard, PIN-protected admin settings, automated rental session countdown and app allow-list
+- Bebet Mobile Kiosk: Android kiosk application with first-time setup wizard, PIN-protected admin settings, automated rental session countdown and app allow-list
 - SK Bangkal (Bancal SK): public information website for a barangay Sangguniang Kabataan, https://jcsorillo.github.io/Bancal-SK-WebApp/
 - This portfolio site, built with AI assistance in plain HTML, CSS and JavaScript
 
