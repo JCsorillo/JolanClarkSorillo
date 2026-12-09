@@ -32,6 +32,11 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v2.3.0
+- Refined homepage and resume search/social metadata around IT support and web development.
+- Strengthened the Mobile Kiosk case study with real-device constraints and standby power-efficiency priorities.
+- Reworked portfolio case-study language to emphasize practical testing, implementation and technical judgment.
+
 ### v2.2.0
 - Added consent-safe Spotify facades.
 - Added alternating hero marquees, proof counters, and improved mobile navigation interactions.
