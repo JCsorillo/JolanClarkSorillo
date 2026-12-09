@@ -295,11 +295,11 @@
           <p class="case-tag">Android app · my own phone-rental business</p>
           <dl>
             <dt>The problem</dt>
-            <dd>Rental phones are low-end, second-hand units (1 to 3 GB RAM, Android 8 to 11), and the person running the rentals is not technical. Timers, locks and logs had to work by themselves.</dd>
-            <dt>What I did</dt>
-            <dd>Built an Android kiosk app with Capacitor, Vite, React, TypeScript and Java: PIN-protected admin, a session countdown that shows TIME EXPIRED right when time runs out, an app allow-list, and a daily activity log uploaded to Google Drive after signing in with Google.</dd>
-            <dt>What I learned</dt>
-            <dd>Real use on the rental phones showed lag and freezes that a test phone never did. I cut effects, extra fonts and heavy work, and sped up the PIN check. Weak hardware sets the rules.</dd>
+            <dd>The rental phones are second-hand, entry-level devices (1–3 GB RAM, Android 8–11), and the person operating the rentals should not need to be technical. Session timing, access restrictions and activity logs need to work reliably on their own. Battery use matters even while a phone is idle between customers.</dd>
+            <dt>What I built</dt>
+            <dd>Built an Android kiosk app with Capacitor, Vite, React, TypeScript and Java. It includes PIN-protected administration, a session countdown with an expiry state, an app allow-list, and a daily activity log uploaded to Google Drive after Google sign-in.</dd>
+            <dt>What real-device testing taught me</dt>
+            <dd>Testing on the actual rental phones exposed lag and freezes that did not appear on a stronger test device. I reduced visual effects, extra fonts and unnecessary work, and optimized the PIN check. The next performance priority is keeping standby power consumption low so a device is ready when the next customer arrives. The hardware—not the developer's test phone—sets the standard.</dd>
           </dl>
         </article>
         <article class="case-card reveal">
@@ -322,9 +322,9 @@
             <dt>The problem</dt>
             <dd>I needed a site clients can trust: who I am, what I do, and proof I can deliver, that works on any phone and in light or dark mode.</dd>
             <dt>What I did</dt>
-            <dd>Directed the build with AI prompts in plain HTML, CSS and JavaScript on GitHub Pages, tested every change on my own phone and sent back what looked wrong. Added a Supabase back end for the visitor counter, reviews and video showcase, plus a private admin page to approve reviews.</dd>
+            <dd>Directed the build with AI-assisted development, using plain HTML, CSS and JavaScript on GitHub Pages. I test changes on my own phone, review the result and iterate when something feels wrong. The site also uses Supabase for its visitor counter and review workflow, with a private admin page for moderation.</dd>
             <dt>What I learned</dt>
-            <dd>Directing AI well means being specific, checking the live result and fixing it. Safety matters too: the back end uses row-level security and keeps secrets out of the page.</dd>
+            <dd>AI-assisted development still requires technical judgment: clear requirements, careful testing and follow-through. A working feature is not finished until it is usable, maintainable and reviewed for security.</dd>
           </dl>
         </article>
       </div>
