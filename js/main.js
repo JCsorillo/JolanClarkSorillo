@@ -86,8 +86,6 @@ function renderFooter() {
             <a href="https://www.linkedin.com/in/jolan-clark-sorillo-011197256/?originalSubdomain=ph" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${iconSvg("linkedin", 18)}</a>
             <a href="https://github.com/JCsorillo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${iconSvg("github", 18)}</a>
             <a class="footer-olj" href="https://www.onlinejobs.ph/jobseekers/info/5161950" target="_blank" rel="noopener noreferrer" aria-label="OnlineJobs.ph profile" title="OnlineJobs.ph profile">OLJ</a>
-            <a href="https://wa.me/639287328109" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${iconSvg("whatsapp", 18)}</a>
-            <a href="viber://chat?number=%2B639287328109" aria-label="Viber">${iconSvg("viber", 18)}</a>
           </nav>
 
           <nav class="footer-legal-links" aria-label="Legal links">
@@ -548,12 +546,12 @@ function renderBuyDialog() {
         <div class="modal-heading"><div><p class="eyebrow">Purchase enquiry</p><h2 id="buy-title">Buy product</h2></div><button class="modal-close" type="button" aria-label="Close purchase details">×</button></div>
         <p id="buy-description"></p>
         <ol class="buy-steps">
-          <li>Message me on Viber, WhatsApp, or email and name the app.</li>
+          <li>Use the Contact page to send a professional enquiry through LinkedIn.</li>
           <li>Confirm the device, license, current price, and delivery details.</li>
           <li>Arrange payment using the confirmed method.</li>
           <li>Receive the full copy and license information.</li>
         </ol>
-        <div class="button-row"><a class="button" id="buy-whatsapp" href="#">${iconSvg("whatsapp")}WhatsApp</a><a class="button button-secondary" id="buy-viber" href="#">${iconSvg("viber")}Viber</a><a class="button button-secondary" id="buy-email" href="#">${iconSvg("mail")}Email</a><a class="button button-secondary" id="buy-contact" href="#">Contact page</a></div>
+        <div class="button-row"><a class="button button-secondary" id="buy-contact" href="#">Contact page</a></div>
         <p class="payment-note" id="payment-note"></p><p class="terms-note" id="terms-note"></p>
       </section>
     </dialog>`;
@@ -578,9 +576,6 @@ function initProducts() {
       const encodedMessage = encodeURIComponent(message);
       modal.querySelector("#buy-title").textContent = `Buy ${product.name}`;
       modal.querySelector("#buy-description").textContent = `Current listed price: ${product.price}.`;
-      modal.querySelector("#buy-whatsapp").href = `https://wa.me/639287328109?text=${encodedMessage}`;
-      modal.querySelector("#buy-viber").href = "viber://chat?number=%2B639287328109";
-      modal.querySelector("#buy-email").href = `mailto:sorillojolanclark@gmail.com?subject=${encodeURIComponent(`Product enquiry: ${product.name}`)}&body=${encodedMessage}`;
       modal.querySelector("#buy-contact").href = `contact.html?product=${encodeURIComponent(product.id)}`;
       modal.querySelector("#payment-note").textContent = `Payment: ${product.paymentDetails}`;
       modal.querySelector("#terms-note").textContent = `Terms: ${product.terms}`;
