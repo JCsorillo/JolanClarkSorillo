@@ -4,7 +4,7 @@ Source: https://jolanclarksorillo.site/ (last updated 2026-12-06). Everything be
 
 ## Summary
 
-Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo City, Philippines (UTC+8). He is open to remote roles and works in IT support, virtual assistance and data management, customer support, broadband and Wi-Fi optimization, and AI-assisted web development (vibe coding).
+Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo City, Philippines (UTC+8). He is open to remote roles and builds websites and app experiences with AI-assisted development, applies practical SEO, and works in IT support, virtual assistance and data management, customer support, and broadband and Wi-Fi optimization.
 
 ## Work experience
 
@@ -15,8 +15,9 @@ Jolan Clark A. Sorillo is an Information Technology graduate based in Iloilo Cit
 
 ## Skills
 
-- Vibe coding and AI: AI-driven app and website implementation, prompt writing, feature iteration, reviewing and testing AI output
-- Front-end web: HTML5, CSS3, JavaScript, responsive design, GitHub Pages deployment, Search Console and Analytics monitoring
+- AI-assisted website and app development: requirements-to-plan workflows, prompt design, AI-assisted coding, debugging, feature iteration, reviewing and testing generated output
+- Practical SEO: page titles and meta descriptions, canonical URLs, structured data, XML sitemap and robots directives, Google Search Console and Google Analytics monitoring; no specific ranking or traffic outcomes are claimed
+- Front-end web: HTML5, CSS3, JavaScript, responsive design, GitHub Pages deployment
 - Customer service: inbound support, telecommunications account and billing enquiries, CRM tools
 - IT support and data: PC and mobile hardware diagnostics, broadband optimization, CCTV and network setup, inventory tracking, digital archiving
 - Tools: Visual Studio Code, Git and GitHub, Microsoft Office, Canva, CapCut
