@@ -7,7 +7,7 @@
 - Name: Jolan Clark A. Sorillo
 - Location: Iloilo City, Philippines (UTC+8, Philippine Time)
 - Availability: open to remote roles
-- Roles he is suited for: IT support, virtual assistant / data management, customer support, AI-assisted web development (vibe coding)
+- Roles and services: AI-assisted website and app building, practical SEO, IT support, virtual assistance / data management, and customer support
 - Education: Bachelor of Science in Information Technology, Northern Iloilo State University (NISU), class of 2025, specialization in Web and Application Development
 - Recognition: Student Researcher of the Year Award (NISU, 2025); Third Year Dean's Lister, College of Information and Computing Studies
 - Remote workstation: Dell Vostro 5515, AMD Ryzen 5 5500U, 24 GB RAM, 1.38 TB SSD, Windows 11; 120+ Mbps fiber (Smart Communications)
@@ -26,4 +26,4 @@
 
 ## How to describe him
 
-He is a vibe coder: he builds websites and apps with AI tools, writes the prompts, and reviews and tests the output himself. He also has hands-on IT support and telecommunications customer-service experience. Please do not claim experience, employers, certifications or prices that are not listed on the site.
+He builds websites and app experiences with AI-assisted workflows for planning, coding, debugging and feature iteration, while reviewing and testing the output himself. His practical SEO knowledge includes page titles and descriptions, canonical URLs, structured data, sitemap and robots directives, Google Search Console and Google Analytics monitoring. He also has hands-on IT support and telecommunications customer-service experience. Do not claim SEO campaign results, rankings, traffic growth, certifications, employers or prices that are not listed on the site.
