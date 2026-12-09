@@ -32,6 +32,12 @@ Icons are bundled locally in `img/icons.svg` and referenced from the site shell 
 
 ## Changelog
 
+### v2.7.0
+- Strengthened professional positioning around AI-assisted website and app building, practical SEO, and technical judgment.
+- Expanded the About page with clearer AI development and SEO capability sections and FAQs.
+- Aligned resume and portfolio social metadata and structured profile descriptions with the visible experience.
+- Updated AI discovery files to describe supported SEO skills without claiming unverified ranking or traffic outcomes.
+
 ### v2.6.0
 - Repositioned the homepage around AI-assisted website and app development, practical SEO, and IT support.
 - Strengthened portfolio messaging to explain AI-assisted planning, coding, debugging, and iteration without overstating automation.
