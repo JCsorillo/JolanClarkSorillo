@@ -1389,3 +1389,48 @@ body.page-inner .game-panel {
 .music-track.is-playing{box-shadow:0 8px 18px rgba(0,0,0,.1);}
 .player-btn-controls button:focus-visible,.music-track:focus-visible{outline:3px solid var(--color-focus,var(--home-text,var(--inner-text)));outline-offset:3px;}
 @media(prefers-reduced-motion:reduce){.vinyl-disc-wrapper.is-spinning,.equalizer-wrapper.is-active .eq-bar{animation:none!important;}.music-track,.rebuilt-player-container{transition:none!important;}}
+
+
+/* Digital clock: refined live display and responsive clock controls. */
+.giant-clock-panel{
+  position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;
+  gap:clamp(.8rem,2vw,1.25rem);width:min(100%,64rem);margin:clamp(1.5rem,4vw,3rem) auto;
+  padding:clamp(1.25rem,4vw,3rem)!important;border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:clamp(1.25rem,3vw,2rem)!important;
+  background:radial-gradient(ellipse at 50% -10%,rgba(111,153,255,.2),transparent 55%),linear-gradient(145deg,#171b27 0%,#0b0e15 65%,#121a25 100%)!important;
+  box-shadow:0 24px 70px rgba(10,16,32,.18),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.giant-clock-panel::before,.giant-clock-panel::after{position:absolute;z-index:-1;content:"";pointer-events:none;border:1px solid rgba(255,255,255,.055);border-radius:50%;aspect-ratio:1}
+.giant-clock-panel::before{width:min(75vw,35rem);right:-20%;top:-80%}
+.giant-clock-panel::after{width:min(55vw,25rem);left:-18%;bottom:-90%}
+.clock-panel-topline{display:flex;width:100%;justify-content:space-between;align-items:center;gap:1rem}
+.clock-location-wrap{display:flex;align-items:center;gap:.65rem;min-width:0}
+.clock-location{margin:0!important;color:rgba(255,255,255,.68)!important;font-size:.72rem!important;font-weight:750;letter-spacing:.13em;line-height:1.5;text-align:left}
+.clock-live-indicator{width:.55rem;height:.55rem;flex:0 0 auto;border-radius:50%;background:#62dfa0;box-shadow:0 0 0 4px rgba(98,223,160,.12),0 0 16px rgba(98,223,160,.55);animation:clock-live-pulse 2.2s ease-in-out infinite}
+@keyframes clock-live-pulse{50%{box-shadow:0 0 0 7px rgba(98,223,160,.04),0 0 22px rgba(98,223,160,.72)}}
+.clock-format-toggle{min-height:2.35rem;padding:.45rem .8rem;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.clock-format-toggle:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);transform:translateY(-1px)}
+.clock-format-toggle:focus-visible{outline:3px solid #91b7ff;outline-offset:3px}
+.giant-clock-display{display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,2vw,1.5rem);width:100%;margin:.35rem 0!important;flex-wrap:nowrap}
+.giant-clock-digits{font-size:clamp(3.4rem,13.5vw,8.7rem)!important;font-weight:760!important;letter-spacing:-.075em!important;line-height:.98!important;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";text-shadow:0 0 36px rgba(123,164,255,.23)!important;animation:none!important;white-space:nowrap}
+.clock-colon{animation:clock-colon-blink 1s steps(2,end) infinite}
+@keyframes clock-colon-blink{50%{opacity:.35}}
+.giant-clock-sub{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;min-width:3.8rem;color:#fff}
+.giant-clock-seconds{font-size:clamp(1.05rem,2.5vw,1.7rem);font-weight:650;font-variant-numeric:tabular-nums;color:#b8c9e8}
+.giant-clock-ampm{font-size:.7rem;font-weight:800;letter-spacing:.13em;color:#91a8ce}
+.clock-date-divider{display:flex;align-items:center;gap:.6rem;width:min(100%,20rem);opacity:.7}
+.clock-date-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3))}
+.clock-date-divider span:last-child{transform:rotate(180deg)}
+.clock-date-divider i{width:.35rem;height:.35rem;border:1px solid #91b7ff;border-radius:50%}
+.clock-greeting-banner{margin:0!important;color:rgba(255,255,255,.88)!important;font-size:clamp(.95rem,2vw,1.1rem)!important;text-align:center}
+.clock-greeting{color:#a9c5ff!important;font-weight:650}
+.clock-timezone-note{margin:0;color:rgba(255,255,255,.42);font-size:.7rem;letter-spacing:.08em}
+.clock-timezone-note span{padding:0 .35rem;color:rgba(255,255,255,.25)}
+@media(max-width:520px){
+ .giant-clock-panel{padding:1.25rem .85rem!important;gap:.85rem}
+ .clock-location{font-size:.61rem!important;letter-spacing:.08em}
+ .clock-format-toggle{min-height:2.1rem;padding:.35rem .65rem;font-size:.72rem}
+ .giant-clock-digits{font-size:clamp(3.1rem,15vw,5rem)!important}
+ .giant-clock-sub{min-width:2.9rem}
+}
+@media(prefers-reduced-motion:reduce){.clock-live-indicator,.clock-colon{animation:none!important}.clock-format-toggle{transition:none!important}}
