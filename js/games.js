@@ -1032,6 +1032,26 @@ export function initEntertainmentGames() {
     let score = 0;
     let timer = 0;
     let active = false;
+    let visible = true;
+    let touchStart = null;
+
+    const directions = {
+      up: { x: 0, y: -1 },
+      down: { x: 0, y: 1 },
+      left: { x: -1, y: 0 },
+      right: { x: 1, y: 0 },
+    };
+    const changeDirection = (chosen) => {
+      if (!active || !chosen) return;
+      if (chosen.x !== -direction.x || chosen.y !== -direction.y) nextDirection = chosen;
+    };
+    const stopLoop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = 0;
+    };
+    const startLoop = () => {
+      if (active && visible && !document.hidden && !timer) timer = window.setInterval(step, 140);
+    };
 
     const draw = () => {
       const ink = getComputedStyle(document.body).color || "#161616";
@@ -1096,23 +1116,52 @@ export function initEntertainmentGames() {
       live.textContent = "Use the arrow keys or WASD.";
       placeFood();
       draw();
-      timer = window.setInterval(step, 140);
+      startLoop();
     };
 
     window.addEventListener("keydown", (event) => {
       if (!active || panel.hidden || panel.querySelector("[data-game-content]").inert) return;
       const key = event.key.toLowerCase();
-      const directions = {
-        arrowup: { x: 0, y: -1 }, w: { x: 0, y: -1 },
-        arrowdown: { x: 0, y: 1 }, s: { x: 0, y: 1 },
-        arrowleft: { x: -1, y: 0 }, a: { x: -1, y: 0 },
-        arrowright: { x: 1, y: 0 }, d: { x: 1, y: 0 },
+      const keys = {
+        arrowup: "up", w: "up",
+        arrowdown: "down", s: "down",
+        arrowleft: "left", a: "left",
+        arrowright: "right", d: "right",
       };
-      const chosen = directions[key];
-      if (!chosen) return;
+      const directionName = keys[key];
+      if (!directionName) return;
       event.preventDefault();
-      if (chosen.x !== -direction.x || chosen.y !== -direction.y) nextDirection = chosen;
+      changeDirection(directions[directionName]);
     });
+
+    panel.querySelectorAll("[data-snake-direction]").forEach((button) => {
+      button.addEventListener("click", () => changeDirection(directions[button.dataset.snakeDirection]));
+    });
+    canvas.addEventListener("pointerdown", (event) => {
+      touchStart = { x: event.clientX, y: event.clientY };
+    });
+    canvas.addEventListener("pointerup", (event) => {
+      if (!touchStart) return;
+      const dx = event.clientX - touchStart.x;
+      const dy = event.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      changeDirection(Math.abs(dx) > Math.abs(dy)
+        ? (dx > 0 ? directions.right : directions.left)
+        : (dy > 0 ? directions.down : directions.up));
+    });
+    canvas.addEventListener("pointercancel", () => { touchStart = null; });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) startLoop();
+        else stopLoop();
+      }, { threshold: 0.15 }).observe(panel);
+    }
 
     startButton.addEventListener("click", startRound);
     draw();
@@ -1203,16 +1252,43 @@ export function initEntertainmentGames() {
     let timer = 0;
     let bugTimer = 0;
     let bugIndex = -1;
+    let visible = true;
 
     const showBug = () => {
-      buttons.forEach((button, index) => button.classList.toggle("is-bug", index === bugIndex));
+      buttons.forEach((button, index) => {
+        button.classList.toggle("is-bug", index === bugIndex);
+        button.setAttribute("aria-label", index === bugIndex ? `Bug target ${index + 1}, bug visible` : `Bug target ${index + 1}, empty`);
+      });
+    };
+    const stopTimers = () => {
+      window.clearInterval(timer);
+      window.clearTimeout(bugTimer);
+      timer = 0;
+      bugTimer = 0;
+    };
+    const scheduleBug = () => {
+      window.clearTimeout(bugTimer);
+      if (!active || !visible || document.hidden) return;
+      const delay = Math.max(260, 720 - score * 35);
+      bugTimer = window.setTimeout(() => {
+        if (!active) return;
+        bugIndex = Math.floor(Math.random() * buttons.length);
+        showBug();
+        scheduleBug();
+      }, delay);
+    };
+    const startTimers = () => {
+      if (!active || !visible || document.hidden || timer) return;
+      scheduleBug();
+      timer = window.setInterval(() => {
+        remaining -= 1;
+        timeLabel.textContent = String(remaining);
+        if (remaining <= 0) finish();
+      }, 1000);
     };
     const finish = () => {
       active = false;
-      window.clearInterval(timer);
-      window.clearInterval(bugTimer);
-      timer = 0;
-      bugTimer = 0;
+      stopTimers();
       bugIndex = -1;
       showBug();
       const won = score >= 10;
@@ -1220,26 +1296,28 @@ export function initEntertainmentGames() {
       showResult(panel, won, `You caught ${score} bugs.`, startRound);
     };
     const startRound = () => {
-      window.clearInterval(timer);
-      window.clearInterval(bugTimer);
+      stopTimers();
       score = 0;
       remaining = 30;
       active = true;
       scoreLabel.textContent = "0";
       timeLabel.textContent = "30";
-      live.textContent = "Catch ten bugs to win.";
+      live.textContent = "Catch ten bugs to win. Targets speed up as you score.";
       bugIndex = Math.floor(Math.random() * buttons.length);
       showBug();
-      bugTimer = window.setInterval(() => {
-        bugIndex = Math.floor(Math.random() * buttons.length);
-        showBug();
-      }, 720);
-      timer = window.setInterval(() => {
-        remaining -= 1;
-        timeLabel.textContent = String(remaining);
-        if (remaining <= 0) finish();
-      }, 1000);
+      startTimers();
     };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopTimers();
+      else startTimers();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) startTimers();
+        else stopTimers();
+      }, { threshold: 0.15 }).observe(panel);
+    }
 
     buttons = Array.from({ length: 9 }, (_, index) => {
       const button = document.createElement("button");
@@ -1251,6 +1329,7 @@ export function initEntertainmentGames() {
         scoreLabel.textContent = String(score);
         bugIndex = Math.floor(Math.random() * buttons.length);
         showBug();
+        scheduleBug();
         if (score >= 10) finish();
       });
       return button;
