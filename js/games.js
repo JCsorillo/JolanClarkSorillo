@@ -1072,9 +1072,20 @@ export function initEntertainmentGames() {
     };
 
     const placeFood = () => {
-      do {
-        food = { x: Math.floor(Math.random() * size), y: Math.floor(Math.random() * size) };
-      } while (snake.some((segment) => segment.x === food.x && segment.y === food.y));
+      const freeCells = [];
+      for (let y = 0; y < size; y += 1) {
+        for (let x = 0; x < size; x += 1) {
+          if (!snake.some((segment) => segment.x === x && segment.y === y)) freeCells.push({ x, y });
+        }
+      }
+      if (!freeCells.length) {
+        active = false;
+        stopLoop();
+        live.textContent = "Board cleared. You filled every square!";
+        showResult(panel, true, `Perfect game. Score ${score}.`, startRound);
+        return;
+      }
+      food = freeCells[Math.floor(Math.random() * freeCells.length)];
     };
 
     const finish = () => {
@@ -1113,7 +1124,7 @@ export function initEntertainmentGames() {
       score = 0;
       scoreLabel.textContent = "0";
       active = true;
-      live.textContent = "Use the arrow keys or WASD.";
+      live.textContent = "Use arrow keys, WASD, the on-screen pad, or swipe on the board.";
       placeFood();
       draw();
       startLoop();
