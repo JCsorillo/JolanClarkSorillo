@@ -125,8 +125,14 @@
         <div class="game-start-screen" data-play-screen><span class="game-start-kicker">ARCADE CLASSIC</span><h2>Snake</h2><p>Eat the snacks, grow your snake, and avoid the edges and your tail.</p><button class="button" type="button" data-game-start>Play Snake</button></div>
         <div class="game-play-content" data-game-content inert>
           <div class="game-status-row"><div><span>Score</span><strong data-snake-score>0</strong></div></div>
-          <canvas class="snake-canvas" data-snake-canvas width="360" height="360" aria-label="Snake game board"></canvas>
-          <p class="game-instructions">Use the arrow keys or WASD.</p>
+          <canvas class="snake-canvas" data-snake-canvas width="360" height="360" aria-label="Snake game board" tabindex="0"></canvas>
+          <div class="snake-controls" data-snake-controls role="group" aria-label="Snake direction controls">
+            <button type="button" data-snake-direction="up" aria-label="Move up">↑</button>
+            <button type="button" data-snake-direction="left" aria-label="Move left">←</button>
+            <button type="button" data-snake-direction="down" aria-label="Move down">↓</button>
+            <button type="button" data-snake-direction="right" aria-label="Move right">→</button>
+          </div>
+          <p class="game-instructions">Use the arrow keys, WASD, on-screen controls, or swipe on the board.</p>
           <button class="button game-action-button" type="button" data-snake-start>Start game</button>
           <p class="game-live-region" role="status" aria-live="polite" data-snake-live>Choose start to begin.</p>
         </div>
