@@ -28,19 +28,27 @@
     }, wait);
   };
 
-  /* ---- arriving on a page ---- */
-  const cameByClick = S.get("jc-nav") === "1"; S.del("jc-nav");
+  /* ---- arriving on a page ----
+     jc-nav = "1": we left by click and the old page was still fast -> just fade the page in.
+     jc-nav = "2": the old page already showed the full loader -> keep it up (no restart), then open the curtain. */
+  const flag = S.get("jc-nav"); S.del("jc-nav");
   const firstOfVisit = S.get("jc-intro") !== "1"; S.set("jc-intro", "1");
-  const isHome = /(^|\/)(index\.html)?$/.test(location.pathname);
-  if (cameByClick || (firstOfVisit && isHome)) {
+  const ready = (fn) => { if (d.readyState === "complete") fn(); else addEventListener("load", fn, { once: true }); };
+  if (flag === "2" || firstOfVisit) {
     show();
-    if (cameByClick) ov.classList.add("jcl-quick");
-    const min = cameByClick ? 280 : 1100;
-    const done = () => hide(min);
-    if (d.readyState === "complete") done(); else addEventListener("load", done, { once: true });
-    setTimeout(done, 3500); // never trap the visitor
+    if (flag === "2") ov.classList.add("jcl-quick");
+    const min = flag === "2" ? 160 : 850;
+    ready(() => hide(min));
+    setTimeout(() => hide(0), 3500); // never trap the visitor
+  } else if (flag === "1") {
+    root.classList.add("jcl-page-in");
+    setTimeout(() => root.classList.remove("jcl-page-in"), 600);
   }
-  addEventListener("pageshow", (e) => { if (e.persisted && ov) hide(0); });
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    root.classList.remove("jcl-leaving"); const t = d.getElementById("jcl-topbar"); if (t) t.remove();
+    if (ov) hide(0);
+  });
 
   /* ---- leaving a page ---- */
   const internal = (a) => {
@@ -55,7 +63,10 @@
     const a = e.target.closest && e.target.closest("a");
     if (!internal(a)) return;
     S.set("jc-nav", "1");
-    setTimeout(() => { if (!ov) { show(); ov.classList.add("jcl-in"); } }, 150);
+    /* instantly: thin progress line + gentle page dim. Full loader only if the wait drags on. */
+    root.classList.add("jcl-leaving");
+    if (!d.getElementById("jcl-topbar")) { const t = d.createElement("div"); t.id = "jcl-topbar"; root.appendChild(t); requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("on"))); }
+    setTimeout(() => { if (!ov) { S.set("jc-nav", "2"); show(); ov.classList.add("jcl-in"); } }, 450);
   });
 
   /* ---- prefetch on intent: makes the next page feel instant ---- */
