@@ -1,6 +1,6 @@
 const stage = document.querySelector("#game-stage");
     const loadSelectedGame = () => {
-      import("./games.js?v=3.0.1").catch((error) => console.error("Could not load the selected game.", error));
+      import("./games.js?v=3.0.2").catch((error) => console.error("Could not load the selected game.", error));
     };
     if (stage && "IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries, instance) => {
