@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 4.9.6
+**Current version:** 5.0.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,6 +10,7 @@ A personal professional portfolio hosted on GitHub Pages, showcasing IT support,
 
 ### Changelog
 
+- **v5.0.0** — Fixed public review/video loading with RLS-preserving, column-limited read grants. Replaced direct passphrase RPC administration with an origin-restricted Edge Function, per-client login throttling, PBKDF2 credential upgrade, hashed expiring sessions, private session storage, and revoked public admin RPC execution. Updated admin asset and service-worker cache versions.
 - **v4.9.6** — Introduced the Modern Tech Editorial + Glass Bento visual refinement: more consistent glass surfaces, subtle depth, restrained hover motion, responsive bento behavior, improved editorial rhythm, and visible keyboard focus. Preserves the existing contact cards and site architecture.
 - **v4.9.5** — Redesigned the admin dashboard with KPI tiles, a 30-day views/new-visitors chart, review status overview, and review filters/actions. The interface was tested with mocked data; live database behavior still requires owner-side verification.
 - **v4.9.4** — Updated the homepage FAQ and privacy policy to accurately explain that WhatsApp, Viber, and Gmail contact routes are public by choice. Updated the service-worker cache version.
