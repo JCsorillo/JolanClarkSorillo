@@ -1357,4 +1357,4 @@ body.page-inner .entertainment-skip {
 .snake-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }
 .snake-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
 .snake-controls button:active { transform: scale(.96); }
-.snake-canvas { touch-action: pan-y; }
+.snake-canvas { touch-action: none; }
