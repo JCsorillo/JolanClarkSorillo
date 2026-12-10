@@ -7,7 +7,7 @@ const gamePanels = [...document.querySelectorAll("[data-game-panel]")];
       riddle: "riddle",
       typing: "typing", typetest: "typing",
       hangman: "hangman",
-      spelling: "spelling", spellingbee: "spelling",
+      spelling: "spelling", spellingbee: "spelling", unscramble: "spelling",
       words: "words", wordbuilder: "words",
       memory: "memory", memorymatch: "memory",
       wordmemory: "wordmemory", flash: "wordmemory",
