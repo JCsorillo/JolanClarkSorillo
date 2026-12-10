@@ -21,7 +21,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const fmt = (n) => new Intl.NumberFormat("en-PH").format(n || 0);
   const when = (iso) => new Date(iso).toLocaleString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" });
-  const say = (msg, ok) => { const m = $("adm-msg"); m.textContent = msg || ""; m.className = "adm-msg" + (ok ? " ok" : ""); };
+  const say = (msg, ok) => { const m = $("adm-msg"); m.textContent = msg || ""; m.className = "msg" + (ok ? " ok" : ""); };
 
   const NS = "http://www.w3.org/2000/svg";
   const svg = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
@@ -139,9 +139,15 @@
     } catch (e) { say(e.message); }
   };
 
+  const greet = () => {
+    const h = new Date(Date.now() + 8 * 3600e3).getUTCHours();
+    $("adm-hello").textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", Larck";
+    $("adm-date").textContent = new Date().toLocaleDateString("en-PH", { timeZone: "Asia/Manila", weekday: "long", month: "long", day: "numeric" });
+  };
+
   const load = async () => {
     const d = await rpc({ action: "overview" });
-    $("adm-login").hidden = true; $("adm-panel").hidden = false; $("adm-refresh").hidden = false; $("adm-lock").hidden = false;
+    $("adm-auth").hidden = true; $("adm-app").hidden = false; greet();
     render(d);
   };
 
@@ -156,9 +162,18 @@
     } catch (err) { m.textContent = err.message; session = ""; }
   });
   $("adm-refresh").addEventListener("click", () => { say("", true); load().catch((e) => say(e.message)); });
-  $("adm-lock").addEventListener("click", async () => {
+  const lock = async () => {
     try { await rpc({ action: "logout" }); } catch { /* local lock still clears access */ }
     session = "";
     location.reload();
+  };
+  $("adm-lock").addEventListener("click", lock); $("adm-lock2").addEventListener("click", lock);
+  $("adm-eye").addEventListener("click", (e) => {
+    const i = $("adm-pass"), show = i.type === "password";
+    i.type = show ? "text" : "password"; e.currentTarget.textContent = show ? "Hide" : "Show";
+    e.currentTarget.setAttribute("aria-pressed", String(show)); e.currentTarget.setAttribute("aria-label", show ? "Hide passphrase" : "Show passphrase");
   });
+  document.querySelectorAll("[data-nav]").forEach((a) => a.addEventListener("click", () => {
+    document.querySelectorAll("[data-nav]").forEach((x) => x.classList.toggle("on", x === a));
+  }));
 })();
