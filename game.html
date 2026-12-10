@@ -21,9 +21,9 @@
   <script src="js/loader.js?v=1.1.0"></script>
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
-  <link rel="stylesheet" href="css/inner.css?v=1.1.9">
+  <link rel="stylesheet" href="css/inner.css?v=1.2.0">
   <link rel="stylesheet" href="css/motion.css?v=3.0.1">
-  <link rel="stylesheet" href="css/lively.css?v=3.0.7">
+  <link rel="stylesheet" href="css/lively.css?v=3.0.8">
   <link rel="stylesheet" href="css/theme.css?v=3.1.1">
   <link rel="stylesheet" href="css/modern.css?v=4.11.2">
   <link rel="stylesheet" href="css/polish.css?v=1.1.0">
@@ -82,17 +82,19 @@
       <div class="game-panel game-stage-panel" role="region" aria-label="Game" data-game-panel="hangman" hidden>
         <div class="game-start-screen" data-play-screen><span class="game-start-kicker">WORD GUESS</span><h2>Hangman</h2><p>Guess the hidden word before the drawing is complete.</p><button class="button" type="button" data-game-start>Play Hangman</button></div>
         <div class="game-play-content" data-game-content inert>
-          <svg class="hangman-drawing" data-hangman-drawing viewBox="0 0 220 220" role="img" aria-label="Hangman drawing">
-            <path class="hangman-gallows" d="M25 200h150M55 200V25h100v18" />
-            <circle data-hangman-part="0" cx="155" cy="62" r="20" />
-            <path data-hangman-part="1" d="M155 82v54" />
-            <path data-hangman-part="2" d="M155 95l-32 28" />
-            <path data-hangman-part="3" d="M155 95l32 28" />
-            <path data-hangman-part="4" d="M155 136l-28 38" />
-            <path data-hangman-part="5" d="M155 136l28 38" />
-            <path class="hangman-loss-eye" data-hangman-eye="left" d="m146 55 6 6m0-6-6 6" />
-            <path class="hangman-loss-eye" data-hangman-eye="right" d="m158 55 6 6m0-6-6 6" />
-          </svg>
+          <div class="hangman-stage">
+            <svg class="hangman-drawing" data-hangman-drawing viewBox="0 0 260 260" role="img" aria-label="Hangman drawing">
+              <path class="hangman-gallows" d="M34 232h192M76 232V32h108v24" />
+              <circle data-hangman-part="0" cx="184" cy="83" r="25" />
+              <path data-hangman-part="1" d="M184 108v62" />
+              <path data-hangman-part="2" d="M184 124l-34 28" />
+              <path data-hangman-part="3" d="M184 124l34 28" />
+              <path data-hangman-part="4" d="M184 170l-33 44" />
+              <path data-hangman-part="5" d="M184 170l33 44" />
+              <path class="hangman-loss-eye" data-hangman-eye="left" d="m174 75 7 7m0-7-7 7" />
+              <path class="hangman-loss-eye" data-hangman-eye="right" d="m188 75 7 7m0-7-7 7" />
+            </svg>
+          </div>
           <p class="hangman-word" data-hangman-word></p>
           <p class="hangman-misses" data-hangman-misses aria-live="polite">Misses: 0 / 6</p>
           <div class="hangman-letters" data-hangman-letters aria-label="Choose a letter"></div>
@@ -176,7 +178,7 @@
   <noscript><footer><p><a href="entertainment.html">Back to Entertainment</a></p></footer></noscript>
   <script type="module" src="js/main.js?v=2.3.4"></script>
   <script src="js/page-game-select.js?v=4.1.1" defer></script>
-  <script type="module" src="js/page-game.js?v=4.1.2"></script>
+  <script type="module" src="js/page-game.js?v=4.1.3"></script>
   <script type="module" src="js/community.js?v=2.0.0"></script>
   <script type="module" src="js/modern.js?v=4.11.0"></script>
   <script src="js/pwa.js?v=4.1.0" defer></script>
