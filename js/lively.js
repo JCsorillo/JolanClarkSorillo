@@ -72,69 +72,75 @@ function initGiantClockPanel() {
   const ampmEl = document.querySelector("#giant-ampm");
   const dateEl = document.querySelector("#giant-date");
   const greetingEl = document.querySelector("#giant-greeting");
+  const formatButton = document.querySelector("#clock-format-toggle");
+  const panel = document.querySelector(".giant-clock-panel");
+  if (!digitsEl || !panel) return;
 
-  if (!digitsEl) return;
+  const storageKey = "jcs_clock_format";
+  let hour12 = true;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === "24h") hour12 = false;
+    if (saved === "12h") hour12 = true;
+  } catch {}
 
+  const formatter = (options) => new Intl.DateTimeFormat("en-PH", { timeZone: "Asia/Manila", ...options });
   const updateGiantClock = () => {
     const now = new Date();
+    const timeParts = formatter({
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hour12, hourCycle: hour12 ? "h12" : "h23"
+    }).formatToParts(now);
+    const part = (type) => timeParts.find((item) => item.type === type)?.value || "";
+    const hours = part("hour");
+    const minutes = part("minute");
+    const seconds = part("second");
+    const dayPeriod = part("dayPeriod").toUpperCase();
 
-    // Asia/Manila Date String
-    const dateOptions = {
-      timeZone: "Asia/Manila",
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    };
-    if (dateEl) {
-      dateEl.textContent = new Intl.DateTimeFormat("en-PH", dateOptions).format(now);
-    }
-
-    // Asia/Manila Time
-    const timeOptions = {
-      timeZone: "Asia/Manila",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    };
-    const timeParts = new Intl.DateTimeFormat("en-PH", timeOptions).formatToParts(now);
-
-    let hours = "12", minutes = "00", seconds = "00", dayPeriod = "AM";
-    timeParts.forEach(part => {
-      if (part.type === "hour") hours = part.value;
-      if (part.type === "minute") minutes = part.value;
-      if (part.type === "second") seconds = part.value;
-      if (part.type === "dayPeriod") dayPeriod = part.value.toUpperCase();
-    });
-
-    if (digitsEl) {
-      digitsEl.innerHTML = `${hours}<span class="clock-colon">:</span>${minutes}`;
-    }
+    digitsEl.replaceChildren();
+    digitsEl.append(document.createTextNode(hours));
+    const colon = document.createElement("span");
+    colon.className = "clock-colon";
+    colon.setAttribute("aria-hidden", "true");
+    colon.textContent = ":";
+    digitsEl.append(colon, document.createTextNode(minutes));
     if (secondsEl) secondsEl.textContent = `:${seconds}`;
-    if (ampmEl) ampmEl.textContent = dayPeriod;
-
-    // Manila Hour Greeting
-    const manilaHour = Number(new Intl.DateTimeFormat("en-PH", {
-      timeZone: "Asia/Manila",
-      hour: "numeric",
-      hourCycle: "h23"
-    }).format(now));
-
-    let greeting = "Good morning.";
-    if (manilaHour >= 12 && manilaHour < 17) {
-      greeting = "Good afternoon.";
-    } else if (manilaHour >= 17 && manilaHour < 22) {
-      greeting = "Good evening.";
-    } else if (manilaHour >= 22 || manilaHour < 5) {
-      greeting = "Good night.";
+    if (ampmEl) {
+      ampmEl.textContent = hour12 ? dayPeriod : "PHT";
+      ampmEl.hidden = false;
     }
+    if (dateEl) dateEl.textContent = formatter({
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
+    }).format(now);
 
+    const hour = Number(formatter({ hour: "numeric", hourCycle: "h23" }).format(now));
+    const greeting = hour >= 5 && hour < 12 ? "Good morning."
+      : hour >= 12 && hour < 17 ? "Good afternoon."
+      : hour >= 17 && hour < 22 ? "Good evening." : "Good night.";
     if (greetingEl) greetingEl.textContent = greeting;
+    panel.dataset.hour = String(hour);
+    panel.dataset.minute = String(Number(minutes));
+    panel.dataset.second = String(Number(seconds));
+    panel.setAttribute("aria-label", `Current time in Iloilo City: ${hours}:${minutes}:${seconds} ${hour12 ? dayPeriod : "Philippine Time"}`);
   };
 
+  const updateFormatButton = () => {
+    if (!formatButton) return;
+    formatButton.textContent = hour12 ? "12-hour" : "24-hour";
+    formatButton.setAttribute("aria-pressed", String(!hour12));
+    formatButton.setAttribute("aria-label", `Switch to ${hour12 ? "24-hour" : "12-hour"} time`);
+  };
+  if (formatButton) {
+    updateFormatButton();
+    formatButton.addEventListener("click", () => {
+      hour12 = !hour12;
+      try { localStorage.setItem(storageKey, hour12 ? "12h" : "24h"); } catch {}
+      updateFormatButton();
+      updateGiantClock();
+    });
+  }
   updateGiantClock();
-  setInterval(updateGiantClock, 1000);
+  window.setInterval(updateGiantClock, 1000);
 }
 
 /* 3. Magnetic Button Effect */
