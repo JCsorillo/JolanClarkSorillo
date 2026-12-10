@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.2.0">
-  <link rel="stylesheet" href="css/lively.css?v=3.1.3">
+  <link rel="stylesheet" href="css/lively.css?v=3.1.4">
   <link rel="stylesheet" href="css/showcase.css?v=4.8.6">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
   <link rel="stylesheet" href="css/modern.css?v=4.11.2">
@@ -38,19 +38,26 @@
       <h1 id="arcade-title">Take a break.</h1>
       <p class="lead">Twelve built-in games and a local soundtrack. No ads, no accounts, no third-party sites.</p>
 
-      <div class="giant-clock-panel reveal">
-        <p class="clock-location">Iloilo City, Philippines (PHT / UTC+8)</p>
-        <div class="giant-clock-display" aria-label="Current Iloilo Time">
-          <span class="giant-clock-digits" id="giant-digits">00<span class="clock-colon">:</span>00</span>
+      <div class="giant-clock-panel reveal" aria-label="Live local clock">
+        <div class="clock-panel-topline">
+          <div class="clock-location-wrap">
+            <span class="clock-live-indicator" aria-hidden="true"></span>
+            <p class="clock-location">ILOILO CITY <span>·</span> PHILIPPINE STANDARD TIME</p>
+          </div>
+          <button class="clock-format-toggle" id="clock-format-toggle" type="button" aria-pressed="false">12-hour</button>
+        </div>
+        <div class="giant-clock-display" aria-label="Current Iloilo time">
+          <span class="giant-clock-digits" id="giant-digits">12<span class="clock-colon" aria-hidden="true">:</span>00</span>
           <div class="giant-clock-sub">
             <span class="giant-clock-seconds" id="giant-seconds">:00</span>
-            <span class="giant-clock-ampm" id="giant-ampm">AM</span>
+            <span class="giant-clock-ampm" id="giant-ampm">PM</span>
           </div>
         </div>
+        <div class="clock-date-divider" aria-hidden="true"><span></span><i></i><span></span></div>
         <p class="clock-greeting-banner" id="giant-date">Loading Philippine Standard Time…</p>
-        <p class="clock-greeting-banner" id="giant-greeting" style="color: var(--color-accent); font-weight: 600; margin-top: 0.25rem;">Time for a productive break.</p>
+        <p class="clock-greeting-banner clock-greeting" id="giant-greeting">Time for a productive break.</p>
+        <p class="clock-timezone-note">Asia/Manila <span>·</span> UTC+08:00</p>
       </div>
-
       <nav class="arcade-jump" aria-label="Jump to a section">
         <a class="button button-text-underline" href="#music">Open the soundtrack <span aria-hidden="true">↓</span></a>
       </nav>
