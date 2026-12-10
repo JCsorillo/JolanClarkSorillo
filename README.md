@@ -6,7 +6,7 @@
 
 **Typical response time:** ~24 hours
 
-A lightweight shop and recommendations hub hosted on GitHub Pages. It uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
+A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
 
