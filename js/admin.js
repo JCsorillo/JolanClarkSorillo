@@ -14,6 +14,7 @@
     if (session) headers["x-admin-session"] = session;
     const res = await fetch(ENDPOINT, { method: "POST", headers, body: JSON.stringify(body), cache: "no-store" });
     const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && session) { session = ""; location.reload(); }
     if (!res.ok) throw new Error(data.error || "Server error " + res.status);
     return data;
   };
