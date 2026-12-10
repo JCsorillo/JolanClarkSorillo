@@ -1368,3 +1368,24 @@ body.page-inner .game-panel {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Fine motion and visual feedback for the local Top 30 player. */
+.rebuilt-player-container{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 16px 42px rgba(12,16,24,.06);transition:border-color 220ms ease,box-shadow 220ms ease;}
+.rebuilt-player-container::before{position:absolute;inset:-40% auto auto -15%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--home-text,var(--inner-text)) 10%,transparent),transparent 68%);content:"";pointer-events:none;opacity:.7;}
+.rebuilt-player-top,.player-seekbar-row,.player-btn-controls,.player-live-status{position:relative;z-index:1;}
+.vinyl-disc-wrapper{position:relative;flex:0 0 auto;border:5px solid rgba(255,255,255,.08);border-radius:50%;box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform 350ms ease,box-shadow 350ms ease;}
+.vinyl-disc-wrapper::after{position:absolute;inset:13%;border:1px solid rgba(255,255,255,.14);border-radius:50%;content:"";}
+.vinyl-disc-wrapper.is-spinning{animation:vinyl-spin 5s linear infinite;box-shadow:0 0 0 7px color-mix(in srgb,var(--home-text,var(--inner-text)) 7%,transparent),0 12px 30px rgba(0,0,0,.2);}
+@keyframes vinyl-spin{to{transform:rotate(360deg);}}
+.equalizer-wrapper{align-items:center;}
+.eq-bar{border-radius:99px;transform-origin:center;}
+.equalizer-wrapper.is-active .eq-bar{animation:equalizer-bounce .8s ease-in-out infinite alternate;}
+.equalizer-wrapper.is-active .eq-bar:nth-child(2n){animation-delay:-.35s;}
+.equalizer-wrapper.is-active .eq-bar:nth-child(3n){animation-delay:-.6s;}
+@keyframes equalizer-bounce{from{transform:scaleY(.22);opacity:.45;}to{transform:scaleY(1);opacity:1;}}
+.music-track{transition:transform 180ms ease,border-color 180ms ease,background 180ms ease;}
+.music-track:hover{transform:translateY(-2px);border-color:var(--home-text,var(--inner-text));}
+.music-track.is-playing{box-shadow:0 8px 18px rgba(0,0,0,.1);}
+.player-btn-controls button:focus-visible,.music-track:focus-visible{outline:3px solid var(--color-focus,var(--home-text,var(--inner-text)));outline-offset:3px;}
+@media(prefers-reduced-motion:reduce){.vinyl-disc-wrapper.is-spinning,.equalizer-wrapper.is-active .eq-bar{animation:none!important;}.music-track,.rebuilt-player-container{transition:none!important;}}
