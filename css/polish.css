@@ -248,3 +248,126 @@ textarea:focus-visible, select:focus-visible {
  .mx-tile,.case-card,.page-intro-tile,.inner-feature-card,.inner-study-card,.skill-card,.timeline-entry,.job-entry,.faq-item,.interest-card,.home-gear-card,.home-gear-panel,.store-card,.product-card,.collection-card{transition:none!important}
  .mx-tile:hover,.case-card:hover,.page-intro-tile:hover,.inner-feature-card:hover,.inner-study-card:hover,.skill-card:hover,.timeline-entry:hover,.job-entry:hover,.faq-item:hover,.interest-card:hover,.home-gear-card:hover,.home-gear-panel:hover,.store-card:hover,.product-card:hover,.collection-card:hover{transform:none}
 }
+
+
+/* Entertainment mobile layout correction v1.2.0 */
+@media (max-width: 700px) {
+  .page-inner .giant-clock-panel {
+    width: 100%;
+    margin: 1.5rem auto 1.25rem;
+    padding: 1.35rem 1rem !important;
+    gap: .9rem;
+    border-radius: 1.35rem !important;
+  }
+  .page-inner .clock-panel-topline {
+    align-items: center;
+    gap: .6rem;
+  }
+  .page-inner .clock-location-wrap { gap: .5rem; }
+  .page-inner .clock-location {
+    max-width: 14.5rem;
+    font-size: .62rem !important;
+    line-height: 1.45;
+    letter-spacing: .075em;
+    overflow-wrap: normal;
+  }
+  .page-inner .clock-format-toggle {
+    flex: 0 0 auto;
+    min-width: 5.2rem;
+    min-height: 2.35rem;
+    padding: .4rem .65rem;
+    white-space: nowrap;
+    line-height: 1.1;
+  }
+  .page-inner .giant-clock-display {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: .55rem;
+    min-width: 0;
+    margin: .45rem 0 !important;
+  }
+  .page-inner .giant-clock-digits {
+    font-size: clamp(3.55rem, 14vw, 5.4rem) !important;
+    letter-spacing: -.075em !important;
+    line-height: 1 !important;
+  }
+  .page-inner .giant-clock-sub {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center;
+    gap: .18rem;
+    min-width: 2.5rem;
+  }
+  .page-inner .giant-clock-seconds { font-size: 1rem; }
+  .page-inner .giant-clock-ampm { font-size: .66rem; }
+  .page-inner .clock-date-divider { margin-top: .1rem; }
+  .page-inner .clock-greeting-banner { line-height: 1.45; }
+  .page-inner .clock-timezone-note { font-size: .65rem; }
+
+  .page-inner .calendar-panel {
+    width: 100%;
+    margin: 0 auto 2rem;
+    padding: 1.1rem .9rem;
+    border-radius: 1.15rem;
+  }
+  .page-inner .calendar-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+  }
+  .page-inner .calendar-eyebrow {
+    font-size: .61rem;
+    letter-spacing: .11em;
+    white-space: nowrap;
+  }
+  .page-inner .calendar-heading h2 { font-size: 1.55rem; }
+  .page-inner .calendar-controls {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+    gap: .45rem;
+    width: 100%;
+  }
+  .page-inner .calendar-nav,
+  .page-inner .calendar-today {
+    min-width: 0;
+    min-height: 2.55rem;
+    border-radius: .75rem;
+  }
+  .page-inner .calendar-month-row {
+    margin: 1.1rem 0 .7rem;
+    align-items: center;
+    gap: .4rem;
+  }
+  .page-inner .calendar-month-label {
+    font-size: .98rem;
+    white-space: nowrap;
+  }
+  .page-inner .calendar-timezone {
+    font-size: .55rem;
+    letter-spacing: .07em;
+    white-space: nowrap;
+  }
+  .page-inner .calendar-grid { gap: .16rem; }
+  .page-inner .calendar-weekdays span {
+    padding: .4rem 0;
+    font-size: .65rem;
+  }
+  .page-inner .calendar-day {
+    min-height: 2.8rem;
+    border-radius: .58rem;
+    font-size: .82rem;
+  }
+}
+@media (max-width: 380px) {
+  .page-inner .clock-location { max-width: 11.5rem; font-size: .56rem !important; }
+  .page-inner .giant-clock-digits { font-size: clamp(3.15rem, 13.5vw, 4.1rem) !important; }
+  .page-inner .calendar-panel { padding-inline: .7rem; }
+  .page-inner .calendar-month-label { font-size: .9rem; }
+  .page-inner .calendar-timezone { font-size: .5rem; }
+  .page-inner .calendar-day { min-height: 2.45rem; }
+}
