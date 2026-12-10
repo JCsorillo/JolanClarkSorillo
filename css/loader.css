@@ -1,0 +1,33 @@
+/* Loading screen v1.0.0 */
+#jc-loader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;pointer-events:all;--jl-bg:var(--color-bg,#0a0f1a);--jl-a:var(--accent,#22d3ee);--jl-b:var(--accent-2,#818cf8);--jl-fg:var(--color-text,#eef2ff)}
+.jcl-half{position:absolute;left:0;right:0;height:50.5%;background:var(--jl-bg);transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.jcl-top{top:0}.jcl-bot{bottom:0}
+.jcl-core{position:relative;z-index:2;display:grid;justify-items:center;gap:1.1rem;transition:opacity .3s ease,transform .5s ease}
+.jcl-ring{position:absolute;top:-1.1rem;width:6.2rem;height:6.2rem;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 25%,var(--jl-a),var(--jl-b),transparent 75%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:jcl-spin 1.1s linear infinite}
+.jcl-mark{display:flex;gap:.04em;width:4rem;height:4rem;margin-top:0;align-items:center;justify-content:center;font:800 1.7rem/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--jl-fg);overflow:hidden}
+.jcl-mark span{display:inline-block;transform:translateY(110%);animation:jcl-rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+.jcl-mark span:nth-child(2){animation-delay:.12s;background:linear-gradient(120deg,var(--jl-a),var(--jl-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.jcl-name{margin:1.3rem 0 0;font:600 .72rem/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:color-mix(in srgb,var(--jl-fg) 62%,transparent);opacity:0;animation:jcl-fade .5s .3s forwards}
+.jcl-bar{width:min(12rem,52vw);height:3px;border-radius:99px;background:color-mix(in srgb,var(--jl-fg) 14%,transparent);overflow:hidden}
+.jcl-bar i{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--jl-a),var(--jl-b));animation:jcl-slide 1.15s ease-in-out infinite}
+/* leaving a page: fade in fast */
+#jc-loader.jcl-in{animation:jcl-fade .18s ease both}
+#jc-loader.jcl-quick .jcl-name{display:none}
+/* exit: logo fades, curtain halves part */
+#jc-loader.jcl-out{pointer-events:none}
+#jc-loader.jcl-out .jcl-core{opacity:0;transform:scale(.92)}
+#jc-loader.jcl-out .jcl-top{transform:translateY(-101%)}
+#jc-loader.jcl-out .jcl-bot{transform:translateY(101%)}
+@keyframes jcl-spin{to{transform:rotate(360deg)}}
+@keyframes jcl-rise{to{transform:none}}
+@keyframes jcl-fade{from{opacity:0}to{opacity:1}}
+@keyframes jcl-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){
+  .jcl-ring,.jcl-bar i{animation:none}
+  .jcl-mark span{transform:none;animation:none}
+  .jcl-name{opacity:1;animation:none}
+  .jcl-half,.jcl-core{transition:opacity .2s}
+  #jc-loader.jcl-out{opacity:0;transition:opacity .2s}
+  #jc-loader.jcl-out .jcl-top,#jc-loader.jcl-out .jcl-bot{transform:none}
+}
+@media print{#jc-loader{display:none!important}}
