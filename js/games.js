@@ -2,7 +2,9 @@ export function initEntertainmentGames() {
   const memoryBest = {};
   const getBest = (key, fallback = 0) => {
     try {
-      const value = Number(localStorage.getItem(key));
+      const stored = localStorage.getItem(key);
+      if (stored === null) return fallback;
+      const value = Number(stored);
       return Number.isFinite(value) ? value : fallback;
     } catch {
       return Number.isFinite(memoryBest[key]) ? memoryBest[key] : fallback;
@@ -11,6 +13,42 @@ export function initEntertainmentGames() {
   const setBest = (key, value) => {
     memoryBest[key] = value;
     try { localStorage.setItem(key, String(value)); } catch {}
+  };
+  const recordBest = (gameKey, value, panel, options = {}) => {
+    if (!Number.isFinite(value)) return 0;
+    const { mode = "max", label = "Personal best" } = options;
+    const key = `jcs_best_${gameKey}`;
+    const previous = getBest(key, mode === "min" ? Number.POSITIVE_INFINITY : 0);
+    const next = mode === "total" ? previous + value : mode === "min" ? Math.min(previous, value) : Math.max(previous, value);
+    setBest(key, next);
+    let output = panel.querySelector("[data-personal-best-value]");
+    let caption = panel.querySelector("[data-personal-best-label]");
+    if (!output) {
+      output = panel.querySelector("[data-bug-best], [data-math-best]");
+      if (!output) {
+        const badge = document.createElement("div");
+        badge.className = "game-personal-best";
+        badge.innerHTML = '<span data-personal-best-label></span><strong data-personal-best-value></strong>';
+        const row = panel.querySelector(".game-status-row");
+        (row || panel.querySelector("[data-game-content]")).append(badge);
+        output = badge.querySelector("[data-personal-best-value]");
+        caption = badge.querySelector("[data-personal-best-label]");
+      }
+    }
+    if (caption) caption.textContent = label;
+    output.textContent = Number.isFinite(next) ? String(next) : "—";
+    return next;
+  };
+  const initBestDisplay = (panel, gameKey, label, mode = "max") => {
+    if (panel.querySelector("[data-bug-best], [data-math-best]")) return;
+    const stored = getBest(`jcs_best_${gameKey}`, mode === "min" ? Number.POSITIVE_INFINITY : 0);
+    const badge = document.createElement("div");
+    badge.className = "game-personal-best";
+    badge.innerHTML = '<span data-personal-best-label></span><strong data-personal-best-value></strong>';
+    badge.querySelector("[data-personal-best-label]").textContent = label;
+    badge.querySelector("[data-personal-best-value]").textContent = Number.isFinite(stored) ? String(stored) : "—";
+    const row = panel.querySelector(".game-status-row");
+    (row || panel.querySelector("[data-game-content]")).append(badge);
   };
 
   const panels = [...document.querySelectorAll("[data-game-panel]")];
@@ -48,6 +86,12 @@ export function initEntertainmentGames() {
   const activePanel = panels.find((panel) => panel.dataset.gamePanel === activeGame);
   if (!activePanel || !gameInfo[activeGame]) return;
   panels.forEach((panel) => { panel.hidden = panel !== activePanel; });
+  const bestLabels = {
+    riddle: ["Best score", "max"], typing: ["Best WPM", "max"], hangman: ["Words solved", "total"],
+    spelling: ["Best score", "max"], words: ["Best words", "max"], memory: ["Fewest moves", "min"],
+    wordmemory: ["Best score", "max"], snake: ["Best score", "max"], tictactoe: ["Wins", "total"], whack: ["Best score", "max"]
+  };
+  if (bestLabels[activeGame]) initBestDisplay(activePanel, activeGame, ...bestLabels[activeGame]);
   document.querySelector("[data-game-title]").textContent = gameInfo[activeGame][0];
   document.querySelector("[data-game-description]").textContent = gameInfo[activeGame][1];
   document.title = `${gameInfo[activeGame][0]} | Entertainment | Jolan Clark A. Sorillo`;
@@ -82,14 +126,14 @@ export function initEntertainmentGames() {
     const button = document.createElement("button");
     button.className = "button";
     button.type = "button";
-    button.textContent = "Try again";
-    button.disabled = true;
-    overlay.append(heading, message, button);
+    button.textContent = "Play again";
+    const back = document.createElement("a");
+    back.className = "game-result-back";
+    back.href = "entertainment.html#play";
+    back.textContent = "Back to arcade";
+    overlay.append(heading, message, button, back);
     panel.append(overlay);
-    window.setTimeout(() => {
-      button.disabled = false;
-      button.focus();
-    }, 500);
+    button.focus();
     button.addEventListener("click", () => {
       overlay.remove();
       retry();
@@ -581,6 +625,7 @@ export function initEntertainmentGames() {
         scoreLabel.textContent = `${score} / ${riddles.length}`;
         if (score === riddles.length) {
           live.textContent = "All five riddles solved.";
+          recordBest("riddle", score, panel);
           input.disabled = true;
           form.querySelector("button").disabled = true;
           showResult(panel, true, "You solved all five riddles.", restart);
@@ -597,6 +642,7 @@ export function initEntertainmentGames() {
           input.disabled = true;
           form.querySelector("button").disabled = true;
           live.textContent = `Out of lives. The answer was ${riddles[index][1][0]}.`;
+          recordBest("riddle", score, panel);
           showResult(panel, false, `The answer was ${riddles[index][1][0]}.`, restart);
         } else {
           live.textContent = `Not quite. ${lives} ${lives === 1 ? "life" : "lives"} left.`;
@@ -645,6 +691,7 @@ export function initEntertainmentGames() {
         stopTimer();
         input.disabled = true;
         live.textContent = `Complete. ${wpm.textContent} words per minute with ${accuracy.textContent} accuracy.`;
+        recordBest("typing", Number(wpm.textContent), panel);
         start.textContent = "Try again";
         showResult(panel, true, `${wpm.textContent} words per minute with ${accuracy.textContent} accuracy.`, () => start.click());
       }
@@ -715,6 +762,7 @@ export function initEntertainmentGames() {
       if (!finished && [...word].every((char) => guesses.includes(char))) {
         finished = true;
         live.textContent = `You got it: ${word}!`;
+        recordBest("hangman", 1, panel, { mode: "total", label: "Words solved" });
         showResult(panel, true, `The word was ${word}.`, newWord);
       } else if (!finished && wrong >= 6) {
         finished = true;
@@ -796,6 +844,7 @@ export function initEntertainmentGames() {
           input.disabled = true;
           form.querySelector("button").disabled = true;
           live.textContent = "Five words solved.";
+          recordBest("spelling", score, panel);
           showResult(panel, true, "You solved all five words.", restart);
           return;
         }
@@ -810,6 +859,7 @@ export function initEntertainmentGames() {
           input.disabled = true;
           form.querySelector("button").disabled = true;
           live.textContent = `Out of lives. The word was ${word}.`;
+          recordBest("spelling", score, panel);
           showResult(panel, false, `The word was ${word}.`, restart);
         } else {
           live.textContent = `Not quite. ${lives} ${lives === 1 ? "life" : "lives"} left.`;
@@ -871,6 +921,7 @@ export function initEntertainmentGames() {
         start.hidden = false;
         start.textContent = "Play again";
         live.textContent = `Time. You built ${used.size} words.`;
+        recordBest("words", used.size, panel);
         showResult(panel, used.size > 0, `You built ${used.size} words.`, startRound);
       }
     };
@@ -988,6 +1039,7 @@ export function initEntertainmentGames() {
         flipped = [];
         if (matched.size === cards.length) {
           live.textContent = `All pairs found in ${moves} moves.`;
+          recordBest("memory", moves, panel, { mode: "min", label: "Fewest moves" });
           showResult(panel, true, `All six pairs found in ${moves} moves.`, startRound);
         }
         else live.textContent = `Match found. ${matched.size / 2} of 6 pairs found.`;
@@ -1082,6 +1134,7 @@ export function initEntertainmentGames() {
         active = false;
         stopLoop();
         live.textContent = "Board cleared. You filled every square!";
+        recordBest("snake", score, panel);
         showResult(panel, true, `Perfect game. Score ${score}.`, startRound);
         return;
       }
@@ -1093,6 +1146,7 @@ export function initEntertainmentGames() {
       window.clearInterval(timer);
       timer = 0;
       live.textContent = `Game over. Score ${score}.`;
+      recordBest("snake", score, panel);
       showResult(panel, false, `Score ${score}.`, startRound);
     };
 
@@ -1203,6 +1257,7 @@ export function initEntertainmentGames() {
     const end = (won, message) => {
       finished = true;
       live.textContent = message;
+      if (won) recordBest("tictactoe", 1, panel, { mode: "total", label: "Wins" });
       render();
       showResult(panel, won, message, startRound);
     };
@@ -1304,6 +1359,7 @@ export function initEntertainmentGames() {
       showBug();
       const won = score >= 10;
       live.textContent = `Round over. Score ${score}.`;
+      recordBest("whack", score, panel);
       showResult(panel, won, `You caught ${score} bugs.`, startRound);
     };
     const startRound = () => {
@@ -1406,6 +1462,7 @@ export function initEntertainmentGames() {
         if (score === 5) {
           finished = true;
           live.textContent = "Five words remembered.";
+          recordBest("wordmemory", score, panel);
           flashEl.textContent = activeWord;
           flashEl.classList.remove("is-hidden");
           showResult(panel, true, "You remembered five words.", startRound);
@@ -1416,6 +1473,7 @@ export function initEntertainmentGames() {
       } else {
         finished = true;
         live.textContent = `Game over. The word was "${activeWord}".`;
+        recordBest("wordmemory", score, panel);
         flashEl.textContent = activeWord;
         flashEl.classList.remove("is-hidden");
         showResult(panel, false, `The word was "${activeWord}". Score ${score}.`, startRound);
