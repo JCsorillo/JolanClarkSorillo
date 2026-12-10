@@ -1,8 +1,9 @@
-/* lively.js - v3.0.2 Interactive Polish & Controls */
+/* lively.js - v3.2.0 Interactive Polish & Controls */
 
 export function initLivelyEffects() {
   initScrollProgressBar();
   initGiantClockPanel();
+  initCalendarPanel();
   initMagneticButtons();
   initCardCursorGlare();
   initGamePreviewCarousel();
@@ -141,6 +142,101 @@ function initGiantClockPanel() {
   }
   updateGiantClock();
   window.setInterval(updateGiantClock, 1000);
+}
+
+
+/* 2b. Interactive monthly calendar, using Philippine local dates. */
+function initCalendarPanel() {
+  const grid = document.querySelector("#calendar-days");
+  const monthLabel = document.querySelector("#calendar-month-label");
+  const selectionLabel = document.querySelector("#calendar-selection");
+  const previousButton = document.querySelector("#calendar-prev");
+  const nextButton = document.querySelector("#calendar-next");
+  const todayButton = document.querySelector("#calendar-today");
+  if (!grid || !monthLabel) return;
+
+  const dateFormatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit"
+  });
+  const todayParts = Object.fromEntries(dateFormatter.formatToParts(new Date())
+    .filter((part) => part.type !== "literal").map((part) => [part.type, Number(part.value)]));
+  const today = new Date(Date.UTC(todayParts.year, todayParts.month - 1, todayParts.day, 12));
+  let selected = new Date(today);
+  let visibleMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1, 12));
+  const monthFormatter = new Intl.DateTimeFormat("en-PH", { month: "long", year: "numeric", timeZone: "UTC" });
+  const selectedFormatter = new Intl.DateTimeFormat("en-PH", {
+    weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
+  });
+  const sameDay = (a, b) => a.getUTCFullYear() === b.getUTCFullYear() &&
+    a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate();
+  const dateKey = (date) => [date.getUTCFullYear(), String(date.getUTCMonth() + 1).padStart(2, "0"),
+    String(date.getUTCDate()).padStart(2, "0")].join("-");
+
+  const render = () => {
+    monthLabel.textContent = monthFormatter.format(visibleMonth);
+    grid.replaceChildren();
+    const first = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth(), 1, 12));
+    const startOffset = first.getUTCDay();
+    const daysInMonth = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth() + 1, 0, 12)).getUTCDate();
+    const previousMonthDays = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth(), 0, 12)).getUTCDate();
+
+    for (let index = 0; index < 42; index += 1) {
+      let date;
+      let outside = false;
+      if (index < startOffset) {
+        date = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth() - 1,
+          previousMonthDays - startOffset + index + 1, 12));
+        outside = true;
+      } else if (index >= startOffset + daysInMonth) {
+        date = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth() + 1,
+          index - startOffset - daysInMonth + 1, 12));
+        outside = true;
+      } else {
+        date = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth(),
+          index - startOffset + 1, 12));
+      }
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "calendar-day";
+      button.textContent = String(date.getUTCDate());
+      button.dataset.date = dateKey(date);
+      button.setAttribute("aria-label", selectedFormatter.format(date));
+      if (outside) button.classList.add("is-outside");
+      if (sameDay(date, today)) {
+        button.classList.add("is-today");
+        button.setAttribute("aria-current", "date");
+      }
+      button.setAttribute("aria-pressed", String(sameDay(date, selected)));
+      if (sameDay(date, selected)) button.classList.add("is-selected");
+      button.addEventListener("click", () => {
+        selected = new Date(date);
+        visibleMonth = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1, 12));
+        render();
+      });
+      grid.append(button);
+    }
+
+    if (selectionLabel) {
+      selectionLabel.textContent = (sameDay(selected, today) ? "Today · " : "Selected · ") +
+        selectedFormatter.format(selected);
+    }
+  };
+
+  previousButton?.addEventListener("click", () => {
+    visibleMonth = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth() - 1, 1, 12));
+    render();
+  });
+  nextButton?.addEventListener("click", () => {
+    visibleMonth = new Date(Date.UTC(visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth() + 1, 1, 12));
+    render();
+  });
+  todayButton?.addEventListener("click", () => {
+    selected = new Date(today);
+    visibleMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1, 12));
+    render();
+  });
+  render();
 }
 
 /* 3. Magnetic Button Effect */
