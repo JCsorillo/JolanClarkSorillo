@@ -9,6 +9,8 @@ const pages = [
   ["portfolio.html", "Portfolio", "portfolio"],
   ["about.html", "About", "about"],
   ["resume.html", "Resume", "resume"],
+  ["recruiter-profile.html", "Professional Profile", "recruiter-profile"],
+  ["customer-service-resume.html", "Customer Service Resume", "customer-service-resume"],
   ["entertainment.html", "Entertainment", "entertainment"],
   ["contact.html", "Contact", "contact"],
 ];
