@@ -4,7 +4,8 @@
 (() => {
   const URL = "https://gngthfsnqsjynribsbsv.supabase.co";
   const KEY = "sb_publishable_pZSQzOHXAmMvZu9GidcdMw_eQvD-u1p";
-  const H = { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY };
+  const ENDPOINT = URL + "/functions/v1/admin-console";
+  const H = { "Content-Type": "application/json", apikey: KEY };
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -15,8 +16,8 @@
   }));
   const vid = () => { let v = store.get("jcs_vid"); if (!v || v.length < 30) { v = uuid(); store.set("jcs_vid", v); } return v; };
   const rpc = async (fn, body) => {
-    const res = await fetch(URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: H, body: JSON.stringify(body || {}) });
-    if (!res.ok) { let m = "Request failed"; try { m = (await res.json()).message || m; } catch { /* ignore */ } throw new Error(m); }
+    const res = await fetch(ENDPOINT, { method: "POST", headers: H, body: JSON.stringify({ action: "public-rpc", fn, args: body || {} }), cache: "no-store" });
+    if (!res.ok) { let m = "Request failed"; try { m = (await res.json()).error || m; } catch { /* ignore */ } throw new Error(m); }
     return res.json();
   };
   const fmt = (n) => new Intl.NumberFormat("en-PH").format(n);
