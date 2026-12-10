@@ -201,3 +201,50 @@ textarea:focus-visible, select:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Visual system refinement v1.1.0 — Modern Tech Editorial + Glass Bento */
+:root {
+  --visual-glass-border: color-mix(in srgb, var(--color-border, #64748b) 58%, transparent);
+  --visual-glass-shadow: 0 18px 52px -32px color-mix(in srgb, var(--color-text, #0f172a) 32%, transparent);
+  --visual-glass-highlight: color-mix(in srgb, #fff 58%, transparent);
+  --visual-radius: clamp(1.05rem, 1.8vw, 1.55rem);
+}
+.mx-tile,.case-card,.page-intro-tile,.inner-feature-card,.inner-study-card,.skill-card,.timeline-entry,.job-entry,.faq-item,.interest-card,.home-gear-card,.home-gear-panel,.store-card,.product-card,.collection-card {
+  position:relative;min-width:0;border:1px solid var(--visual-glass-border);border-radius:var(--visual-radius);
+  box-shadow:var(--visual-glass-shadow),inset 0 1px 0 var(--visual-glass-highlight);
+  transition:border-color .24s ease,box-shadow .24s ease,transform .24s ease;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .mx-tile,.case-card,.page-intro-tile,.inner-feature-card,.inner-study-card,.skill-card,.timeline-entry,.job-entry,.faq-item,.interest-card,.home-gear-card,.home-gear-panel,.store-card,.product-card,.collection-card {
+    -webkit-backdrop-filter:blur(14px) saturate(145%);backdrop-filter:blur(14px) saturate(145%);
+  }
+}
+@media (hover:hover) and (pointer:fine) {
+  .mx-tile:hover,.case-card:hover,.page-intro-tile:hover,.inner-feature-card:hover,.inner-study-card:hover,.skill-card:hover,.timeline-entry:hover,.job-entry:hover,.faq-item:hover,.interest-card:hover,.home-gear-card:hover,.home-gear-panel:hover,.store-card:hover,.product-card:hover,.collection-card:hover {
+    transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent,#2563eb) 42%,var(--visual-glass-border));
+    box-shadow:0 24px 58px -34px color-mix(in srgb,var(--accent,#2563eb) 36%,transparent),inset 0 1px 0 var(--visual-glass-highlight);
+  }
+}
+.page-main>section,.page-inner>section{scroll-margin-top:6rem}
+.page-main h1,.page-inner h1,.page-main h2,.page-inner h2{ text-wrap:balance }
+.page-main p,.page-inner p{text-wrap:pretty}
+.page-home .home-hero,.page-home .home-featured,.page-home .home-about{isolation:isolate}
+.page-home .home-hero::before{
+  content:"";position:absolute;z-index:-1;inset:-2rem -1rem auto;height:min(34rem,75vw);pointer-events:none;
+  background:radial-gradient(ellipse at 18% 22%,color-mix(in srgb,var(--accent,#2563eb) 13%,transparent),transparent 64%),
+  radial-gradient(ellipse at 82% 4%,color-mix(in srgb,var(--accent-2,#0ea5e9) 10%,transparent),transparent 58%);opacity:.85;
+}
+.page-home .mx-bento{align-items:stretch;grid-auto-flow:dense}
+.page-home .mx-tile{overflow-wrap:anywhere}
+.button,button,input,select,textarea,.contact-card{-webkit-backdrop-filter:none;backdrop-filter:none}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid color-mix(in srgb,var(--accent,#2563eb) 72%,white);outline-offset:3px}
+@media(max-width:680px){
+ .mx-bento{grid-template-columns:minmax(0,1fr)}
+ .mx-tile-hero,.mx-tile-time,.mx-tile-rig,.mx-tile-job,.mx-tile-edu,.mx-tile-actions{grid-column:1/-1}
+ .mx-tile,.case-card,.page-intro-tile,.inner-feature-card,.inner-study-card,.skill-card,.timeline-entry,.job-entry,.faq-item,.interest-card,.home-gear-card,.home-gear-panel,.store-card,.product-card,.collection-card{border-radius:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .mx-tile,.case-card,.page-intro-tile,.inner-feature-card,.inner-study-card,.skill-card,.timeline-entry,.job-entry,.faq-item,.interest-card,.home-gear-card,.home-gear-panel,.store-card,.product-card,.collection-card{transition:none!important}
+ .mx-tile:hover,.case-card:hover,.page-intro-tile:hover,.inner-feature-card:hover,.inner-study-card:hover,.skill-card:hover,.timeline-entry:hover,.job-entry:hover,.faq-item:hover,.interest-card:hover,.home-gear-card:hover,.home-gear-panel:hover,.store-card:hover,.product-card:hover,.collection-card:hover{transform:none}
+}
