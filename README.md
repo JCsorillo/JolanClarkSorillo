@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 4.9.5
+**Current version:** 4.9.6
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,6 +10,7 @@ A personal professional portfolio hosted on GitHub Pages, showcasing IT support,
 
 ### Changelog
 
+- **v4.9.6** — Introduced the Modern Tech Editorial + Glass Bento visual refinement: more consistent glass surfaces, subtle depth, restrained hover motion, responsive bento behavior, improved editorial rhythm, and visible keyboard focus. Preserves the existing contact cards and site architecture.
 - **v4.9.5** — Redesigned the admin dashboard with KPI tiles, a 30-day views/new-visitors chart, review status overview, and review filters/actions. The interface was tested with mocked data; live database behavior still requires owner-side verification.
 - **v4.9.4** — Updated the homepage FAQ and privacy policy to accurately explain that WhatsApp, Viber, and Gmail contact routes are public by choice. Updated the service-worker cache version.
 - **v3.3.0** — Added direct WhatsApp, Viber, and Gmail options to the recruiter profile, retained LinkedIn and GitHub, and corrected About-page capability numbering.
