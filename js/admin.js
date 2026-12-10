@@ -3,15 +3,19 @@
 (() => {
   const URL = "https://gngthfsnqsjynribsbsv.supabase.co";
   const KEY = "sb_publishable_pZSQzOHXAmMvZu9GidcdMw_eQvD-u1p";
-  const H = { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY };
+  const ENDPOINT = URL + "/functions/v1/admin-console";
+  const H = { "Content-Type": "application/json", apikey: KEY };
   const $ = (id) => document.getElementById(id);
-  let pass = "";
+  let session = "";
   try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch { /* ignore */ }
 
-  const rpc = async (fn, body) => {
-    const res = await fetch(URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: H, body: JSON.stringify(body) });
-    if (!res.ok) throw new Error("Server error " + res.status);
-    return res.json();
+  const rpc = async (body) => {
+    const headers = { ...H };
+    if (session) headers["x-admin-session"] = session;
+    const res = await fetch(ENDPOINT, { method: "POST", headers, body: JSON.stringify(body), cache: "no-store" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Server error " + res.status);
+    return data;
   };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const fmt = (n) => new Intl.NumberFormat("en-PH").format(n || 0);
@@ -128,24 +132,32 @@
     }
     say("Saving…", true);
     try {
-      const res = await rpc("admin_review_action", { p_pass: pass, p_id: r.id, p_action: action });
+      const res = await rpc({ action: "review", id: r.id, reviewAction: action });
       if (res.error) { say(res.error); return; }
       await load(); say(action === "approve" ? "Approved. It is live on the site." : action === "hide" ? "Hidden from the site." : "Deleted.", true);
     } catch (e) { say(e.message); }
   };
 
   const load = async () => {
-    const d = await rpc("admin_overview", { p_pass: pass });
-    if (d.error) throw new Error(d.error);
+    const d = await rpc({ action: "overview" });
     $("adm-login").hidden = true; $("adm-panel").hidden = false; $("adm-refresh").hidden = false; $("adm-lock").hidden = false;
     render(d);
   };
 
   $("adm-login").addEventListener("submit", async (e) => {
     e.preventDefault(); const m = $("adm-login-msg"); m.textContent = "";
-    pass = $("adm-pass").value.trim();
-    try { await load(); $("adm-pass").value = ""; } catch (err) { m.textContent = err.message; pass = ""; }
+    const password = $("adm-pass").value;
+    $("adm-pass").value = "";
+    try {
+      const auth = await rpc({ action: "login", password });
+      session = auth.token;
+      await load();
+    } catch (err) { m.textContent = err.message; session = ""; }
   });
   $("adm-refresh").addEventListener("click", () => { say("", true); load().catch((e) => say(e.message)); });
-  $("adm-lock").addEventListener("click", () => { pass = ""; location.reload(); });
+  $("adm-lock").addEventListener("click", async () => {
+    try { await rpc({ action: "logout" }); } catch { /* local lock still clears access */ }
+    session = "";
+    location.reload();
+  });
 })();
