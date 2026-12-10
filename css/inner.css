@@ -1328,3 +1328,33 @@ body.page-inner .entertainment-skip {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+
+/* Snake touch controls: keep the arcade playable without a physical keyboard. */
+.snake-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 3.25rem);
+  grid-template-rows: repeat(2, 3.1rem);
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.85rem auto 0;
+}
+.snake-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 3.1rem;
+  min-height: 3.1rem;
+  border: 1px solid var(--inner-line, var(--color-border));
+  border-radius: 0.85rem;
+  background: var(--inner-card, var(--color-surface));
+  color: var(--inner-text, var(--color-text));
+  font-size: 1.35rem;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+.snake-controls button:nth-child(1) { grid-column: 2; grid-row: 1; }
+.snake-controls button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.snake-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.snake-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
+.snake-controls button:active { transform: scale(.96); }
+.snake-canvas { touch-action: pan-y; }
