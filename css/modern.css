@@ -337,9 +337,11 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #04141a !important;
     }
-    body.has-dock .floating-navigation { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important; z-index: 130; }
-    body.has-dock .back-to-top { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
-    body.has-dock .cookie-consent-banner { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
+    /* back-to-top rests in the bottom-right corner and glides up above the dock only while the dock is showing */
+    body.has-dock .floating-navigation { z-index: 130; transition: bottom 420ms var(--mx-ease); }
+    body.has-dock.dock-on .floating-navigation { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important; }
+    body.has-dock.dock-on .back-to-top { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
+    body.has-dock.dock-on .cookie-consent-banner { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
     body.has-dock { padding-bottom: 0; }
     body.has-dock .site-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
 

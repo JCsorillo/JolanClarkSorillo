@@ -97,7 +97,11 @@
     const contact = document.getElementById("contact-section");
     if (!contact) dock.querySelector(".is-primary").setAttribute("href", "contact.html");
     let inContact = false;
-    const update = () => { dock.classList.toggle("is-on", window.scrollY > window.innerHeight * 0.6 && !inContact); };
+    const update = () => {
+      const on = window.scrollY > window.innerHeight * 0.6 && !inContact;
+      dock.classList.toggle("is-on", on);
+      document.body.classList.toggle("dock-on", on);
+    };
     if (contact && "IntersectionObserver" in window) {
       new IntersectionObserver(([en]) => { inContact = en.isIntersecting; update(); }, { threshold: 0.25 }).observe(contact);
     }
