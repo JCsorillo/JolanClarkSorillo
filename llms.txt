@@ -14,9 +14,7 @@
 
 ## Pages
 - [Home](https://jolanclarksorillo.site/)
-- [Recruiter profile](https://jolanclarksorillo.site/recruiter-profile.html)
-- [General resume](https://jolanclarksorillo.site/resume.html)
-- [Customer service resume](https://jolanclarksorillo.site/customer-service-resume.html)
+- [Resume](https://jolanclarksorillo.site/resume.html)
 - [Portfolio](https://jolanclarksorillo.site/portfolio.html)
 - [Contact](https://jolanclarksorillo.site/contact.html)
 
