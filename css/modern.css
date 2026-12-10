@@ -1017,3 +1017,24 @@
 @media print {
   .mx-progress, .mx-dock, .hero-chips { display: none !important; }
 }
+
+/* ======================================================================
+   v4.11.0 — motion layer: scroll-linked hero depth, magnetic CTAs.
+   Everything is progressive: browsers without scroll timelines simply see the static look.
+   ====================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .page-home .home-hero-copy { animation: mxp-copy-out linear forwards; animation-timeline: scroll(root); animation-range: 220px 900px; }
+    .page-home .home-hero-portrait { animation: mxp-portrait-out linear forwards; animation-timeline: scroll(root); animation-range: 160px 900px; }
+    .page-home .home-hero-watermark { animation: mxp-mark-out linear forwards; animation-timeline: scroll(root); animation-range: 0px 700px; }
+    @keyframes mxp-copy-out { to { opacity: .5; translate: 0 -2rem; scale: .98; } }
+    @keyframes mxp-portrait-out { to { opacity: .5; translate: 0 -1rem; scale: .95; } }
+    @keyframes mxp-mark-out { to { translate: 0 3.5rem; opacity: .35; } }
+
+    /* section headings glide in from the left as they enter */
+    main .section-heading h2 { animation: mxp-head-in linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes mxp-head-in { from { opacity: .2; translate: -1.4rem 0; } to { opacity: 1; translate: 0 0; } }
+  }
+  /* magnetic buttons: JS sets translate, this smooths the return */
+  .home-hero-links .home-text-link, .mx-dock a { transition: translate .35s cubic-bezier(.22,.8,.26,1), box-shadow .25s ease, background-color .25s ease; will-change: translate; }
+}

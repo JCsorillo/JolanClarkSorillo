@@ -217,4 +217,16 @@
     }, { threshold: 0.6 });
     counts.forEach((el) => cio.observe(el));
   }
+
+  /* 9. Magnetic CTAs (desktop pointers only): buttons lean toward the cursor */
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".home-hero-links .home-text-link").forEach((b) => {
+      b.addEventListener("pointermove", (e) => {
+        const r = b.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) * 0.22, y = (e.clientY - (r.top + r.height / 2)) * 0.32;
+        b.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px";
+      });
+      b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+    });
+  }
 })();
