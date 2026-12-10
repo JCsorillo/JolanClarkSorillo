@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 3.2.0
+**Current version:** 3.3.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,6 +10,7 @@ A lightweight shop and recommendations hub hosted on GitHub Pages. It uses plain
 
 ### Changelog
 
+- **v3.3.0** — Improved recruiter conversion by adding direct WhatsApp, Viber, and Gmail options to the recruiter profile, while retaining LinkedIn and GitHub. Corrected duplicate About-page capability numbering.
 - **v3.2.0** — Restored the original stacked WhatsApp, Gmail, Viber, and optional LinkedIn contact cards across pages that share the contact component. The contact details are intentionally public again at the owner's request.
 
 ### Workflow
