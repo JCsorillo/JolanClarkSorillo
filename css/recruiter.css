@@ -3,7 +3,7 @@
 .recruiter-page *{box-sizing:border-box}.recruiter-page a{color:inherit}.recruiter-skip{position:absolute;left:-999px}.recruiter-skip:focus{left:1rem;top:1rem;z-index:5;background:#fff;color:#111;padding:.6rem 1rem}
 .recruiter-top{max-width:1180px;margin:auto;padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--rp-line)}
 .recruiter-brand{text-decoration:none;font-weight:750;letter-spacing:-.02em}.recruiter-brand span{display:block;color:var(--rp-muted);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-.recruiter-top nav{display:flex;align-items:center;gap:1.2rem;font-size:.9rem}.recruiter-top nav a{text-decoration:none}.recruiter-nav-cta{padding:.65rem .95rem;border:1px solid var(--rp-line);border-radius:999px}
+.recruiter-top nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.65rem 1rem;font-size:.9rem}.recruiter-top nav a{text-decoration:none}.recruiter-nav-cta{padding:.65rem .95rem;border:1px solid var(--rp-line);border-radius:999px}
 .recruiter-main{max-width:1180px;margin:auto;padding:0 1.5rem 3rem}.recruiter-hero{padding:clamp(4rem,10vw,8rem) 0 4.5rem;max-width:900px}.recruiter-kicker{color:var(--rp-blue);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 1rem}
 .recruiter-hero h1{font-size:clamp(2.7rem,7vw,5.6rem);line-height:1.02;letter-spacing:-.065em;max-width:900px;margin:0 0 1.5rem}.recruiter-hero h1 em{font-style:normal;color:var(--rp-blue)}
 .recruiter-lead{max-width:760px;color:#c2cde0;font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.8}.recruiter-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1.2rem}
