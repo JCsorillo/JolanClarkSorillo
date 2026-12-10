@@ -62,11 +62,29 @@ export function initMusic() {
   const equalizer = playerUI.querySelector("[data-equalizer]");
   const status = playerUI.querySelector("[data-player-status]");
 
+  const storageKey = "jcs_local_music_player_v1";
+  let savedState = {};
+  try { savedState = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch {}
+  const savedVolume = Number(savedState.volume);
+  volume.value = String(Number.isFinite(savedVolume) ? Math.min(1, Math.max(0, savedVolume)) : 0.8);
   audio.volume = Number(volume.value);
-  let shuffle = false;
-  let repeatMode = "all";
+  let shuffle = Boolean(savedState.shuffle);
+  let repeatMode = ["all", "one", "off"].includes(savedState.repeatMode) ? savedState.repeatMode : "all";
   let activeIndex = -1;
   let previousIndex = -1;
+  let pendingSeek = Number.isFinite(Number(savedState.currentTime)) ? Math.max(0, Number(savedState.currentTime)) : 0;
+  let lastSavedAt = 0;
+  const savePlayerState = () => {
+    try { localStorage.setItem(storageKey, JSON.stringify({ index: activeIndex, currentTime: audio.currentTime || 0, volume: audio.volume, shuffle, repeatMode })); } catch {}
+  };
+  shuffleButton.setAttribute("aria-pressed", String(shuffle));
+  shuffleButton.setAttribute("aria-label", `Shuffle ${shuffle ? "on" : "off"}`);
+  shuffleButton.classList.toggle("is-active", shuffle);
+  repeatButton.dataset.mode = repeatMode;
+  repeatButton.innerHTML = repeatMode === "one" ? icon.repeatOne : icon.repeat;
+  repeatButton.setAttribute("aria-pressed", String(repeatMode !== "off"));
+  repeatButton.setAttribute("aria-label", `Repeat ${repeatMode}`);
+  repeatButton.classList.toggle("is-active", repeatMode !== "off");
 
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -155,6 +173,7 @@ export function initMusic() {
     updateMediaSession();
     if (autoplay) startPlayback();
     else syncPlaybackState();
+    savePlayerState();
   };
 
   const playPrevious = () => {
@@ -180,6 +199,7 @@ export function initMusic() {
 
   shuffleButton.addEventListener("click", () => {
     shuffle = !shuffle;
+    savePlayerState();
     shuffleButton.setAttribute("aria-pressed", String(shuffle));
     shuffleButton.setAttribute("aria-label", `Shuffle ${shuffle ? "on" : "off"}`);
     shuffleButton.classList.toggle("is-active", shuffle);
@@ -187,6 +207,7 @@ export function initMusic() {
 
   repeatButton.addEventListener("click", () => {
     repeatMode = repeatMode === "all" ? "one" : repeatMode === "one" ? "off" : "all";
+    savePlayerState();
     repeatButton.dataset.mode = repeatMode;
     repeatButton.innerHTML = repeatMode === "one" ? icon.repeatOne : icon.repeat;
     repeatButton.setAttribute("aria-pressed", String(repeatMode !== "off"));
@@ -201,7 +222,7 @@ export function initMusic() {
     if (audio.paused) startPlayback();
     else audio.pause();
   });
-  volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
+  volume.addEventListener("input", () => { audio.volume = Number(volume.value); savePlayerState(); });
   seek.addEventListener("input", () => {
     updateSeekProgress();
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
@@ -224,7 +245,12 @@ export function initMusic() {
   audio.addEventListener("loadedmetadata", () => {
     duration.textContent = formatTime(audio.duration);
     seek.disabled = false;
+    if (pendingSeek > 0 && Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = Math.min(pendingSeek, Math.max(0, audio.duration - 1));
+      pendingSeek = 0;
+    }
     updateSeekProgress();
+    savePlayerState();
   });
   audio.addEventListener("timeupdate", () => {
     currentTime.textContent = formatTime(audio.currentTime);
@@ -232,9 +258,11 @@ export function initMusic() {
       seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
     }
     updateSeekProgress();
+    const now = Date.now();
+    if (now - lastSavedAt > 5000) { lastSavedAt = now; savePlayerState(); }
   });
-  audio.addEventListener("play", syncPlaybackState);
-  audio.addEventListener("pause", syncPlaybackState);
+  audio.addEventListener("play", () => { syncPlaybackState(); savePlayerState(); });
+  audio.addEventListener("pause", () => { syncPlaybackState(); savePlayerState(); });
   audio.addEventListener("ended", () => {
     if (repeatMode === "one") {
       audio.currentTime = 0;
@@ -250,6 +278,12 @@ export function initMusic() {
     status.textContent = "This local track could not be loaded.";
     syncPlaybackState();
   });
+  const restoredIndex = Number(savedState.index);
+  if (Number.isInteger(restoredIndex) && restoredIndex >= 0 && restoredIndex < tracks.length) {
+    selectTrack(restoredIndex, false);
+    status.textContent = "Last selected track restored. Press play to continue.";
+  }
+  window.addEventListener("pagehide", savePlayerState);
 
 }
 
