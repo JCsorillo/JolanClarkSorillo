@@ -190,7 +190,12 @@ export function initMusic() {
       if (audio.paused) startPlayback();
       return;
     }
-    const index = previousIndex >= 0 ? previousIndex : (activeIndex - 1 + tracks.length) % tracks.length;
+    // In normal playlist mode, Previous follows playlist order and wraps
+    // from the first track back to the final track. In shuffle mode, return
+    // to the previously played track when that history is available.
+    const index = shuffle && previousIndex >= 0
+      ? previousIndex
+      : (activeIndex - 1 + tracks.length) % tracks.length;
     selectTrack(index);
   };
 
