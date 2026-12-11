@@ -731,8 +731,18 @@ export function initEntertainmentGames() {
   function initHangman() {
     const panel = document.querySelector('[data-game-panel="hangman"]');
     if (!panel) return;
-    const words = ["pixel", "laptop", "network", "keyboard", "javascript", "screen", "music", "coffee"];
+    const words = [
+      ["pixel", "A tiny unit that makes up a digital image."],
+      ["laptop", "A portable computer with a built-in screen and keyboard."],
+      ["network", "A group of connected computers or devices."],
+      ["keyboard", "The input device with keys used for typing."],
+      ["javascript", "The programming language commonly used to make web pages interactive."],
+      ["screen", "The display where a computer shows images and text."],
+      ["music", "An arrangement of sounds, rhythm, and melody."],
+      ["coffee", "A popular drink brewed from roasted beans."]
+    ];
     const wordEl = panel.querySelector("[data-hangman-word]");
+    const clueEl = panel.querySelector("[data-hangman-clue]");
     const lettersEl = panel.querySelector("[data-hangman-letters]");
     const drawing = panel.querySelector("[data-hangman-drawing]");
     const missesEl = panel.querySelector("[data-hangman-misses]");
@@ -771,7 +781,8 @@ export function initEntertainmentGames() {
       }
     };
     const newWord = () => {
-      word = words[Math.floor(Math.random() * words.length)];
+      const entry = words[Math.floor(Math.random() * words.length)];
+      [word, clueEl.textContent] = entry;
       guesses = [];
       wrong = 0;
       finished = false;
@@ -805,19 +816,30 @@ export function initEntertainmentGames() {
   function initSpelling() {
     const panel = document.querySelector('[data-game-panel="spelling"]');
     if (!panel) return;
-    const words = ["garden", "planet", "rhythm", "castle", "camera", "silver", "puzzle", "orange"];
+    const words = [
+      ["garden", "A place where flowers, plants, or vegetables are grown."],
+      ["planet", "A large celestial body that orbits a star."],
+      ["rhythm", "A repeated pattern of beats or sounds."],
+      ["castle", "A large fortified building often associated with royalty."],
+      ["camera", "A device used to take photographs or record video."],
+      ["silver", "A shiny precious metal with the chemical symbol Ag."],
+      ["puzzle", "A game or problem that tests your ability to solve it."],
+      ["orange", "A round citrus fruit with a bright-colored peel."]
+    ];
     let word = "";
     let lives = 3;
     let score = 0;
     let finished = false;
     const letters = panel.querySelector("[data-spelling-letters]");
+    const clue = panel.querySelector("[data-spelling-clue]");
     const form = panel.querySelector("[data-spelling-form]");
     const input = panel.querySelector("[data-spelling-input]");
     const live = panel.querySelector("[data-spelling-live]");
     const livesLabel = panel.querySelector("[data-spelling-lives]");
     const scoreLabel = panel.querySelector("[data-spelling-score]");
     const next = () => {
-      word = words[Math.floor(Math.random() * words.length)];
+      const entry = words[Math.floor(Math.random() * words.length)];
+      [word, clue.textContent] = entry;
       letters.textContent = [...word].sort(() => Math.random() - 0.5).join(" ");
       input.value = "";
       input.disabled = false;
