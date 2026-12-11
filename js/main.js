@@ -875,11 +875,14 @@ async function loadDynamicProjectsGrid() {
     const res = await fetch("projects.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("Failed to fetch projects.json");
     const projects = await res.json();
-    const featured = projects.find((project) => project.title === "SK-Bangkal");
+    const featuredTitles = ["BFAR Estancia", "SK-Bangkal"];
+    const featured = featuredTitles
+      .map((title) => projects.find((project) => project.title === title))
+      .filter(Boolean);
     const remaining = projects
-      .filter((project) => project !== featured)
+      .filter((project) => !featured.includes(project))
       .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), undefined, { sensitivity: "base" }));
-    const orderedProjects = featured ? [featured, ...remaining] : remaining;
+    const orderedProjects = [...featured, ...remaining];
 
     const carousel = createProjectCarousel(container);
     carousel.setProjects(orderedProjects);
