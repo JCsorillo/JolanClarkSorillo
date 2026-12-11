@@ -585,68 +585,79 @@ export function initEntertainmentGames() {
   function initRiddle() {
     const panel = document.querySelector('[data-game-panel="riddle"]');
     if (!panel) return;
-    const riddles = [
-      ["What has keys but opens no locks?", ["piano"]],
-      ["What gets wetter as it dries?", ["towel"]],
-      ["What has many teeth but cannot bite?", ["comb"]],
-      ["I have a face and two hands but no arms or legs. What am I?", ["clock", "watch"]],
-      ["What goes up but never comes down?", ["age"]]
+    const tiers = [
+      { name: "Easy", items: [
+        ["What has keys but opens no locks?", ["piano"]],
+        ["What gets wetter as it dries?", ["towel"]],
+        ["What has many teeth but cannot bite?", ["comb"]],
+        ["What has a face and hands but no arms or legs?", ["clock", "watch"]],
+        ["What goes up but never comes down?", ["age"]]
+      ]},
+      { name: "Medium", items: [
+        ["I have cities but no houses, forests but no trees, and rivers but no water. What am I?", ["map", "a map"]],
+        ["The more you take, the more you leave behind. What are they?", ["footsteps", "steps"]],
+        ["What can travel around the world while staying in one corner?", ["stamp", "a stamp"]],
+        ["What has one eye but cannot see?", ["needle", "a needle"]],
+        ["What belongs to you but other people use it more than you do?", ["name", "your name"]]
+      ]},
+      { name: "Hard", items: [
+        ["I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?", ["echo", "an echo"]],
+        ["What disappears as soon as you say its name?", ["silence"]],
+        ["A man looks at a photograph and says, 'Brothers and sisters I have none, but that man's father is my father's son.' Who is in the photo?", ["his son", "son"]],
+        ["What can fill a room but takes up no space?", ["light"]],
+        ["What has branches but no fruit, trunk, or leaves?", ["bank", "a bank"]]
+      ]}
     ];
-    let index = 0;
-    let lives = 3;
-    let score = 0;
+    let index = 0, lives = 3, score = 0, finished = false;
     const question = panel.querySelector("[data-riddle-question]");
     const form = panel.querySelector("[data-riddle-form]");
     const input = panel.querySelector("[data-riddle-input]");
     const live = panel.querySelector("[data-riddle-live]");
     const livesLabel = panel.querySelector("[data-riddle-lives]");
     const scoreLabel = panel.querySelector("[data-riddle-score]");
+    const levelLabel = panel.querySelector("[data-riddle-level]");
+    const currentTier = () => tiers[Math.min(2, Math.floor(score / 5))];
+    const currentItem = () => currentTier().items[index % 5];
     const show = () => {
-      question.textContent = riddles[index][0];
+      levelLabel.textContent = currentTier().name;
+      question.textContent = currentItem()[0];
       input.value = "";
       input.disabled = false;
       form.querySelector("button").disabled = false;
-      input.focus();
     };
     const restart = () => {
-      index = 0;
-      lives = 3;
-      score = 0;
-      livesLabel.textContent = "3";
-      scoreLabel.textContent = "0 / 5";
-      live.textContent = "Solve five riddles. You have three lives.";
+      index = 0; lives = 3; score = 0; finished = false;
+      livesLabel.textContent = "3"; scoreLabel.textContent = "0 / 15";
+      live.textContent = "Solve 5 easy, then 5 medium, then 5 hard riddles. You have three lives.";
       show();
     };
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const value = input.value.trim().toLowerCase();
-      if (riddles[index][1].includes(value)) {
-        score += 1;
-        scoreLabel.textContent = `${score} / ${riddles.length}`;
-        if (score === riddles.length) {
-          live.textContent = "All five riddles solved.";
+      if (finished) return;
+      const accepted = currentItem()[1].map(value => value.toLowerCase());
+      const value = input.value.trim().toLowerCase().replace(/^[.!?\s]+|[.!?\s]+$/g, "");
+      if (accepted.includes(value)) {
+        score++;
+        scoreLabel.textContent = score+" / 15";
+        if (score === 5 || score === 10) {
+          live.textContent = "Level cleared! "+(score === 5 ? "Medium" : "Hard")+" mode unlocked.";
+        } else if (score === 15) {
+          finished = true; input.disabled = true; form.querySelector("button").disabled = true;
           recordBest("riddle", score, panel);
-          input.disabled = true;
-          form.querySelector("button").disabled = true;
-          showResult(panel, true, "You solved all five riddles.", restart);
+          live.textContent = "All difficulty levels completed!";
+          showResult(panel, true, "You solved all 15 riddles: Easy, Medium, and Hard.", restart);
           return;
-        }
-        index += 1;
-        live.textContent = "Correct! Here is the next one.";
+        } else live.textContent = "Correct! Keep going.";
+        index = score % 5;
         show();
       } else {
-        lives -= 1;
-        livesLabel.textContent = String(lives);
-        input.value = "";
+        lives--; livesLabel.textContent = String(lives); input.value = "";
         if (lives === 0) {
-          input.disabled = true;
-          form.querySelector("button").disabled = true;
-          live.textContent = `Out of lives. The answer was ${riddles[index][1][0]}.`;
+          finished = true; input.disabled = true; form.querySelector("button").disabled = true;
+          live.textContent = "Out of lives. The answer was "+currentItem()[1][0]+".";
           recordBest("riddle", score, panel);
-          showResult(panel, false, `The answer was ${riddles[index][1][0]}.`, restart);
-        } else {
-          live.textContent = `Not quite. ${lives} ${lives === 1 ? "life" : "lives"} left.`;
-        }
+          showResult(panel, false, "You solved "+score+" of 15 riddles.", restart);
+        } else live.textContent = "Not quite. "+lives+" "+(lives === 1 ? "life" : "lives")+" left. Try another answer.";
       }
     });
     restart();
@@ -731,15 +742,28 @@ export function initEntertainmentGames() {
   function initHangman() {
     const panel = document.querySelector('[data-game-panel="hangman"]');
     if (!panel) return;
-    const words = [
-      ["pixel", "A tiny unit that makes up a digital image."],
-      ["laptop", "A portable computer with a built-in screen and keyboard."],
-      ["network", "A group of connected computers or devices."],
-      ["keyboard", "The input device with keys used for typing."],
-      ["javascript", "The programming language commonly used to make web pages interactive."],
-      ["screen", "The display where a computer shows images and text."],
-      ["music", "An arrangement of sounds, rhythm, and melody."],
-      ["coffee", "A popular drink brewed from roasted beans."]
+    const tiers = [
+      { name: "Easy", words: [
+        ["sun", "The bright star at the center of our solar system."],
+        ["book", "You read its pages to enjoy a story or learn."],
+        ["fish", "An animal that lives underwater and has fins."],
+        ["apple", "A common fruit that can be red or green."],
+        ["chair", "A piece of furniture made for sitting."]
+      ]},
+      { name: "Medium", words: [
+        ["laptop", "A portable computer with a built-in screen and keyboard."],
+        ["network", "A group of connected computers or devices."],
+        ["keyboard", "The input device with keys used for typing."],
+        ["airport", "A place where passenger aircraft take off and land."],
+        ["compass", "A tool that helps you find direction."]
+      ]},
+      { name: "Hard", words: [
+        ["javascript", "A programming language used to make web pages interactive."],
+        ["astronomy", "The scientific study of stars, planets, and space."],
+        ["labyrinth", "A complicated maze with many paths."],
+        ["chrysalis", "The protective case in which a butterfly develops."],
+        ["silhouette", "The dark outline or shape of something against a lighter background."]
+      ]}
     ];
     const wordEl = panel.querySelector("[data-hangman-word]");
     const clueEl = panel.querySelector("[data-hangman-clue]");
@@ -748,67 +772,56 @@ export function initEntertainmentGames() {
     const missesEl = panel.querySelector("[data-hangman-misses]");
     const live = panel.querySelector("[data-hangman-live]");
     const reset = panel.querySelector("[data-hangman-reset]");
-    let word = "";
-    let guesses = [];
-    let wrong = 0;
-    let finished = false;
-
+    const levelLabel = panel.querySelector("[data-hangman-level]");
+    const progressLabel = panel.querySelector("[data-hangman-progress]");
+    let word = "", guesses = [], wrong = 0, finished = false, solved = 0;
+    const tier = () => tiers[Math.min(2, Math.floor(solved / 5))];
     const render = () => {
-      wordEl.textContent = [...word].map((char) => guesses.includes(char) ? char : "_").join(" ");
-      drawing.querySelectorAll("[data-hangman-part]").forEach((part, index) => {
-        part.classList.toggle("is-visible", index < wrong);
+      wordEl.textContent = [...word].map(char => guesses.includes(char) ? char : "_").join(" ");
+      drawing.querySelectorAll("[data-hangman-part]").forEach((part,index)=>part.classList.toggle("is-visible",index<wrong));
+      drawing.classList.toggle("is-lost",wrong>=6);
+      const missed = guesses.filter(letter=>!word.includes(letter)).map(letter=>letter.toUpperCase());
+      missesEl.textContent = "Misses: "+wrong+" / 6"+(missed.length ? " · "+missed.join(", ") : "");
+      [...lettersEl.querySelectorAll("button")].forEach(button=>{
+        const letter=button.dataset.letter, guessed=guesses.includes(letter);
+        button.disabled=guessed||finished; button.setAttribute("aria-pressed",String(guessed));
+        button.classList.toggle("is-hit",guessed&&word.includes(letter));
+        button.classList.toggle("is-miss",guessed&&!word.includes(letter));
       });
-      drawing.classList.toggle("is-lost", wrong >= 6);
-      const missedLetters = guesses.filter((letter) => !word.includes(letter)).map((letter) => letter.toUpperCase());
-      missesEl.textContent = `Misses: ${wrong} / 6${missedLetters.length ? ` · ${missedLetters.join(", ")}` : ""}`;
-      [...lettersEl.querySelectorAll("button")].forEach((button) => {
-        const letter = button.dataset.letter;
-        const guessed = guesses.includes(letter);
-        button.disabled = guessed || finished;
-        button.setAttribute("aria-pressed", String(guessed));
-        button.classList.toggle("is-hit", guessed && word.includes(letter));
-        button.classList.toggle("is-miss", guessed && !word.includes(letter));
-      });
-      if (!finished && [...word].every((char) => guesses.includes(char))) {
-        finished = true;
-        live.textContent = `You got it: ${word}!`;
-        recordBest("hangman", 1, panel, { mode: "total", label: "Words solved" });
-        showResult(panel, true, `The word was ${word}.`, newWord);
-      } else if (!finished && wrong >= 6) {
-        finished = true;
-        live.textContent = `Game over. The word was ${word}.`;
-        showResult(panel, false, `The word was ${word}.`, newWord);
+      if (!finished && [...word].every(char=>guesses.includes(char))) {
+        finished=true; solved++; progressLabel.textContent=solved+" / 15";
+        recordBest("hangman",solved,panel,{mode:"total",label:"Words solved"});
+        if (solved===15) {
+          live.textContent="All difficulty levels completed!";
+          showResult(panel,true,"You solved 15 words across Easy, Medium, and Hard.",restart);
+        } else {
+          live.textContent=solved===5?"Easy cleared! Medium mode unlocked.":solved===10?"Medium cleared! Hard mode unlocked.":"Correct! Next word: "+tier().name+" mode.";
+          showResult(panel,true,"The word was "+word+".",newWord);
+        }
+      } else if (!finished && wrong>=6) {
+        finished=true; live.textContent="Game over. The word was "+word+".";
+        showResult(panel,false,"The word was "+word+".",newWord);
       }
     };
     const newWord = () => {
-      const entry = words[Math.floor(Math.random() * words.length)];
-      [word, clueEl.textContent] = entry;
-      guesses = [];
-      wrong = 0;
-      finished = false;
-      drawing.classList.remove("is-lost");
-      live.textContent = "Guess the word.";
-      lettersEl.replaceChildren(..."abcdefghijklmnopqrstuvwxyz".split("").map((letter) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.letter = letter;
-        button.textContent = letter.toUpperCase();
-        button.addEventListener("click", () => {
-          if (finished || guesses.includes(letter)) return;
-          guesses.push(letter);
-          if (!word.includes(letter)) wrong++;
-          render();
-        });
+      const entry=tiers[Math.min(2,Math.floor(solved/5))].words[solved%5];
+      [word,clueEl.textContent]=entry;
+      levelLabel.textContent=tier().name;
+      progressLabel.textContent=solved+" / 15";
+      guesses=[]; wrong=0; finished=false; drawing.classList.remove("is-lost");
+      live.textContent="Guess the word. "+tier().name+" mode.";
+      lettersEl.replaceChildren(..."abcdefghijklmnopqrstuvwxyz".split("").map(letter=>{
+        const button=document.createElement("button"); button.type="button"; button.dataset.letter=letter; button.textContent=letter.toUpperCase();
+        button.addEventListener("click",()=>{if(finished||guesses.includes(letter))return;guesses.push(letter);if(!word.includes(letter))wrong++;render();});
         return button;
       }));
       render();
     };
-    reset.addEventListener("click", newWord);
-    window.addEventListener("keydown", (event) => {
-      if (panel.hidden || panel.querySelector("[data-game-content]").inert || finished) return;
-      if (!/^[a-z]$/i.test(event.key)) return;
-      const button = lettersEl.querySelector(`[data-letter="${event.key.toLowerCase()}"]`);
-      button?.click();
+    const restart=()=>{solved=0;progressLabel.textContent="0 / 15";newWord();};
+    reset.addEventListener("click",newWord);
+    window.addEventListener("keydown",event=>{
+      if(panel.hidden||panel.querySelector("[data-game-content]").inert||finished||!/^[a-z]$/i.test(event.key))return;
+      lettersEl.querySelector('[data-letter="'+event.key.toLowerCase()+'"]')?.click();
     });
     newWord();
   }
@@ -816,20 +829,30 @@ export function initEntertainmentGames() {
   function initSpelling() {
     const panel = document.querySelector('[data-game-panel="spelling"]');
     if (!panel) return;
-    const words = [
-      ["garden", "A place where flowers, plants, or vegetables are grown."],
-      ["planet", "A large celestial body that orbits a star."],
-      ["rhythm", "A repeated pattern of beats or sounds."],
-      ["castle", "A large fortified building often associated with royalty."],
-      ["camera", "A device used to take photographs or record video."],
-      ["silver", "A shiny precious metal with the chemical symbol Ag."],
-      ["puzzle", "A game or problem that tests your ability to solve it."],
-      ["orange", "A round citrus fruit with a bright-colored peel."]
+    const tiers = [
+      { name: "Easy", words: [
+        ["garden", "A place where flowers, plants, or vegetables are grown."],
+        ["planet", "A large celestial body that orbits a star."],
+        ["castle", "A large fortified building often associated with royalty."],
+        ["camera", "A device used to take photographs."],
+        ["orange", "A round citrus fruit."]
+      ]},
+      { name: "Medium", words: [
+        ["journey", "The act of travelling from one place to another."],
+        ["mystery", "Something that is difficult or impossible to explain."],
+        ["gravity", "The force that pulls objects toward one another."],
+        ["whisper", "To speak very softly."],
+        ["courage", "The ability to face fear or difficulty."]
+      ]},
+      { name: "Hard", words: [
+        ["algorithm", "A step-by-step procedure for solving a problem."],
+        ["architecture", "The art or practice of designing buildings or systems."],
+        ["conscience", "An inner sense of right and wrong."],
+        ["perseverance", "Steady effort despite difficulty or delay."],
+        ["extraordinary", "Very unusual or remarkable."]
+      ]}
     ];
-    let word = "";
-    let lives = 3;
-    let score = 0;
-    let finished = false;
+    let word = "", lives = 3, score = 0, finished = false;
     const letters = panel.querySelector("[data-spelling-letters]");
     const clue = panel.querySelector("[data-spelling-clue]");
     const form = panel.querySelector("[data-spelling-form]");
@@ -837,55 +860,43 @@ export function initEntertainmentGames() {
     const live = panel.querySelector("[data-spelling-live]");
     const livesLabel = panel.querySelector("[data-spelling-lives]");
     const scoreLabel = panel.querySelector("[data-spelling-score]");
+    const levelLabel = panel.querySelector("[data-spelling-level]");
+    const tier = () => tiers[Math.min(2, Math.floor(score / 5))];
     const next = () => {
-      const entry = words[Math.floor(Math.random() * words.length)];
+      const entry = tier().words[score % 5];
       [word, clue.textContent] = entry;
+      levelLabel.textContent = tier().name;
       letters.textContent = [...word].sort(() => Math.random() - 0.5).join(" ");
-      input.value = "";
-      input.disabled = false;
-      form.querySelector("button").disabled = false;
-      input.focus();
+      input.value = ""; input.disabled = false; form.querySelector("button").disabled = false;
     };
     const restart = () => {
-      lives = 3;
-      score = 0;
-      finished = false;
-      livesLabel.textContent = "3";
-      scoreLabel.textContent = "0 / 5";
-      live.textContent = "Unscramble five words. You have three lives.";
+      lives = 3; score = 0; finished = false;
+      livesLabel.textContent = "3"; scoreLabel.textContent = "0 / 15";
+      live.textContent = "Solve 5 easy, then 5 medium, then 5 hard words. You have three lives.";
       next();
     };
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (finished) return;
       if (input.value.trim().toLowerCase() === word) {
-        score += 1;
-        scoreLabel.textContent = `${score} / 5`;
-        if (score === 5) {
-          finished = true;
-          input.disabled = true;
-          form.querySelector("button").disabled = true;
-          live.textContent = "Five words solved.";
+        score++; scoreLabel.textContent = score+" / 15";
+        if (score === 15) {
+          finished = true; input.disabled = true; form.querySelector("button").disabled = true;
           recordBest("spelling", score, panel);
-          showResult(panel, true, "You solved all five words.", restart);
+          live.textContent = "All difficulty levels completed!";
+          showResult(panel, true, "You unscrambled all 15 words.", restart);
           return;
         }
-        live.textContent = "Correct! Here is the next scramble.";
+        live.textContent = score === 5 ? "Easy mode cleared! Medium mode unlocked." : score === 10 ? "Medium mode cleared! Hard mode unlocked." : "Correct! Here is the next word.";
         next();
       } else {
-        lives -= 1;
-        livesLabel.textContent = String(lives);
-        input.value = "";
+        lives--; livesLabel.textContent = String(lives); input.value = "";
         if (lives === 0) {
-          finished = true;
-          input.disabled = true;
-          form.querySelector("button").disabled = true;
-          live.textContent = `Out of lives. The word was ${word}.`;
+          finished = true; input.disabled = true; form.querySelector("button").disabled = true;
+          live.textContent = "Out of lives. The word was "+word+".";
           recordBest("spelling", score, panel);
-          showResult(panel, false, `The word was ${word}.`, restart);
-        } else {
-          live.textContent = `Not quite. ${lives} ${lives === 1 ? "life" : "lives"} left.`;
-        }
+          showResult(panel, false, "You solved "+score+" of 15 words.", restart);
+        } else live.textContent = "Not quite. "+lives+" "+(lives === 1 ? "life" : "lives")+" left.";
       }
     });
     restart();
