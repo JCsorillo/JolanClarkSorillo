@@ -154,7 +154,10 @@ export function initMusic() {
     if (index < 0 || index >= tracks.length) return;
     if (activeIndex !== index) previousIndex = activeIndex;
     activeIndex = index;
-    if (shuffle) shuffleQueue = shuffleQueue.filter((queuedIndex) => queuedIndex !== index);
+    if (shuffle) {
+      if (shuffleQueue.length === 0) refillShuffleQueue();
+      else shuffleQueue = shuffleQueue.filter((queuedIndex) => queuedIndex !== index);
+    }
     const track = tracks[index];
     tracks.forEach((item, trackIndex) => {
       const selected = trackIndex === activeIndex;
