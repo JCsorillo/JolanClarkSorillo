@@ -1,5 +1,32 @@
 [
   {
+    "title": "BFAR Estancia",
+    "category": "Academic Capstone · Front-End Development & UI Design",
+    "year": "Capstone Project",
+    "status": "Historical Project · Rebuild Planned",
+    "description": "A collaborative capstone project focused on fisherfolk vessel registration and renewal. I led the front-end development and UI design, building and refining the user-facing experience, while my teammate handled the back-end development.",
+    "features": [
+      "Front-end interface and UI design for fisherfolk and administrator workflows",
+      "Customized and improved a downloaded starter template with substantial hands-on coding",
+      "Collaborative registration, renewal, and application-status management concept"
+    ],
+    "techStack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP / SQL (team system)",
+      "Blackbox AI",
+      "Gemini"
+    ],
+    "contribution": {
+      "role": "Front-End Developer & UI Designer",
+      "backend": "Back-end development was handled by a teammate.",
+      "processNote": "My retrospective estimate of the front-end development process: approximately 45% original coding, code modifications, and improvements; 15% adapting a downloaded template; and 40% AI assistance. AI assistance mainly came from Blackbox AI and Gemini for troubleshooting, code suggestions, and debugging. These are approximate personal estimates, not measured code authorship statistics."
+    },
+    "previewType": "project-summary-only",
+    "previewNotice": "No public live demo. The original project is kept as a private reference; a redesigned version is planned."
+  },
+  {
     "title": "SK-Bangkal",
     "category": "Barangay SK Website",
     "year": "2025",
