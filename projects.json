@@ -1,5 +1,26 @@
 [
   {
+    "title": "BFAR Estancia",
+    "category": "Academic Capstone Project",
+    "year": "2024",
+    "status": "Historical Interface · Preview Only",
+    "description": "A collaborative academic project for a vessel registration and renewal portal associated with BFAR Estancia. This portfolio entry preserves a limited visual preview of the original homepage; the backend and live services are not available.",
+    "features": [
+      "Administrator login interface (visual reconstruction)",
+      "Vessel registration and renewal entry points",
+      "Historical SMS notification workflow; provider and API availability unverified"
+    ],
+    "techStack": [
+      "PHP",
+      "JavaScript",
+      "CSS",
+      "MySQLi / SQL",
+      "SMS API (historical; unverified)"
+    ],
+    "url": "https://jolanclarksorillo.site/capstone/bfar-estancia/",
+    "linkText": "View Homepage Preview"
+  },
+  {
     "title": "SK-Bangkal",
     "category": "Barangay SK Website",
     "year": "2025",
@@ -10,7 +31,12 @@
       "Public community information",
       "Clear, approachable presentation"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Bancal-SK-WebApp/",
     "linkText": "Visit Live Site"
   },
@@ -25,7 +51,13 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript", "JSON Data", "GitHub Pages"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "JSON Data",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Ahlia-Daile/",
     "linkText": "Visit Live Site"
   },
@@ -40,7 +72,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3 Tokens", "JavaScript ES6", "Responsive Design"],
+    "techStack": [
+      "HTML5",
+      "CSS3 Tokens",
+      "JavaScript ES6",
+      "Responsive Design"
+    ],
     "url": "https://jcsorillo.github.io/Angel-Mae/",
     "linkText": "Visit Live Site"
   },
@@ -55,7 +92,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["JavaScript", "HTML5 Forms", "CSS Variables", "GitHub Pages"],
+    "techStack": [
+      "JavaScript",
+      "HTML5 Forms",
+      "CSS Variables",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Angelie/",
     "linkText": "Visit Live Site"
   },
@@ -70,7 +112,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript", "JSON Indexing"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "JSON Indexing"
+    ],
     "url": "https://jcsorillo.github.io/Angelyn/",
     "linkText": "Visit Live Site"
   },
@@ -85,7 +132,13 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["JavaScript", "HTML5", "CSS3", "JSON API", "GitHub Pages"],
+    "techStack": [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "JSON API",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Dariel/",
     "linkText": "Visit Live Site"
   },
@@ -100,7 +153,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript", "JSON Data"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "JSON Data"
+    ],
     "url": "https://jcsorillo.github.io/Eidref/",
     "linkText": "Visit Live Site"
   },
@@ -115,7 +173,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript ES6", "GitHub Pages"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript ES6",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Jolan-Clark/",
     "linkText": "Visit Live Site"
   },
@@ -130,7 +193,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3 Tokens", "JavaScript ES6+", "GitHub Pages"],
+    "techStack": [
+      "HTML5",
+      "CSS3 Tokens",
+      "JavaScript ES6+",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Jolan-Larck/",
     "linkText": "Visit Live Site"
   },
@@ -145,7 +213,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["JavaScript", "HTML5", "CSS3", "Git"],
+    "techStack": [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Git"
+    ],
     "url": "https://jcsorillo.github.io/Lory-Ann/",
     "linkText": "Visit Live Site"
   },
@@ -160,7 +233,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Mary-Gail/",
     "linkText": "Visit Live Site"
   },
@@ -175,7 +253,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript", "JSON Data"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "JSON Data"
+    ],
     "url": "https://jcsorillo.github.io/Rolyn/",
     "linkText": "Visit Live Site"
   },
@@ -190,7 +273,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["JavaScript", "HTML5", "CSS3", "IT Utilities"],
+    "techStack": [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "IT Utilities"
+    ],
     "url": "https://jcsorillo.github.io/Ronabe/",
     "linkText": "Visit Live Site"
   },
@@ -205,7 +293,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["CSS3", "HTML5", "JavaScript ES6", "UI Design"],
+    "techStack": [
+      "CSS3",
+      "HTML5",
+      "JavaScript ES6",
+      "UI Design"
+    ],
     "url": "https://jcsorillo.github.io/Saralyn/",
     "linkText": "Visit Live Site"
   },
@@ -220,7 +313,12 @@
       "Content-focused presentation",
       "Designed for its intended audience"
     ],
-    "techStack": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages"
+    ],
     "url": "https://jcsorillo.github.io/Tricia/",
     "linkText": "Visit Live Site"
   }
