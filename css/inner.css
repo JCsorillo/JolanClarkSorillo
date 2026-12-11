@@ -1398,3 +1398,16 @@ body.page-inner .game-result-overlay .button { min-width:10rem; }
  .hangman-drawing{width:min(100%,16.5rem);}
 }
 @media(prefers-reduced-motion:reduce){body.page-inner .game-catalogue-card,body.page-inner .game-result-overlay{animation:none!important;transition:none!important;}}
+
+
+/* Context clues for word-guessing games. */
+.hangman-clue,.word-clue{
+  width:min(100%,38rem);margin:.35rem auto .8rem;padding:.75rem 1rem;
+  border:1px solid var(--inner-line);border-radius:.85rem;
+  background:color-mix(in srgb,var(--inner-bg) 72%,var(--inner-text) 5%);
+  color:var(--inner-muted);font-size:.9rem;line-height:1.55;text-align:center;
+}
+.hangman-clue::before,.word-clue::before{
+  content:"CLUE";display:block;margin-bottom:.2rem;color:var(--inner-text);
+  font-size:.65rem;font-weight:800;letter-spacing:.14em;
+}
