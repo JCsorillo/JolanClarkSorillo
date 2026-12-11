@@ -717,6 +717,7 @@
     white-space: nowrap;
   }
   .mx-marquee-row span::before { content: "✦"; display: inline-block; flex: 0 0 auto; margin-right: 0.55rem; color: var(--accent); }
+  .mx-marquee-row span:empty { display: none !important; }
   @keyframes mx-scroll { to { transform: translateX(-50%); } }
 
   /* ---------- J. Animated gradient border (rotating light) ---------- */
