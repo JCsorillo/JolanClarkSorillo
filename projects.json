@@ -1,26 +1,5 @@
 [
   {
-    "title": "BFAR Estancia",
-    "category": "Academic Capstone · Collaborative System",
-    "status": "Historical Preview · Rebuild Planned",
-    "description": "One of our early collaborative capstone projects: a BFAR Estancia vessel registration and renewal portal. This portfolio preview is a safe, non-functional reconstruction of the original entry screen; the original backend and SMS service are not connected. The project is preserved as a reference while a new version is planned.",
-    "features": [
-      "Fisherfolk vessel registration and renewal concept",
-      "Administrator review and application-status workflow",
-      "Historical SMS notifications; integration intentionally not active"
-    ],
-    "techStack": [
-      "PHP",
-      "JavaScript",
-      "CSS",
-      "SQL / MariaDB",
-      "SMS API (historical)"
-    ],
-    "url": "https://jolanclarksorillo.site/capstone/bfar-estancia/",
-    "linkText": "View Live Preview",
-    "repositoryUrl": "https://github.com/JCsorillo/bfar-estancia-capston"
-  },
-  {
     "title": "SK-Bangkal",
     "category": "Barangay SK Website",
     "year": "2025",
