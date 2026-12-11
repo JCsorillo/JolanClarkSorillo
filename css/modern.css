@@ -1121,3 +1121,37 @@
   .cookie-consent-banner { padding:.85rem !important; }
   .cookie-consent-actions { grid-template-columns:1fr; }
 }
+
+
+/* BFAR Estancia academic capstone feature */
+.bfar-capstone-section { position: relative; }
+.bfar-capstone-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(230px, .65fr);
+  gap: clamp(1.5rem, 4vw, 3rem); align-items: center; overflow: hidden;
+  padding: clamp(1.35rem, 4vw, 2.6rem); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); background: linear-gradient(135deg, var(--color-surface), rgba(49, 150, 190, .10));
+  box-shadow: 0 18px 48px rgba(25, 65, 95, .09);
+}
+.bfar-capstone-copy { position: relative; z-index: 1; max-width: 760px; }
+.bfar-capstone-copy h2 { margin: .25rem 0 .65rem; font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.04em; }
+.bfar-capstone-copy p { color: var(--color-muted); line-height: 1.7; }
+.bfar-capstone-copy .bfar-capstone-lead { color: var(--color-text); font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 650; line-height: 1.45; }
+.bfar-capstone-tags { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.1rem 0 1.25rem; }
+.bfar-capstone-tags span { padding: .48rem .8rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-text); font-size: .82rem; font-weight: 600; }
+.bfar-capstone-copy .bfar-capstone-note { margin: 1rem 0 0; padding: .9rem 1rem; border-left: 3px solid var(--accent, #238ca6); border-radius: 0 .8rem .8rem 0; background: rgba(80, 150, 175, .09); font-size: .88rem; }
+.bfar-capstone-mark { position: relative; display: grid; place-items: center; min-height: 250px; isolation: isolate; }
+.bfar-capstone-orbit { position: absolute; border: 1px solid rgba(40, 145, 170, .28); border-radius: 50%; }
+.bfar-orbit-one { width: min(100%, 250px); aspect-ratio: 1; }
+.bfar-orbit-two { width: min(78%, 195px); aspect-ratio: 1; border-style: dashed; transform: rotate(24deg); }
+.bfar-capstone-emblem { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 145px; height: 145px; border: 1px solid rgba(40,145,170,.35); border-radius: 34px; background: linear-gradient(145deg, rgba(35,145,170,.17), var(--color-surface)); box-shadow: 0 15px 38px rgba(30,100,130,.14); transform: rotate(-5deg); }
+.bfar-emblem-icon { font-size: 2.3rem; line-height: 1.2; }
+.bfar-emblem-label { margin-top: .25rem; font-size: 1.15rem; font-weight: 850; letter-spacing: .16em; }
+.bfar-emblem-sub { font-size: .62rem; font-weight: 750; letter-spacing: .24em; color: var(--color-muted); }
+.bfar-capstone-year { position: absolute; bottom: 2px; color: var(--color-muted); font-size: .68rem; font-weight: 750; letter-spacing: .2em; }
+@media (max-width: 700px) {
+  .bfar-capstone-card { grid-template-columns: 1fr; gap: 1rem; }
+  .bfar-capstone-mark { min-height: 190px; grid-row: 1; }
+  .bfar-capstone-emblem { width: 125px; height: 125px; border-radius: 29px; }
+  .bfar-orbit-one { width: 185px; }
+  .bfar-orbit-two { width: 145px; }
+}
