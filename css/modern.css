@@ -1176,3 +1176,18 @@
 .bfar-contribution-legend strong { color:var(--color-text); }
 .bfar-contribution p,.bfar-capstone-private-note { margin:.7rem 0 0; color:var(--color-muted); font-size:.78rem; line-height:1.55; }
 @media(max-width:520px){.bfar-contribution-legend{grid-template-columns:1fr;gap:.4rem}.bfar-contribution-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* BFAR capstone contribution breakdown on the portfolio page */
+.bfar-process-heading { margin: 1.1rem 0 .65rem; font-size: 1rem; }
+.bfar-capstone-breakdown { display: grid; gap: .4rem; margin: 1rem 0; }
+.bfar-breakdown-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-text); font-size: .84rem; }
+.bfar-breakdown-row strong { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.bfar-breakdown-track { height: 7px; overflow: hidden; border-radius: 999px; background: var(--color-border); }
+.bfar-breakdown-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #188da5, #3778db); }
+.bfar-capstone-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; margin-top: 1rem; }
+.case-note { margin-top: .8rem; padding: .75rem .9rem; border-left: 3px solid var(--accent, #238ca6); border-radius: 0 .7rem .7rem 0; background: rgba(80,150,175,.08); color: var(--color-muted); font-size: .86rem; line-height: 1.6; }
+@media (max-width: 700px) {
+  .bfar-capstone-actions { align-items: flex-start; flex-direction: column; }
+  .bfar-breakdown-row { font-size: .78rem; }
+}
