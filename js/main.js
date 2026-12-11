@@ -889,7 +889,12 @@ async function loadDynamicProjectsGrid() {
   } catch (err) {
     container.classList.add("project-grid-fallback-active");
     if (!container.children.length) {
-      container.innerHTML = `<p class="empty-results">Project previews are unavailable right now. <a href="#case-studies">Browse the project write-ups below</a>.</p>`;
+      const fallbackTarget = document.getElementById("case-studies")
+        ? "#case-studies"
+        : document.getElementById("portfolio-section")
+          ? "#portfolio-section"
+          : "portfolio.html#case-studies";
+      container.innerHTML = `<p class="empty-results">Project previews are unavailable right now. <a href="${fallbackTarget}">Browse the project write-ups</a>.</p>`;
     }
     console.warn("loadDynamicProjectsGrid:", err);
   }
