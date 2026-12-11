@@ -264,15 +264,26 @@ export function createProjectCarousel(container) {
         const title = String(project.title || "Untitled project");
         const url = safeHttpUrl(project.url);
         const letter = title.charAt(0).toUpperCase();
+        const summaryOnly = project.previewType === "project-summary-only" || !url;
         return `
-          <div class="project-preview-slide" data-index="${index}" role="group" aria-roledescription="slide" aria-label="${index + 1} of ${projects.length}">
-            <a class="project-preview-link" href="${url || "#"}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} live site">
-              <span class="project-preview-frame">
-                <span class="project-preview-skeleton" aria-hidden="true"><span>${escapeHtml(letter)}</span></span>
-                <iframe title="Live preview of ${escapeHtml(title)}" width="390" height="780" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" tabindex="-1"></iframe>
-                <span class="project-preview-unavailable" hidden>Preview unavailable.<br>Open live site</span>
-              </span>
-            </a>
+          <div class="project-preview-slide${summaryOnly ? " project-preview-slide-summary" : ""}" data-index="${index}" role="group" aria-roledescription="slide" aria-label="${index + 1} of ${projects.length}">
+            ${summaryOnly ? `
+              <div class="project-preview-frame project-preview-summary-frame" role="img" aria-label="${escapeHtml(title)} project summary; no public live preview">
+                <div class="project-preview-summary-art">
+                  <span class="project-preview-summary-orbit"></span>
+                  <span class="project-preview-summary-mark">${escapeHtml(letter)}</span>
+                  <span class="project-preview-summary-name">${escapeHtml(title)}</span>
+                  <span class="project-preview-summary-label">ACADEMIC CAPSTONE</span>
+                  <span class="project-preview-summary-status">PRIVATE ARCHIVE · REBUILD PLANNED</span>
+                </div>
+              </div>` : `
+              <a class="project-preview-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} live site">
+                <span class="project-preview-frame">
+                  <span class="project-preview-skeleton" aria-hidden="true"><span>${escapeHtml(letter)}</span></span>
+                  <iframe title="Live preview of ${escapeHtml(title)}" width="390" height="780" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" tabindex="-1"></iframe>
+                  <span class="project-preview-unavailable" hidden>Preview unavailable.<br>Open live site</span>
+                </span>
+              </a>`}
           </div>`;
       }).join("");
       track.querySelectorAll("iframe").forEach((iframe) => {
