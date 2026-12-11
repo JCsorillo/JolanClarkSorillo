@@ -1155,3 +1155,24 @@
   .bfar-orbit-one { width: 185px; }
   .bfar-orbit-two { width: 145px; }
 }
+
+
+/* BFAR capstone portfolio contribution details */
+.bfar-process-heading { margin: 1.35rem 0 .45rem; font-size: 1.05rem; }
+.bfar-contribution { margin: 1.1rem 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: 1rem; background: rgba(70,130,160,.06); }
+.bfar-contribution-heading { display:flex; justify-content:space-between; align-items:center; gap:.75rem; font-size:.9rem; }
+.bfar-contribution-heading span { color:var(--color-muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; }
+.bfar-contribution-bar { display:flex; overflow:hidden; height:13px; margin:.8rem 0; border-radius:99px; background:var(--color-border); }
+.bfar-contribution-bar span { display:block; height:100%; }
+.bfar-contribution-own { width:45%; background:#168b9c; }
+.bfar-contribution-template { width:15%; background:#e4a34b; }
+.bfar-contribution-ai { width:40%; background:#7771bd; }
+.bfar-contribution-legend { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
+.bfar-contribution-legend span { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; color:var(--color-muted); font-size:.75rem; }
+.bfar-contribution-legend i { width:9px; height:9px; border-radius:50%; }
+.bfar-contribution-legend i.own { background:#168b9c; }
+.bfar-contribution-legend i.template { background:#e4a34b; }
+.bfar-contribution-legend i.ai { background:#7771bd; }
+.bfar-contribution-legend strong { color:var(--color-text); }
+.bfar-contribution p,.bfar-capstone-private-note { margin:.7rem 0 0; color:var(--color-muted); font-size:.78rem; line-height:1.55; }
+@media(max-width:520px){.bfar-contribution-legend{grid-template-columns:1fr;gap:.4rem}.bfar-contribution-heading{align-items:flex-start;flex-direction:column}}
