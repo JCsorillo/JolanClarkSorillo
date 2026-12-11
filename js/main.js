@@ -875,7 +875,7 @@ async function loadDynamicProjectsGrid() {
     const res = await fetch("projects.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("Failed to fetch projects.json");
     const projects = await res.json();
-    const featuredTitles = ["BFAR Estancia", "SK-Bangkal"];
+    const featuredTitles = ["SK-Bangkal"];
     const featured = featuredTitles
       .map((title) => projects.find((project) => project.title === title))
       .filter(Boolean);
@@ -887,7 +887,10 @@ async function loadDynamicProjectsGrid() {
     const carousel = createProjectCarousel(container);
     carousel.setProjects(orderedProjects);
   } catch (err) {
-    container.innerHTML = `<p class="empty-results">Could not load projects.</p>`;
+    container.classList.add("project-grid-fallback-active");
+    if (!container.children.length) {
+      container.innerHTML = `<p class="empty-results">Project previews are unavailable right now. <a href="#case-studies">Browse the project write-ups below</a>.</p>`;
+    }
     console.warn("loadDynamicProjectsGrid:", err);
   }
 }
