@@ -976,26 +976,45 @@ function initFloatingDock() {
 
 // v2.2.0
 function initConsent(forceOpen = false) {
-  if (!document.querySelector("[data-spotify-facade]")) return;
-  let consent = null;
-  try { consent = localStorage.getItem("jcs_cookie_consent"); } catch {}
+  const facades = document.querySelectorAll("[data-spotify-facade]");
+  if (!facades.length) return;
 
-  if (forceOpen) document.querySelector(".cookie-consent-banner")?.remove();
-  if (!consent || forceOpen) {
-    document.body.insertAdjacentHTML("beforeend", `
-      <aside class="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title">
-        <div>
-          <strong id="cookie-consent-title">Cookie preferences</strong>
-          <p>Choose essential storage only or allow Spotify playback.</p>
-        </div>
-        <div class="cookie-consent-actions">
-          <button type="button" class="button button-secondary" data-cookie-choice="essential">Essential only</button>
-          <button type="button" class="button" data-cookie-choice="all">Accept all</button>
-        </div>
-      </aside>`);
+  const readConsent = () => {
+    try {
+      const value = localStorage.getItem("jcs_cookie_consent");
+      return value === "all" || value === "essential" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const existing = document.querySelector(".cookie-consent-banner");
+  if (forceOpen) existing?.remove();
+  if (!readConsent() || forceOpen) {
+    if (!document.querySelector(".cookie-consent-banner")) {
+      document.body.insertAdjacentHTML("beforeend", `
+        <aside class="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
+          <div class="cookie-consent-copy">
+            <span class="cookie-consent-eyebrow">YOUR PRIVACY</span>
+            <strong id="cookie-consent-title">Your cookie preferences</strong>
+            <p id="cookie-consent-description">Essential storage keeps this site working. Allow media cookies to load Spotify playlists. You can change this anytime.</p>
+          </div>
+          <div class="cookie-consent-actions">
+            <button type="button" class="button button-secondary" data-cookie-choice="essential">Essential only</button>
+            <button type="button" class="button" data-cookie-choice="all">Accept cookies</button>
+          </div>
+        </aside>`);
+      requestAnimationFrame(() => {
+        document.querySelector(".cookie-consent-banner [data-cookie-choice='all']")?.focus({ preventScroll: true });
+      });
+    }
   }
+}
 
-  const choose = (value) => {
+function handleCookieConsentClick(event) {
+  const choice = event.target.closest("[data-cookie-choice]");
+  if (choice) {
+    const value = choice.dataset.cookieChoice === "all" ? "all" : "essential";
     try { localStorage.setItem("jcs_cookie_consent", value); } catch {}
     document.querySelector(".cookie-consent-banner")?.remove();
     if (value === "all") {
@@ -1007,22 +1026,15 @@ function initConsent(forceOpen = false) {
         facade.textContent = "Spotify players appear automatically after you accept media cookies.";
       });
     }
-  };
+    return;
+  }
 
-  document.addEventListener("click", (event) => {
-    const choice = event.target.closest("[data-cookie-choice]");
-    if (choice) choose(choice.dataset.cookieChoice);
-    if (event.target.closest("[data-open-cookie-preferences]")) {
-      const existing = document.querySelector(".cookie-consent-banner");
-      if (!existing) {
-        initConsent(true);
-      } else {
-        existing.querySelector("[data-cookie-choice]")?.focus();
-      }
-    }
-  });
+  if (event.target.closest("[data-open-cookie-preferences]")) {
+    initConsent(true);
+  }
 }
 
+document.addEventListener("click", handleCookieConsentClick);
 function loadSpotifyEmbeds() {
   document.querySelectorAll("[data-spotify-facade]").forEach((facade, index) => {
     if (facade.querySelector("iframe")) return;
