@@ -1,4 +1,4 @@
-// v2.1.0
+// v2.1.1
 const iconSvg = (name, size = 20) =>
   `<svg class="icon icon-${size} icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons.svg#${name}"></use></svg>`;
 
@@ -111,7 +111,8 @@ export function createProjectCarousel(container) {
         <p class="project-preview-description">${escapeHtml(project.description || "")}</p>
         ${features ? `<ul class="project-preview-features">${features}</ul>` : ""}
         ${tech ? `<div class="project-preview-chips">${tech}</div>` : ""}
-        ${url ? `<a class="project-preview-open" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkText || "Open live site")} <span aria-hidden="true">↗</span></a>` : ""}`;
+        ${url ? `<a class="project-preview-open" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkText || "Open live site")} <span aria-hidden="true">↗</span></a>` : ""}
+        ${safeHttpUrl(project.repositoryUrl) ? `<a class="project-preview-open project-preview-repository" href="${safeHttpUrl(project.repositoryUrl)}" target="_blank" rel="noopener noreferrer">Source repository <span aria-hidden="true">↗</span></a>` : ""}`;
       info.classList.remove("is-swapping");
       announcement.textContent = `${title}, project ${activeIndex + 1} of ${projects.length}`;
     }, reducedMotion.matches ? 0 : 130);
