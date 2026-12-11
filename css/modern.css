@@ -701,7 +701,12 @@
   .mx-marquee-row.rev { animation-direction: reverse; animation-duration: 58s; }
   .mx-marquee:hover .mx-marquee-row { animation-play-state: paused; }
   .mx-marquee-row span {
+    display: inline-flex;
+    align-items: center;
     flex: none;
+    min-height: 2.8rem;
+    color: var(--color-text) !important;
+    opacity: 1 !important;
     padding: 0.55rem 1.05rem;
     border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--color-border-strong));
     border-radius: 999px;
@@ -711,7 +716,7 @@
     font-weight: 600;
     white-space: nowrap;
   }
-  .mx-marquee-row span::before { content: "✦"; margin-right: 0.55rem; color: var(--accent); }
+  .mx-marquee-row span::before { content: "✦"; display: inline-block; flex: 0 0 auto; margin-right: 0.55rem; color: var(--accent); }
   @keyframes mx-scroll { to { transform: translateX(-50%); } }
 
   /* ---------- J. Animated gradient border (rotating light) ---------- */
