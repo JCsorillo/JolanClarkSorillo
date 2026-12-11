@@ -1201,3 +1201,91 @@
 .project-preview-summary-name { position: relative; font-size: clamp(1.2rem, 4vw, 1.8rem); font-weight: 800; letter-spacing: -.04em; }
 .project-preview-summary-label, .project-preview-summary-status { position: relative; font-size: .68rem; font-weight: 750; letter-spacing: .16em; }
 .project-preview-summary-status { margin-top: .3rem; color: #416878; }
+
+
+/* Homepage role-pathway spacing and mobile rhythm refinement */
+#role-pathways .role-pathway-grid {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 1.4rem);
+}
+#role-pathways .inner-feature-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: clamp(1.2rem, 2.6vw, 1.7rem);
+}
+#role-pathways .inner-card-index {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  margin: 0 0 .55rem;
+  padding: .22rem .55rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--color-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  font-size: .68rem;
+  line-height: 1.4;
+  letter-spacing: .09em;
+  overflow-wrap: anywhere;
+}
+#role-pathways .inner-feature-card h3 {
+  margin: 0 0 .65rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+#role-pathways .inner-feature-card p {
+  margin: 0;
+  line-height: 1.65;
+}
+#role-pathways .inner-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  line-height: 1.4;
+}
+#role-pathways .role-pathway-cta {
+  margin: 1.35rem 0 0;
+}
+@media (max-width: 700px) {
+  #role-pathways {
+    padding-bottom: clamp(2rem, 7vw, 3rem);
+  }
+  #role-pathways .section-heading {
+    margin-bottom: 1.25rem;
+  }
+  #role-pathways .role-pathway-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  #role-pathways .inner-feature-card {
+    padding: 1.2rem 1.15rem;
+    border-radius: 1.15rem;
+  }
+  #role-pathways .inner-card-index {
+    margin-bottom: .45rem;
+  }
+  #role-pathways .inner-feature-card h3 {
+    margin-bottom: .55rem;
+  }
+  #role-pathways .inner-card-link {
+    padding-top: 1rem;
+  }
+  #role-pathways .role-pathway-cta {
+    margin-top: 1.15rem;
+  }
+  /* Leave scroll room below the final content so the floating contact dock
+     does not visually crowd the next section or the page footer. */
+  .page-home .page-main {
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 380px) {
+  #role-pathways .inner-feature-card { padding: 1.05rem 1rem; }
+  #role-pathways .inner-card-index { font-size: .63rem; letter-spacing: .07em; }
+}
