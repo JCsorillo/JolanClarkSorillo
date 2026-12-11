@@ -62,9 +62,11 @@ export function initMusic() {
   const equalizer = playerUI.querySelector("[data-equalizer]");
   const status = playerUI.querySelector("[data-player-status]");
 
-  const storageKey = "jcs_local_music_player_v1";
+  const storageKey = "jcs_local_music_player_v2";
   let savedState = {};
-  try { savedState = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch {}
+  try {
+    savedState = JSON.parse(localStorage.getItem(storageKey) || localStorage.getItem("jcs_local_music_player_v1") || "{}") || {};
+  } catch {}
   const savedVolume = Number(savedState.volume);
   volume.value = String(Number.isFinite(savedVolume) ? Math.min(1, Math.max(0, savedVolume)) : 0.8);
   audio.volume = Number(volume.value);
@@ -72,6 +74,7 @@ export function initMusic() {
   let repeatMode = ["all", "one", "off"].includes(savedState.repeatMode) ? savedState.repeatMode : "all";
   let activeIndex = -1;
   let previousIndex = -1;
+  let shuffleQueue = [];
   let pendingSeek = Number.isFinite(Number(savedState.currentTime)) ? Math.max(0, Number(savedState.currentTime)) : 0;
   let lastSavedAt = 0;
   const savePlayerState = () => {
@@ -151,6 +154,7 @@ export function initMusic() {
     if (index < 0 || index >= tracks.length) return;
     if (activeIndex !== index) previousIndex = activeIndex;
     activeIndex = index;
+    if (shuffle) shuffleQueue = shuffleQueue.filter((queuedIndex) => queuedIndex !== index);
     const track = tracks[index];
     tracks.forEach((item, trackIndex) => {
       const selected = trackIndex === activeIndex;
@@ -187,18 +191,45 @@ export function initMusic() {
     selectTrack(index);
   };
 
+  const refillShuffleQueue = () => {
+    shuffleQueue = tracks.map((_, index) => index).filter((index) => index !== activeIndex);
+    for (let i = shuffleQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffleQueue[i], shuffleQueue[j]] = [shuffleQueue[j], shuffleQueue[i]];
+    }
+  };
+
   const playNext = () => {
     if (activeIndex < 0) return selectTrack(0);
-    if (shuffle && tracks.length > 1) {
-      const candidates = tracks.map((_, index) => index).filter((index) => index !== activeIndex);
-      selectTrack(candidates[Math.floor(Math.random() * candidates.length)]);
+    if (shuffle) {
+      if (shuffleQueue.length === 0) {
+        if (repeatMode === "off") {
+          status.textContent = "Playlist finished.";
+          syncPlaybackState();
+          return;
+        }
+        refillShuffleQueue();
+      }
+      const nextIndex = shuffleQueue.shift();
+      if (Number.isInteger(nextIndex)) selectTrack(nextIndex);
       return;
     }
-    selectTrack((activeIndex + 1) % tracks.length);
+    if (activeIndex === tracks.length - 1) {
+      if (repeatMode === "off") {
+        status.textContent = "Playlist finished.";
+        syncPlaybackState();
+        return;
+      }
+      selectTrack(0);
+      return;
+    }
+    selectTrack(activeIndex + 1);
   };
 
   shuffleButton.addEventListener("click", () => {
     shuffle = !shuffle;
+    shuffleQueue = [];
+    if (shuffle && activeIndex >= 0) refillShuffleQueue();
     savePlayerState();
     shuffleButton.setAttribute("aria-pressed", String(shuffle));
     shuffleButton.setAttribute("aria-label", `Shuffle ${shuffle ? "on" : "off"}`);
@@ -267,11 +298,10 @@ export function initMusic() {
     if (repeatMode === "one") {
       audio.currentTime = 0;
       startPlayback();
-    } else if (repeatMode === "all") {
-      playNext();
     } else {
-      status.textContent = "Track finished.";
-      syncPlaybackState();
+      // Always continue to the next track. Repeat controls what happens
+      // after the end of the full playlist, not after each individual song.
+      playNext();
     }
   });
   audio.addEventListener("error", () => {
