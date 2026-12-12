@@ -173,3 +173,17 @@
 @media(prefers-reduced-motion:reduce){
   .lamp-theme-panel,.lamp-theme-widget *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* v1.1.3 — homepage lamp sits directly above “What people say”. */
+#reviews.reviews-section > .lamp-theme-widget {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  align-self: flex-start;
+}
+#reviews.reviews-section > .lamp-theme-widget .lamp-theme-panel {
+  left: 0;
+  right: auto;
+}
