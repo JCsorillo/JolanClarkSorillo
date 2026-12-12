@@ -59,7 +59,30 @@
         <p class="clock-timezone-note">Asia/Manila <span>·</span> UTC+08:00</p>
       </div>
 
-      <section class="calendar-panel reveal" aria-labelledby="calendar-title">
+      <section class="quick-tools-section" id="quick-tools" aria-labelledby="quick-tools-title">
+        <div class="quick-tools-heading">
+          <div><p class="calendar-eyebrow">SMALL UTILITIES, READY WHEN YOU ARE</p><h2 id="quick-tools-title">Quick tools</h2><p>Tap a tool to open it when you need it.</p></div>
+        </div>
+        <div class="quick-tools-grid quick-tools-launcher">
+          <button class="quick-tool-launch" type="button" data-open-tool="calendar" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg></span><span><strong>Calendar</strong><small>Browse dates and months</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="timer" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2"/></svg></span><span><strong>Timer</strong><small>Countdown and focus sessions</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="stopwatch" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2M18.5 5.5l1.5-1.5"/></svg></span><span><strong>Stopwatch</strong><small>Measure time and record laps</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="calculator" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><span><strong>Calculator</strong><small>Quick everyday calculations</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <dialog class="quick-tool-dialog" id="quick-tool-dialog" aria-labelledby="quick-tool-dialog-title">
+        <div class="quick-tool-dialog-card">
+          <section class="quick-tool-modal-panel quick-tool-calendar-panel" data-tool-panel="calendar" hidden>
+            <section class="calendar-panel" aria-labelledby="calendar-title">
         <div class="calendar-heading">
           <div>
             <p class="calendar-eyebrow">YOUR MONTH AT A GLANCE</p>
@@ -81,27 +104,7 @@
         <div class="calendar-grid calendar-days" id="calendar-days" role="group" aria-label="Choose a date"></div>
         <p class="calendar-selection" id="calendar-selection" aria-live="polite">Today in Iloilo</p>
       </section>
-
-
-      <section class="quick-tools-section" id="quick-tools" aria-labelledby="quick-tools-title">
-        <div class="quick-tools-heading">
-          <div><p class="calendar-eyebrow">SMALL UTILITIES, READY WHEN YOU ARE</p><h2 id="quick-tools-title">Quick tools</h2><p>Tap a tool to open it when you need it.</p></div>
-        </div>
-        <div class="quick-tools-grid quick-tools-launcher">
-          <button class="quick-tool-launch" type="button" data-open-tool="timer" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
-            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2"/></svg></span><span><strong>Timer</strong><small>Countdown and focus sessions</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-          <button class="quick-tool-launch" type="button" data-open-tool="stopwatch" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
-            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2M18.5 5.5l1.5-1.5"/></svg></span><span><strong>Stopwatch</strong><small>Measure time and record laps</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-          <button class="quick-tool-launch" type="button" data-open-tool="calculator" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
-            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><span><strong>Calculator</strong><small>Quick everyday calculations</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-        </div>
-      </section>
-
-      <dialog class="quick-tool-dialog" id="quick-tool-dialog" aria-labelledby="quick-tool-dialog-title">
-        <div class="quick-tool-dialog-card">
+          </section>
           <header class="quick-tool-dialog-header">
             <div><p class="calendar-eyebrow">QUICK TOOL</p><h2 id="quick-tool-dialog-title">Timer</h2></div>
             <button class="quick-tool-close" type="button" data-close-tool aria-label="Close tool">×</button>
@@ -278,7 +281,7 @@
 </main>
   <div id="site-footer"></div>
   <script type="module" src="js/main.js?v=2.4.0"></script>
-  <script type="module" src="js/page-entertainment.js?v=4.3.0"></script>
+  <script type="module" src="js/page-entertainment.js?v=4.4.0"></script>
   <script type="module" src="js/showcase.js" defer></script>
   <script type="module" src="js/community.js?v=2.0.0"></script>
   <script type="module" src="js/modern.js?v=4.11.0"></script>
