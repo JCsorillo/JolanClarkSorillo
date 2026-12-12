@@ -14,7 +14,7 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 <ellipse class="lamp-direct-shadow" cx="105" cy="220" rx="48" ry="8"/><path class="lamp-direct-base" d="M61 215 Q105 202 149 215 Q105 229 61 215Z"/>
 <path class="lamp-direct-arm" d="M105 207 L82 132 L119 82"/><circle class="lamp-direct-joint" cx="82" cy="132" r="6"/>
 <path class="lamp-direct-shade" d="M83 49 Q119 28 155 49 L170 81 Q119 98 68 81Z"/><path class="lamp-direct-shade-edge" d="M68 81 Q119 98 170 81"/>
-<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Tap to change website color"><path class="lamp-direct-cord" d="M153 65 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
+<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Tap to change website color"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
 </svg>
 </div>
 <div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Arctic cyan</span><span class="lamp-direct-index" data-lamp-index>01 / 06</span></div>
@@ -46,11 +46,11 @@ function mount(){
  }
  function advance(){const n=(PALETTES.findIndex(([id])=>id===selected)+1)%PALETTES.length;apply(PALETTES[n][0])}
  function reset(){widget.classList.remove("is-pulling");cord.style.transform=""}
- cord.addEventListener("pointerdown",e=>{if(mobile.matches)return;startY=e.clientY;delta=0;dragged=false;cord.setPointerCapture?.(e.pointerId);widget.classList.add("is-pulling");e.preventDefault()});
+ cord.addEventListener("pointerdown",e=>{if(mobile.matches)return;startY=e.clientY;delta=0;dragged=false;cord.setPointerCapture?.(e.pointerId);widget.classList.add("is-pulling","is-dragging");e.preventDefault()});
  cord.addEventListener("pointermove",e=>{if(startY===null)return;delta=Math.max(0,Math.min(90,e.clientY-startY));if(delta>8)dragged=true;cord.style.transform=`translateY(${delta}px)`});
- cord.addEventListener("pointerup",()=>{if(startY===null)return;const pulled=delta>12;startY=null;if(pulled){advance();widget.classList.add("lamp-direct-pulled")}suppressClick=dragged;reset();window.setTimeout(()=>{suppressClick=false;widget.classList.remove("lamp-direct-pulled")},450)});
+ cord.addEventListener("pointerup",()=>{if(startY===null)return;const pulled=delta>12;startY=null;if(pulled){advance();widget.classList.add("lamp-direct-pulled") }suppressClick=dragged;reset();window.setTimeout(()=>{suppressClick=false;widget.classList.remove("lamp-direct-pulled")},450)});
  cord.addEventListener("pointercancel",()=>{startY=null;reset()});
- cord.addEventListener("click",()=>{if(suppressClick)return;advance();widget.classList.add("lamp-direct-pulled");window.setTimeout(()=>widget.classList.remove("lamp-direct-pulled"),350)});
+ cord.addEventListener("click",()=>{if(suppressClick)return;advance();widget.classList.add("lamp-direct-pulled");window.setTimeout(()=>widget.classList.remove("lamp-direct-pulled"),420)});
  cord.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();advance()}});
  apply(selected);
 }
