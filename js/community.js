@@ -90,6 +90,36 @@
     const form = document.querySelector("[data-reviews] form");
     if (form) {
       const status = form.querySelector("[data-review-status]");
+      const shareButton = form.querySelector("[data-review-share]");
+      if (shareButton) {
+        shareButton.addEventListener("click", async () => {
+          const inviteUrl = new URL("about.html#write-review", window.location.origin).href;
+          const shareData = {
+            title: "Leave a review for Jolan",
+            text: "I'd love to hear your honest feedback. You can leave your own rating and review here:",
+            url: inviteUrl,
+          };
+          const original = shareButton.innerHTML;
+          shareButton.disabled = true;
+          try {
+            if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+              await navigator.share(shareData);
+              status.textContent = "Review invitation ready to share. Thanks for helping spread the word!";
+            } else if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(inviteUrl);
+              status.textContent = "Review link copied. Send it to your friends so they can leave their own review.";
+              shareButton.innerHTML = '<span aria-hidden="true">✓</span> Link copied';
+            } else {
+              status.textContent = "Copy this review link and send it to your friends: " + inviteUrl;
+            }
+          } catch (err) {
+            if (err && err.name !== "AbortError") status.textContent = "Could not open sharing. You can share this link: " + inviteUrl;
+          } finally {
+            shareButton.disabled = false;
+            if (shareButton.isConnected && shareButton.innerHTML !== '<span aria-hidden="true">✓</span> Link copied') shareButton.innerHTML = original;
+          }
+        });
+      }
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const f = new FormData(form);
