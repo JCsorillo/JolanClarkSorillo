@@ -1,4 +1,4 @@
-/* theme.js v4.4.0 — homepage hero lamp; tap on mobile, pull on desktop. */
+/* theme.js v4.5.0 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
 const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Auto · suits each page","#a1a1aa"]]
@@ -28,15 +28,16 @@ function mount(){
  if(!document.body||document.querySelector("[data-lamp-widget]"))return;
  const homeSlot=document.body.dataset.page==="home"?document.querySelector("[data-home-lamp-slot]"):null;
  const shopSlot=document.body.dataset.page==="shop"?document.querySelector("[data-shop-lamp-slot]"):null;
+ const leisureSlot=document.body.dataset.page==="entertainment"?document.querySelector("[data-leisure-lamp-slot]"):null;
  const reviews=document.body.dataset.page==="home"&&!homeSlot?document.querySelector("#reviews.reviews-section, [data-reviews].reviews-section"):null;
  const art=document.querySelector(".auth-art"),formWrap=document.querySelector(".auth-form-wrap"),form=document.querySelector(".auth-card");
  const admin=Boolean(art&&formWrap&&form);
- const pageSlot=(!admin&&!homeSlot&&!shopSlot&&!reviews&&(seg==="entertainment"||seg.indexOf("game")===0))?(()=>{const m=document.querySelector("main");if(!m)return null;const sec=document.createElement("section");sec.className="container section lamp-page-slot";sec.setAttribute("aria-label","Website color lamp");const c=m.querySelector("#contact-section");c?c.before(sec):m.append(sec);return sec})():null;
- if(!admin&&!homeSlot&&!shopSlot&&!reviews&&!pageSlot)return;
+ const pageSlot=(!admin&&!homeSlot&&!shopSlot&&!leisureSlot&&!reviews&&seg.indexOf("game")===0)?(()=>{const m=document.querySelector("main");if(!m)return null;const sec=document.createElement("section");sec.className="container section lamp-page-slot";sec.setAttribute("aria-label","Website color lamp");const c=m.querySelector("#contact-section");c?c.before(sec):m.append(sec);return sec})():null;
+ if(!admin&&!homeSlot&&!shopSlot&&!leisureSlot&&!reviews&&!pageSlot)return;
  const mobileAdmin=admin&&mobile.matches;
- const target=admin?(mobileAdmin?formWrap:art):(homeSlot||shopSlot||reviews||pageSlot);
+ const target=admin?(mobileAdmin?formWrap:art):(homeSlot||shopSlot||leisureSlot||reviews||pageSlot);
  if(admin&&mobileAdmin){target.insertBefore(document.createRange().createContextualFragment(markup),form);target.classList.add("lamp-mobile-host")}
- else target.insertAdjacentHTML(admin||homeSlot||shopSlot||pageSlot?"beforeend":"afterbegin",markup);
+ else target.insertAdjacentHTML(admin||homeSlot||shopSlot||leisureSlot||pageSlot?"beforeend":"afterbegin",markup);
  const widget=target.querySelector("[data-lamp-widget]");
  if(admin&&!mobileAdmin)widget.classList.add("lamp-admin-display");
  const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
