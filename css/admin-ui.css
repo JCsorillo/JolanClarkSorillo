@@ -203,3 +203,11 @@ a{color:inherit}
 .adm-confirm-card .adm-btns{justify-content:flex-end}
 .adm-confirm-card .primary{width:auto;min-height:2.6rem;padding:.4rem 1rem;border:0;border-radius:.7rem;background:var(--bad);color:#fff;font-weight:700}
 @media(max-width:560px){.adm-form-grid{grid-template-columns:1fr}.adm-shop-item{grid-template-columns:4.2rem minmax(0,1fr)}.adm-shop-thumb{width:4.2rem;height:4.2rem}.adm-comment{grid-template-columns:1fr}.adm-comment button{grid-column:1;grid-row:auto;justify-self:start}}
+
+/* Mobile dashboard shortcuts */
+.adm-mobile-nav{display:none}
+@media(max-width:899px){
+  .adm-mobile-nav{display:flex;gap:.45rem;overflow-x:auto;padding:.15rem 0 1rem;margin-top:-.25rem;scrollbar-width:thin}
+  .adm-mobile-nav a{flex:none;display:inline-flex;align-items:center;min-height:2.45rem;padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--muted);font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap}
+  .adm-mobile-nav a.on,.adm-mobile-nav a:focus-visible{background:color-mix(in srgb,var(--accent) 15%,var(--panel));border-color:var(--accent);color:var(--accent)}
+}
