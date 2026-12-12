@@ -93,6 +93,7 @@
       const shareButton = form.querySelector("[data-review-share]");
       if (shareButton) {
         const inviteUrl = new URL("/contact.html#write-review", window.location.origin).href;
+        const shareText = "I'd love to hear your honest feedback. You can leave your own rating and review here:";
         const showLink = (message) => {
           status.replaceChildren(document.createTextNode(message + " "));
           const link = document.createElement("a");
@@ -102,61 +103,89 @@
         };
         const copyInvite = async () => {
           if (navigator.clipboard && window.isSecureContext) {
-            try {
-              await navigator.clipboard.writeText(inviteUrl);
-              return true;
-            } catch { /* try the browser-compatible fallback below */ }
+            try { await navigator.clipboard.writeText(inviteUrl); return true; } catch { /* use fallback */ }
           }
           const field = document.createElement("textarea");
           field.value = inviteUrl;
           field.setAttribute("readonly", "");
-          field.style.position = "fixed";
-          field.style.opacity = "0";
+          field.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
           document.body.append(field);
-          field.select();
-          field.setSelectionRange(0, field.value.length);
+          field.select(); field.setSelectionRange(0, field.value.length);
           let copied = false;
-          try { copied = document.execCommand("copy"); } catch { /* clipboard may be blocked */ }
+          try { copied = document.execCommand("copy"); } catch { /* blocked */ }
           field.remove();
           return copied;
         };
-        shareButton.addEventListener("click", async () => {
-          const original = shareButton.innerHTML;
-          shareButton.disabled = true;
-          status.textContent = "Preparing your review link…";
+        const menu = document.createElement("div");
+        menu.className = "review-share-menu";
+        menu.hidden = true;
+        menu.setAttribute("role", "group");
+        menu.setAttribute("aria-label", "Review sharing options");
+        const actions = [
+          ["native", "Share using your device"],
+          ["facebook", "Facebook"],
+          ["messenger", "Messenger"],
+          ["whatsapp", "WhatsApp"],
+          ["instagram", "Instagram"],
+          ["copy", "Copy link"]
+        ];
+        actions.forEach(([action, label]) => {
+          const button = document.createElement("button");
+          button.type = "button"; button.dataset.shareAction = action; button.textContent = label;
+          menu.append(button);
+        });
+        shareButton.insertAdjacentElement("afterend", menu);
+        shareButton.setAttribute("aria-haspopup", "true");
+        shareButton.setAttribute("aria-expanded", "false");
+        const closeMenu = () => { menu.hidden = true; shareButton.setAttribute("aria-expanded", "false"); };
+        shareButton.addEventListener("click", () => {
+          const open = menu.hidden;
+          menu.hidden = !open;
+          shareButton.setAttribute("aria-expanded", String(open));
+          if (open) menu.querySelector("button")?.focus();
+        });
+        menu.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") { closeMenu(); shareButton.focus(); }
+        });
+        document.addEventListener("click", (event) => {
+          if (!menu.contains(event.target) && !shareButton.contains(event.target)) closeMenu();
+        });
+        menu.addEventListener("click", async (event) => {
+          const actionButton = event.target.closest("[data-share-action]");
+          if (!actionButton || actionButton.disabled) return;
+          const action = actionButton.dataset.shareAction;
+          actionButton.disabled = true;
           try {
-            const shareData = {
-              title: "Leave a review for Jolan",
-              text: "I'd love to hear your honest feedback. You can leave your own rating and review here:",
-              url: inviteUrl,
-            };
-            if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+            if (action === "native") {
+              if (!navigator.share) { status.textContent = "Device sharing isn't available here. Choose another sharing option."; return; }
               try {
-                await navigator.share(shareData);
+                await navigator.share({ title: "Leave a review for Jolan", text: shareText, url: inviteUrl });
                 status.textContent = "Review invitation shared. Thank you!";
-                return;
               } catch (err) {
-                if (err && err.name === "AbortError") {
-                  showLink("Sharing was cancelled. You can still copy or send this review link:");
-                  return;
-                }
-                // A failed native share should not end the action: try copying.
+                if (err?.name === "AbortError") status.textContent = "Sharing cancelled. Your review link is still available in the menu.";
+                else status.textContent = "Device sharing failed. Please choose another option.";
               }
+            } else if (action === "facebook") {
+              const url = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(inviteUrl);
+              const popup = window.open(url, "_blank", "noopener,noreferrer,width=640,height=720");
+              if (popup) status.textContent = "Facebook share opened in a new window.";
+              else showLink("Your browser blocked the Facebook window. Copy this review link instead:");
+            } else if (action === "whatsapp") {
+              const url = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + inviteUrl);
+              window.open(url, "_blank", "noopener,noreferrer");
+              status.textContent = "WhatsApp opened with your review invitation ready to send.";
+            } else if (action === "messenger" || action === "instagram") {
+              const copied = await copyInvite();
+              const destination = action === "messenger" ? "https://www.messenger.com/" : "https://www.instagram.com/direct/inbox/";
+              window.open(destination, "_blank", "noopener,noreferrer");
+              if (copied) status.textContent = action === "messenger" ? "Link copied. Paste it into your Messenger conversation." : "Link copied. Paste it into an Instagram DM or story."; 
+              else showLink("The app opened, but automatic copying was blocked. Copy this link manually:");
+            } else if (action === "copy") {
+              if (await copyInvite()) status.textContent = "Review link copied! Send it to anyone you'd like to invite.";
+              else showLink("Automatic copying was blocked. Select and copy this review link:");
             }
-            if (await copyInvite()) {
-              status.textContent = "Review link copied! Send it to anyone you'd like to invite.";
-              shareButton.innerHTML = '<span aria-hidden="true">✓</span> Link copied';
-            } else {
-              showLink("Your browser blocked automatic copying. Tap and hold this link to copy it:");
-            }
-          } catch {
-            showLink("Share this review link:");
-          } finally {
-            shareButton.disabled = false;
-            if (shareButton.isConnected && shareButton.innerHTML !== '<span aria-hidden="true">✓</span> Link copied') {
-              shareButton.innerHTML = original;
-            }
-          }
+            closeMenu();
+          } finally { actionButton.disabled = false; }
         });
       }
       form.addEventListener("submit", async (e) => {
