@@ -54,10 +54,19 @@ html { transition: --accent .58s cubic-bezier(.22,.8,.25,1), --accent-soft .58s 
 }
 
 
-/* v1.7.0 — Leisure lamp sits in the open right-hand space above the arcade. */
-.page-home .leisure-lamp-slot{position:relative;z-index:1;display:grid;justify-items:end;align-items:center;width:min(17rem,46%);min-height:13rem;margin:.35rem 0 0 auto;overflow:visible}
-.page-home .leisure-lamp-slot>.lamp-direct{width:100%;margin:0!important}
-.page-home .leisure-lamp-slot .lamp-direct-scene{min-height:9rem}
-.page-home .leisure-lamp-slot .lamp-direct-art{height:9rem;max-width:100%}
-.page-home .leisure-lamp-slot .lamp-direct-meta,.page-home .leisure-lamp-slot .lamp-direct-hint{text-align:right;justify-content:flex-end}
-@media(max-width:640px){.page-home .leisure-lamp-slot{width:min(12rem,48vw);min-height:10rem;margin:.15rem 0 0 auto}.page-home .leisure-lamp-slot .lamp-direct-scene{min-height:7.5rem}.page-home .leisure-lamp-slot .lamp-direct-art{height:7.5rem}.page-home .leisure-lamp-slot .lamp-direct-hint{font-size:.62rem;line-height:1.3}}
+/* v1.8.0 — Leisure lamp returns to the left, enlarged; tighter handoff to the arcade. */
+.page-inner .leisure-lamp-slot{position:relative;z-index:1;display:grid;justify-items:start;align-items:center;width:min(18rem,52%);min-height:11rem;margin:.2rem auto 0 0;overflow:visible}
+.page-inner .leisure-lamp-slot>.lamp-direct{width:100%;margin:0!important}
+.page-inner .leisure-lamp-slot .lamp-direct-scene{min-height:10.5rem}
+.page-inner .leisure-lamp-slot .lamp-direct-art{height:10.5rem;max-width:100%}
+.page-inner .leisure-lamp-slot .lamp-direct-meta,.page-inner .leisure-lamp-slot .lamp-direct-hint{text-align:left;justify-content:flex-start}
+.page-inner #quick-tools{padding-bottom:1.35rem!important}
+.page-inner #play{padding-top:1.35rem!important}
+@media(max-width:640px){
+ .page-inner .leisure-lamp-slot{width:min(14rem,56vw);min-height:9.2rem;margin:.1rem auto 0 0}
+ .page-inner .leisure-lamp-slot .lamp-direct-scene{min-height:8.8rem}
+ .page-inner .leisure-lamp-slot .lamp-direct-art{height:8.8rem}
+ .page-inner .leisure-lamp-slot .lamp-direct-hint{font-size:.62rem;line-height:1.3}
+ .page-inner #quick-tools{padding-bottom:.85rem!important}
+ .page-inner #play{padding-top:1rem!important}
+}
