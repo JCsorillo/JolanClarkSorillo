@@ -5,6 +5,7 @@
 - Moved common header styling into a single shared visual layer so the glass capsule, condensed state, theme toggle and menu button match on every route.
 - Synced the open accordion FAQ presentation, the full-bleed "Have a problem to solve?" contact close, and footer styling with the homepage.
 - Kept the existing shared header/footer renderers in main.js as the single markup source; no page-specific duplicates were introduced.
+- Replaced the legacy `/resume.html` custom footer with the shared footer mount so both Resume URLs render the same footer.
 - Loaded the shared layer through the common base stylesheet so routes receive it without per-page CSS copies.
 - Kept reduced-motion accessibility and responsive tablet/mobile layouts.
 
