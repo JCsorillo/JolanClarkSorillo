@@ -167,17 +167,17 @@
               }
             } else if (action === "facebook") {
               const url = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(inviteUrl);
-              const popup = window.open(url, "_blank", "noopener,noreferrer,width=640,height=720");
-              if (popup) status.textContent = "Facebook share opened in a new window.";
+              const popup = window.open(url, "_blank", "width=640,height=720");
+              if (popup) { popup.opener = null; status.textContent = "Facebook share opened in a new window."; }
               else showLink("Your browser blocked the Facebook window. Copy this review link instead:");
             } else if (action === "whatsapp") {
               const url = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + inviteUrl);
               window.open(url, "_blank", "noopener,noreferrer");
               status.textContent = "WhatsApp opened with your review invitation ready to send.";
             } else if (action === "messenger" || action === "instagram") {
-              const copied = await copyInvite();
               const destination = action === "messenger" ? "https://www.messenger.com/" : "https://www.instagram.com/direct/inbox/";
               window.open(destination, "_blank", "noopener,noreferrer");
+              const copied = await copyInvite();
               if (copied) status.textContent = action === "messenger" ? "Link copied. Paste it into your Messenger conversation." : "Link copied. Paste it into an Instagram DM or story."; 
               else showLink("The app opened, but automatic copying was blocked. Copy this link manually:");
             } else if (action === "copy") {
