@@ -18,10 +18,12 @@
   let selected = read();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const styleLink = document.createElement("link");
-  styleLink.rel = "stylesheet";
-  styleLink.href = "/css/lamp-theme.css?v=1.0.0";
-  document.head.append(styleLink);
+  if (!document.querySelector('link[href^="/css/lamp-theme.css"]')) {
+    const styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.href = "/css/lamp-theme.css?v=1.0.0";
+    document.head.append(styleLink);
+  }
 
   const lampMarkup = `
     <div class="lamp-theme-widget" data-lamp-widget>
