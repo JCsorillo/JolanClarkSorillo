@@ -1,0 +1,72 @@
+/* Interactive pull-cord lamp color control */
+.lamp-theme-widget {
+  --lamp-color: var(--accent, #22d3ee);
+  position: fixed;
+  z-index: 1200;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  color: var(--color-text, #eaf3fb);
+  font-family: inherit;
+}
+.lamp-theme-trigger {
+  display: flex; align-items: center; gap: .45rem;
+  min-height: 3.1rem; padding: .45rem .85rem .45rem .55rem;
+  border: 1px solid color-mix(in srgb, var(--lamp-color) 50%, var(--color-border, #667085));
+  border-radius: 999px; background: color-mix(in srgb, var(--color-surface, #111827) 88%, transparent);
+  color: inherit; box-shadow: 0 10px 32px rgba(0,0,0,.18); backdrop-filter: blur(16px);
+  cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.lamp-theme-trigger:hover { transform: translateY(-2px); box-shadow: 0 12px 34px color-mix(in srgb, var(--lamp-color) 20%, transparent); }
+.lamp-theme-trigger svg { width: 2rem; height: 2.25rem; overflow: visible; }
+.lamp-theme-trigger .lamp-shade { fill: var(--lamp-color); fill-opacity: .22; stroke: var(--lamp-color); stroke-width: 2; }
+.lamp-theme-trigger .lamp-stem,.lamp-theme-trigger .lamp-base,.lamp-theme-trigger .lamp-cord { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lamp-theme-trigger .lamp-cord-end { fill: var(--lamp-color); stroke: currentColor; stroke-width: 1; }
+.lamp-theme-trigger-label { white-space: nowrap; }
+.lamp-theme-panel {
+  position: absolute; right: 0; bottom: calc(100% + .75rem); width: min(19rem, calc(100vw - 2rem));
+  padding: 1rem; border: 1px solid color-mix(in srgb, var(--lamp-color) 35%, var(--color-border, #667085));
+  border-radius: 1.35rem; background: color-mix(in srgb, var(--color-surface, #101827) 94%, transparent);
+  color: var(--color-text, #eaf3fb); box-shadow: 0 24px 70px rgba(0,0,0,.3); backdrop-filter: blur(24px);
+  transform-origin: bottom right; animation: lamp-panel-in .22s ease both;
+}
+.lamp-theme-panel[hidden] { display: none; }
+@keyframes lamp-panel-in { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.lamp-theme-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.lamp-theme-kicker { margin: 0 0 .2rem; color: var(--color-muted, #94a3b8); font-size: .58rem; letter-spacing: .15em; font-weight: 800; }
+.lamp-theme-panel h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.04em; }
+.lamp-theme-close { width: 2rem; height: 2rem; border: 1px solid var(--color-border, #64748b); border-radius: 50%; background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; }
+.lamp-scene { position: relative; display: grid; place-items: center; height: 11rem; margin: .5rem 0 .25rem; overflow: hidden; border-radius: 1rem; background: radial-gradient(ellipse at 50% 52%, color-mix(in srgb, var(--lamp-color) 22%, transparent), transparent 67%), linear-gradient(145deg, rgba(2,6,23,.92), rgba(15,23,42,.88)); }
+.lamp-beam { position: absolute; top: 3rem; left: 50%; width: 9rem; height: 7rem; transform: translateX(-50%); background: var(--lamp-color); opacity: .16; filter: blur(24px); clip-path: polygon(38% 0,62% 0,100% 100%,0 100%); }
+.lamp-scene-art { position: relative; z-index: 1; height: 9.2rem; width: auto; overflow: visible; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--lamp-color) 40%, transparent)); }
+.lamp-scene-base-shadow { fill: rgba(0,0,0,.45); }
+.lamp-scene-base { fill: #263449; stroke: #93a4b8; stroke-width: 1.5; }
+.lamp-scene-arm { fill: none; stroke: #aebdcb; stroke-width: 5; stroke-linecap: round; }
+.lamp-scene-joint { fill: #34465c; stroke: #cbd5e1; stroke-width: 2; }
+.lamp-scene-shade { fill: color-mix(in srgb, var(--lamp-color) 70%, #182536); stroke: var(--lamp-color); stroke-width: 2.5; }
+.lamp-scene-shade-edge { fill: none; stroke: #e2e8f0; stroke-width: 2; }
+.lamp-scene-cord { stroke: #dbeafe; stroke-width: 1.6; stroke-linecap: round; }
+.lamp-scene-cord-tip { fill: var(--lamp-color); stroke: #f8fafc; stroke-width: 1.4; }
+.lamp-scene-caption { position: absolute; z-index: 2; left: .75rem; bottom: .65rem; display: flex; align-items: center; gap: .45rem; color: #fff; font-size: .75rem; font-weight: 700; }
+.lamp-current-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--lamp-color); box-shadow: 0 0 12px var(--lamp-color); }
+.lamp-theme-instructions { color: var(--color-muted, #94a3b8); font-size: .72rem; line-height: 1.45; }
+.lamp-pull-control { display: flex; align-items: center; gap: .8rem; width: 100%; margin-top: .8rem; padding: .65rem .8rem; border: 1px solid color-mix(in srgb, var(--lamp-color) 45%, var(--color-border, #64748b)); border-radius: .85rem; background: color-mix(in srgb, var(--lamp-color) 10%, transparent); color: inherit; font: inherit; font-size: .78rem; font-weight: 750; cursor: grab; touch-action: none; }
+.lamp-pull-control:active { cursor: grabbing; }
+.lamp-pull-track { position: relative; display: block; width: 1.3rem; height: 2rem; flex: 0 0 1.3rem; }
+.lamp-pull-line { position: absolute; top: 0; left: 50%; height: 1.1rem; border-left: 2px solid var(--lamp-color); }
+.lamp-pull-knob { position: absolute; left: 50%; bottom: 0; width: .65rem; height: .65rem; transform: translateX(-50%); border-radius: 50%; background: var(--lamp-color); box-shadow: 0 0 12px var(--lamp-color); transition: transform .18s ease; }
+.lamp-theme-widget.is-pulling .lamp-pull-knob { transform: translate(-50%, .45rem); }
+.lamp-theme-footer { display: flex; justify-content: space-between; margin-top: .65rem; color: var(--color-muted, #94a3b8); font-size: .62rem; }
+.lamp-theme-widget.lamp-flash .lamp-beam { animation: lamp-flash .45s ease; }
+@keyframes lamp-flash { 50% { opacity: .42; transform: translateX(-50%) scale(1.2); } }
+@media (max-width: 480px) {
+  .lamp-theme-widget { right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom)); }
+  .lamp-theme-trigger { min-height: 2.8rem; padding-right: .7rem; }
+  .lamp-theme-trigger-label { font-size: .72rem; }
+  .lamp-theme-panel { width: min(18rem, calc(100vw - 1.3rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp-theme-trigger,.lamp-pull-knob { transition: none !important; }
+  .lamp-theme-panel { animation: none !important; }
+  .lamp-theme-widget.lamp-flash .lamp-beam { animation: none !important; }
+}
