@@ -38,7 +38,7 @@
     } catch { /* counter is optional; stay hidden */ }
   };
 
-  /* ---- Reviews: wall on the home and About pages, form on About ---- */
+  /* ---- Shared review form and approved-review wall on applicable pages ---- */
   const reviews = () => {
     const roots = document.querySelectorAll("[data-reviews]");
     if (!roots.length) return;
@@ -93,7 +93,7 @@
       const shareButton = form.querySelector("[data-review-share]");
       if (shareButton) {
         shareButton.addEventListener("click", async () => {
-          const inviteUrl = new URL("about.html#write-review", window.location.origin).href;
+          const inviteUrl = new URL(window.location.pathname + "#write-review", window.location.origin).href;
           const shareData = {
             title: "Leave a review for Jolan",
             text: "I'd love to hear your honest feedback. You can leave your own rating and review here:",
