@@ -1,4 +1,4 @@
-/* theme.js v4.1.2 — in-page interactive pull-cord lamp. */
+/* theme.js v4.1.3 — home and admin-only in-page pull-cord lamp. */
 (() => {
   "use strict";
   const PALETTES = [
@@ -66,7 +66,8 @@
     if (!document.body || document.querySelector("[data-lamp-widget]")) return;
     const homeActions = document.querySelector(".home-hero-links");
     const adminCard = document.querySelector(".auth-card");
-    const mountPoint = adminCard || homeActions || document.body;
+    if (!adminCard && !homeActions) return;
+    const mountPoint = adminCard || homeActions;
     mountPoint.insertAdjacentHTML(homeActions && !adminCard ? "beforeend" : "afterbegin", lampMarkup);
     const widget = document.querySelector("[data-lamp-widget]");
     const trigger = widget.querySelector(".lamp-theme-trigger");
