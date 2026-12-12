@@ -21,7 +21,7 @@
   if (!document.querySelector('link[href^="/css/lamp-theme.css"]')) {
     const styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
-    styleLink.href = "/css/lamp-theme.css?v=1.0.0";
+    styleLink.href = "/css/lamp-theme.css?v=1.1.0";
     document.head.append(styleLink);
   }
 
