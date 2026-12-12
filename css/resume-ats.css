@@ -636,3 +636,205 @@ body[data-page="resume"] #resume-print :is(img,video,iframe) { max-width: 100%; 
     box-shadow: none !important;
   }
 }
+
+
+/* v1.8.0 — Selective glass surfaces, matching the site's editorial cards.
+   The Resume canvas stays open; only high-value content groups get a panel. */
+@media screen {
+  body[data-page="resume"] #resume-print {
+    width: min(100% - 2rem, 1080px) !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: clamp(.9rem, 1.8vw, 1.35rem) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Keep the identity/header and section headings editorial and unboxed. */
+  body[data-page="resume"] #resume-print > .resume-header,
+  body[data-page="resume"] #resume-print > .resume-footer,
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(2),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(3),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(4) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  body[data-page="resume"] #resume-print > .resume-header {
+    grid-column: 1 / -1 !important;
+    padding: 0 0 1.25rem !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent, #147b91) 38%, transparent) !important;
+  }
+
+  /* One restrained surface for the high-level summary. */
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(1),
+  /* Education is a distinct credential group and deserves one panel. */
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(5),
+  /* Review form is one complete interaction surface, never nested. */
+  body[data-page="resume"] #resume-print > .reviews-section {
+    min-width: 0;
+    padding: clamp(1.1rem, 2.2vw, 1.65rem) !important;
+    border: 1px solid color-mix(in srgb, var(--color-border, #8ca9b2) 68%, transparent) !important;
+    border-radius: clamp(1rem, 2vw, 1.4rem) !important;
+    background:
+      linear-gradient(145deg, color-mix(in srgb, #fff 35%, transparent), transparent 62%),
+      color-mix(in srgb, var(--color-surface, #e8f0f3) 78%, transparent) !important;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #fff 58%, transparent),
+      0 12px 30px -24px color-mix(in srgb, var(--color-text, #17313b) 32%, transparent) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    backdrop-filter: blur(14px) saturate(135%);
+  }
+
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(1) {
+    grid-column: 1 / -1 !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(2) {
+    grid-column: 1 / -1 !important;
+    padding: .15rem 0 !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(3) {
+    grid-column: 1 / -1 !important;
+    padding: .15rem 0 !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(4) {
+    grid-column: span 7 !important;
+    padding: .15rem 0 !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(5) {
+    grid-column: span 5 !important;
+  }
+  body[data-page="resume"] #resume-print > .reviews-section {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+  }
+
+  /* The form itself is transparent: the reviews section above is its only panel. */
+  body[data-page="resume"] #resume-print .review-form,
+  body[data-page="resume"] #resume-print .reviews-head,
+  body[data-page="resume"] #resume-print .reviews-all,
+  body[data-page="resume"] #resume-print .review-list > *,
+  body[data-page="resume"] #resume-print .review-card,
+  body[data-page="resume"] #resume-print .review-item {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body[data-page="resume"] #resume-print .review-form {
+    display: grid !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: .9rem !important;
+  }
+  body[data-page="resume"] #resume-print .review-form :is(input[type="text"], textarea) {
+    background: color-mix(in srgb, var(--color-surface, #fff) 52%, transparent) !important;
+    border: 1px solid var(--color-border, #b9cbd0) !important;
+    border-radius: .85rem !important;
+    box-shadow: none !important;
+  }
+  body[data-page="resume"] #resume-print .review-form fieldset {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Work history and projects stay open; separators create rhythm, not extra cards. */
+  body[data-page="resume"] #resume-print .entry {
+    padding: .85rem 0 !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border, #8ca9b2) 48%, transparent) !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  body[data-page="resume"] #resume-print .entry:last-child {
+    border-bottom: 0 !important;
+  }
+
+  /* Compact competency rows, no tile backgrounds. */
+  body[data-page="resume"] #resume-print .skills-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .25rem 1.5rem !important;
+  }
+  body[data-page="resume"] #resume-print .skills-list > div {
+    padding: .65rem 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border, #8ca9b2) 45%, transparent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  body[data-page="resume"] #resume-print .print-note {
+    display: inline-block;
+    max-width: 42rem;
+    margin-top: 1rem !important;
+    padding: .65rem .85rem !important;
+    border: 1px solid color-mix(in srgb, var(--color-border, #8ca9b2) 60%, transparent) !important;
+    border-left: 3px solid var(--accent, #147b91) !important;
+    border-radius: .75rem !important;
+    background: color-mix(in srgb, var(--color-surface, #fff) 44%, transparent) !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="resume"] #resume-print {
+    width: calc(100% - 2rem) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+    margin: .85rem auto 2rem !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(1),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(2),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(3),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(4),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(5),
+  body[data-page="resume"] #resume-print > .reviews-section {
+    grid-column: 1 / -1 !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(1),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(5),
+  body[data-page="resume"] #resume-print > .reviews-section {
+    padding: 1.05rem !important;
+    border-radius: 1.1rem !important;
+  }
+  body[data-page="resume"] #resume-print .skills-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+  body[data-page="resume"] #resume-print .review-form :is(input[type="text"], textarea) {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(4),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(5) {
+    grid-column: span 6 !important;
+  }
+}
+
+@media print {
+  body[data-page="resume"] #resume-print > .resume-section,
+  body[data-page="resume"] #resume-print > .reviews-section,
+  body[data-page="resume"] #resume-print .print-note {
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

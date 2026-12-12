@@ -59,3 +59,16 @@ Notable changes to the Jolan Clark A. Sorillo website.
 ### Validation
 - Source-level selectors and cache-busted Resume stylesheet reference verified.
 - Live browser/device visual regression remains pending deployment.
+
+## [1.0.6] - 2026-12-13
+
+### Changed
+- Restored selective glass panels inspired by the site's Arcade, Education, and Review surfaces.
+- Added one panel each for Professional Summary, Education/Credentials, and the complete Reviews area.
+- Kept identity header, competencies, work history, and projects open with restrained separators.
+- Kept review form transparent inside its single parent panel; retained only functional input borders.
+- Preserved responsive one-column mobile layout, theme-aware surfaces, and clean print output.
+
+### Validation
+- Reviewed Resume markup and scoped CSS selectors; updated cache-busted stylesheet reference to v1.8.0.
+- Live visual regression still requires deployment and browser/device verification.
