@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.2.1
+**Current version:** 5.2.2
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,7 +10,7 @@ A personal professional portfolio hosted on GitHub Pages, showcasing IT support,
 
 ### Changelog
 
-- **v5.2.1** — Added the uploaded fishing-rod and spinning-reel photos as cross-fading galleries, made the badminton racket gallery swipeable, replaced the About portrait pause button with tap/hover controls, and hardened review sharing to invoke the Android/iOS native share sheet directly from the click gesture.
+- **v5.2.2** — Prepared the fading fishing-rod and spinning-reel galleries, swipeable badminton gallery, and tap/hover portrait pause controls; hardened review sharing to invoke the native Android/iOS share sheet directly. The optimized photo sprite is still pending publication to the repository.
 
 - **v5.2.0** — Added clean directory-based routes while retaining the legacy `.html` pages, updated canonical/structured-data/social URLs and internal navigation, rooted asset and JSON fetch paths for nested routes, and kept admin sessions server-validated through Supabase rather than exposing tokens in URLs.
 
