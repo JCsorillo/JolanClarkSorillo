@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.2.2
+**Current version:** 5.2.3
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.2.3** — Corrected malformed double-slash paths in the PWA offline precache and install shortcuts, expanded the service-worker precache to the clean public routes, and completed the XML sitemap for all public sections (excluding the private admin route).
 
 - **v5.2.2** — Connected the existing About fishing and badminton gallery interactions to the uploaded local photo sprite; reduced the sprite to the exact eight required frames, updated the 2×4 frame map, and refreshed legacy/directory About routes and cache versions.
 
