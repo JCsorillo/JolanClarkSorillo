@@ -19,3 +19,16 @@ Notable changes to the Jolan Clark A. Sorillo website.
 ### Validation notes
 - Source changes were checked on the release branch for the updated theme variables, Resume color-scheme inheritance, responsive spacing rules, and cache-busting URLs.
 - A live browser/device regression test was not available in this environment; verify the deployed pages on desktop and mobile after publishing.
+
+## [1.0.3] - 2026-12-13
+
+### Fixed
+- Reworked the Resume paper and section surfaces to use the same translucent liquid-glass treatment, selected accent, theme tokens, and responsive spacing as the main site.
+- Removed the fixed navy treatment from Resume action buttons; primary actions now use the selected accent palette and accessible accent contrast.
+- Refined Resume mobile gutters, card padding, and surface hierarchy while preserving clean print/PDF output.
+- Back-to-top is hidden at the top of every page and appears only after meaningful downward scrolling; it hides again when returning to the top.
+
+### Validation
+- Verified the Resume stylesheet and JavaScript asset versions are updated in the canonical route.
+- Verified the back-to-top control uses the existing hidden-state CSS and is initialized from current scroll position.
+- Live mobile/browser visual regression remains pending deployment verification.
