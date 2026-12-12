@@ -228,3 +228,13 @@ a{color:inherit}
  .adm-group-divider h2{font-size:1rem}
  .adm-group-divider>div>p:last-child{font-size:.76rem}
 }
+
+
+/* Compact, accessible admin header shortcuts v2.3.2 */
+.bar-actions{align-items:center;gap:.55rem}
+.bar-actions .icon-action{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;min-height:2.75rem;padding:0;border-radius:.9rem;text-decoration:none;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.bar-actions .icon-action svg{width:1.2rem;height:1.2rem;display:block}
+.bar-actions .icon-action:hover{background:color-mix(in srgb,var(--accent) 10%,var(--panel));transform:translateY(-1px)}
+.bar-actions .icon-action:active{transform:translateY(0) scale(.96)}
+@media(max-width:420px){.bar-actions{gap:.4rem}.bar-actions .icon-action{width:2.55rem;height:2.55rem;min-height:2.55rem}}
+@media(prefers-reduced-motion:reduce){.bar-actions .icon-action{transition:none}}
