@@ -2,7 +2,8 @@
 (() => {
   const SPRITE = "/img/personal-gear/gear-gallery-sprite.webp?v=2.0.0";
   const PRODUCT_SPRITE = "/img/personal-gear/fishing-gallery-sprite.avif?v=2.0.0";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = motionQuery.matches;
   const framePosition = (index) => {
     const col = index % 2;
     const row = Math.floor(index / 2);
@@ -106,6 +107,7 @@
       if (event.pointerType === "mouse") { hovered = false; sync(); }
     });
     document.addEventListener("visibilitychange", sync);
+    motionQuery.addEventListener?.("change", (event) => { reducedMotion = event.matches; manuallyPaused = event.matches; sync(); });
     if (!reducedMotion) sync();
     else personal.classList.add("is-paused");
   }
@@ -219,6 +221,13 @@
       });
     });
     document.addEventListener("visibilitychange", () => {
+      updatePauseState();
+      if (isPaused()) clearTimeout(productTimer);
+      else schedule(800);
+    });
+    motionQuery.addEventListener?.("change", (event) => {
+      reducedMotion = event.matches;
+      manuallyPaused = event.matches;
       updatePauseState();
       if (isPaused()) clearTimeout(productTimer);
       else schedule(800);
