@@ -1,76 +1,129 @@
-﻿const PALETTES = [
-  ["navy", "Navy", "#22d3ee"],
-  ["indigo", "Indigo", "#818cf8"],
-  ["emerald", "Emerald", "#34d399"],
-  ["orange", "Orange", "#fb923c"],
-  ["crimson", "Crimson", "#fb7185"],
-  ["mono", "Mono", "#9a9aa0"],
-];
-const STORAGE_KEY = "jcs_accent";
-const isValid = (value) => PALETTES.some(([name]) => name === value);
-const readAccent = () => {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return isValid(value) ? value : "navy";
-  } catch {
-    return "navy";
-  }
-};
-const saveAccent = (value) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, value);
-  } catch {
-    // Silent fail if localStorage is blocked
-  }
-};
+/* theme.js v4.0.0 — interactive pull-cord lamp palette control. */
+(() => {
+  "use strict";
+  const PALETTES = [
+    ["navy", "Arctic cyan", "#22d3ee"],
+    ["indigo", "Indigo", "#818cf8"],
+    ["emerald", "Emerald", "#34d399"],
+    ["orange", "Amber", "#fb923c"],
+    ["crimson", "Rose", "#fb7185"],
+    ["mono", "Moonlight", "#cbd5e1"],
+  ];
+  const KEY = "jcs_accent";
+  const valid = (value) => PALETTES.some(([id]) => id === value);
+  const read = () => {
+    try { const value = localStorage.getItem(KEY); return valid(value) ? value : "navy"; }
+    catch { return "navy"; }
+  };
+  let selected = read();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function applyAccent(value) {
-  document.documentElement.dataset.accent = value;
-  document.querySelectorAll(".accent-swatch").forEach((btn) => {
-    const selected = btn.dataset.accent === value;
-    btn.setAttribute("aria-checked", String(selected));
-  });
-}
+  const styleLink = document.createElement("link");
+  styleLink.rel = "stylesheet";
+  styleLink.href = "/css/lamp-theme.css?v=1.0.0";
+  document.head.append(styleLink);
 
-function buildAccentBar() {
-  const footerContainer = document.querySelector(".site-footer .container");
-  if (!footerContainer || footerContainer.querySelector(".accent-bar")) return;
-
-  const bottomEl = footerContainer.querySelector(".footer-bottom-row") || footerContainer.querySelector(".footer-bottom");
-  const bar = document.createElement("div");
-  bar.className = "accent-bar";
-  bar.setAttribute("role", "radiogroup");
-  bar.setAttribute("aria-label", "Site color");
-
-  bar.innerHTML = `
-    <span class="accent-bar-label">Site color</span>
-    <div class="accent-swatches">
-      ${PALETTES.map(([id, name, swatch]) => `
-        <button type="button" class="accent-swatch" role="radio" aria-checked="false" data-accent="${id}" aria-label="${name} accent" title="${name}" style="--sw:${swatch};"></button>
-      `).join("")}
-    </div>
-  `;
-
-  bar.addEventListener("click", (event) => {
-    const btn = event.target.closest(".accent-swatch");
-    if (!btn) return;
-    const accent = btn.dataset.accent;
-    applyAccent(accent);
-    saveAccent(accent);
-  });
-
-  if (bottomEl) {
-    footerContainer.insertBefore(bar, bottomEl);
-  } else {
-    footerContainer.append(bar);
-  }
-
-  applyAccent(readAccent());
-}
-
-applyAccent(readAccent());
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", buildAccentBar, { once: true });
-} else {
-  buildAccentBar();
-}
+  const lampMarkup = `
+    <div class="lamp-theme-widget" data-lamp-widget>
+      <button class="lamp-theme-trigger" type="button" aria-expanded="false" aria-controls="lamp-theme-panel" aria-label="Open the website color lamp" title="Change website colors">
+        <svg viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+          <path class="lamp-shade" d="M13 13 Q32 2 51 13 L56 25 Q32 31 8 25 Z"/>
+          <path class="lamp-stem" d="M32 27 L32 61 M32 61 L22 70 M32 61 L42 70"/>
+          <path class="lamp-base" d="M15 72 Q32 66 49 72"/>
+          <path class="lamp-cord" d="M49 24 L49 43"/>
+          <circle class="lamp-cord-end" cx="49" cy="47" r="3"/>
+        </svg>
+        <span class="lamp-theme-trigger-label">Color lamp</span>
+      </button>
+      <section class="lamp-theme-panel" id="lamp-theme-panel" aria-label="Website color lamp" hidden>
+        <div class="lamp-theme-panel-head">
+          <div><p class="lamp-theme-kicker">PERSONALIZE THE ATMOSPHERE</p><h2>Pull the cord.</h2></div>
+          <button class="lamp-theme-close" type="button" aria-label="Close color lamp">×</button>
+        </div>
+        <div class="lamp-scene">
+          <div class="lamp-beam"></div>
+          <svg class="lamp-scene-art" viewBox="0 0 180 210" role="img" aria-label="Desk lamp with a pull cord">
+            <ellipse class="lamp-scene-base-shadow" cx="82" cy="194" rx="42" ry="7"/>
+            <path class="lamp-scene-base" d="M43 190 Q82 179 121 190 Q82 202 43 190Z"/>
+            <path class="lamp-scene-arm" d="M82 185 L64 111 L98 66"/>
+            <circle class="lamp-scene-joint" cx="64" cy="111" r="5"/>
+            <path class="lamp-scene-shade" d="M66 42 Q95 25 124 42 L137 68 Q96 82 53 68Z"/>
+            <path class="lamp-scene-shade-edge" d="M53 68 Q96 82 137 68"/>
+            <path class="lamp-scene-cord" d="M124 55 L124 103"/>
+            <circle class="lamp-scene-cord-tip" cx="124" cy="109" r="5"/>
+          </svg>
+          <div class="lamp-scene-caption"><span class="lamp-current-dot"></span><span data-lamp-name>Arctic cyan</span></div>
+        </div>
+        <div class="lamp-theme-instructions">Drag the pull cord down, or tap it to change the whole site's accent color.</div>
+        <button class="lamp-pull-control" type="button" data-lamp-pull aria-label="Pull the lamp cord to change colors">
+          <span class="lamp-pull-track"><span class="lamp-pull-line"></span><span class="lamp-pull-knob"></span></span>
+          <span>Pull to change color</span>
+        </button>
+        <div class="lamp-theme-footer"><span data-lamp-index>01 / 06</span><span>Saved on this device</span></div>
+      </section>
+    </div>`;
+  const mount = () => {
+    if (!document.body || document.querySelector("[data-lamp-widget]")) return;
+    document.body.insertAdjacentHTML("beforeend", lampMarkup);
+    const widget = document.querySelector("[data-lamp-widget]");
+    const trigger = widget.querySelector(".lamp-theme-trigger");
+    const panel = widget.querySelector(".lamp-theme-panel");
+    const pull = widget.querySelector("[data-lamp-pull]");
+    const close = widget.querySelector(".lamp-theme-close");
+    const name = widget.querySelector("[data-lamp-name]");
+    const index = widget.querySelector("[data-lamp-index]");
+    const apply = (id) => {
+      selected = id;
+      document.documentElement.dataset.accent = id;
+      try { localStorage.setItem(KEY, id); } catch {}
+      const item = PALETTES.find(([key]) => key === id);
+      name.textContent = item[1];
+      index.textContent = `${String(PALETTES.findIndex(([key]) => key === id) + 1).padStart(2, "0")} / 06`;
+      widget.style.setProperty("--lamp-color", item[2]);
+      widget.classList.remove("is-pulling");
+      if (!reduceMotion) {
+        widget.classList.remove("lamp-flash");
+        void widget.offsetWidth;
+        widget.classList.add("lamp-flash");
+      }
+    };
+    const advance = () => {
+      const next = (PALETTES.findIndex(([id]) => id === selected) + 1) % PALETTES.length;
+      apply(PALETTES[next][0]);
+    };
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+      widget.classList.toggle("is-open", open);
+      if (open) pull.focus({ preventScroll: true });
+    };
+    trigger.addEventListener("click", () => setOpen(panel.hidden));
+    close.addEventListener("click", () => { setOpen(false); trigger.focus(); });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) { setOpen(false); trigger.focus(); }
+    });
+    let startY = null;
+    let suppressClick = false;
+    pull.addEventListener("pointerdown", (event) => {
+      startY = event.clientY;
+      suppressClick = false;
+      pull.setPointerCapture?.(event.pointerId);
+      widget.classList.add("is-pulling");
+    });
+    pull.addEventListener("pointerup", (event) => {
+      if (startY === null) return;
+      const distance = event.clientY - startY;
+      startY = null;
+      suppressClick = true;
+      advance();
+      window.setTimeout(() => { suppressClick = false; }, 350);
+      if (distance > 12) widget.classList.add("lamp-pulled");
+      window.setTimeout(() => widget.classList.remove("lamp-pulled"), 260);
+    });
+    pull.addEventListener("pointercancel", () => { startY = null; widget.classList.remove("is-pulling"); });
+    pull.addEventListener("click", () => { if (!suppressClick) advance(); });
+    apply(selected);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
