@@ -173,3 +173,12 @@ html body[data-page] .site-footer .footer-divider { background: var(--home-line,
   html body[data-page] #contact-section .section-heading p,
   html body[data-page] #contact-section .eyebrow { color: #111 !important; }
 }
+
+
+/* Resume/contact parity: preserve the same breathing room before the shared footer. */
+html body[data-page] #contact-section {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem) !important;
+}
+html body[data-page] #site-footer {
+  margin-block-start: 0 !important;
+}
