@@ -1,4 +1,4 @@
-/* Admin shop module v1.0.0 */
+/* Admin shop module v1.1.0 */
 (() => {
   const $ = id => document.getElementById(id);
   let items = [], refreshShop = null;
@@ -7,7 +7,8 @@
   const ask = (confirmAction, title, text, label) => confirmAction(title, text, label);
   async function init(rpc, confirmAction, say, when) {
     const form = $("adm-product-form");
-    if (!form) return;\n    if (form.dataset.bound) return refreshShop ? refreshShop() : undefined;
+    if (!form) return;
+    if (form.dataset.bound) return refreshShop ? refreshShop() : undefined;
     form.dataset.bound = "1";
     const reset = () => {
       form.reset(); $("adm-product-id").value = ""; $("adm-product-order").value = "0";
@@ -54,6 +55,7 @@
         }).catch(e => { list.textContent = e.message; });
       }
     }
+    refreshShop = load;
     $("adm-shop-new").onclick = () => { reset(); form.hidden = false; $("adm-product-title").focus(); };
     $("adm-product-cancel").onclick = reset;
     $("adm-product-image").onchange = () => {
