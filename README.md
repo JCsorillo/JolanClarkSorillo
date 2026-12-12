@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.0.5
+**Current version:** 5.0.6
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,6 +10,7 @@ A personal professional portfolio hosted on GitHub Pages, showcasing IT support,
 
 ### Changelog
 
+- **v5.0.6** — Reworked About portrait changes into a true simultaneous cross-fade and retained outgoing image sources until fade-out completes. Made shared content grids expand incomplete rows, balanced the four portfolio case studies into a two-by-two layout, and changed secondary navigation CTAs from outlined pills to text links. Refreshed shared CSS, gallery script and service-worker cache versions across public pages.
 - **v5.0.5** — Reworked the About photo gallery into a unique-image randomized cross-fade slideshow (three simultaneous photos on desktop, one on mobile), added pause/play and reduced-motion support, improved portrait contrast, removed the glass overlay from the hero portrait, and refreshed About stylesheet and service-worker caches.
 - **v5.0.4** — Centered the homepage arcade carousel controls, improved the mobile Play button proportions, tightened homepage section spacing, and refreshed the homepage polish stylesheet and service-worker cache.
 - **v5.0.3** — Routed every review invitation to the Contact page review form, added clipboard fallback for browsers where native sharing is unavailable or fails, and exposed a copyable link when browser permissions block copying.

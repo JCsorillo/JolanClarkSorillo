@@ -442,3 +442,47 @@ textarea:focus-visible, select:focus-visible {
     width: 100%;
   }
 }
+
+
+/* Secondary navigation CTAs are clean text links, not outlined pills.
+   Actual secondary action buttons retain their control styling. */
+html body a.button.button-secondary:any-link {
+  min-height: 2.75rem;
+  padding: .35rem .12rem;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+
+html body a.button.button-secondary:any-link:hover,
+html body a.button.button-secondary:any-link:focus-visible {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--accent, var(--color-accent, currentColor));
+  transform: none;
+  text-decoration-color: currentColor;
+}
+
+/* The four portfolio case studies use two columns on desktop and one on mobile. */
+html body.page-inner .case-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html body.page-inner .case-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  html body.page-inner .case-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

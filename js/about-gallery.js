@@ -19,7 +19,6 @@ if (gallery) {
     { src: "img/5.webp", caption: "Portrait", alt: "Portrait of Jolan Clark A. Sorillo" },
     { src: "img/8.webp", caption: "Portrait", alt: "Portrait of Jolan Clark A. Sorillo" },
   ];
-  const photoBySrc = new Map(photos.map((photo) => [photo.src, photo]));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let paused = reducedMotion;
   let disposed = false;
@@ -29,6 +28,10 @@ if (gallery) {
   ));
 
   const randomDelay = () => 5600 + Math.floor(Math.random() * 2600);
+  const waitForPaint = () => new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  });
+  const CLEANUP_AFTER_MS = 1240;
 
   const updateToggle = () => {
     if (!toggle) return;
@@ -68,7 +71,12 @@ if (gallery) {
 
     try {
       if (image.decode) await image.decode();
+      // Paint the decoded incoming layer at opacity: 0 before applying active
+      // classes. This prevents browser frame batching from skipping the fade.
+      await waitForPaint();
     } catch {
+      image.removeAttribute("src");
+      image.alt = "";
       slot.incomingPath = "";
       slot.transitioning = false;
       schedule(slot, 1800);
@@ -77,15 +85,22 @@ if (gallery) {
 
     if (paused || disposed || document.hidden) {
       image.removeAttribute("src");
+      image.alt = "";
       slot.incomingPath = "";
       slot.transitioning = false;
       return;
     }
 
+    const previous = slot.layers[slot.currentLayer];
+    // Start the outgoing fade and incoming fade in the same rendered frame.
+    previous.setAttribute("aria-hidden", "true");
+    image.setAttribute("aria-hidden", "false");
+    previous.classList.remove("is-active");
     image.classList.add("is-active");
+
+    // Keep the old source mounted through the full fade-out; removing src at
+    // the same time as its active class makes the previous image snap away.
     window.setTimeout(() => {
-      const previous = slot.layers[slot.currentLayer];
-      previous.classList.remove("is-active");
       previous.removeAttribute("src");
       previous.alt = "";
       slot.currentLayer = nextLayer;
@@ -98,7 +113,7 @@ if (gallery) {
         layer.setAttribute("aria-hidden", String(index !== slot.currentLayer));
       });
       schedule(slot);
-    }, 900);
+    }, CLEANUP_AFTER_MS);
   };
 
   const start = () => {
