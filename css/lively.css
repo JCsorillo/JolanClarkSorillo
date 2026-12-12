@@ -1531,3 +1531,7 @@ body.page-inner .game-panel {
 .quick-tool-calendar-panel .calendar-days button,.quick-tool-calendar-panel .calendar-days [role=button]{min-height:clamp(2.35rem,6vw,3.25rem)}
 .quick-tool-calendar-close{display:block;width:100%;min-height:2.9rem;flex:0 0 auto;border:1px solid var(--inner-line,var(--color-border));border-radius:999px;background:var(--accent,#087f91);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .quick-tool-calendar-close:focus-visible{outline:3px solid var(--color-focus,#7898d8);outline-offset:3px}
+
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .calendar-heading h2{display:none}
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .calendar-days{gap:.25rem}
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .calendar-days button{padding:.2rem;min-height:2.35rem}
