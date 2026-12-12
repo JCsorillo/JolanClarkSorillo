@@ -1,13 +1,13 @@
 /* Admin shop module v1.0.0 */
 (() => {
   const $ = id => document.getElementById(id);
-  let items = [];
+  let items = [], refreshShop = null;
   const imageUrl = path => path ? "https://gngthfsnqsjynribsbsv.supabase.co/storage/v1/object/public/shop/" + path : "";
   const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const ask = (confirmAction, title, text, label) => confirmAction(title, text, label);
   async function init(rpc, confirmAction, say, when) {
     const form = $("adm-product-form");
-    if (!form || form.dataset.bound) return;
+    if (!form) return;\n    if (form.dataset.bound) return refreshShop;
     form.dataset.bound = "1";
     const reset = () => {
       form.reset(); $("adm-product-id").value = ""; $("adm-product-order").value = "0";
