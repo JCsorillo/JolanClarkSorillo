@@ -236,14 +236,13 @@
     if (!reducedMotion) schedule(2600);
   }
 
-  /* Badminton gallery: use the validated original 2×4 photo sprite.
-     The string-bed close-up is shown first, followed by the shaft and full-racket views. */
+  /* Badminton gallery: use the verified full-racket photo for clean, intentional detail crops. */
   const racket = document.querySelector("[data-racket-gallery]");
   if (racket) {
     const photos = [
-      { frame: 1, label: "Kawasaki Flex Power — string-bed close-up" },
-      { frame: 0, label: "Kawasaki Flex Power — shaft detail" },
-      { frame: 2, label: "Kawasaki World Championship 2023 Flex Power — full racket" },
+      { view: "is-string-detail", label: "Kawasaki Flex Power — string-bed close-up" },
+      { view: "is-shaft-detail", label: "Kawasaki Flex Power — shaft detail" },
+      { view: "is-full-view", label: "Kawasaki World Championship 2023 Flex Power — full racket" },
     ];
     const imageFrame = racket.querySelector("[data-racket-image]");
     const caption = racket.querySelector("[data-racket-caption]");
@@ -253,14 +252,22 @@
       let index = 0;
       let pointerStart = null;
       imageFrame.replaceChildren();
-      imageFrame.setAttribute("role", "img");
+      imageFrame.setAttribute("role", "group");
       imageFrame.setAttribute("aria-label", "Badminton racket photograph");
-      imageFrame.style.backgroundImage = `url("${SPRITE}")`;
-      imageFrame.style.backgroundSize = "200% 400%";
+      const photo = document.createElement("img");
+      photo.className = "racket-gallery-photo";
+      photo.src = "/img/personal-gear/kawasaki-flex-power.svg?v=1.1.0";
+      photo.alt = "";
+      photo.decoding = "async";
+      photo.fetchPriority = "high";
+      photo.draggable = false;
+      imageFrame.append(photo);
       const render = () => {
         const item = photos[index];
-        imageFrame.style.setProperty("background-position", framePosition(item.frame), "important");
+        imageFrame.classList.remove("is-string-detail", "is-shaft-detail", "is-full-view");
+        imageFrame.classList.add(item.view);
         imageFrame.setAttribute("aria-label", item.label);
+        photo.alt = item.label;
         caption.textContent = item.label;
         count.textContent = (index + 1) + " / " + photos.length;
         [...dots.children].forEach((dot, i) => {
