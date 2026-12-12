@@ -1,3 +1,17 @@
+## [1.0.10] - 2026-12-13
+
+### Fixed
+- Removed the generic visitor-review form and review wall from both Shop routes; Shop remains focused on product discovery and product-specific questions.
+- Added an authenticated admin unlock transition with a dashboard skeleton while protected overview data loads.
+- Added a smooth dashboard entrance, retained automatic unlock after a valid passphrase, and preserved the manual Unlock console button as a fallback.
+- Respected reduced-motion preferences and refreshed admin CSS/JS cache versions.
+
+### Validation
+- Verified both Shop route documents no longer contain the shared visitor-review section.
+- Verified the admin login form and automatic Enter/blur unlock handlers remain present.
+- Verified skeleton rendering, unlock/entrance animation hooks, reduced-motion overrides, and updated asset versions in source.
+- Live browser/device regression and production deployment verification remain outstanding.
+
 ## [1.0.9] - 2026-12-13
 
 ### Fixed
