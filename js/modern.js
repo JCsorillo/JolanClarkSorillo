@@ -1,4 +1,4 @@
-/* modern.js v4.14.0 — motion + mobile polish. Safe to fail: nothing here is required for content. */
+/* modern.js v4.14.1 — motion + mobile polish. Safe to fail: nothing here is required for content. */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const parallax = !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -88,7 +88,7 @@
 
   /* 5. Mobile action dock: appears after the hero, hides near the contact band / footer */
   const page = document.body.dataset.page || "";
-  if (page !== "contact") {
+  if (page === "home") {
     const dock = document.createElement("nav");
     dock.className = "mx-dock";
     dock.setAttribute("aria-label", "Quick actions");
