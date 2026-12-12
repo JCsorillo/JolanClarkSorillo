@@ -55,10 +55,16 @@ import { shareLink } from "./share.js?v=1.0.0";
     const PAGE = 12;
     const fetchRows = async (mode, offset) => {
       const q = mode === "top"
-        ? "order=rating.desc,created_at.desc&limit=3"
+        ? "featured_rank=not.is.null&order=featured_rank.asc&limit=5"
         : "order=created_at.desc&limit=" + PAGE + "&offset=" + offset;
       const res = await fetch(SB + "/rest/v1/reviews?select=name,rating,message,created_at&" + q, { headers: H });
-      return res.ok ? res.json() : [];
+      if (!res.ok) return [];
+      const rows = await res.json();
+      if (mode === "top" && !rows.length) {
+        const fallback = await fetch(SB + "/rest/v1/reviews?select=name,rating,message,created_at&order=rating.desc,created_at.desc&limit=3", { headers: H });
+        return fallback.ok ? fallback.json() : [];
+      }
+      return rows;
     };
 
     const skeleton = (n) => Array.from({ length: n }, () =>
