@@ -1289,3 +1289,41 @@
   #role-pathways .inner-feature-card { padding: 1.05rem 1rem; }
   #role-pathways .inner-card-index { font-size: .63rem; letter-spacing: .07em; }
 }
+
+
+/* Calendar joins the compact quick-tool launcher and opens inside the shared dialog. */
+.quick-tools-launcher { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.quick-tool-calendar-panel { width: 100%; }
+.quick-tool-calendar-panel .calendar-panel {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  box-shadow: none;
+}
+.quick-tool-calendar-panel .calendar-grid { width: 100%; }
+.quick-tool-calendar-panel .calendar-days { min-height: 0; }
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .quick-tool-dialog-card {
+  width: min( min(92vw, 760px), calc(100vw - 2rem));
+}
+@media (max-width: 700px) {
+  .quick-tools-launcher { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+  .quick-tools-launcher .quick-tool-launch {
+    min-height: 76px;
+    padding: .7rem .35rem;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: .35rem;
+  }
+  .quick-tools-launcher .quick-tool-launch > span:nth-child(2) { display: contents; }
+  .quick-tools-launcher .quick-tool-launch strong { font-size: .72rem; }
+  .quick-tools-launcher .quick-tool-launch small,
+  .quick-tools-launcher .quick-tool-chevron { display: none; }
+  .quick-tools-launcher .quick-tool-icon { margin: 0; }
+}
+@media (max-width: 380px) {
+  .quick-tools-launcher { gap: .35rem; }
+  .quick-tools-launcher .quick-tool-launch { min-height: 68px; }
+  .quick-tools-launcher .quick-tool-launch strong { font-size: .66rem; }
+}
