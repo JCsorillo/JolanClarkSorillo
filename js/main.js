@@ -1,6 +1,6 @@
-import { products } from "./products.js";
+import { products } from "./products.js?v=1.0.1";
 import { collections, stores } from "./stores.js";
-import { createProjectCarousel } from "./showcase.js?v=2.2.2";
+import { createProjectCarousel } from "./showcase.js?v=2.2.3";
 
 document.documentElement.classList.add("has-js");
 
