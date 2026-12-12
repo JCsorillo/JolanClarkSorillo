@@ -7,7 +7,7 @@
   const ask = (confirmAction, title, text, label) => confirmAction(title, text, label);
   async function init(rpc, confirmAction, say, when) {
     const form = $("adm-product-form");
-    if (!form) return;\n    if (form.dataset.bound) return refreshShop;
+    if (!form) return;\n    if (form.dataset.bound) return refreshShop ? refreshShop() : undefined;
     form.dataset.bound = "1";
     const reset = () => {
       form.reset(); $("adm-product-id").value = ""; $("adm-product-order").value = "0";
