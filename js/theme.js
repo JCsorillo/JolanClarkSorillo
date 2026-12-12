@@ -14,7 +14,7 @@ const mobile=window.matchMedia("(max-width: 899px), (pointer: coarse)");
 const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget aria-label="Website color lamp">
 <div class="lamp-direct-scene">
 <div class="lamp-direct-beam" aria-hidden="true"></div>
-<svg class="lamp-direct-art" viewBox="0 0 220 240" role="img" aria-label="Illustrated desk lamp. Tap its pull cord to change the website color.">
+<svg class="lamp-direct-art" viewBox="45 15 150 225" role="img" aria-label="Illustrated desk lamp. Tap its pull cord to change the website color.">
 <ellipse class="lamp-direct-shadow" cx="105" cy="220" rx="48" ry="8"/><path class="lamp-direct-base" d="M61 215 Q105 202 149 215 Q105 229 61 215Z"/>
 <path class="lamp-direct-arm" d="M105 207 L82 132 L119 82"/><circle class="lamp-direct-joint" cx="82" cy="132" r="6"/>
 <path class="lamp-direct-shade" d="M83 49 Q119 28 155 49 L170 81 Q119 98 68 81Z"/><path class="lamp-direct-shade-edge" d="M68 81 Q119 98 170 81"/>
