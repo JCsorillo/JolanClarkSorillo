@@ -618,7 +618,7 @@ html body.page-home .site-footer {
   border-top: 0 !important;
 }
 html body.page-inner .racket-gallery-image {
-  background-image: url('/img/personal-gear/gear-gallery-sprite.webp?v=2.0.0') !important;
+  background-image: none !important;
   background-size: 200% 400% !important;
   background-repeat: no-repeat !important;
   background-color: #101116 !important;
@@ -628,4 +628,32 @@ html body.page-inner .racket-gallery-image {
   html body.page-home .site-footer {
     scroll-behavior: auto;
   }
+}
+
+
+/* v1.4.1 — clean image rendering and deliberate detail crops for the racket gallery. */
+html body.page-inner .racket-gallery-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .28s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+html body.page-inner .racket-gallery-image.is-string-detail .racket-gallery-photo {
+  transform: scale(2.25);
+  transform-origin: 54% 23%;
+}
+html body.page-inner .racket-gallery-image.is-shaft-detail .racket-gallery-photo {
+  transform: scale(2.35);
+  transform-origin: 38% 76%;
+}
+html body.page-inner .racket-gallery-image.is-full-view .racket-gallery-photo {
+  transform: none;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.page-inner .racket-gallery-photo { transition: none !important; }
 }
