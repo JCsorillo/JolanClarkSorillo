@@ -1,3 +1,11 @@
+## [1.0.13] - 2026-12-13
+
+### Fixed
+- Corrected the mobile homepage lamp layout so the SVG scene has a fixed, compact height and the palette caption and instruction text flow below it without overlapping.
+- Removed the mobile lamp slot's fixed aspect-ratio height, which allowed the full-height scene to collide with the caption and overflow its container.
+- Kept the existing desktop lamp layout, interactive pull cord, palette switching, and mobile hero ordering unchanged.
+- Bumped the lamp stylesheet cache version to ensure mobile browsers load the fix.
+
 ## [1.0.12] - 2026-12-13
 
 ### Fixed
