@@ -407,3 +407,7 @@
   html[data-accent] ::selection { background: color-mix(in srgb, var(--accent-2) 35%, transparent); }
 }
 
+
+/* v1.0.0 — remove the abandoned palette picker; keep theme tokens and accent styling. */
+.pal-btn,
+.pal-menu { display: none !important; }
