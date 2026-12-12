@@ -46,3 +46,16 @@ Notable changes to the Jolan Clark A. Sorillo website.
 ### Validation
 - Source selectors and mobile/tablet/desktop breakpoint overrides verified in the merged stylesheet candidate.
 - Browser/device visual regression and live deployment confirmation remain pending.
+
+## [1.0.5] - 2026-12-13
+
+### Fixed
+- Removed the outer Resume glass/card shell and decorative card surfaces from every Resume section.
+- Flattened the review section and review form wrapper; retained functional input borders and rating controls.
+- Removed decorative surfaces from print guidance, competency rows, and generated review cards.
+- Retained responsive editorial columns, using whitespace and subtle dividers instead of Bento tiles.
+- Preserved the site background, theme-aware typography, and linear PDF/print layout.
+
+### Validation
+- Source-level selectors and cache-busted Resume stylesheet reference verified.
+- Live browser/device visual regression remains pending deployment.

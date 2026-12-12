@@ -456,3 +456,183 @@ body[data-page="resume"] #resume-print :is(img,video,iframe) { max-width: 100%; 
     box-shadow: none !important;
   }
 }
+
+
+/* v1.7.0 — Flat editorial Resume: remove every decorative container.
+   Keep the page background and typography; content flows without card-on-card UI. */
+@media screen {
+  body[data-page="resume"] #resume-print {
+    display: grid !important;
+    width: min(100% - 2.5rem, 1040px) !important;
+    max-width: 1040px !important;
+    margin: clamp(1.25rem, 3vw, 2.5rem) auto 2rem !important;
+    padding: 0 !important;
+    gap: clamp(1.5rem, 3vw, 2.25rem) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  body[data-page="resume"] #resume-print > .resume-header,
+  body[data-page="resume"] #resume-print > .resume-section,
+  body[data-page="resume"] #resume-print > .reviews-section,
+  body[data-page="resume"] #resume-print > .resume-footer {
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Open content groups: headings and whitespace provide hierarchy, not cards. */
+  body[data-page="resume"] #resume-print > .resume-header {
+    padding-bottom: 1.35rem !important;
+    border-bottom: 1px solid var(--accent, var(--color-border)) !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section {
+    align-self: start;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent) !important;
+    padding-bottom: clamp(1rem, 2vw, 1.5rem) !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section:last-of-type {
+    border-bottom: 0 !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section h2 {
+    margin: 0 0 .8rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Print guidance is a plain note, not a callout card. */
+  body[data-page="resume"] #resume-print .print-note {
+    display: block;
+    margin-top: 1.25rem !important;
+    padding: .75rem 0 !important;
+    border: 0 !important;
+    border-left: 2px solid var(--accent, currentColor) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* No mini-cards in competencies or generated visitor reviews. */
+  body[data-page="resume"] #resume-print .skills-list > div,
+  body[data-page="resume"] #resume-print .review-list > *,
+  body[data-page="resume"] #resume-print .review-card,
+  body[data-page="resume"] #resume-print .review-item {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body[data-page="resume"] #resume-print .skills-list > div {
+    padding: .55rem 0 !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 45%, transparent) !important;
+  }
+  body[data-page="resume"] #resume-print .skills-list > div:last-child {
+    border-bottom: 0 !important;
+  }
+
+  /* Reviews remain functional, but their wrapper and form are not cards. */
+  body[data-page="resume"] #resume-print > .reviews-section {
+    display: block !important;
+    padding-top: .25rem !important;
+  }
+  body[data-page="resume"] #resume-print .review-form,
+  body[data-page="resume"] #resume-print .reviews-head,
+  body[data-page="resume"] #resume-print .reviews-all {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body[data-page="resume"] #resume-print .reviews-head {
+    margin-bottom: 1rem !important;
+  }
+  body[data-page="resume"] #resume-print .review-form {
+    display: grid !important;
+    gap: .9rem !important;
+  }
+  body[data-page="resume"] #resume-print .review-form :is(input[type="text"], textarea) {
+    background: color-mix(in srgb, var(--color-surface) 28%, transparent) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: .75rem !important;
+    box-shadow: none !important;
+  }
+  body[data-page="resume"] #resume-print .review-form fieldset {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  body[data-page="resume"] #resume-print .reviews-all {
+    margin-top: 1.5rem !important;
+  }
+
+  /* Preserve the responsive editorial grid, without any tile backgrounds. */
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(1),
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(3) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="resume"] #resume-print {
+    width: calc(100% - 2rem) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.4rem !important;
+    margin: 1rem auto 2rem !important;
+    padding: 0 !important;
+  }
+  body[data-page="resume"] #resume-print > .resume-section,
+  body[data-page="resume"] #resume-print > .resume-section:nth-of-type(n),
+  body[data-page="resume"] #resume-print > .reviews-section {
+    grid-column: 1 / -1 !important;
+  }
+  body[data-page="resume"] #resume-print .skills-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+  body[data-page="resume"] #resume-print .review-form :is(input[type="text"], textarea) {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media print {
+  body[data-page="resume"] #resume-print {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body[data-page="resume"] #resume-print > * {
+    background: #fff !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
