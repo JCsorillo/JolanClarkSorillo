@@ -1550,3 +1550,18 @@ html body img {
   .how-pin-bar { height: 3px; border-radius: 99px; background: color-mix(in srgb, var(--color-text) 12%, transparent); overflow: hidden; }
   .how-pin-bar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 }
+
+
+/* Scroll stability: avoid blur/filter compositing on rapidly revealed content. */
+.reveal.reveal-tile:not(.is-visible) { filter: none !important; }
+.reveal.reveal-tile { will-change: auto; }
+.reveal.reveal-tile.is-visible { filter: none !important; }
+.mx-pre { filter: none !important; transform: translate3d(0, 12px, 0); }
+.mx-in { filter: none !important; transition: opacity 360ms ease, transform 360ms ease; }
+@media (max-width: 760px), (pointer: coarse) {
+  .mx-pre, .mx-in, .reveal.reveal-tile, .reveal.reveal-tile:not(.is-visible) {
+    opacity: 1 !important; visibility: visible !important; transform: none !important;
+    translate: none !important; filter: none !important; transition: none !important;
+    animation: none !important; will-change: auto !important;
+  }
+}
