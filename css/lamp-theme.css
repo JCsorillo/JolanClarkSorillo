@@ -187,3 +187,51 @@
   left: 0;
   right: auto;
 }
+
+
+/* v1.1.4 — admin login uses the lamp illustration itself, not a floating trigger/popover. */
+.auth-art { aria-hidden: false; }
+.auth-art .lamp-admin-display {
+  position: absolute;
+  z-index: 3;
+  top: 43%;
+  left: 50%;
+  width: min(25rem, calc(100% - 3rem));
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #f8fbff;
+}
+.auth-art .lamp-admin-display .lamp-theme-panel {
+  position: static;
+  display: block;
+  width: 100%;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border-color: color-mix(in srgb, var(--lamp-color) 42%, rgba(255,255,255,.25));
+  border-radius: 1.5rem;
+  background: linear-gradient(155deg, rgba(5,18,34,.82), rgba(9,27,49,.72));
+  color: #f8fbff;
+  box-shadow: 0 24px 70px rgba(0,0,0,.22);
+  backdrop-filter: blur(18px);
+  animation: none;
+}
+.auth-art .lamp-admin-display .lamp-theme-panel-head { margin-bottom: .5rem; }
+.auth-art .lamp-admin-display .lamp-theme-kicker,
+.auth-art .lamp-admin-display .lamp-theme-instructions,
+.auth-art .lamp-admin-display .lamp-theme-footer { color: rgba(239,247,255,.78); }
+.auth-art .lamp-admin-display .lamp-theme-panel h2 { color: #fff; }
+.auth-art .lamp-admin-display .lamp-scene {
+  height: clamp(12rem, 23vw, 17rem);
+  margin: .65rem 0 .5rem;
+  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--lamp-color) 25%, transparent), transparent 68%), linear-gradient(145deg, rgba(2,6,23,.8), rgba(15,23,42,.72));
+}
+.auth-art .lamp-admin-display .lamp-scene-art { height: clamp(10rem, 19vw, 14rem); }
+.auth-art .lamp-admin-display .lamp-scene-pull { cursor: grab; touch-action: none; }
+.auth-art .lamp-admin-display .lamp-theme-trigger { display: none; }
+@media (max-width: 899px) {
+  .auth-art .lamp-admin-display { top: 48%; width: min(22rem, calc(100% - 2rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-art .lamp-admin-display *,
+  .auth-art .lamp-admin-display *::before,
+  .auth-art .lamp-admin-display *::after { animation: none !important; transition: none !important; }
+}
