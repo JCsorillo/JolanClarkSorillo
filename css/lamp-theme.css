@@ -151,3 +151,25 @@
   height: 2.4rem;
   min-height: 2.4rem;
 }
+
+
+/* v1.1.2 — inline placement: never float over the page or mobile action dock. */
+.lamp-theme-widget{
+  position:relative;
+  inset:auto;
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  margin:.9rem 0 0;
+  z-index:5;
+}
+.home-hero-links .lamp-theme-widget{flex:0 0 auto;align-self:flex-start}
+.auth-card .lamp-theme-widget{display:flex;width:max-content;margin:.75rem 0 0}
+.lamp-theme-panel{z-index:20}
+@media(max-width:480px){
+  .lamp-theme-widget{max-width:100%}
+  .lamp-theme-trigger{min-height:2.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .lamp-theme-panel,.lamp-theme-widget *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
