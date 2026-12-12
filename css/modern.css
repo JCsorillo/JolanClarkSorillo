@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modern.css  v4.8.0  — design layer for jolanclarksorillo.site
+   modern.css  v4.16.0 — design layer for jolanclarksorillo.site
    Loads LAST (after theme.css). Uses the existing palette tokens
    (--accent, --accent-soft, --glow, --color-*) so the footer color switcher
    and light/dark mode keep working. Everything animated respects
@@ -13,20 +13,11 @@
     --mx-gap: clamp(0.875rem, 2.2vw, 1.375rem);
     --mx-radius: clamp(1.1rem, 2vw, 1.5rem);
     --mx-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
-    --accent-2: #2563eb;
+    --accent-2: color-mix(in srgb, var(--accent, #2563eb) 82%, var(--color-text, #111827) 18%);
   }
-  html[data-accent="navy"]    { --accent-2: #2563eb; }
-  html[data-accent="indigo"]  { --accent-2: #9333ea; }
-  html[data-accent="emerald"] { --accent-2: #0284c7; }
-  html[data-accent="orange"]  { --accent-2: #dc2626; }
-  html[data-accent="crimson"] { --accent-2: #ea580c; }
-  html[data-accent="mono"]    { --accent-2: #52525b; }
-  html[data-accent="navy"][data-theme="dark"]    { --accent-2: #818cf8; }
-  html[data-accent="indigo"][data-theme="dark"]  { --accent-2: #c084fc; }
-  html[data-accent="emerald"][data-theme="dark"] { --accent-2: #38bdf8; }
-  html[data-accent="orange"][data-theme="dark"]  { --accent-2: #fb7185; }
-  html[data-accent="crimson"][data-theme="dark"] { --accent-2: #fb923c; }
-  html[data-accent="mono"][data-theme="dark"]    { --accent-2: #a1a1aa; }
+  /* Derive the secondary shade from the selected accent so gradients, borders,
+     and highlights never drift into a different color family. */
+  html[data-accent] { --accent-2: color-mix(in srgb, var(--accent) 82%, var(--color-text) 18%); }
 
   html { scroll-behavior: smooth; }
   [id] { scroll-margin-top: 6.5rem; }
@@ -103,9 +94,14 @@
   }
 
   /* Spacing between boxes so nothing touches a line or its neighbour */
-  :where(.faq-grid, .resume-bento-grid, .interest-bento, .skill-grid, .inner-grid, .card-grid,
-         .project-grid, .home-gear-grid, .store-grid, .product-grid, .hero-bento) {
+  :where(.faq-grid, .resume-bento-grid, .resume-grid, .interest-bento, .skill-grid, .inner-grid, .card-grid,
+         .project-grid, .home-gear-grid, .store-grid, .product-grid, .hero-bento, .mx-bento) {
+    min-width: 0;
     gap: var(--mx-gap);
+  }
+  :where(.faq-grid, .resume-bento-grid, .resume-grid, .interest-bento, .skill-grid, .inner-grid, .card-grid,
+         .project-grid, .home-gear-grid, .store-grid, .product-grid, .hero-bento, .mx-bento) > * {
+    min-width: 0;
   }
   .glass-card, .card, .skill-card, .inner-feature-card, .inner-study-card, .interest-card {
     padding: clamp(1.1rem, 2.6vw, 1.75rem);
@@ -784,6 +780,25 @@
   @media (max-width: 760px) {
     .mx-bg .blob { opacity: 0.5; }
     .mx-bg .s2, .mx-bg .s4 { display: none; }
+  }
+
+  /* Keep fixed, blurred background layers from repainting during touch scrolling.
+     The static radial-gradient backdrop remains visible on mobile. */
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) {
+    .aurora-blob {
+      animation: none !important;
+      filter: blur(24px);
+      opacity: 0.55;
+      will-change: auto;
+      translate: none !important;
+      transform: none !important;
+    }
+    .mx-bg .blob, .mx-bg .shape, .mx-bg .dots, .mx-bg .ribbon {
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+      will-change: auto;
+    }
   }
 
 
