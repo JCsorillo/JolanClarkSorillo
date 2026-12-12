@@ -1496,9 +1496,9 @@
   .page-home .home-about .feature-grid#skills > :nth-child(4),
   .page-home .home-about .feature-grid#skills > :nth-child(5),
   .page-home .home-about .feature-grid#skills > :nth-child(6) { grid-column: span 2 !important; }
-  .page-home .home-about .feature-grid#skills > :nth-child(7) { grid-column: span 4 !important; }
+  .page-home .home-about .feature-grid#skills > :nth-child(7),
   .page-home .home-about .feature-grid#skills > :nth-child(8),
-  .page-home .home-about .feature-grid#skills > :nth-child(9) { grid-column: span 3 !important; }
+  .page-home .home-about .feature-grid#skills > :nth-child(9) { grid-column: span 2 !important; }
 }
 /* Discourage casual image saving, dragging and long-press actions site-wide.
    This cannot prevent screenshots or extraction from the browser's network tools. */
