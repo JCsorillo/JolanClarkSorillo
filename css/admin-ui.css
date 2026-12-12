@@ -203,3 +203,80 @@ a{color:inherit}
 .adm-confirm-card .adm-btns{justify-content:flex-end}
 .adm-confirm-card .primary{width:auto;min-height:2.6rem;padding:.4rem 1rem;border:0;border-radius:.7rem;background:var(--bad);color:#fff;font-weight:700}
 @media(max-width:560px){.adm-form-grid{grid-template-columns:1fr}.adm-shop-item{grid-template-columns:4.2rem minmax(0,1fr)}.adm-shop-thumb{width:4.2rem;height:4.2rem}.adm-comment{grid-template-columns:1fr}.adm-comment button{grid-column:1;grid-row:auto;justify-self:start}}
+
+
+/* Admin dashboard polish v2.4.0 — responsive review Bento + unlock/loading states. */
+#adm-reviews.reviews {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));
+  align-items:stretch;
+  gap:clamp(.75rem,1.5vw,1.1rem);
+  min-width:0;
+}
+#adm-reviews .adm-rev {
+  min-width:0;
+  align-content:start;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:.55rem .8rem;
+  padding:1rem;
+  border:1px solid var(--line);
+  border-radius:1.05rem;
+  background:var(--panel2);
+  box-shadow:0 5px 18px rgba(15,30,60,.045);
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+#adm-reviews .adm-rev:first-child { padding:1rem; border-top:1px solid var(--line); }
+#adm-reviews .adm-rev > .adm-avatar { grid-column:1; grid-row:1; }
+#adm-reviews .adm-rev > .adm-rev-head { grid-column:2; min-width:0; align-self:center; }
+#adm-reviews .adm-rev > .adm-text { grid-column:1/-1; min-width:0; margin:.25rem 0 .35rem; line-height:1.65; }
+#adm-reviews .adm-rev > .adm-btns { grid-column:1/-1; align-items:center; }
+#adm-reviews .adm-rev-head > div { min-width:0; }
+#adm-reviews .adm-rev-head strong { overflow-wrap:anywhere; }
+#adm-reviews .adm-rank { max-width:10.5rem; }
+@media (hover:hover) and (pointer:fine) {
+  #adm-reviews .adm-rev:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--accent) 42%,var(--line)); box-shadow:var(--shadow); }
+}
+@media (max-width:560px) {
+  #adm-reviews.reviews { grid-template-columns:minmax(0,1fr); gap:.75rem; }
+  #adm-reviews .adm-rev { padding:.9rem; }
+  #adm-reviews .adm-rev-head { flex-wrap:wrap; }
+  #adm-reviews .adm-btns { gap:.45rem; }
+  #adm-reviews .adm-btns button { min-height:2.65rem; }
+}
+
+/* Unlock transition: keep the dashboard skeleton visible while the secure overview loads. */
+.auth.unlock-pending { animation:adm-auth-dim .58s cubic-bezier(.2,.75,.25,1) both; }
+.auth.unlock-pending .auth-card { animation:adm-card-unlock .58s cubic-bezier(.2,.75,.25,1) both; }
+.auth.unlock-success { position:fixed; inset:0; z-index:100; pointer-events:none; animation:adm-auth-exit .48s cubic-bezier(.22,.75,.25,1) both; }
+.app.is-entering .main { animation:adm-dashboard-enter .62s cubic-bezier(.2,.75,.25,1) both; }
+.app.is-entering .side { animation:adm-dashboard-enter .52s ease both; }
+.primary.is-loading,.primary:disabled { cursor:wait; opacity:.82; }
+.primary.is-loading span:first-child::after { content:""; display:inline-block; width:.85em; height:.85em; margin-left:.55em; vertical-align:-.08em; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:adm-spin .7s linear infinite; }
+@keyframes adm-auth-dim { 0%{opacity:1} 100%{opacity:.82} }
+@keyframes adm-card-unlock { 0%{transform:translateY(0) scale(1);filter:blur(0)} 45%{transform:translateY(-8px) scale(1.015);filter:blur(.2px)} 100%{transform:translateY(-14px) scale(.97);opacity:.15;filter:blur(5px)} }
+@keyframes adm-auth-exit { to{opacity:0;visibility:hidden;transform:scale(1.025)} }
+@keyframes adm-dashboard-enter { from{opacity:0;transform:translateY(18px) scale(.99)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes adm-spin { to{transform:rotate(360deg)} }
+
+/* Skeletons share the active theme and use a restrained shimmer instead of a blank dashboard. */
+.adm-skeleton { position:relative; overflow:hidden; background:color-mix(in srgb,var(--text) 7%,var(--panel)); border:1px solid var(--line); border-radius:1rem; }
+.adm-skeleton::after { content:""; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--text) 8%,transparent),transparent); animation:adm-shimmer 1.35s ease-in-out infinite; }
+.adm-skeleton-tile { min-height:6.2rem; padding:1rem; display:grid; align-content:start; gap:.65rem; }
+.adm-skeleton-tile i,.adm-skeleton-review .line,.adm-skeleton-review .avatar,.adm-skeleton-chart,.adm-skeleton-donut,.adm-skeleton-lines { display:block; border-radius:.55rem; background:color-mix(in srgb,var(--text) 10%,var(--panel)); }
+.adm-skeleton-tile i:nth-child(1) { width:42%; height:1.4rem; }
+.adm-skeleton-tile i:nth-child(2) { width:68%; height:.7rem; }
+.adm-skeleton-tile i:nth-child(3) { width:28%; height:.55rem; }
+.adm-skeleton-chart { height:13rem; width:100%; }
+.adm-skeleton-donut { width:8rem; height:8rem; border-radius:50%; margin:.5rem auto; }
+.adm-skeleton-lines { width:100%; height:2.8rem; }
+.adm-skeleton-review { min-height:10rem; padding:1rem; display:grid; grid-template-columns:2.5rem minmax(0,1fr); align-content:start; gap:.7rem; }
+.adm-skeleton-review .avatar { grid-row:span 2; width:2.5rem; height:2.5rem; border-radius:50%; }
+.adm-skeleton-review .line { height:.8rem; width:78%; align-self:center; }
+.adm-skeleton-review .line.short { width:48%; }
+.adm-skeleton-review .line.body { grid-column:1/-1; width:100%; height:.65rem; }
+@keyframes adm-shimmer { to{transform:translateX(100%)} }
+@media(prefers-reduced-motion:reduce) {
+  .auth.unlock-pending,.auth.unlock-pending .auth-card,.auth.unlock-success,.app.is-entering .main,.app.is-entering .side { animation:none!important; }
+  .adm-skeleton::after,.primary.is-loading span:first-child::after { animation:none!important; }
+  #adm-reviews .adm-rev { transition:none!important; }
+}
