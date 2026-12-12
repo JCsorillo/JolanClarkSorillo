@@ -80,19 +80,6 @@ out.append("""
   html[data-accent] .eyebrow::before { background: var(--mix); }
   html[data-accent] ::selection { background: color-mix(in srgb, var(--accent-2) 35%, transparent); }
 }
-/* palette picker */
-.pal-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; border: 1px solid var(--color-border-strong, rgba(127,127,127,.3)); background: var(--color-surface, transparent); cursor: pointer; }
-.pal-btn i { width: 1.35rem; height: 1.35rem; border-radius: 50%; background: conic-gradient(var(--accent), var(--accent-2), var(--accent-3), var(--accent)); box-shadow: 0 0 0 2px var(--color-bg, #fff); }
-.pal-menu { position: fixed; z-index: 2147482000; width: min(19rem, calc(100vw - 1.5rem)); max-height: min(30rem, 80vh); overflow: auto; padding: .5rem; border-radius: 1.1rem; background: var(--color-surface-fallback, #fff); color: var(--color-text); border: 1px solid var(--color-border-strong, rgba(127,127,127,.3)); box-shadow: 0 24px 60px -18px rgba(0,0,0,.45); }
-.pal-menu[hidden] { display: none; }
-.pal-menu h2 { margin: .35rem .55rem .5rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); font-weight: 800; }
-.pal-opt { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3rem; padding: .45rem .6rem; border: 0; border-radius: .8rem; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.pal-opt:hover, .pal-opt:focus-visible { background: var(--accent-soft, rgba(127,127,127,.12)); outline: 0; }
-.pal-opt[aria-checked="true"] { background: var(--accent-soft, rgba(127,127,127,.15)); box-shadow: inset 0 0 0 2px var(--accent); }
-.pal-sw { flex: none; width: 2.6rem; height: 1.6rem; border-radius: .55rem; border: 1px solid rgba(127,127,127,.35); }
-.pal-t { display: grid; min-width: 0; line-height: 1.2; }
-.pal-t b { font-size: .92rem; }
-.pal-t small { color: var(--color-muted); font-size: .75rem; }
 """)
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS

@@ -1,9 +1,13 @@
 /* theme.js v4.4.0 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
-const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"]]
+const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Auto · suits each page","#a1a1aa"]]
 const KEY="jcs_accent",valid=v=>PALETTES.some(([id])=>id===v);
-const read=()=>{const cur=document.documentElement.dataset.accent;return valid(cur)?cur:"ocean"};
+const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
+const AUTO=seg==="shop"?"sunrise":(seg==="entertainment"||seg.indexOf("game")===0)?"neon":"ocean";
+const colorOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[2];
+const nameOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[1];
+const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:"auto"}catch{return"auto"}};
 let selected=read();
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobile=window.matchMedia("(max-width: 899px), (pointer: coarse)");
@@ -26,21 +30,22 @@ function mount(){
  const reviews=document.body.dataset.page==="home"&&!homeSlot?document.querySelector("#reviews.reviews-section, [data-reviews].reviews-section"):null;
  const art=document.querySelector(".auth-art"),formWrap=document.querySelector(".auth-form-wrap"),form=document.querySelector(".auth-card");
  const admin=Boolean(art&&formWrap&&form);
- if(!admin&&!homeSlot&&!reviews)return;
+ const pageSlot=(!admin&&!homeSlot&&!reviews&&(seg==="shop"||seg==="entertainment"||seg.indexOf("game")===0))?(()=>{const m=document.querySelector("main");if(!m)return null;const sec=document.createElement("section");sec.className="container section lamp-page-slot";sec.setAttribute("aria-label","Website color lamp");const c=m.querySelector("#contact-section");c?c.before(sec):m.append(sec);return sec})():null;
+ if(!admin&&!homeSlot&&!reviews&&!pageSlot)return;
  const mobileAdmin=admin&&mobile.matches;
- const target=admin?(mobileAdmin?formWrap:art):(homeSlot||reviews);
+ const target=admin?(mobileAdmin?formWrap:art):(homeSlot||reviews||pageSlot);
  if(admin&&mobileAdmin){target.insertBefore(document.createRange().createContextualFragment(markup),form);target.classList.add("lamp-mobile-host")}
- else target.insertAdjacentHTML(admin||homeSlot?"beforeend":"afterbegin",markup);
+ else target.insertAdjacentHTML(admin||homeSlot||pageSlot?"beforeend":"afterbegin",markup);
  const widget=target.querySelector("[data-lamp-widget]");
  if(admin&&!mobileAdmin)widget.classList.add("lamp-admin-display");
  const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
  let startY=null,delta=0,dragged=false,suppressClick=false;
  function apply(id,persist=true){
-  selected=id;document.documentElement.dataset.accent=id;
-  if(persist){try{localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette="manual"}
-  const p=PALETTES.find(([key])=>key===id);
-  name.textContent=p[1];index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
-  widget.style.setProperty("--lamp-color",p[2]);
+  selected=id;const accent=id==="auto"?AUTO:id;document.documentElement.dataset.accent=accent;
+  if(persist){try{id==="auto"?localStorage.removeItem(KEY):localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette=id==="auto"?"auto":"manual"}
+  name.textContent=id==="auto"?"Auto · "+nameOf(AUTO):nameOf(id);
+  index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
+  widget.style.setProperty("--lamp-color",colorOf(accent));
   hint.textContent=mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";
   if(!motion.matches){widget.classList.remove("lamp-direct-flash");void widget.offsetWidth;widget.classList.add("lamp-direct-flash")}
  }
