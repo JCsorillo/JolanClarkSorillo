@@ -267,11 +267,29 @@ function initCommandPalette() {
   });
 }
 
+function organizeClosingSections() {
+  const main = document.querySelector("main#main-content, main.page-main, main");
+  if (!main) return;
+
+  const reviews = main.querySelector("[data-reviews]");
+  const faq = main.querySelector("#faq-section");
+  const contact = main.querySelector("#contact-section");
+
+  // Keep the final visitor journey consistent wherever these shared sections exist:
+  // reviews (social proof) -> FAQ (answer objections) -> contact CTA -> footer.
+  if (contact) {
+    [reviews, faq, contact].filter(Boolean).forEach((section) => main.append(section));
+  } else if (reviews && faq) {
+    main.append(reviews, faq);
+  }
+}
+
 function initShell() {
   const header = document.querySelector("#site-header");
   const footer = document.querySelector("#site-footer");
   if (header) header.innerHTML = renderHeader();
   if (footer) footer.innerHTML = renderFooter();
+  organizeClosingSections();
 
   const siteHeader = document.querySelector(".site-header");
   const setThemeColor = () => {
