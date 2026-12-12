@@ -1,4 +1,4 @@
-/* theme.js v4.3.1 — unboxed illustrated lamp; tap on mobile, pull on desktop. */
+/* theme.js v4.4.0 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
 const PALETTES=[["navy","Arctic cyan","#22d3ee"],["indigo","Indigo","#818cf8"],["emerald","Emerald","#34d399"],["orange","Amber","#fb923c"],["crimson","Rose","#fb7185"],["mono","Moonlight","#cbd5e1"]];
@@ -22,14 +22,15 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 </section>`;
 function mount(){
  if(!document.body||document.querySelector("[data-lamp-widget]"))return;
- const reviews=document.body.dataset.page==="home"?document.querySelector("#reviews.reviews-section, [data-reviews].reviews-section"):null;
+ const homeSlot=document.body.dataset.page==="home"?document.querySelector("[data-home-lamp-slot]"):null;
+ const reviews=document.body.dataset.page==="home"&&!homeSlot?document.querySelector("#reviews.reviews-section, [data-reviews].reviews-section"):null;
  const art=document.querySelector(".auth-art"),formWrap=document.querySelector(".auth-form-wrap"),form=document.querySelector(".auth-card");
  const admin=Boolean(art&&formWrap&&form);
- if(!admin&&!reviews)return;
+ if(!admin&&!homeSlot&&!reviews)return;
  const mobileAdmin=admin&&mobile.matches;
- const target=admin?(mobileAdmin?formWrap:art):reviews;
+ const target=admin?(mobileAdmin?formWrap:art):(homeSlot||reviews);
  if(admin&&mobileAdmin){target.insertBefore(document.createRange().createContextualFragment(markup),form);target.classList.add("lamp-mobile-host")}
- else target.insertAdjacentHTML(admin?"beforeend":"afterbegin",markup);
+ else target.insertAdjacentHTML(admin||homeSlot?"beforeend":"afterbegin",markup);
  const widget=target.querySelector("[data-lamp-widget]");
  if(admin&&!mobileAdmin)widget.classList.add("lamp-admin-display");
  const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
