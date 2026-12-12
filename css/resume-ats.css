@@ -238,7 +238,7 @@ body[data-page="resume"] #resume-print .skills-list > div {
   background: color-mix(in srgb, var(--color-raised) 66%, transparent) !important;
   color: var(--home-muted, var(--color-muted)) !important;
 }
-body[data-page="resume"] :is(.nav-download,.button,.button-primary) {
+body[data-page="resume"] :is(.nav-download,.button:not(.button-secondary),.button-primary) {
   border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent) !important;
   border-radius: 999px !important;
   background: linear-gradient(135deg, var(--accent), var(--accent-2, var(--accent))) !important;
