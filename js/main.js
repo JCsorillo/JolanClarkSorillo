@@ -1151,7 +1151,7 @@ const runModule = () => {
   import("./lively.js?v=3.2.0").catch((error) => {
     console.error("Could not load interactive page enhancements.", error);
   });
-  import("./theme.js?v=4.1.2").catch((error) => {
+  import("./theme.js?v=4.1.3").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };
