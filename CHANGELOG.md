@@ -1,3 +1,19 @@
+## [1.0.12] - 2026-12-13
+
+### Fixed
+- Removed the repeated BFAR Estancia feature block from both Portfolio routes while retaining the complete project overview and the separate case study.
+- Removed repeated BFAR role and contribution-breakdown copy from the homepage; kept one clear role summary, one workflow estimate, and the private-archive disclosure.
+- Removed the Portfolio call-to-action that sent visitors to a private source repository they cannot access.
+- Corrected the homepage "See all reviews" destination to the Contact page's all-reviews section.
+- Added the missing Resume section IDs used by the homepage work-history and project-evidence links.
+- Added intrinsic dimensions to the Mobile Kiosk logo image to reduce layout shift.
+
+### SEO and validation
+- Updated the homepage and Portfolio sitemap last-modified dates.
+- Audited 12 canonical route documents: no broken internal fragment links, missing local assets, duplicate IDs, missing image alt attributes, or invalid JSON-LD blocks were found.
+- Confirmed public review navigation points to Contact and both Resume deep links resolve in source.
+- Live browser/device, performance-score, and production deployment verification remain outstanding.
+
 ## [1.0.11] - 2026-12-13
 
 ### Changed
