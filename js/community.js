@@ -135,9 +135,14 @@
       /* Call Web Share synchronously inside the real click event so Android opens
          its native Sharesheet while transient user activation is still available. */
       shareButton.addEventListener("click", () => {
-        let supported = typeof navigator.share === "function";
-        try { if (supported && navigator.canShare && !navigator.canShare(shareData)) supported = false; } catch { supported = false; }
-        if (!supported) { openMenu(); return; }
+        /* Do not gate on canShare(): some Android browsers report false for a
+           valid URL/text payload even though navigator.share() works. Invoke
+           Web Share directly in the click gesture to preserve user activation. */
+        if (typeof navigator.share !== "function") {
+          openMenu();
+          status.textContent = "Your browser does not support the device share sheet. Choose a sharing option below.";
+          return;
+        }
         try {
           const sharing = navigator.share(shareData);
           Promise.resolve(sharing).then(() => {
