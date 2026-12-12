@@ -5484,3 +5484,24 @@ html:has(body.page-home) {
     font-size: 1.85rem;
   }
 }
+
+/* Closing-section rhythm and portrait clarity refinement v1.0.0.
+   Shared by every page that renders the review / FAQ / contact sequence. */
+html body #contact-section {
+  margin-block-end: 0 !important;
+}
+html body #site-footer {
+  margin-block-start: 0 !important;
+}
+html body.page-home .home-hero-portrait,
+html body.page-home .home-hero-portrait.reveal,
+html body.page-home .home-hero-portrait.reveal.is-visible {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+html body.page-home .home-hero-portrait img {
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
