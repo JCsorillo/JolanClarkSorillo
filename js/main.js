@@ -1098,9 +1098,26 @@ function initGlobalMediaCoordinator() {
   });
 }
 
+
+function initImageProtection() {
+  // Discourage casual image extraction (right-click menus, long-press callouts and dragging).
+  // This is a deterrent only; browsers cannot prevent screenshots or all forms of copying.
+  document.addEventListener("contextmenu", (event) => {
+    if (event.target.closest?.("img, picture, figure")) event.preventDefault();
+  });
+  document.addEventListener("dragstart", (event) => {
+    if (event.target.closest?.("img, picture")) event.preventDefault();
+  });
+  document.querySelectorAll("img").forEach((img) => {
+    img.draggable = false;
+    img.setAttribute("draggable", "false");
+  });
+}
+
 const runModule = () => {
   window.addEventListener("hashchange", alignLocationHash);
   try { initShell(); } catch (e) { console.error("initShell error:", e); }
+  try { initImageProtection(); } catch (e) { console.error("initImageProtection error:", e); }
   try { initContactForm(); } catch (e) { console.error("initContactForm error:", e); }
   try { initGameFilters(); } catch (e) { console.error("initGameFilters error:", e); }
   let projectLoad = Promise.resolve();
