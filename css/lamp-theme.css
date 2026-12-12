@@ -54,35 +54,33 @@ html { transition: --accent .58s cubic-bezier(.22,.8,.25,1), --accent-soft .58s 
 }
 
 
-/* v2.0.0 — Hard-anchor the rendered lamp artwork to the left and close the arcade handoff. */
+/* v2.1.0 — Place the Leisure lamp in the true right-hand corner. */
 html body.page-inner [data-leisure-lamp-slot]{
- position:relative!important;display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;
+ position:relative!important;display:flex!important;justify-content:flex-end!important;align-items:flex-start!important;
  width:100%!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important
 }
 html body.page-inner [data-leisure-lamp-slot]>[data-lamp-widget]{
  position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;
- width:min(11rem,100%)!important;max-width:100%!important;margin:0!important;padding:0!important;
- transform:none!important;align-items:flex-start!important;justify-content:flex-start!important;gap:.08rem!important
+ width:min(11rem,100%)!important;max-width:100%!important;margin:0 0 0 auto!important;padding:0!important;
+ transform:none!important;align-items:flex-end!important;justify-content:flex-end!important;gap:.08rem!important
 }
 html body.page-inner [data-leisure-lamp-slot] .lamp-direct-scene{
- display:flex!important;justify-content:flex-start!important;align-items:center!important;
+ display:flex!important;justify-content:flex-end!important;align-items:center!important;
  width:100%!important;min-height:7.5rem!important;margin:0!important;padding:0!important
 }
 html body.page-inner [data-leisure-lamp-slot] .lamp-direct-art{
  display:block!important;flex:0 0 auto!important;height:8.8rem!important;width:auto!important;
- max-width:none!important;margin:0!important;transform:translateX(-.65rem)!important
+ max-width:none!important;margin:0!important;transform:none!important
 }
 html body.page-inner [data-leisure-lamp-slot] .lamp-direct-meta,
 html body.page-inner [data-leisure-lamp-slot] .lamp-direct-hint{
- display:flex!important;align-self:flex-start!important;width:100%!important;
- justify-content:flex-start!important;text-align:left!important;margin-inline:0!important
+ display:flex!important;align-self:flex-end!important;width:100%!important;
+ justify-content:flex-end!important;text-align:right!important;margin-inline:0!important
 }
-html body.page-inner #play{
- margin-block-start:-3.25rem!important;padding-block-start:0!important
-}
+html body.page-inner #play{margin-block-start:-3.25rem!important;padding-block-start:0!important}
 @media(max-width:640px){
  html body.page-inner [data-leisure-lamp-slot]>[data-lamp-widget]{width:min(10.5rem,100%)!important}
  html body.page-inner [data-leisure-lamp-slot] .lamp-direct-scene{min-height:7.6rem!important}
- html body.page-inner [data-leisure-lamp-slot] .lamp-direct-art{height:8.8rem!important;transform:translateX(-.7rem)!important}
+ html body.page-inner [data-leisure-lamp-slot] .lamp-direct-art{height:8.8rem!important}
  html body.page-inner #play{margin-block-start:-3.5rem!important;padding-block-start:0!important}
 }
