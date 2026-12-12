@@ -9,8 +9,8 @@ const pages = [
   ["portfolio.html", "Portfolio", "portfolio"],
   ["about.html", "About", "about"],
   ["resume.html", "Resume", "resume"],
-  ["entertainment.html", "Play", "entertainment"],
   ["contact.html", "Contact", "contact"],
+  ["entertainment.html", "Play", "entertainment"],
 ];
 
 const iconSvg = (name, size = 20, className = "") =>
