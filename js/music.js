@@ -37,7 +37,7 @@ export function initMusic() {
       <button class="player-skip-button" type="button" data-player-previous aria-label="Previous track">${icon.previous}</button>
       <button class="round-btn-main" type="button" data-player-toggle aria-label="Play">${icon.play}</button>
       <button class="player-skip-button" type="button" data-player-next aria-label="Next track">${icon.next}</button>
-      <button class="icon-btn-toggle" type="button" data-repeat-btn data-mode="all" aria-label="Repeat all" aria-pressed="true">${icon.repeat}</button>
+      <button class="icon-btn-toggle" type="button" data-repeat-btn data-mode="off" aria-label="Repeat off" aria-pressed="false">${icon.repeat}</button>
       <label class="player-volume-control">
         <span class="visually-hidden">Volume</span>
         <span class="player-volume-icon">${icon.volume}</span>
@@ -71,7 +71,8 @@ export function initMusic() {
   volume.value = String(Number.isFinite(savedVolume) ? Math.min(1, Math.max(0, savedVolume)) : 0.8);
   audio.volume = Number(volume.value);
   let shuffle = Boolean(savedState.shuffle);
-  let repeatMode = ["all", "one", "off"].includes(savedState.repeatMode) ? savedState.repeatMode : "all";
+  // Playlist repeat is opt-in. Migrate the old default "all" to off.
+  let repeatMode = savedState.repeatMode === "one" ? "one" : "off";
   let activeIndex = -1;
   let previousIndex = -1;
   let shuffleQueue = [];
@@ -307,8 +308,8 @@ export function initMusic() {
       audio.currentTime = 0;
       startPlayback();
     } else {
-      // Always continue to the next track. Repeat controls what happens
-      // after the end of the full playlist, not after each individual song.
+      // Normal playback advances through the playlist, then stops at the end.
+      // Playlist repeat is opt-in; single-track repeat is handled above.
       playNext();
     }
   });
