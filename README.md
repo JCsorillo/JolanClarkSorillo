@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.0.8
+**Current version:** 5.0.9
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.0.9** — Changed the Top 30 player to stop after the final track by default, preserving opt-in playlist repeat and single-track repeat; made the review-share button invoke the native device share sheet on the first tap, with the existing accessible sharing menu as fallback.
 
 - **v5.0.8** — Restored the homepage capability section to a balanced two-column Bento grid with a centered final card; replaced the review-share action with an accessible social sharing menu and clear copy feedback; added personal fishing and badminton equipment details to About. Bumped affected asset references and service-worker cache.
 
