@@ -41,7 +41,7 @@ function mount(){
   const p=PALETTES.find(([key])=>key===id);
   name.textContent=p[1];index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
   widget.style.setProperty("--lamp-color",p[2]);
-  hint.textContent=mobile.matches?"Tap the lamp's pull cord to change the site's accent color.":"Pull the cord down and release to change the site's accent color.";
+  hint.textContent=mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";
   if(!motion.matches){widget.classList.remove("lamp-direct-flash");void widget.offsetWidth;widget.classList.add("lamp-direct-flash")}
  }
  function advance(){const n=(PALETTES.findIndex(([id])=>id===selected)+1)%PALETTES.length;apply(PALETTES[n][0])}
