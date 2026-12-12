@@ -52,3 +52,12 @@ html { transition: --accent .58s cubic-bezier(.22,.8,.25,1), --accent-soft .58s 
   html { transition: none !important; }
   .lamp-direct-cord-hit,.lamp-direct-shade,.lamp-direct-dot,.lamp-direct-beam,.lamp-direct-cord-tip { transition: none !important; }
 }
+
+
+/* v1.6.0 — Leisure lamp fills the open left-side space before the arcade. */
+.page-home .leisure-lamp-slot{position:relative;z-index:1;display:grid;justify-items:start;align-items:center;width:min(17rem,46%);min-height:13rem;margin:.35rem 0 0;overflow:visible}
+.page-home .leisure-lamp-slot>.lamp-direct{width:100%;margin:0!important}
+.page-home .leisure-lamp-slot .lamp-direct-scene{min-height:9rem}
+.page-home .leisure-lamp-slot .lamp-direct-art{height:9rem;max-width:100%}
+.page-home .leisure-lamp-slot .lamp-direct-meta,.page-home .leisure-lamp-slot .lamp-direct-hint{text-align:left;justify-content:flex-start}
+@media(max-width:640px){.page-home .leisure-lamp-slot{width:min(12rem,48vw);min-height:10rem;margin:.15rem 0 0}.page-home .leisure-lamp-slot .lamp-direct-scene{min-height:7.5rem}.page-home .leisure-lamp-slot .lamp-direct-art{height:7.5rem}.page-home .leisure-lamp-slot .lamp-direct-hint{font-size:.62rem;line-height:1.3}}
