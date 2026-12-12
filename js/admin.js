@@ -176,11 +176,18 @@
   const load = async () => {
     const firstLoad = !sessionReady;
     const app = $("adm-app"), authScreen = $("adm-auth");
+    let authExitTimer = 0, authHideTimer = 0;
     if (firstLoad) {
       app.hidden = false;
-      app.classList.add("is-loading", "is-entering");
+      app.classList.add("is-loading");
       app.setAttribute("aria-busy", "true");
       showDashboardSkeleton();
+      authScreen.classList.add("unlock-pending");
+      authExitTimer = window.setTimeout(() => authScreen.classList.add("unlock-success"), 160);
+      authHideTimer = window.setTimeout(() => {
+        authScreen.hidden = true;
+        authScreen.classList.remove("unlock-pending", "unlock-success");
+      }, 620);
     }
     try {
       const d = await rpc({ action: "overview" });
@@ -190,16 +197,16 @@
       if (firstLoad) {
         sessionReady = true;
         app.classList.remove("is-loading");
+        app.classList.add("is-entering");
         app.removeAttribute("aria-busy");
-        authScreen.classList.add("unlock-success");
-        window.setTimeout(() => {
-          authScreen.hidden = true;
-          authScreen.classList.remove("unlock-success");
-          app.classList.remove("is-entering");
-        }, 520);
+        window.setTimeout(() => app.classList.remove("is-entering"), 700);
       }
     } catch (error) {
       if (firstLoad) {
+        window.clearTimeout(authExitTimer);
+        window.clearTimeout(authHideTimer);
+        authScreen.hidden = false;
+        authScreen.classList.remove("unlock-pending", "unlock-success");
         app.hidden = true;
         app.classList.remove("is-loading", "is-entering");
         app.removeAttribute("aria-busy");
