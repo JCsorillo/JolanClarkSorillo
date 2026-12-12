@@ -1,3 +1,8 @@
+## v1.11.0 — Resume education card overflow fix
+- Prevent the Education/Credentials entry from inheriting the full-height bento-card rule.
+- Keep the Education panel content-sized and remove the unnecessary nested card surface.
+- Preserve the shared review component and responsive mobile layout.
+
 # Changelog
 
 Notable changes to the Jolan Clark A. Sorillo website.
