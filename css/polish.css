@@ -371,3 +371,74 @@ textarea:focus-visible, select:focus-visible {
   .page-inner .calendar-timezone { font-size: .5rem; }
   .page-inner .calendar-day { min-height: 2.45rem; }
 }
+
+
+/* Homepage arcade carousel — centered controls, stronger play action, tighter rhythm */
+.page-home .game-arcade-preview {
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.page-home .game-preview-play {
+  min-height: 3.35rem;
+  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+}
+
+.page-home .game-carousel-controls {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding-top: 0.9rem;
+}
+
+.page-home .game-carousel-controls > p {
+  max-width: 34rem;
+  text-align: center;
+}
+
+.page-home .game-carousel-buttons {
+  width: 100%;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.page-home .game-carousel-dots {
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.page-home .game-carousel-buttons > button {
+  flex: 0 0 2.65rem;
+  width: 2.65rem;
+  height: 2.65rem;
+}
+
+@media (max-width: 700px) {
+  .page-home .page-main > section.container:not(.home-contact):not(.home-hero) {
+    padding-block: clamp(2.4rem, 5.4vw, 4.5rem);
+  }
+
+  .page-home #arcade-preview {
+    padding-bottom: clamp(1.75rem, 3.8vw, 3rem);
+  }
+
+  .page-home #faq-section {
+    padding-top: clamp(1.75rem, 3.8vw, 3rem);
+  }
+
+  .page-home .game-preview-play {
+    width: min(100%, 24rem);
+    min-height: 3.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .page-home .game-carousel-controls {
+    align-items: center;
+    width: 100%;
+  }
+
+  .page-home .game-carousel-buttons {
+    width: 100%;
+  }
+}

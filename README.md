@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.0.3
+**Current version:** 5.0.4
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,6 +10,7 @@ A personal professional portfolio hosted on GitHub Pages, showcasing IT support,
 
 ### Changelog
 
+- **v5.0.4** — Centered the homepage arcade carousel controls, improved the mobile Play button proportions, tightened homepage section spacing, and refreshed the homepage polish stylesheet and service-worker cache.
 - **v5.0.3** — Routed every review invitation to the Contact page review form, added clipboard fallback for browsers where native sharing is unavailable or fails, and exposed a copyable link when browser permissions block copying.
 - **v5.0.2** — Removed the Source repository action from featured project cards while retaining the Visit Live Site action.
 - **v5.0.1** — Removed BFAR Estancia from the homepage carousel while preserving its portfolio record. Fixed summary-only carousel cards throwing during navigation, guarded iframe preview load/unload races, refreshed the preview loading surface, and bumped relevant asset and service-worker caches.
