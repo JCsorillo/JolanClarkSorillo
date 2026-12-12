@@ -1,3 +1,4 @@
+/* v1.5.1 — separate mobile homepage lamp artwork from its caption and hint. */
 /* v1.5.0 — lamp cord meets the shade edge; tactile pull + animated accent interpolation. */
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #22d3ee; }
 @property --accent-soft { syntax: "<color>"; inherits: true; initial-value: rgba(34,211,238,.14); }
@@ -41,7 +42,30 @@ html { transition: --accent .58s cubic-bezier(.22,.8,.25,1), --accent-soft .58s 
 .page-home .home-hero-lamp-slot .lamp-direct-beam{inset:12% 8%}
 .page-home .home-hero-lamp-slot .lamp-direct-meta{font-size:clamp(.7rem,1vw,.82rem)}
 .page-home .home-hero-lamp-slot .lamp-direct-hint{font-size:clamp(.68rem,.9vw,.78rem)}
-@media(max-width:640px){.page-home .home-hero-lamp-slot{justify-self:center;width:min(78%,20rem);max-height:25rem;aspect-ratio:.9}.page-home .home-hero-lamp-slot .lamp-direct-art{height:min(70%,18rem)}}
+@media(max-width:640px){
+ .page-home .home-hero-lamp-slot{
+  justify-self:center;align-self:center;width:min(72%,16rem);max-width:100%;
+  min-height:0;max-height:none;aspect-ratio:auto;overflow:visible;
+  padding-block:.35rem .75rem
+ }
+ .page-home .home-hero-lamp-slot>.lamp-theme-widget.lamp-direct{
+  width:100%;height:auto;min-height:0;gap:.3rem;justify-content:flex-start
+ }
+ .page-home .home-hero-lamp-slot .lamp-direct-scene{
+  flex:0 0 13rem;height:13rem;min-height:13rem;width:100%;overflow:visible
+ }
+ .page-home .home-hero-lamp-slot .lamp-direct-art{
+  display:block;height:100%;max-height:13rem;max-width:90%;width:auto
+ }
+ .page-home .home-hero-lamp-slot .lamp-direct-meta{
+  position:relative;z-index:2;min-height:1.25rem;margin-top:.15rem;
+  line-height:1.35;text-align:center
+ }
+ .page-home .home-hero-lamp-slot .lamp-direct-hint{
+  position:relative;z-index:2;max-width:17rem;margin:.15rem auto 0;
+  padding-inline:.5rem;line-height:1.4;text-align:center
+ }
+}
 @media(prefers-reduced-motion:reduce){.page-home .home-hero-lamp-slot .lamp-direct-art{filter:none}}
 
 /* v1.5.0 — smooth color change on lamp hardware and pull/release feedback. */
