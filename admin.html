@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a0c16">
 <title>Admin — Jolan Clark A. Sorillo</title><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="/css/loader.css?v=1.1.0"><script src="/js/boot.js?v=4.1.0"></script><script src="/js/loader.js?v=1.2.1"></script>
-<link rel="stylesheet" href="/css/tokens.css?v=2.2.6"><link rel="stylesheet" href="/css/theme.css?v=3.1.1"><link rel="stylesheet" href="/css/admin-ui.css?v=2.3.2">
+<link rel="stylesheet" href="/css/tokens.css?v=2.2.6"><link rel="stylesheet" href="/css/theme.css?v=3.1.1"><link rel="stylesheet" href="/css/admin-ui.css?v=2.3.3">
 <link rel="stylesheet" href="/css/lamp-theme.css?v=1.3.0"><script src="/js/theme.js?v=4.3.0" defer></script>
 </head>
 <body>
@@ -22,6 +22,7 @@
       <label for="adm-pass">Admin passphrase</label>
       <div class="field"><svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><input id="adm-pass" type="password" autocomplete="current-password" placeholder="Your passphrase" required><button type="button" id="adm-eye" class="eye" aria-label="Show passphrase" aria-pressed="false">Show</button></div>
       <button type="submit" class="primary"><span>Unlock console</span><span aria-hidden="true">→</span></button>
+      <div class="adm-login-loading" id="adm-login-loading" role="status" aria-live="polite" hidden><p>Verifying your credentials and preparing your workspace…</p><div class="adm-skeleton-grid" aria-hidden="true"><span class="adm-skeleton-tile"></span><span class="adm-skeleton-tile"></span><span class="adm-skeleton-tile"></span></div><div class="adm-skeleton-chart" aria-hidden="true"></div></div>
       <p class="msg" id="adm-login-msg" role="alert" aria-live="polite"></p><p class="secure"><i aria-hidden="true"></i>Five wrong tries lock access for 15 minutes.</p><a href="/" class="back">← Back to site</a>
     </form>
   </main>
@@ -67,5 +68,5 @@
   </div>
 </div>
 <dialog id="adm-confirm" class="adm-confirm" aria-labelledby="adm-confirm-title"><form method="dialog" class="adm-confirm-card"><p class="eyebrow">Please confirm</p><h2 id="adm-confirm-title">Are you sure?</h2><p id="adm-confirm-copy">This action cannot be undone.</p><div class="adm-btns"><button type="submit" value="cancel" class="ghost">No, go back</button><button type="submit" value="confirm" class="primary" id="adm-confirm-yes">Yes, continue</button></div></form></dialog>
-<script src="/js/admin-shop.js?v=1.1.0"></script><script src="/js/admin.js?v=2.3.0"></script>
+<script src="/js/admin-shop.js?v=1.1.0"></script><script src="/js/admin.js?v=2.3.1"></script>
 </body></html>

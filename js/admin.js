@@ -39,6 +39,13 @@
   };
   const icon = (name) => { const w = el("span", "adm-ico"); const s = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }); s.innerHTML = ICONS[name]; w.append(s); return w; };
   let reviews = [], filter = "all", last30 = [];
+  let loginPending = false;
+  const setLoginLoading = (loading) => {
+    const form = $("adm-login"), button = form?.querySelector('button[type="submit"]'), panel = $("adm-login-loading");
+    if (panel) panel.hidden = !loading;
+    if (button) { button.disabled = loading; button.classList.toggle("is-loading", loading); button.querySelector("span").textContent = loading ? "Verifying access…" : "Unlock console"; }
+    if (form) form.setAttribute("aria-busy", String(loading));
+  };
 
   const delta = (now, prev) => {
     const d = el("span", "adm-delta");
@@ -161,15 +168,29 @@
     if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
   };
 
-  $("adm-login").addEventListener("submit", async (e) => {
-    e.preventDefault(); const m = $("adm-login-msg"); m.textContent = "";
-    const password = $("adm-pass").value;
-    $("adm-pass").value = "";
+  const attemptLogin = async () => {
+    if (loginPending) return;
+    const input = $("adm-pass"), m = $("adm-login-msg"), password = input.value;
+    if (!password) return;
+    loginPending = true; m.textContent = ""; input.value = ""; setLoginLoading(true);
     try {
       const auth = await rpc({ action: "login", password });
       session = auth.token;
       await load();
-    } catch (err) { m.textContent = err.message; session = ""; }
+    } catch (err) {
+      m.textContent = err.message;
+      session = "";
+      input.focus();
+    } finally {
+      loginPending = false;
+      setLoginLoading(false);
+    }
+  };
+  $("adm-login").addEventListener("submit", (e) => { e.preventDefault(); attemptLogin(); });
+  $("adm-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); attemptLogin(); } });
+  $("adm-pass").addEventListener("blur", (e) => {
+    if (e.relatedTarget?.closest?.('button[type="submit"], #adm-eye')) return;
+    if (e.currentTarget.value && !loginPending) attemptLogin();
   });
   $("adm-refresh").addEventListener("click", () => { say("", true); load().catch((e) => say(e.message)); });
   const lock = async () => {
