@@ -1518,3 +1518,16 @@ body.page-inner .game-panel {
 @media(max-width:700px){.quick-tools-grid.quick-tools-launcher{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.quick-tool-launch{flex-direction:column;align-items:flex-start;justify-content:center;min-height:6.2rem;padding:.8rem;gap:.55rem;border-radius:.95rem}.quick-tool-launch>span:nth-child(2){gap:.15rem}.quick-tool-launch strong{font-size:.82rem}.quick-tool-launch small{font-size:.65rem}.quick-tool-chevron{display:none}}
 @media(max-width:360px){.quick-tools-grid.quick-tools-launcher{grid-template-columns:1fr}.quick-tool-launch{flex-direction:row;align-items:center;min-height:4.5rem}.quick-tool-launch small{font-size:.7rem}.quick-tool-chevron{display:block}}
 @media(prefers-reduced-motion:reduce){.quick-tool-launch{transition:none!important}}
+
+/* Calendar dialog: no nested scroll cage; keep the month and close action together. */
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])){width:min(94vw,48rem);max-width:48rem;max-height:calc(100dvh - 1.25rem);overflow:hidden}
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .quick-tool-dialog-card{display:flex;flex-direction:column;gap:.75rem;max-height:calc(100dvh - 1.25rem);overflow:visible;padding:clamp(.8rem,2.5vw,1.25rem)}
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .quick-tool-dialog-header{margin:0;flex:0 0 auto}
+.quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .quick-tool-close{display:none}
+.quick-tool-calendar-panel{min-height:0;overflow:visible}
+.quick-tool-calendar-panel .calendar-panel{padding:0;margin:0}
+.quick-tool-calendar-panel .calendar-heading{margin-bottom:.65rem}
+.quick-tool-calendar-panel .calendar-days{min-height:0}
+.quick-tool-calendar-panel .calendar-days button,.quick-tool-calendar-panel .calendar-days [role=button]{min-height:clamp(2.35rem,6vw,3.25rem)}
+.quick-tool-calendar-close{display:block;width:100%;min-height:2.9rem;flex:0 0 auto;border:1px solid var(--inner-line,var(--color-border));border-radius:999px;background:var(--accent,#087f91);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.quick-tool-calendar-close:focus-visible{outline:3px solid var(--color-focus,#7898d8);outline-offset:3px}
