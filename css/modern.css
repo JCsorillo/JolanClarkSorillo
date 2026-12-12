@@ -1327,3 +1327,19 @@
   .quick-tools-launcher .quick-tool-launch { min-height: 68px; }
   .quick-tools-launcher .quick-tool-launch strong { font-size: .66rem; }
 }
+
+
+/* Shareable review invitation */
+.review-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+}
+.review-form-actions .button { margin: 0; }
+.review-share-button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.review-share-button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 480px) {
+  .review-form-actions { display: grid; grid-template-columns: 1fr; }
+  .review-form-actions .button { width: 100%; }
+}
