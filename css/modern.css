@@ -1396,3 +1396,39 @@
   .quick-tools-launcher .quick-tool-launch strong { font-size: .56rem; letter-spacing: -.02em; }
   .quick-tools-launcher .quick-tool-icon { width: 2.1rem; height: 2.1rem; }
 }
+
+
+/* v4.14.0 — compact four-across utility launcher at every viewport width */
+.quick-tools-launcher {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(.45rem, 1.25vw, .85rem) !important;
+  align-items: stretch;
+}
+.quick-tools-launcher .quick-tool-launch {
+  min-width: 0; min-height: clamp(5.5rem, 9vw, 7.25rem);
+  padding: clamp(.55rem, 1.5vw, 1rem);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: .45rem;
+}
+.quick-tools-launcher .quick-tool-launch > span:nth-child(2) { display: block; min-width: 0; }
+.quick-tools-launcher .quick-tool-launch strong {
+  display: block; font-size: clamp(.68rem, 1.15vw, .9rem); line-height: 1.15; white-space: nowrap;
+}
+.quick-tools-launcher .quick-tool-launch small, .quick-tools-launcher .quick-tool-chevron { display: none; }
+.quick-tools-launcher .quick-tool-icon {
+  width: clamp(2.35rem, 4.2vw, 3rem); height: clamp(2.35rem, 4.2vw, 3rem); min-width: 0; margin: 0;
+}
+.quick-tools-launcher .quick-tool-icon svg { width: 58%; height: 58%; }
+@media (max-width: 700px) {
+  .quick-tools-launcher { gap: .4rem !important; }
+  .quick-tools-launcher .quick-tool-launch { min-height: 5rem; padding: .45rem .15rem; gap: .3rem; border-radius: 1rem; }
+  .quick-tools-launcher .quick-tool-launch strong { font-size: clamp(.58rem, 2.5vw, .72rem); }
+  .quick-tools-launcher .quick-tool-icon { width: 2.45rem; height: 2.45rem; }
+}
+@media (max-width: 360px) {
+  .quick-tools-launcher { gap: .25rem !important; }
+  .quick-tools-launcher .quick-tool-launch { min-height: 4.55rem; border-radius: .8rem; }
+  .quick-tools-launcher .quick-tool-launch strong { font-size: .56rem; letter-spacing: -.02em; }
+  .quick-tools-launcher .quick-tool-icon { width: 2.1rem; height: 2.1rem; }
+}
