@@ -65,9 +65,9 @@
   const mount = () => {
     if (!document.body || document.querySelector("[data-lamp-widget]")) return;
     const headerActions = document.querySelector(".site-header .nav-actions");
-    const adminBrand = document.querySelector(".auth-mobile-brand");
-    const mountPoint = headerActions || adminBrand || document.body;
-    mountPoint.insertAdjacentHTML("beforeend", lampMarkup);
+    const adminCard = document.querySelector(".auth-card");
+    const mountPoint = headerActions || adminCard || document.body;
+    mountPoint.insertAdjacentHTML(headerActions ? "beforeend" : "afterbegin", lampMarkup);
     const widget = document.querySelector("[data-lamp-widget]");
     const trigger = widget.querySelector(".lamp-theme-trigger");
     const panel = widget.querySelector(".lamp-theme-panel");
