@@ -27,15 +27,16 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 function mount(){
  if(!document.body||document.querySelector("[data-lamp-widget]"))return;
  const homeSlot=document.body.dataset.page==="home"?document.querySelector("[data-home-lamp-slot]"):null;
+ const shopSlot=document.body.dataset.page==="shop"?document.querySelector("[data-shop-lamp-slot]"):null;
  const reviews=document.body.dataset.page==="home"&&!homeSlot?document.querySelector("#reviews.reviews-section, [data-reviews].reviews-section"):null;
  const art=document.querySelector(".auth-art"),formWrap=document.querySelector(".auth-form-wrap"),form=document.querySelector(".auth-card");
  const admin=Boolean(art&&formWrap&&form);
- const pageSlot=(!admin&&!homeSlot&&!reviews&&(seg==="shop"||seg==="entertainment"||seg.indexOf("game")===0))?(()=>{const m=document.querySelector("main");if(!m)return null;const sec=document.createElement("section");sec.className="container section lamp-page-slot";sec.setAttribute("aria-label","Website color lamp");const c=m.querySelector("#contact-section");c?c.before(sec):m.append(sec);return sec})():null;
- if(!admin&&!homeSlot&&!reviews&&!pageSlot)return;
+ const pageSlot=(!admin&&!homeSlot&&!shopSlot&&!reviews&&(seg==="entertainment"||seg.indexOf("game")===0))?(()=>{const m=document.querySelector("main");if(!m)return null;const sec=document.createElement("section");sec.className="container section lamp-page-slot";sec.setAttribute("aria-label","Website color lamp");const c=m.querySelector("#contact-section");c?c.before(sec):m.append(sec);return sec})():null;
+ if(!admin&&!homeSlot&&!shopSlot&&!reviews&&!pageSlot)return;
  const mobileAdmin=admin&&mobile.matches;
- const target=admin?(mobileAdmin?formWrap:art):(homeSlot||reviews||pageSlot);
+ const target=admin?(mobileAdmin?formWrap:art):(homeSlot||shopSlot||reviews||pageSlot);
  if(admin&&mobileAdmin){target.insertBefore(document.createRange().createContextualFragment(markup),form);target.classList.add("lamp-mobile-host")}
- else target.insertAdjacentHTML(admin||homeSlot||pageSlot?"beforeend":"afterbegin",markup);
+ else target.insertAdjacentHTML(admin||homeSlot||shopSlot||pageSlot?"beforeend":"afterbegin",markup);
  const widget=target.querySelector("[data-lamp-widget]");
  if(admin&&!mobileAdmin)widget.classList.add("lamp-admin-display");
  const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
