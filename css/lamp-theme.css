@@ -140,3 +140,14 @@
 @media (prefers-reduced-motion: reduce) {
   .lamp-theme-widget.lamp-pulled .lamp-scene-shade { animation: none !important; }
 }
+
+.auth-card > .lamp-theme-widget {
+  align-self: flex-end;
+  margin: 0 0 .35rem auto;
+}
+.auth-card > .lamp-theme-widget .lamp-theme-trigger {
+  width: 2.4rem;
+  min-width: 2.4rem;
+  height: 2.4rem;
+  min-height: 2.4rem;
+}
