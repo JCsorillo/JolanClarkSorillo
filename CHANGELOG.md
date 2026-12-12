@@ -2,6 +2,20 @@
 
 Notable changes to the Jolan Clark A. Sorillo website.
 
+## [1.0.7] - 2026-12-13
+
+### Fixed
+- Synced the Resume review section with the shared review component used across the other site pages.
+- Removed the extra outer Resume review panel; the section heading and review wall now sit directly on the page background.
+- Restored one consistent glass card around the review form, matching shared card radius, padding, theme-aware surface, border, and shadow.
+- Matched form input, rating, action-button, and mobile stacking styles to the shared review component.
+- Kept the review form functional and preserved a plain white print/PDF layout.
+
+### Validation
+- Confirmed the Resume markup already uses the same review component structure and data attributes as the other pages.
+- Corrected the Resume-only stylesheet overrides that had flattened the shared form card and added a second outer panel.
+- Live browser/device visual regression remains pending deployment.
+
 ## [1.0.1] - 2026-12-12
 
 ### Fixed
