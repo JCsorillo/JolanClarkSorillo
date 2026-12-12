@@ -87,3 +87,15 @@ html body.page-inner #play{margin-block-start:-3.25rem!important;padding-block-s
  html body.page-inner [data-leisure-lamp-slot] .lamp-direct-art{height:11rem!important}
  html body.page-inner #play{margin-block-start:-3.5rem!important;padding-block-start:0!important}
 }
+
+/* v2.3.0 — Tight, natural spacing between the lamp and the arcade heading. */
+html body.page-inner #quick-tools{
+ padding-bottom:.45rem!important;margin-bottom:0!important
+}
+html body.page-inner #play{
+ margin-block-start:0!important;padding-block-start:.65rem!important
+}
+@media(max-width:640px){
+ html body.page-inner #quick-tools{padding-bottom:.2rem!important}
+ html body.page-inner #play{margin-block-start:0!important;padding-block-start:.4rem!important}
+}
