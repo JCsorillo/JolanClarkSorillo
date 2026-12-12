@@ -1103,7 +1103,7 @@ function initImageProtection() {
   // Discourage casual image extraction (right-click menus, long-press callouts and dragging).
   // This is a deterrent only; browsers cannot prevent screenshots or all forms of copying.
   document.addEventListener("contextmenu", (event) => {
-    if (event.target.closest?.("img, picture, figure")) event.preventDefault();
+    if (event.target.closest?.("img, picture")) event.preventDefault();
   });
   document.addEventListener("dragstart", (event) => {
     if (event.target.closest?.("img, picture")) event.preventDefault();
