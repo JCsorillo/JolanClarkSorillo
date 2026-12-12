@@ -1593,3 +1593,37 @@ html body img {
 .jc-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
 .jc-toast[data-tone="warn"] { background: #b45309; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .jc-toast { transition: opacity .15s ease; transform: translate(-50%, 0); } }
+
+
+/* v4.16.1 — cookie preferences is a plain underlined footer text link, never a button box. */
+html body .site-footer .footer-legal-links button.cookie-preferences-button,
+html body .site-footer .footer-legal-links .cookie-preferences-button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  text-align: inherit !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+html body .site-footer .footer-legal-links button.cookie-preferences-button:hover,
+html body .site-footer .footer-legal-links button.cookie-preferences-button:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--accent, currentColor) !important;
+}
