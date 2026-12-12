@@ -251,3 +251,32 @@ a{color:inherit}
 @keyframes adm-shimmer{to{background-position-x:-220%}}
 @keyframes adm-login-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.adm-login-loading,.adm-skeleton-tile,.adm-skeleton-chart{animation:none}}
+
+
+/* v2.4.0 — successful unlock transition and dashboard loading skeletons. */
+#adm-app.is-loading { visibility:visible; }
+#adm-app.is-loading .main { opacity:.92; }
+#adm-app.is-entering .main { animation:adm-dashboard-enter .62s cubic-bezier(.2,.75,.25,1) both; }
+#adm-app.is-entering .side { animation:adm-dashboard-enter .5s ease both; }
+#adm-auth.unlock-pending { animation:adm-auth-dim .42s ease both; }
+#adm-auth.unlock-success { position:fixed; inset:0; z-index:100; pointer-events:none; animation:adm-auth-exit .42s ease both; }
+.adm-skeleton-tile,.adm-skeleton-chart,.adm-skeleton-donut,.adm-skeleton-review .line,.adm-skeleton-review .avatar {
+  display:block; position:relative; overflow:hidden; border-radius:.7rem;
+  background:linear-gradient(100deg,var(--line) 20%,color-mix(in srgb,var(--panel) 75%,white) 38%,var(--line) 58%);
+  background-size:220% 100%; animation:adm-shimmer 1.2s ease-in-out infinite;
+}
+.adm-skeleton-tile { min-height:5.6rem; }
+.adm-skeleton-chart { width:100%; height:11rem; }
+.adm-skeleton-donut { width:7rem; height:7rem; border-radius:50%; margin:1rem auto; }
+.adm-skeleton-review { display:grid; grid-template-columns:2.5rem minmax(0,1fr); gap:.65rem; padding:.9rem; margin:.5rem 0; border:1px solid var(--line); border-radius:.9rem; }
+.adm-skeleton-review .avatar { grid-row:span 2; width:2.5rem; height:2.5rem; border-radius:50%; }
+.adm-skeleton-review .line { height:.7rem; width:75%; align-self:center; }
+.adm-skeleton-review .line.short { width:45%; }
+.adm-skeleton-review .line.body { grid-column:1/-1; width:100%; }
+@keyframes adm-auth-dim { to { opacity:.72; transform:scale(.99); } }
+@keyframes adm-auth-exit { to { opacity:0; visibility:hidden; transform:scale(1.02); } }
+@keyframes adm-dashboard-enter { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) {
+  #adm-app.is-entering .main,#adm-app.is-entering .side,#adm-auth.unlock-pending,#adm-auth.unlock-success,
+  .adm-skeleton-tile,.adm-skeleton-chart,.adm-skeleton-donut,.adm-skeleton-review .line,.adm-skeleton-review .avatar { animation:none!important; }
+}
