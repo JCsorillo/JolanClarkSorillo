@@ -1,3 +1,19 @@
+## [1.0.9] - 2026-12-13
+
+### Fixed
+- Shared the homepage growing-circle light/dark theme transition across all pages using the common site shell.
+- Moved common header styling into a single shared visual layer so the glass capsule, condensed state, theme toggle and menu button match on every route.
+- Synced the open accordion FAQ presentation, the full-bleed "Have a problem to solve?" contact close, and footer styling with the homepage.
+- Kept the existing shared header/footer renderers in main.js as the single markup source; no page-specific duplicates were introduced.
+- Loaded the shared layer through the common base stylesheet so routes receive it without per-page CSS copies.
+- Kept reduced-motion accessibility and responsive tablet/mobile layouts.
+
+### Validation
+- Confirmed all 24 standard HTML routes use css/style.css and the shared main.js shell.
+- Confirmed the theme toggle already invokes the same View Transition API flow site-wide; the missing piece was global transition CSS.
+- Verified the shared CSS source has balanced braces and that the duplicate homepage-only reveal keyframes were removed from motion.css.
+- Live browser/device visual regression remains pending deployment.
+
 ## v1.11.0 — Resume education card overflow fix
 - Prevent the Education/Credentials entry from inheriting the full-height bento-card rule.
 - Keep the Education panel content-sized and remove the unnecessary nested card surface.
