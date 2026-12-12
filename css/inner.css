@@ -1550,79 +1550,65 @@ body.page-inner .portfolio-photo .portrait-caption {
 }
 
 
-/* Responsive content grids: incomplete rows expand to use the available width. */
-.inner-feature-grid,
-.inner-study-grid,
-.inner-stat-grid,
-.inner-step-grid {
+/* Responsive content grids: scope layout changes to inner pages only. */
+html body.page-inner .inner-feature-grid,
+html body.page-inner .inner-study-grid,
+html body.page-inner .inner-stat-grid,
+html body.page-inner .inner-step-grid {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
   gap: 1rem;
 }
-
-.inner-feature-grid > .inner-feature-card,
-.inner-step-grid > .inner-step-card {
+html body.page-inner .inner-feature-grid > .inner-feature-card,
+html body.page-inner .inner-step-grid > .inner-step-card {
   flex: 1 1 calc(33.333% - .67rem);
   min-width: min(100%, 17rem);
 }
-
-.inner-study-grid > .inner-study-card {
+html body.page-inner .inner-study-grid > .inner-study-card {
   flex: 1 1 calc(50% - .5rem);
   min-width: min(100%, 17rem);
 }
-
-.inner-stat-grid > .inner-stat-card {
+html body.page-inner .inner-stat-grid > .inner-stat-card {
   flex: 1 1 calc(25% - .75rem);
   min-width: min(100%, 12rem);
 }
-
-.inner-feature-card,
-.inner-study-card,
-.inner-stat-card,
-.inner-step-card {
+html body.page-inner .inner-feature-card,
+html body.page-inner .inner-study-card,
+html body.page-inner .inner-stat-card,
+html body.page-inner .inner-step-card {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 @media (max-width: 900px) {
-  .inner-feature-grid > .inner-feature-card,
-  .inner-step-grid > .inner-step-card,
-  .inner-stat-grid > .inner-stat-card {
+  html body.page-inner .inner-feature-grid > .inner-feature-card,
+  html body.page-inner .inner-step-grid > .inner-step-card,
+  html body.page-inner .inner-stat-grid > .inner-stat-card {
     flex-basis: calc(50% - .5rem);
   }
 }
-
 @media (max-width: 700px) {
-  .inner-feature-grid > .inner-feature-card,
-  .inner-study-grid > .inner-study-card,
-  .inner-stat-grid > .inner-stat-card,
-  .inner-step-grid > .inner-step-card {
+  html body.page-inner .inner-feature-grid > .inner-feature-card,
+  html body.page-inner .inner-study-grid > .inner-study-card,
+  html body.page-inner .inner-stat-grid > .inner-stat-card,
+  html body.page-inner .inner-step-grid > .inner-step-card {
     flex-basis: 100%;
     min-width: 0;
   }
 }
-
-/* Four portfolio case studies form a balanced two-by-two grid. */
 html body.page-inner .case-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
 }
-
 html body.page-inner .case-card {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 @media (max-width: 700px) {
   html body.page-inner .case-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-/* Maintain a simultaneous cross-fade long enough for both image layers. */
-.about-photo-frame img {
-  transition:
-    opacity 1100ms cubic-bezier(.22, .61, .36, 1),
-    transform 1400ms ease;
+html body.page-inner .about-photo-frame img {
+  transition: opacity 1100ms cubic-bezier(.22, .61, .36, 1), transform 1400ms ease;
 }
