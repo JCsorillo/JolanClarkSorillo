@@ -1,4 +1,4 @@
-/* theme.js v4.0.0 — interactive pull-cord lamp palette control. */
+/* theme.js v4.1.0 — header-integrated interactive pull-cord lamp. */
 (() => {
   "use strict";
   const PALETTES = [
@@ -51,26 +51,27 @@
             <circle class="lamp-scene-joint" cx="64" cy="111" r="5"/>
             <path class="lamp-scene-shade" d="M66 42 Q95 25 124 42 L137 68 Q96 82 53 68Z"/>
             <path class="lamp-scene-shade-edge" d="M53 68 Q96 82 137 68"/>
+            <g class="lamp-scene-pull" data-lamp-cord role="button" tabindex="0" aria-label="Pull the lamp cord to change colors">
             <path class="lamp-scene-cord" d="M124 55 L124 103"/>
             <circle class="lamp-scene-cord-tip" cx="124" cy="109" r="5"/>
+          </g>
           </svg>
           <div class="lamp-scene-caption"><span class="lamp-current-dot"></span><span data-lamp-name>Arctic cyan</span></div>
         </div>
-        <div class="lamp-theme-instructions">Drag the pull cord down, or tap it to change the whole site's accent color.</div>
-        <button class="lamp-pull-control" type="button" data-lamp-pull aria-label="Pull the lamp cord to change colors">
-          <span class="lamp-pull-track"><span class="lamp-pull-line"></span><span class="lamp-pull-knob"></span></span>
-          <span>Pull to change color</span>
-        </button>
+        <div class="lamp-theme-instructions">Pull the cord down and release it to change the whole site's accent color. You can also tap the cord.</div>
         <div class="lamp-theme-footer"><span data-lamp-index>01 / 06</span><span>Saved on this device</span></div>
       </section>
     </div>`;
   const mount = () => {
     if (!document.body || document.querySelector("[data-lamp-widget]")) return;
-    document.body.insertAdjacentHTML("beforeend", lampMarkup);
+    const headerActions = document.querySelector(".site-header .nav-actions");
+    const adminBrand = document.querySelector(".auth-mobile-brand");
+    const mountPoint = headerActions || adminBrand || document.body;
+    mountPoint.insertAdjacentHTML("beforeend", lampMarkup);
     const widget = document.querySelector("[data-lamp-widget]");
     const trigger = widget.querySelector(".lamp-theme-trigger");
     const panel = widget.querySelector(".lamp-theme-panel");
-    const pull = widget.querySelector("[data-lamp-pull]");
+    const cord = widget.querySelector("[data-lamp-cord]");
     const close = widget.querySelector(".lamp-theme-close");
     const name = widget.querySelector("[data-lamp-name]");
     const index = widget.querySelector("[data-lamp-index]");
@@ -97,7 +98,7 @@
       panel.hidden = !open;
       trigger.setAttribute("aria-expanded", String(open));
       widget.classList.toggle("is-open", open);
-      if (open) pull.focus({ preventScroll: true });
+      if (open) cord.focus({ preventScroll: true });
     };
     trigger.addEventListener("click", () => setOpen(panel.hidden));
     close.addEventListener("click", () => { setOpen(false); trigger.focus(); });
@@ -105,25 +106,51 @@
       if (event.key === "Escape" && !panel.hidden) { setOpen(false); trigger.focus(); }
     });
     let startY = null;
+    let lastDelta = 0;
     let suppressClick = false;
-    pull.addEventListener("pointerdown", (event) => {
+    const resetCord = () => {
+      widget.classList.remove("is-pulling", "lamp-pulled");
+      cord.style.transform = "";
+    };
+    cord.addEventListener("pointerdown", (event) => {
       startY = event.clientY;
+      lastDelta = 0;
       suppressClick = false;
-      pull.setPointerCapture?.(event.pointerId);
+      cord.setPointerCapture?.(event.pointerId);
       widget.classList.add("is-pulling");
+      event.preventDefault();
     });
-    pull.addEventListener("pointerup", (event) => {
+    cord.addEventListener("pointermove", (event) => {
       if (startY === null) return;
-      const distance = event.clientY - startY;
+      lastDelta = Math.max(0, Math.min(68, event.clientY - startY));
+      cord.style.transform = `translateY(${lastDelta}px)`;
+    });
+    cord.addEventListener("pointerup", () => {
+      if (startY === null) return;
+      const pulled = lastDelta > 14;
       startY = null;
       suppressClick = true;
-      advance();
-      window.setTimeout(() => { suppressClick = false; }, 350);
-      if (distance > 12) widget.classList.add("lamp-pulled");
-      window.setTimeout(() => widget.classList.remove("lamp-pulled"), 260);
+      if (pulled) {
+        advance();
+        widget.classList.add("lamp-pulled");
+      }
+      cord.style.transform = "";
+      widget.classList.remove("is-pulling");
+      window.setTimeout(() => { suppressClick = false; resetCord(); }, 420);
     });
-    pull.addEventListener("pointercancel", () => { startY = null; widget.classList.remove("is-pulling"); });
-    pull.addEventListener("click", () => { if (!suppressClick) advance(); });
+    cord.addEventListener("pointercancel", () => { startY = null; resetCord(); });
+    cord.addEventListener("click", () => {
+      if (suppressClick) return;
+      advance();
+      widget.classList.add("lamp-pulled");
+      window.setTimeout(resetCord, 300);
+    });
+    cord.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        advance();
+      }
+    });
     apply(selected);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
