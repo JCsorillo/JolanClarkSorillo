@@ -1,6 +1,6 @@
 /* About and personal gear galleries. All sprite frames are local, lazy-lightweight and cache-versioned. */
 (() => {
-  const SPRITE = "/img/personal-gear/kawasaki-flex-power.svg?v=1.0.1";
+  const SPRITE = "/img/personal-gear/gear-gallery-sprite.webp?v=2.0.0";
   const PRODUCT_SPRITE = "/img/personal-gear/fishing-gallery-sprite.avif?v=2.0.0";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const framePosition = (index) => {
