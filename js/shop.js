@@ -1,4 +1,4 @@
-/* Public storefront v1.0.0 — affiliate cards and 30-day product questions. */
+/* Public storefront v1.1.0 — category filters, responsive cards and 30-day product questions. */
 (() => {
   const API = "https://gngthfsnqsjynribsbsv.supabase.co/functions/v1/admin-console";
   const KEY = "sb_publishable_pZSQzOHXAmMvZu9GidcdMw_eQvD-u1p";
@@ -12,42 +12,71 @@
     return data;
   };
   const date = value => new Date(value).toLocaleDateString("en-PH", { month:"short", day:"numeric", year:"numeric" });
-  async function render() {
-    const root = document.querySelector("[data-shop-grid]");
-    if (!root) return;
-    root.innerHTML = '<p class="shop-loading">Loading recommendations…</p>';
-    try {
-      const result = await request({ action: "shop-public-list" });
-      const products = result.items || [];
-      if (!products.length) { root.innerHTML = '<div class="shop-empty glass-card"><h2>New recommendations are on the way.</h2><p>Check back soon for products and useful gear.</p></div>'; return; }
-      root.innerHTML = products.map(p => {
-        const link = esc(p.link_url || "#");
-        const photo = p.image_url ? '<a class="shop-product-image" href="' + link + '" ' + (p.link_url ? 'target="_blank" rel="sponsored noopener noreferrer"' : "") + ' aria-label="Open ' + esc(p.title) + '"><img src="' + esc(p.image_url) + '" alt="' + esc(p.title) + '" loading="lazy"></a>' : "";
-        const price = p.price_php != null ? money(p.price_php) : esc(p.price_note || "");
-        const affiliate = p.is_affiliate ? '<span class="shop-affiliate-note">Affiliate link · I may earn a commission at no extra cost to you.</span>' : "";
-        return '<article class="shop-product glass-card" data-product="' + esc(p.id) + '">' +
-          photo + '<div class="shop-product-body"><p class="eyebrow">' + esc(p.category || "Recommendation") + '</p>' +
-          '<h2>' + esc(p.title) + '</h2><p class="shop-product-description">' + esc(p.description) + '</p>' +
-          '<div class="shop-product-meta">' + (price ? '<strong>' + price + '</strong>' : "") + (p.link_url ? '<a class="button" href="' + link + '" target="_blank" rel="' + (p.is_affiliate ? "sponsored " : "") + 'noopener noreferrer">' + esc(p.link_label || "View product") + ' ↗</a>' : "") + '</div>' + affiliate +
-          '<section class="shop-questions" aria-label="Questions about ' + esc(p.title) + '"><h3>Questions &amp; comments</h3><div class="shop-comment-list" data-comment-list="' + esc(p.id) + '"><p class="shop-loading">Loading questions…</p></div>' +
-          '<form class="shop-comment-form" data-comment-form="' + esc(p.id) + '"><label>Your name<input name="name" maxlength="60" required autocomplete="name"></label><label>Ask about this product<textarea name="message" minlength="5" maxlength="500" rows="3" required placeholder="Is this product good? What should I know before buying?"></textarea></label><div class="shop-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><button class="button button-secondary" type="submit">Post question</button><p class="shop-comment-status" role="status" aria-live="polite"></p><small>Questions are visible for 30 days, then automatically removed.</small></form></section></div></article>';
-      }).join("");
-      products.forEach(p => {
-        loadComments(p.id);
-        const form = root.querySelector('[data-comment-form="' + CSS.escape(p.id) + '"]');
-        form.addEventListener("submit", async e => {
-          e.preventDefault();
-          const status = form.querySelector(".shop-comment-status"), button = form.querySelector("button[type=submit]");
-          const fd = new FormData(form); button.disabled = true; status.textContent = "Posting…";
-          try {
-            await request({ action:"shop-comment-submit", product_id:p.id, name:String(fd.get("name") || "").trim(), message:String(fd.get("message") || "").trim(), website:String(fd.get("website") || "") });
-            form.reset(); status.textContent = "Your question has been posted."; await loadComments(p.id);
-          } catch (err) { status.textContent = err.message; }
-          finally { button.disabled = false; }
-        });
+  let allProducts = [];
+  let activeCategory = "all";
+  const root = document.querySelector("[data-shop-grid]");
+  const categoryRoot = document.querySelector("[data-shop-categories]");
+
+  function renderCategories(products) {
+    if (!categoryRoot) return;
+    const categories = [...new Set(products.map(p => String(p.category || "").trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+    categoryRoot.replaceChildren();
+    const values = [["all", "All products"], ...categories.map(c => [c.toLowerCase(), c])];
+    values.forEach(([value, label]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "shop-category" + (activeCategory === value ? " is-active" : "");
+      button.dataset.category = value;
+      button.setAttribute("aria-pressed", String(activeCategory === value));
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        activeCategory = value;
+        renderCategories(allProducts);
+        renderProducts();
       });
-    } catch (err) { root.innerHTML = '<p class="shop-error">' + esc(err.message) + '</p>'; }
+      categoryRoot.append(button);
+    });
+    categoryRoot.hidden = categories.length < 2;
   }
+
+  function renderProducts() {
+    if (!root) return;
+    const products = activeCategory === "all" ? allProducts : allProducts.filter(p => String(p.category || "").trim().toLowerCase() === activeCategory);
+    if (!products.length) {
+      root.innerHTML = '<div class="shop-empty glass-card"><h2>No products in this category yet.</h2><p>Choose another category to browse the collection.</p></div>';
+      return;
+    }
+    root.innerHTML = products.map(p => {
+      const link = esc(p.link_url || "#");
+      const target = p.link_url ? 'target="_blank" rel="' + (p.is_affiliate ? "sponsored " : "") + 'noopener noreferrer"' : "";
+      const photo = p.image_url ? '<a class="shop-product-image" href="' + link + '" ' + target + ' aria-label="Open ' + esc(p.title) + '"><img src="' + esc(p.image_url) + '" alt="' + esc(p.title) + '" loading="lazy"></a>' : '<div class="shop-product-image shop-product-image-empty" aria-hidden="true"><span>✦</span></div>';
+      const price = p.price_php != null ? money(p.price_php) : esc(p.price_note || "");
+      const affiliate = p.is_affiliate ? '<span class="shop-affiliate-note">Affiliate link · I may earn a commission at no extra cost to you.</span>' : "";
+      const title = p.link_url ? '<a class="shop-product-title-link" href="' + link + '" ' + target + '>' + esc(p.title) + '</a>' : esc(p.title);
+      return '<article class="shop-product glass-card" data-product="' + esc(p.id) + '">' +
+        photo + '<div class="shop-product-body"><p class="eyebrow">' + esc(p.category || "Recommendation") + '</p>' +
+        '<h2>' + title + '</h2><p class="shop-product-description">' + esc(p.description) + '</p>' +
+        '<div class="shop-product-meta">' + (price ? '<strong>' + price + '</strong>' : "") + (p.link_url ? '<a class="button" href="' + link + '" ' + target + '>' + esc(p.link_label || "View product") + ' ↗</a>' : "") + '</div>' + affiliate +
+        '<section class="shop-questions" aria-label="Questions about ' + esc(p.title) + '"><h3>Questions &amp; comments</h3><div class="shop-comment-list" data-comment-list="' + esc(p.id) + '"><p class="shop-loading">Loading questions…</p></div>' +
+        '<form class="shop-comment-form" data-comment-form="' + esc(p.id) + '"><label>Your name<input name="name" maxlength="60" required autocomplete="name"></label><label>Ask about this product<textarea name="message" minlength="5" maxlength="500" rows="3" required placeholder="Is this product good? What should I know before buying?"></textarea></label><div class="shop-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><button class="button button-secondary" type="submit">Post question</button><p class="shop-comment-status" role="status" aria-live="polite"></p><small>Questions are visible for 30 days, then automatically removed.</small></form></section></div></article>';
+    }).join("");
+    products.forEach(p => {
+      loadComments(p.id);
+      const form = root.querySelector('[data-comment-form="' + CSS.escape(p.id) + '"]');
+      if (!form) return;
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const status = form.querySelector(".shop-comment-status"), button = form.querySelector("button[type=submit]");
+        const fd = new FormData(form); button.disabled = true; status.textContent = "Posting…";
+        try {
+          await request({ action:"shop-comment-submit", product_id:p.id, name:String(fd.get("name") || "").trim(), message:String(fd.get("message") || "").trim(), website:String(fd.get("website") || "") });
+          form.reset(); status.textContent = "Your question has been posted."; await loadComments(p.id);
+        } catch (err) { status.textContent = err.message; }
+        finally { button.disabled = false; }
+      });
+    });
+  }
+
   async function loadComments(id) {
     const list = document.querySelector('[data-comment-list="' + CSS.escape(id) + '"]');
     if (!list) return;
@@ -56,6 +85,24 @@
       const rows = result.comments || [];
       list.innerHTML = rows.length ? rows.map(c => '<article class="shop-comment"><strong>' + esc(c.name) + '</strong><p>' + esc(c.message) + '</p><time datetime="' + esc(c.created_at) + '">' + date(c.created_at) + '</time></article>').join("") : '<p class="shop-no-comments">No questions yet. Be the first to ask.</p>';
     } catch { list.innerHTML = '<p class="shop-no-comments">Questions are temporarily unavailable.</p>'; }
+  }
+
+  async function render() {
+    if (!root) return;
+    root.innerHTML = '<p class="shop-loading">Loading recommendations…</p>';
+    try {
+      const result = await request({ action: "shop-public-list" });
+      allProducts = result.items || [];
+      if (!allProducts.length) {
+        root.innerHTML = '<div class="shop-empty glass-card"><h2>New recommendations are on the way.</h2><p>Check back soon for products and useful gear.</p></div>';
+        if (categoryRoot) categoryRoot.hidden = true;
+        return;
+      }
+      renderCategories(allProducts);
+      renderProducts();
+    } catch (err) {
+      root.innerHTML = '<p class="shop-error">' + esc(err.message) + '</p>';
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
 })();
