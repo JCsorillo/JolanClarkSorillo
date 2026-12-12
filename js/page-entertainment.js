@@ -14,7 +14,7 @@ function initQuickToolDialog() {
   const dialog = document.querySelector("#quick-tool-dialog");
   if (!dialog) return;
   const title = dialog.querySelector("#quick-tool-dialog-title");
-  const close = dialog.querySelector("[data-close-tool]");
+  const closes = [...dialog.querySelectorAll("[data-close-tool]")];
   const labels = { calendar: "Calendar", timer: "Countdown timer", stopwatch: "Stopwatch", calculator: "Calculator" };
   document.querySelectorAll("[data-open-tool]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -24,10 +24,11 @@ function initQuickToolDialog() {
       });
       title.textContent = labels[tool] || "Quick tool";
       if (!dialog.open) dialog.showModal();
-      close.focus();
+      const activeClose = tool === "calendar" ? dialog.querySelector(".quick-tool-calendar-close") : dialog.querySelector(".quick-tool-close");
+      activeClose?.focus();
     });
   });
-  close.addEventListener("click", () => dialog.close());
+  closes.forEach((button) => button.addEventListener("click", () => dialog.close()));
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
