@@ -1455,3 +1455,39 @@ body.page-inner .game-panel {
 .calendar-selection{margin:1rem 0 0;padding-top:.85rem;border-top:1px solid var(--inner-line,var(--color-border));color:var(--inner-muted,var(--color-muted));font-size:.82rem;font-weight:650}
 @media(max-width:520px){.calendar-panel{padding:1rem .75rem;border-radius:1rem}.calendar-heading{align-items:flex-start}.calendar-controls{gap:.35rem}.calendar-nav{min-width:2.1rem;min-height:2.1rem}.calendar-today{min-height:2.1rem;padding:0 .55rem}.calendar-grid{gap:.18rem}.calendar-day{min-height:2.65rem;border-radius:.55rem;font-size:.8rem}.calendar-weekdays span{font-size:.63rem}.calendar-timezone{font-size:.55rem}}
 @media(prefers-reduced-motion:reduce){.calendar-day,.calendar-nav,.calendar-today{transition:none!important}}
+
+
+/* Compact utility deck beneath the calendar. */
+.quick-tools-section{width:min(100%,64rem);margin:0 auto clamp(2.5rem,6vw,4.5rem)}
+.quick-tools-heading{margin:0 0 1.1rem}
+.quick-tools-heading h2{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.04em}
+.quick-tools-heading p:last-child{margin:.4rem 0 0;color:var(--inner-muted,var(--color-muted));font-size:.9rem}
+.quick-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.quick-tool-card{min-width:0;padding:clamp(1rem,2.4vw,1.4rem);border:1px solid var(--inner-line,var(--color-border));border-radius:1.2rem;background:var(--inner-surface,var(--color-surface,rgba(255,255,255,.72)));box-shadow:0 14px 36px rgba(12,16,24,.045)}
+.quick-tool-title{display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem}
+.quick-tool-title h3{margin:0;font-size:1.05rem;letter-spacing:-.025em}
+.quick-tool-title p{margin:.2rem 0 0;color:var(--inner-muted,var(--color-muted));font-size:.78rem;line-height:1.45}
+.quick-tool-icon{display:grid;flex:0 0 2.65rem;width:2.65rem;height:2.65rem;place-items:center;border:1px solid var(--inner-line,var(--color-border));border-radius:.9rem;background:var(--inner-bg,var(--color-bg));color:var(--color-accent,#16869a)}
+.quick-tool-icon svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tool-time-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tool-time-inputs label{display:grid;gap:.35rem;color:var(--inner-muted,var(--color-muted));font-size:.72rem;font-weight:750}
+.tool-time-inputs input{width:100%;min-width:0;min-height:2.55rem;padding:.5rem .65rem;border:1px solid var(--inner-line,var(--color-border));border-radius:.65rem;background:var(--inner-bg,var(--color-bg));color:var(--inner-text,var(--color-text));font:inherit;font-variant-numeric:tabular-nums}
+.tool-digital-readout{display:block;margin:.85rem 0 .2rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(2.2rem,6vw,3.2rem);font-weight:850;letter-spacing:-.055em;font-variant-numeric:tabular-nums;text-align:center;color:var(--inner-text,var(--color-text))}
+.tool-status{min-height:1.25rem;margin:.2rem 0 .8rem;color:var(--inner-muted,var(--color-muted));font-size:.75rem;text-align:center}
+.tool-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.tool-button{min-height:2.45rem;padding:.55rem .95rem;border:1px solid var(--inner-line,var(--color-border));border-radius:999px;background:var(--inner-bg,var(--color-bg));color:var(--inner-text,var(--color-text));font:inherit;font-size:.8rem;font-weight:750;cursor:pointer}
+.tool-button-primary{border-color:transparent;background:var(--color-accent,#167c98);color:white}
+.tool-button:disabled{opacity:.4;cursor:not-allowed}
+.tool-button:focus-visible,.calc-key:focus-visible,.tool-time-inputs input:focus-visible{outline:3px solid var(--color-focus,#7898d8);outline-offset:2px}
+.stopwatch-laps{display:grid;gap:.2rem;max-height:7rem;overflow:auto;margin:.8rem 0 0;padding:0;list-style:none}
+.stopwatch-laps li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem .5rem;border-radius:.45rem;background:var(--inner-bg,var(--color-bg));font-size:.75rem;font-variant-numeric:tabular-nums}
+.calculator-card{grid-column:1/-1}
+.calculator-display{display:block;width:100%;min-height:3.6rem;margin-bottom:.65rem;padding:.55rem .8rem;border:1px solid var(--inner-line,var(--color-border));border-radius:.7rem;background:var(--inner-bg,var(--color-bg));color:var(--inner-text,var(--color-text));font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.7rem;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.calculator-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.calc-key{min-height:2.8rem;border:1px solid var(--inner-line,var(--color-border));border-radius:.7rem;background:var(--inner-bg,var(--color-bg));color:var(--inner-text,var(--color-text));font:inherit;font-weight:750;cursor:pointer}
+.calc-key-muted{background:var(--inner-line,var(--color-border))}
+.calc-key-operator{color:var(--color-accent,#16869a)}
+.calc-key-equals{background:var(--color-accent,#167c98);color:#fff;border-color:transparent}
+.calc-key-zero{grid-column:span 2}
+@media(max-width:600px){.quick-tools-grid{grid-template-columns:1fr}.calculator-card{grid-column:auto}.quick-tool-card{border-radius:1rem}.tool-actions{gap:.4rem}.tool-button{flex:1}}
+@media(prefers-reduced-motion:reduce){.tool-button,.calc-key{transition:none!important}}
