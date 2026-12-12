@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.2.0">
-  <link rel="stylesheet" href="css/lively.css?v=3.3.0">
+  <link rel="stylesheet" href="css/lively.css?v=3.4.0">
   <link rel="stylesheet" href="css/showcase.css?v=4.8.6">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
   <link rel="stylesheet" href="css/modern.css?v=4.12.0">
@@ -85,25 +85,40 @@
 
       <section class="quick-tools-section" id="quick-tools" aria-labelledby="quick-tools-title">
         <div class="quick-tools-heading">
-          <div><p class="calendar-eyebrow">SMALL UTILITIES, READY WHEN YOU ARE</p><h2 id="quick-tools-title">Quick tools</h2><p>Simple everyday tools that work right here in your browser.</p></div>
+          <div><p class="calendar-eyebrow">SMALL UTILITIES, READY WHEN YOU ARE</p><h2 id="quick-tools-title">Quick tools</h2><p>Tap a tool to open it when you need it.</p></div>
         </div>
-        <div class="quick-tools-grid">
-          <article class="quick-tool-card" data-tool="timer">
-            <div class="quick-tool-title"><span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2"/></svg></span><div><h3>Countdown timer</h3><p>Set a focus session or a quick reminder.</p></div></div>
+        <div class="quick-tools-grid quick-tools-launcher">
+          <button class="quick-tool-launch" type="button" data-open-tool="timer" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2"/></svg></span><span><strong>Timer</strong><small>Countdown and focus sessions</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="stopwatch" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2M18.5 5.5l1.5-1.5"/></svg></span><span><strong>Stopwatch</strong><small>Measure time and record laps</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="calculator" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><span><strong>Calculator</strong><small>Quick everyday calculations</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <dialog class="quick-tool-dialog" id="quick-tool-dialog" aria-labelledby="quick-tool-dialog-title">
+        <div class="quick-tool-dialog-card">
+          <header class="quick-tool-dialog-header">
+            <div><p class="calendar-eyebrow">QUICK TOOL</p><h2 id="quick-tool-dialog-title">Timer</h2></div>
+            <button class="quick-tool-close" type="button" data-close-tool aria-label="Close tool">×</button>
+          </header>
+          <section class="quick-tool-modal-panel" data-tool-panel="timer" hidden>
             <div class="tool-time-inputs"><label>Minutes<input id="timer-minutes" type="number" min="0" max="999" value="5" inputmode="numeric"></label><label>Seconds<input id="timer-seconds-input" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div>
             <output class="tool-digital-readout" id="timer-display" aria-live="off">05:00</output>
             <p class="tool-status" id="timer-status" aria-live="polite">Ready when you are.</p>
             <div class="tool-actions"><button type="button" class="tool-button tool-button-primary" id="timer-start">Start</button><button type="button" class="tool-button" id="timer-reset">Reset</button></div>
-          </article>
-          <article class="quick-tool-card" data-tool="stopwatch">
-            <div class="quick-tool-title"><span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2M18.5 5.5l1.5-1.5"/></svg></span><div><h3>Stopwatch</h3><p>Track elapsed time and save lap splits.</p></div></div>
+          </section>
+          <section class="quick-tool-modal-panel" data-tool-panel="stopwatch" hidden>
             <output class="tool-digital-readout" id="stopwatch-display" aria-live="off">00:00.00</output>
             <p class="tool-status" id="stopwatch-status" aria-live="polite">Ready to measure.</p>
             <div class="tool-actions"><button type="button" class="tool-button tool-button-primary" id="stopwatch-start">Start</button><button type="button" class="tool-button" id="stopwatch-lap" disabled>Lap</button><button type="button" class="tool-button" id="stopwatch-reset">Reset</button></div>
             <ol class="stopwatch-laps" id="stopwatch-laps" aria-label="Stopwatch laps"></ol>
-          </article>
-          <article class="quick-tool-card calculator-card" data-tool="calculator">
-            <div class="quick-tool-title"><span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><div><h3>Calculator</h3><p>Quick arithmetic without leaving the page.</p></div></div>
+          </section>
+          <section class="quick-tool-modal-panel" data-tool-panel="calculator" hidden>
             <label class="visually-hidden" for="calculator-display">Calculator display</label><input id="calculator-display" class="calculator-display" type="text" inputmode="decimal" value="0" readonly>
             <div class="calculator-keys" id="calculator-keys">
               <button type="button" data-calc="clear" class="calc-key calc-key-muted">AC</button><button type="button" data-calc="sign" class="calc-key calc-key-muted">+/−</button><button type="button" data-calc="percent" class="calc-key calc-key-muted">%</button><button type="button" data-calc="/" class="calc-key calc-key-operator">÷</button>
@@ -112,9 +127,9 @@
               <button type="button" data-calc="1" class="calc-key">1</button><button type="button" data-calc="2" class="calc-key">2</button><button type="button" data-calc="3" class="calc-key">3</button><button type="button" data-calc="+" class="calc-key calc-key-operator">+</button>
               <button type="button" data-calc="0" class="calc-key calc-key-zero">0</button><button type="button" data-calc="." class="calc-key">.</button><button type="button" data-calc="=" class="calc-key calc-key-equals">=</button>
             </div>
-          </article>
+          </section>
         </div>
-      </section>
+      </dialog>
 
       <nav class="arcade-jump" aria-label="Jump to a section">
         <a class="button button-text-underline" href="#music">Open the soundtrack <span aria-hidden="true">↓</span></a>
