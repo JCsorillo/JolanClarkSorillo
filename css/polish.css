@@ -566,3 +566,15 @@ html body.page-inner .case-card {
 }
 @media(max-width:420px) { .gear-gallery-stack { grid-template-columns:minmax(0,1fr); } }
 @media(prefers-reduced-motion:reduce) { .gear-fade-layer { transition:none; } }
+
+
+/* About page gear bento + reliable gallery rendering v1.2.6 */
+html body.page-inner .personal-gear-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(17rem,.9fr);align-items:start;gap:clamp(1rem,2vw,1.4rem)}
+html body.page-inner .gear-panel{height:auto;min-width:0;align-self:start}
+html body.page-inner .gear-gallery-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+html body.page-inner .gear-gallery-block{min-width:0}
+html body.page-inner .gear-fade-layer{background-image:url('/img/personal-gear/fishing-gallery-sprite.avif?v=2.0.0')!important;background-size:300% 500%;background-repeat:no-repeat}
+html body.page-inner .racket-gallery-image{background-image:url('/img/personal-gear/kawasaki-flex-power.svg')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat;background-color:#f7f9fc}
+html body.page-inner .gear-gallery-hint{display:none!important}
+@media(max-width:760px){html body.page-inner .personal-gear-grid{grid-template-columns:minmax(0,1fr)!important;gap:1rem}html body.page-inner .gear-gallery-stack{grid-template-columns:minmax(0,1fr)!important;gap:1rem}html body.page-inner .gear-crossfade{aspect-ratio:4/5}}
+@media(min-width:761px) and (max-width:1050px){html body.page-inner .personal-gear-grid{grid-template-columns:minmax(0,1.1fr) minmax(15rem,.9fr)}}
