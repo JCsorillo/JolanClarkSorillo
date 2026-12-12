@@ -1,6 +1,8 @@
 /* community.js — visitor counter + reviews, backed by Supabase (RPC only; no SDK).
    Only the public publishable key is used here. Row-level security and the
    record_visit / submit_review functions do the real protection on the server. */
+import { shareLink } from "./share.js?v=1.0.0";
+
 (() => {
   const SB = "https://gngthfsnqsjynribsbsv.supabase.co";
   const KEY = "sb_publishable_pZSQzOHXAmMvZu9GidcdMw_eQvD-u1p";
@@ -104,94 +106,13 @@
         const link = document.createElement("a");
         link.href = inviteUrl; link.textContent = inviteUrl; status.append(link);
       };
-      const copyInvite = async () => {
-        if (navigator.clipboard && window.isSecureContext) {
-          try { await navigator.clipboard.writeText(inviteUrl); return true; } catch { /* use fallback */ }
-        }
-        const field = document.createElement("textarea");
-        field.value = inviteUrl; field.setAttribute("readonly", "");
-        field.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
-        document.body.append(field); field.select(); field.setSelectionRange(0, field.value.length);
-        let copied = false;
-        try { copied = document.execCommand("copy"); } catch { /* blocked */ }
-        field.remove(); return copied;
-      };
-      const menu = document.createElement("div");
-      menu.className = "review-share-menu"; menu.hidden = true;
-      menu.setAttribute("role", "group"); menu.setAttribute("aria-label", "Review sharing options");
-      [["facebook","Facebook"],["messenger","Messenger"],["whatsapp","WhatsApp"],["instagram","Instagram"],["copy","Copy link"]].forEach(([action,label]) => {
-        const button = document.createElement("button");
-        button.type = "button"; button.dataset.shareAction = action; button.textContent = label; menu.append(button);
-      });
-      shareButton.insertAdjacentElement("afterend", menu);
-      shareButton.setAttribute("aria-haspopup", "true");
-      shareButton.setAttribute("aria-expanded", "false");
-      shareButton.setAttribute("aria-label", "Share the review invitation using your device");
-      const closeMenu = () => { menu.hidden = true; shareButton.setAttribute("aria-expanded", "false"); };
-      const openMenu = () => {
-        menu.hidden = false; shareButton.setAttribute("aria-expanded", "true");
-        menu.querySelector("button")?.focus();
-      };
-      /* Call Web Share synchronously inside the real click event so Android opens
-         its native Sharesheet while transient user activation is still available. */
+      /* Native share sheet (like Android's), plus the link is copied and a "Link copied" toast is shown. */
+      shareButton.setAttribute("aria-label", "Share the review link");
       shareButton.addEventListener("click", () => {
-        /* Do not gate on canShare(): some Android browsers report false for a
-           valid URL/text payload even though navigator.share() works. Invoke
-           Web Share directly in the click gesture to preserve user activation. */
-        if (typeof navigator.share !== "function") {
-          openMenu();
-          status.textContent = "Your browser does not support the device share sheet. Choose a sharing option below.";
-          return;
-        }
-        try {
-          const sharing = navigator.share(shareData);
-          Promise.resolve(sharing).then(() => {
-            status.textContent = "Review invitation shared. Thank you!";
-            closeMenu();
-          }).catch((err) => {
-            if (err?.name === "AbortError") {
-              status.textContent = "Sharing cancelled. Your review link is still available.";
-              return;
-            }
-            status.textContent = "The device share sheet could not open. Choose a sharing option below.";
-            openMenu();
-          });
-        } catch {
-          status.textContent = "The device share sheet could not open. Choose a sharing option below.";
-          openMenu();
-        }
-      });
-      menu.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") { closeMenu(); shareButton.focus(); }
-      });
-      document.addEventListener("click", (event) => {
-        if (!menu.contains(event.target) && !shareButton.contains(event.target)) closeMenu();
-      });
-      menu.addEventListener("click", async (event) => {
-        const actionButton = event.target.closest("[data-share-action]");
-        if (!actionButton || actionButton.disabled) return;
-        const action = actionButton.dataset.shareAction;
-        actionButton.disabled = true;
-        try {
-          if (action === "facebook") {
-            const url = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(inviteUrl);
-            const popup = window.open(url, "_blank", "width=640,height=720");
-            if (popup) { popup.opener = null; status.textContent = "Facebook share opened in a new window."; }
-            else showLink("Your browser blocked the Facebook window. Copy this review link instead:");
-          } else if (action === "whatsapp") {
-            window.open("https://wa.me/?text=" + encodeURIComponent(shareText + " " + inviteUrl), "_blank", "noopener,noreferrer");
-            status.textContent = "WhatsApp opened with your review invitation ready to send.";
-          } else if (action === "messenger" || action === "instagram") {
-            window.open(action === "messenger" ? "https://www.messenger.com/" : "https://www.instagram.com/direct/inbox/", "_blank", "noopener,noreferrer");
-            const copied = await copyInvite();
-            if (copied) status.textContent = action === "messenger" ? "Link copied. Paste it into your Messenger conversation." : "Link copied. Paste it into an Instagram DM or story.";
-            else showLink("The app opened, but automatic copying was blocked. Copy this link manually:");
-          } else if (action === "copy") {
-            if (await copyInvite()) status.textContent = "Review link copied! Send it to anyone you'd like to invite.";
-            else showLink("Automatic copying was blocked. Select and copy this review link:");
-          }
-          closeMenu();
-        } finally { actionButton.disabled = false; }
+        shareLink(shareData).then(({ copied, shared }) => {
+          if (status) status.textContent = shared ? "Review link shared. Thank you!" : copied ? "Link copied. Send it to anyone you'd like to invite." : "";
+          if (!copied && !shared && status) showLink("Copy this review link:");
+        });
       });
     });
     const form = forms[0];

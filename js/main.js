@@ -445,23 +445,52 @@ function initQuickNavigation() {
   });
 }
 
-function alignLocationHash() {
-  if (!window.location.hash) return;
-  const target = document.getElementById(window.location.hash.slice(1));
-  if (!target) return;
+function hashScrollDelta() {
+  if (!window.location.hash) return null;
+  let target = null;
+  try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch {}
+  if (!target) return null;
   const headingId = target.getAttribute("aria-labelledby");
   const scrollTarget = (headingId && document.getElementById(headingId)) || target.querySelector("h1, h2, h3") || target;
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0;
-    const top = window.scrollY + scrollTarget.getBoundingClientRect().top - headerBottom - 16;
-    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
-  }));
+  const header = document.querySelector(".site-header");
+  const pinned = header && ["fixed", "sticky"].includes(getComputedStyle(header).position);
+  const headerBottom = pinned ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+  return scrollTarget.getBoundingClientRect().top - headerBottom - 16;
+}
+
+function alignLocationHash() {
+  const delta = hashScrollDelta();
+  if (delta === null || Math.abs(delta) < 3) return;
+  window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "instant" });
 }
 
 function scheduleHashAlignment() {
-  const alignAfterLoad = () => window.setTimeout(alignLocationHash, 200);
-  if (document.readyState === "complete") alignAfterLoad();
-  else window.addEventListener("load", alignAfterLoad, { once: true });
+  if (!window.location.hash) return;
+  let done = false;
+  let timer = 0;
+  const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+  const stop = () => {
+    if (done) return;
+    done = true;
+    window.clearInterval(timer);
+    events.forEach((ev) => window.removeEventListener(ev, stop));
+  };
+  // The page keeps shifting for a moment (skeletons -> real reviews, reveal layers, images, fonts).
+  // Keep the target pinned under the header until it settles or the visitor scrolls on their own.
+  const start = () => {
+    alignLocationHash();
+    events.forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
+    const began = performance.now();
+    let calm = 0;
+    timer = window.setInterval(() => {
+      const delta = hashScrollDelta();
+      if (delta === null || performance.now() - began > 5000) return stop();
+      if (Math.abs(delta) >= 3) { calm = 0; alignLocationHash(); }
+      else if (++calm >= 12) stop();
+    }, 100);
+  };
+  if (document.readyState === "complete") window.setTimeout(start, 120);
+  else window.addEventListener("load", () => window.setTimeout(start, 120), { once: true });
 }
 
 function initAuroraEffects() {

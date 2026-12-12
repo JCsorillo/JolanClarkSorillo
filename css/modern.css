@@ -1565,3 +1565,16 @@ html body img {
     animation: none !important; will-change: auto !important;
   }
 }
+
+/* v4.13.0 — toast notification (share / copy feedback) */
+.jc-toast {
+  position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 2147483000;
+  max-width: min(92vw, 26rem); padding: .7rem 1.1rem; border-radius: 999px;
+  background: var(--color-text, #0b1b2b); color: var(--color-bg, #fff);
+  font: 600 .92rem/1.3 inherit; box-shadow: 0 12px 34px rgba(0,0,0,.28);
+  transform: translate(-50%, 18px); opacity: 0; pointer-events: none;
+  transition: transform .32s var(--mx-spring, cubic-bezier(.2,.9,.3,1.2)), opacity .22s ease;
+}
+.jc-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+.jc-toast[data-tone="warn"] { background: #b45309; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .jc-toast { transition: opacity .15s ease; transform: translate(-50%, 0); } }
