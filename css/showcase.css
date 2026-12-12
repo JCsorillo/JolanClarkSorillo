@@ -102,8 +102,10 @@
   display: grid;
   overflow: hidden;
   place-items: center;
-  background: linear-gradient(155deg, #17171b, #09090b 68%, #17171c);
-  color: rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--color-accent, #398ea6) 15%, transparent), transparent 48%),
+    linear-gradient(155deg, var(--color-surface, #f5f4f6), var(--color-background, #fff) 68%, var(--color-surface, #f5f4f6));
+  color: var(--color-text, #222);
 }
 
 .project-preview-skeleton::after {

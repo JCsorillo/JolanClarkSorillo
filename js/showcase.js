@@ -1,4 +1,4 @@
-// v2.1.1
+// v2.2.1
 const iconSvg = (name, size = 20) =>
   `<svg class="icon icon-${size} icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons.svg#${name}"></use></svg>`;
 
@@ -60,7 +60,9 @@ export function createProjectCarousel(container) {
   };
 
   const setFrameScale = (frame, iframe) => {
+    if (!frame || !iframe) return;
     const width = frame.clientWidth;
+    if (!width) return;
     iframe.style.transform = `scale(${width / 390})`;
   };
 
@@ -68,13 +70,15 @@ export function createProjectCarousel(container) {
     const iframe = slide.querySelector("iframe");
     const frame = slide.querySelector(".project-preview-frame");
     const target = safeHttpUrl(project.url);
-    if (!iframe || !target || iframe.dataset.requested === "true") return;
+    if (!iframe || !frame || !target || iframe.dataset.requested === "true") return;
     iframe.dataset.requested = "true";
+    iframe.dataset.previewUrl = target;
     setFrameScale(frame, iframe);
     iframe.src = target;
     slide.previewTimer = window.setTimeout(() => {
       if (!slide.classList.contains("is-loaded")) {
-        slide.querySelector(".project-preview-unavailable").hidden = false;
+        const unavailable = slide.querySelector(".project-preview-unavailable");
+        if (unavailable) unavailable.hidden = false;
       }
     }, 8000);
   };
@@ -136,7 +140,8 @@ export function createProjectCarousel(container) {
       slide.style.pointerEvents = distance > maxVisibleDistance ? "none" : "auto";
       slide.setAttribute("aria-label", `${index + 1} of ${projects.length}`);
       slide.setAttribute("aria-hidden", String(distance > maxVisibleDistance));
-      slide.querySelector(".project-preview-link").tabIndex = distance > maxVisibleDistance ? -1 : 0;
+      const slideLink = slide.querySelector(".project-preview-link");
+      if (slideLink) slideLink.tabIndex = distance > maxVisibleDistance ? -1 : 0;
       slide.classList.toggle("is-active", distance === 0);
       if (distance <= 1) loadPreview(slide, projects[index]);
       else unloadPreview(slide);
@@ -289,15 +294,26 @@ export function createProjectCarousel(container) {
       track.querySelectorAll("iframe").forEach((iframe) => {
         iframe.addEventListener("load", () => {
           if (iframe.dataset.requested !== "true") return;
+          // Ignore the about:blank event from unloading a distant slide.
+          try {
+            if (iframe.contentWindow.location.href === "about:blank") return;
+          } catch {
+            // Cross-origin previews intentionally cannot expose their location.
+          }
+          if (iframe.dataset.previewUrl !== iframe.src) return;
           const slide = iframe.closest(".project-preview-slide");
+          if (!slide) return;
           clearSlideTimer(slide);
           slide.classList.add("is-loaded");
-          slide.querySelector(".project-preview-unavailable").hidden = true;
+          const unavailable = slide.querySelector(".project-preview-unavailable");
+          if (unavailable) unavailable.hidden = true;
         });
         iframe.addEventListener("error", () => {
           const slide = iframe.closest(".project-preview-slide");
+          if (!slide || iframe.dataset.requested !== "true") return;
           clearSlideTimer(slide);
-          slide.querySelector(".project-preview-unavailable").hidden = false;
+          const unavailable = slide.querySelector(".project-preview-unavailable");
+          if (unavailable) unavailable.hidden = false;
         });
       });
       track.querySelectorAll(".project-preview-frame").forEach((frame) => resizeObserver?.observe(frame));

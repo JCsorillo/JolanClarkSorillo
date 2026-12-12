@@ -1,6 +1,6 @@
 import { products } from "./products.js";
 import { collections, stores } from "./stores.js";
-import { createProjectCarousel } from "./showcase.js";
+import { createProjectCarousel } from "./showcase.js?v=2.2.1";
 
 document.documentElement.classList.add("has-js");
 
@@ -875,11 +875,15 @@ async function loadDynamicProjectsGrid() {
     const res = await fetch("projects.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("Failed to fetch projects.json");
     const projects = await res.json();
+    // Keep the archived capstone on the portfolio page, not the homepage carousel.
+    const pageProjects = document.body?.dataset.page === "home"
+      ? projects.filter((project) => project.title !== "BFAR Estancia")
+      : projects;
     const featuredTitles = ["SK-Bangkal"];
     const featured = featuredTitles
-      .map((title) => projects.find((project) => project.title === title))
+      .map((title) => pageProjects.find((project) => project.title === title))
       .filter(Boolean);
-    const remaining = projects
+    const remaining = pageProjects
       .filter((project) => !featured.includes(project))
       .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), undefined, { sensitivity: "base" }));
     const orderedProjects = [...featured, ...remaining];
