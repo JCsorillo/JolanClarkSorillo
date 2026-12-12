@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://gngthfsnqsjynribsbsv.supabase.co; frame-src https://open.spotify.com https://jcsorillo.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jolan">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="A personal play space with a live clock, calendar, timer, stopwatch, calculator, games and music.">
+  <meta name="author" content="Jolan Clark A. Sorillo">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#EDF1FA">
+  <title>Leisure &amp; Tools | Jolan Clark A. Sorillo</title>
+  <script src="/js/boot.js?v=4.1.0"></script>
+  <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/loader.css?v=1.1.0">
+  <script src="/js/loader.js?v=1.1.0"></script>
+  <link rel="stylesheet" href="/css/tokens.css?v=2.2.6">
+  <link rel="stylesheet" href="/css/style.css?v=2.2.12">
+  <link rel="stylesheet" href="/css/inner.css?v=1.2.2">
+  <link rel="stylesheet" href="/css/lively.css?v=3.5.0">
+  <link rel="stylesheet" href="/css/showcase.css?v=4.8.6">
+  <link rel="stylesheet" href="/css/theme.css?v=1.1.0">
+  <link rel="stylesheet" href="/css/modern.css?v=4.15.1">
+  <link rel="stylesheet" href="/css/polish.css?v=1.2.2">
+</head>
+<body class="page-home page-inner" data-page="entertainment">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+  <noscript><header class="site-header site-header-fallback"><div class="nav-shell"><a class="brand" href="/" aria-label="Jolan home"><span>Jolan</span></a><details class="fallback-menu"><summary aria-label="Open page navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></summary><nav class="nav-menu" aria-label="Pages"><a href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/about/">About</a><a href="/resume/">Resume</a><a href="/entertainment/">Leisure</a><a href="/contact/">Contact</a></nav></details></div></header></noscript>
+  <main id="main-content" class="page-main">
+    <section class="container page-intro arcade-hero reveal" aria-labelledby="arcade-title">
+      <p class="eyebrow">LEISURE · TIME · EVERYDAY TOOLS</p>
+      <h1 id="arcade-title">A little space to play.</h1>
+      <p class="lead">Check the time, plan your day, use a few handy tools, play a game, or put on some music. All in one place.</p>
+
+      <div class="giant-clock-panel reveal" aria-label="Live local clock">
+        <div class="clock-panel-topline">
+          <div class="clock-location-wrap">
+            <span class="clock-live-indicator" aria-hidden="true"></span>
+            <p class="clock-location">ILOILO CITY <span>·</span> PHILIPPINE STANDARD TIME</p>
+          </div>
+          <button class="clock-format-toggle" id="clock-format-toggle" type="button" aria-pressed="false">12-hour</button>
+        </div>
+        <div class="giant-clock-display" aria-label="Current Iloilo time">
+          <span class="giant-clock-digits" id="giant-digits">12<span class="clock-colon" aria-hidden="true">:</span>00</span>
+          <div class="giant-clock-sub">
+            <span class="giant-clock-seconds" id="giant-seconds">:00</span>
+            <span class="giant-clock-ampm" id="giant-ampm">PM</span>
+          </div>
+        </div>
+        <div class="clock-date-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        <p class="clock-greeting-banner" id="giant-date">Loading Philippine Standard Time…</p>
+        <p class="clock-greeting-banner clock-greeting" id="giant-greeting">Time for a productive break.</p>
+        <p class="clock-timezone-note">Asia/Manila <span>·</span> UTC+08:00</p>
+      </div>
+
+      <section class="quick-tools-section" id="quick-tools" aria-labelledby="quick-tools-title">
+        <div class="quick-tools-heading">
+          <div><p class="calendar-eyebrow">SMALL UTILITIES, READY WHEN YOU ARE</p><h2 id="quick-tools-title">Quick tools</h2><p>Tap a tool to open it when you need it.</p></div>
+        </div>
+        <div class="quick-tools-grid quick-tools-launcher">
+          <button class="quick-tool-launch" type="button" data-open-tool="calendar" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg></span><span><strong>Calendar</strong><small>Browse dates and months</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="timer" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2"/></svg></span><span><strong>Timer</strong><small>Countdown and focus sessions</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="stopwatch" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2M18.5 5.5l1.5-1.5"/></svg></span><span><strong>Stopwatch</strong><small>Measure time and record laps</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="quick-tool-launch" type="button" data-open-tool="calculator" aria-haspopup="dialog" aria-controls="quick-tool-dialog">
+            <span class="quick-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><span><strong>Calculator</strong><small>Quick everyday calculations</small></span><svg class="quick-tool-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <dialog class="quick-tool-dialog" id="quick-tool-dialog" aria-labelledby="quick-tool-dialog-title">
+        <div class="quick-tool-dialog-card">
+          <header class="quick-tool-dialog-header"><div><p class="calendar-eyebrow">QUICK TOOL</p><h2 id="quick-tool-dialog-title">Calendar</h2></div><button class="quick-tool-close" type="button" data-close-tool aria-label="Close tool">×</button></header>
+          <section class="quick-tool-modal-panel quick-tool-calendar-panel" data-tool-panel="calendar" hidden>
+            <section class="calendar-panel" aria-labelledby="calendar-title">
+        <div class="calendar-heading">
+          <div>
+            <p class="calendar-eyebrow">YOUR MONTH AT A GLANCE</p>
+            <h2 id="calendar-title">Calendar</h2>
+          </div>
+          <div class="calendar-controls" aria-label="Calendar navigation">
+            <button type="button" class="calendar-nav" id="calendar-prev" aria-label="Previous month">‹</button>
+            <button type="button" class="calendar-today" id="calendar-today">Today</button>
+            <button type="button" class="calendar-nav" id="calendar-next" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="calendar-month-row">
+          <p class="calendar-month-label" id="calendar-month-label" aria-live="polite">Loading calendar…</p>
+          <span class="calendar-timezone">PHILIPPINE TIME</span>
+        </div>
+        <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="calendar-grid calendar-days" id="calendar-days" role="group" aria-label="Choose a date"></div>
+        <p class="calendar-selection" id="calendar-selection" aria-live="polite">Today in Iloilo</p>
+      </section>
+            <button class="quick-tool-calendar-close" type="button" data-close-tool>Close calendar</button>
+          </section>
+          <section class="quick-tool-modal-panel" data-tool-panel="timer" hidden>
+            <div class="tool-time-inputs"><label>Minutes<input id="timer-minutes" type="number" min="0" max="999" value="5" inputmode="numeric"></label><label>Seconds<input id="timer-seconds-input" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div>
+            <output class="tool-digital-readout" id="timer-display" aria-live="off">05:00</output>
+            <p class="tool-status" id="timer-status" aria-live="polite">Ready when you are.</p>
+            <div class="tool-actions"><button type="button" class="tool-button tool-button-primary" id="timer-start">Start</button><button type="button" class="tool-button" id="timer-reset">Reset</button></div>
+          </section>
+          <section class="quick-tool-modal-panel" data-tool-panel="stopwatch" hidden>
+            <output class="tool-digital-readout" id="stopwatch-display" aria-live="off">00:00.00</output>
+            <p class="tool-status" id="stopwatch-status" aria-live="polite">Ready to measure.</p>
+            <div class="tool-actions"><button type="button" class="tool-button tool-button-primary" id="stopwatch-start">Start</button><button type="button" class="tool-button" id="stopwatch-lap" disabled>Lap</button><button type="button" class="tool-button" id="stopwatch-reset">Reset</button></div>
+            <ol class="stopwatch-laps" id="stopwatch-laps" aria-label="Stopwatch laps"></ol>
+          </section>
+          <section class="quick-tool-modal-panel" data-tool-panel="calculator" hidden>
+            <label class="visually-hidden" for="calculator-display">Calculator display</label><input id="calculator-display" class="calculator-display" type="text" inputmode="decimal" value="0" readonly>
+            <div class="calculator-keys" id="calculator-keys">
+              <button type="button" data-calc="clear" class="calc-key calc-key-muted">AC</button><button type="button" data-calc="sign" class="calc-key calc-key-muted">+/−</button><button type="button" data-calc="percent" class="calc-key calc-key-muted">%</button><button type="button" data-calc="/" class="calc-key calc-key-operator">÷</button>
+              <button type="button" data-calc="7" class="calc-key">7</button><button type="button" data-calc="8" class="calc-key">8</button><button type="button" data-calc="9" class="calc-key">9</button><button type="button" data-calc="*" class="calc-key calc-key-operator">×</button>
+              <button type="button" data-calc="4" class="calc-key">4</button><button type="button" data-calc="5" class="calc-key">5</button><button type="button" data-calc="6" class="calc-key">6</button><button type="button" data-calc="-" class="calc-key calc-key-operator">−</button>
+              <button type="button" data-calc="1" class="calc-key">1</button><button type="button" data-calc="2" class="calc-key">2</button><button type="button" data-calc="3" class="calc-key">3</button><button type="button" data-calc="+" class="calc-key calc-key-operator">+</button>
+              <button type="button" data-calc="0" class="calc-key calc-key-zero">0</button><button type="button" data-calc="." class="calc-key">.</button><button type="button" data-calc="=" class="calc-key calc-key-equals">=</button>
+            </div>
+          </section>
+        </div>
+      </dialog>
+
+      <nav class="arcade-jump" aria-label="Jump to a section">
+        <a class="button button-text-underline" href="#music">Open the soundtrack <span aria-hidden="true">↓</span></a>
+      </nav>
+    </section>
+
+    <section class="container section entertainment-section" id="play" aria-labelledby="play-title">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">The arcade</p><h2 id="play-title">Choose your game.</h2><p>Each game has its own little playground. Pick one to see the controls and start playing.</p></div>
+      </div>
+      <div class="game-catalogue" id="game-catalogue">
+        <article class="game-catalogue-card">
+          <span class="game-card-index">01 / ARCADE</span>
+          <h3>Bug Hop</h3>
+          <p>Dash across a pixel landscape, leap over bugs and 404 blocks, and keep your run alive.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Press Space, ↑, or W; tap or click to jump.</p>
+          <a class="button game-card-play" href="/game/?game=bughop">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">02 / QUICK THINKING</span>
+          <h3>Quick Math</h3>
+          <p>Race a 30-second clock through bite-size addition, subtraction, and multiplication.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Pick an answer or type it and press Enter. Build a streak for bonus points.</p>
+          <a class="button game-card-play" href="/game/?game=math">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">03 / RIDDLE</span>
+          <h3>Riddle Me This</h3>
+          <p>Unwrap a small collection of classic riddles, one thoughtful answer at a time.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Read the clue, type your answer, and check it.</p>
+          <a class="button game-card-play" href="/game/?game=riddle">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">04 / TYPE TEST</span>
+          <h3>Typing Speed</h3>
+          <p>Copy a short passage and see your typing pace and accuracy update as you go.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Start the test, then type the sample exactly as shown.</p>
+          <a class="button game-card-play" href="/game/?game=typing">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">05 / WORD GUESS</span>
+          <h3>Hangman</h3>
+          <p>Find the hidden word before the sketch is complete. A fresh word waits each round.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Choose letters with the on-screen keyboard or your own keyboard.</p>
+          <a class="button game-card-play" href="/game/?game=hangman">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">06 / SPELLING</span>
+          <h3>Spelling Bee</h3>
+          <p>Put a scrambled set of letters back into the right order and sharpen your spelling.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Unscramble the letters, enter the word, and check your answer.</p>
+          <a class="button game-card-play" href="/game/?game=spelling">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">07 / WORD BUILDER</span>
+          <h3>Word Builder</h3>
+          <p>Make as many different words as you can from a handful of letters before time runs out.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Start the 60-second round; each letter can be used once per word.</p>
+          <a class="button game-card-play" href="/game/?game=words">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">08 / MEMORY</span>
+          <h3>Memory Match</h3>
+          <p>Flip the cards two at a time and find all six matching pairs.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Select two cards per turn. Match every pair in as few moves as you can.</p>
+          <a class="button game-card-play" href="/game/?game=memory">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">09 / ARCADE</span>
+          <h3>Snake</h3>
+          <p>Guide a glowing snake across the grid, eat the bits, and never bite your own tail.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Arrow keys or WASD; swipe or use the on-screen pad on a phone.</p>
+          <a class="button game-card-play" href="/game/?game=snake">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">10 / DUEL</span>
+          <h3>Tic-Tac-Toe</h3>
+          <p>A classic three-in-a-row duel against the computer. You play X.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Tap an empty square. Block the computer and line up three.</p>
+          <a class="button game-card-play" href="/game/?game=tictactoe">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">11 / REFLEX</span>
+          <h3>Whack-a-Bug</h3>
+          <p>Squash the bugs as they pop out of their holes. They get faster as you score.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Tap or click a bug the moment it appears. You have 30 seconds.</p>
+          <a class="button game-card-play" href="/game/?game=whack">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="game-catalogue-card">
+          <span class="game-card-index">12 / MEMORY</span>
+          <h3>Word Memory Flash</h3>
+          <p>A word flashes for a moment. Remember it, then type it back.</p>
+          <p class="game-card-how"><strong>How to play:</strong> Read the word, wait for the question marks, then type it and press Enter.</p>
+          <a class="button game-card-play" href="/game/?game=wordmemory">Enter playground <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section entertainment-music" id="music" aria-labelledby="music-title">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">Soundtrack</p><h2 id="music-title">Music</h2><p>Follow my Spotify playlists, then keep listening with my personal Top 30 of 2026.</p></div>
+      </div>
+      <div class="playlist-grid">
+        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">01</span><h3>Playlist 1</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1EIw0ewzGGRaBhkmr3Yk4L?utm_source=generator&amp;si=c6578c038e474ca4"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
+        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">02</span><h3>Playlist 2</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/2Pu1z4MHJCt3JgpvNZsEsM?utm_source=generator&amp;si=35792b9435ec45a6"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
+        <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">03</span><h3>Playlist 3</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1csNVGdGEAMhS3sMx7TxbD?utm_source=generator&amp;si=54233c123c014eed"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
+      </div>
+      <div class="top-music-heading reveal"><p class="eyebrow">2026</p><h3>My Top 30 Music</h3></div>
+      <article class="playlist-card local-playlist reveal" data-local-playlist>
+        <div class="local-player-panel" data-player-ui></div>
+        <div class="music-track-list">
+          <button type="button" class="music-track" data-track="1" data-src="/media/music/1.%20Buenos%20Dias.mp3"><span class="playlist-number">01</span><span class="music-track-name">Buenos Dias</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="2" data-src="/media/music/2.%20Feen.mp3"><span class="playlist-number">02</span><span class="music-track-name">Feen</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="3" data-src="/media/music/3.%20Walang%20Alam.mp3"><span class="playlist-number">03</span><span class="music-track-name">Walang Alam</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="4" data-src="/media/music/4.%20Mahal%20Magmahal.mp3"><span class="playlist-number">04</span><span class="music-track-name">Mahal Magmahal</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="5" data-src="/media/music/5.%20Need%20Ya.mp3"><span class="playlist-number">05</span><span class="music-track-name">Need Ya</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="6" data-src="/media/music/6.%20Shuloks.mp3"><span class="playlist-number">06</span><span class="music-track-name">Shuloks</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="7" data-src="/media/music/7.%20Alabang.mp3"><span class="playlist-number">07</span><span class="music-track-name">Alabang</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="8" data-src="/media/music/8.%20Para%20Sa%20Streets.mp3"><span class="playlist-number">08</span><span class="music-track-name">Para Sa Streets</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="9" data-src="/media/music/9.%20Eyes%20Can't%20Lie.mp3"><span class="playlist-number">09</span><span class="music-track-name">Eyes Can't Lie</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="10" data-src="/media/music/10.%20Ayoko%20Maging%20Kaibigan.mp3"><span class="playlist-number">10</span><span class="music-track-name">Ayoko Maging Kaibigan</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="11" data-src="/media/music/11.%20Baby%20123.mp3"><span class="playlist-number">11</span><span class="music-track-name">Baby 123</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="12" data-src="/media/music/12.%20Love%20Me.mp3"><span class="playlist-number">12</span><span class="music-track-name">Love Me</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="13" data-src="/media/music/13.%20Babaero.mp3"><span class="playlist-number">13</span><span class="music-track-name">Babaero</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="14" data-src="/media/music/14.%20BbY%20WOW.mp3"><span class="playlist-number">14</span><span class="music-track-name">BbY WOW</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="15" data-src="/media/music/15.%20Wyw%20my%20sweetie%20%23JerseyClub%20-%20Slowed.mp3"><span class="playlist-number">15</span><span class="music-track-name">Wyw my sweetie · JerseyClub · Slowed</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="16" data-src="/media/music/16.%20APT.mp3"><span class="playlist-number">16</span><span class="music-track-name">APT</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="17" data-src="/media/music/17.%20Beautiful%20Mistakes.mp3"><span class="playlist-number">17</span><span class="music-track-name">Beautiful Mistakes</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="18" data-src="/media/music/18.%20Cha%20Cha%20Cha.mp3"><span class="playlist-number">18</span><span class="music-track-name">Cha Cha Cha</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="19" data-src="/media/music/19.%20DJ%20Got%20Us%20Fallin'%20In%20Love.mp3"><span class="playlist-number">19</span><span class="music-track-name">DJ Got Us Fallin' In Love</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="20" data-src="/media/music/20.%20Hips%20Don't%20Lie%20(Anniversary%20Version).mp3"><span class="playlist-number">20</span><span class="music-track-name">Hips Don't Lie (Anniversary Version)</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="21" data-src="/media/music/21.%20I%20Wanna%20Love%20You.mp3"><span class="playlist-number">21</span><span class="music-track-name">I Wanna Love You</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="22" data-src="/media/music/22.%20I'm%20Good%20(Blue).mp3"><span class="playlist-number">22</span><span class="music-track-name">I'm Good (Blue)</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="23" data-src="/media/music/23.%20LOVE%20ME%20RIGHT.mp3"><span class="playlist-number">23</span><span class="music-track-name">LOVE ME RIGHT</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="24" data-src="/media/music/24.%20My%20Universe.mp3"><span class="playlist-number">24</span><span class="music-track-name">My Universe</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="25" data-src="/media/music/25.%20Na%20Para%20Bang.mp3"><span class="playlist-number">25</span><span class="music-track-name">Na Para Bang</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="26" data-src="/media/music/26.%20Sugar.mp3"><span class="playlist-number">26</span><span class="music-track-name">Sugar</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="27" data-src="/media/music/27.%20ako%20ang%20bagyo.mp3"><span class="playlist-number">27</span><span class="music-track-name">ako ang bagyo</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="28" data-src="/media/music/28.%20We%20Don't%20Talk%20Anymore.mp3"><span class="playlist-number">28</span><span class="music-track-name">We Don't Talk Anymore</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="29" data-src="/media/music/29.%20Confident.mp3"><span class="playlist-number">29</span><span class="music-track-name">Confident</span><span class="music-track-action">Play</span></button>
+          <button type="button" class="music-track" data-track="30" data-src="/media/music/30.%20So%20Sick.mp3"><span class="playlist-number">30</span><span class="music-track-name">So Sick</span><span class="music-track-action">Play</span></button>
+        </div>
+      </article>
+    </section>
+  <section class="container section home-contact" id="contact-section" aria-labelledby="contact-heading"><div class="card contact-form-panel"><div class="home-contact-layout"><div class="home-contact-copy"><div class="section-heading"><div><p class="eyebrow">AVAILABLE FOR REMOTE WORK</p><h2 id="contact-heading">Have a problem to solve?</h2><p>Need assistance with web development, vibe coding project execution, IT support, SEO analytics monitoring, or virtual assistant operations?</p></div></div><span class="contact-availability">Available for remote work</span></div><div class="contact-stack-mount"></div></div></div></section>
+</main>
+  <div id="site-footer"></div>
+  <script type="module" src="/js/main.js?v=2.4.7"></script>
+  <script type="module" src="/js/page-entertainment.js?v=4.5.0"></script>
+  <script type="module" src="/js/showcase.js?v=2.2.2" defer></script>
+  <script type="module" src="/js/community.js?v=2.4.2"></script>
+  <script type="module" src="/js/modern.js?v=4.11.1"></script>
+  <script src="/js/pwa.js?v=4.1.0" defer></script>
+</body>
+</html>

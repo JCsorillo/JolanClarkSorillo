@@ -91,11 +91,11 @@
     const dock = document.createElement("nav");
     dock.className = "mx-dock";
     dock.setAttribute("aria-label", "Quick actions");
-    dock.innerHTML = '<a href="resume.html">Resume</a><a class="is-primary" href="#contact-section">Message me</a>';
+    dock.innerHTML = '<a href="/resume/">Resume</a><a class="is-primary" href="#contact-section">Message me</a>';
     document.body.appendChild(dock);
     document.body.classList.add("has-dock");
     const contact = document.getElementById("contact-section");
-    if (!contact) dock.querySelector(".is-primary").setAttribute("href", "contact.html");
+    if (!contact) dock.querySelector(".is-primary").setAttribute("href", "/contact/");
     let inContact = false;
     const update = () => {
       const on = window.scrollY > window.innerHeight * 0.6 && !inContact;
@@ -122,7 +122,7 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest?.("[data-open-cookie-preferences]")) return;
     if (document.querySelector("[data-spotify-facade]")) return; // main.js handles it here
-    location.href = "privacy.html#cookies";
+    location.href = "/privacy/#cookies";
   });
 
   /* 8. Living background, cursor glow, tilt, ripple, split headings, count-up (v4.2.0) */

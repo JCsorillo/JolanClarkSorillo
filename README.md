@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.1.0
+**Current version:** 5.2.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,9 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.2.0** — Added clean directory-based routes while retaining the legacy `.html` pages, updated canonical/structured-data/social URLs and internal navigation, rooted asset and JSON fetch paths for nested routes, and kept admin sessions server-validated through Supabase rather than exposing tokens in URLs.
+
 
 - **v5.1.0** — Rebuilt the Home capability Bento breakpoints for touch-first phones (including desktop-site mode), gave the odd final tablet card a full-width row, removed the centered orphan-card layout, added the Shop review form and wall, and applied image long-press/drag deterrents consistently. Confirmed the fishing section is placed after the dream-bike/goal cards; reel product gallery images still need the optimized assets uploaded into the repository.
 
@@ -39,16 +42,16 @@ Work happens directly on `main`; GitHub Pages deploys from `main` within a minut
 - `css/modern.css` and `js/modern.js` are the design and motion layer. They load last and use the palette tokens from `css/theme.css`, so the footer color switcher and light/dark mode keep working.
 - `js/boot.js` applies the saved theme and accent before paint. There are no inline scripts; pages declare a content security policy that only allows scripts from this site.
 - `sw.js` and `js/pwa.js` make the site installable as an app (network-first, so updates show right away). The install prompt is shown once.
-- `privacy.html` and `legal.html` are the privacy policy and terms. Update them if storage, analytics or third-party embeds change.
+- `/privacy/` and `/legal/` are the privacy policy and terms. Update them if storage, analytics or third-party embeds change.
 - SEO and AI discovery: structured data lives in each page, plus `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` and `.well-known/security.txt`. Keep these in sync with the resume when the facts change.
 
 ### Main pages
 
 - `index.html` is Home and the shop/recommendations page.
-- `shop.html` is the full catalog for apps, recommendations, and collections.
-- `portfolio.html` contains personal background, experience, projects, and education.
-- `resume.html` is the printable resume.
-- `contact.html` shows the WhatsApp, Gmail, Viber and LinkedIn contact cards (public on purpose, see v3.2.0).
+- `/shop/` is the full catalog for apps, recommendations, and collections.
+- `/portfolio/` contains personal background, experience, projects, and education.
+- `/resume/` is the printable resume.
+- `/contact/` shows the WhatsApp, Gmail, Viber and LinkedIn contact cards (public on purpose, see v3.2.0).
 
 Update app details in `js/products.js` and recommendations and collections in `js/stores.js`. Preserve the light/dark theme, affiliate disclosure and link rules, and reduced-motion behavior when e[...]
 

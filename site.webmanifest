@@ -17,8 +17,8 @@
     { "src": "apple-touch-icon.png", "sizes": "182x182", "type": "image/png" }
   ],
   "shortcuts": [
-    { "name": "Resume", "url": "/resume.html", "description": "View the resume" },
-    { "name": "Contact", "url": "/contact.html", "description": "Get in touch" },
-    { "name": "Portfolio", "url": "/portfolio.html", "description": "See commissioned work" }
+    { "name": "Resume", "url": "//resume/", "description": "View the resume" },
+    { "name": "Contact", "url": "//contact/", "description": "Get in touch" },
+    { "name": "Portfolio", "url": "//portfolio/", "description": "See commissioned work" }
   ]
 }

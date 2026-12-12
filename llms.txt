@@ -10,13 +10,13 @@
 - NISU Supply Office: Data Encoder (OJT), January–May 2025
 - Freelance IT Infrastructure & Digital Operations: 2023–present
 - Recognition: Student Researcher of the Year Award (2025); Third Year Dean's Lister (2024)
-- Contact: https://jolanclarksorillo.site/contact.html
+- Contact: https://jolanclarksorillo.site/contact/
 
 ## Pages
 - [Home](https://jolanclarksorillo.site/)
-- [Resume](https://jolanclarksorillo.site/resume.html)
-- [Portfolio](https://jolanclarksorillo.site/portfolio.html)
-- [Contact](https://jolanclarksorillo.site/contact.html)
+- [Resume](https://jolanclarksorillo.site/resume/)
+- [Portfolio](https://jolanclarksorillo.site/portfolio/)
+- [Contact](https://jolanclarksorillo.site/contact/)
 
 ## Experience and evidence
 - Customer operations: At Transcom, isolated software and physical device faults, analyzed account and technical/billing parameters, guided customers, and handled real-time data input and multi-screen workflows.

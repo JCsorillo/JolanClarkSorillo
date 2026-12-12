@@ -6,15 +6,15 @@ document.documentElement.classList.add("has-js");
 
 const pages = [
   ["/", "Home", "home"],
-  ["portfolio.html", "Portfolio", "portfolio"],
-  ["about.html", "About", "about"],
-  ["resume.html", "Resume", "resume"],
-  ["entertainment.html", "Leisure", "entertainment"],
-  ["contact.html", "Contact", "contact"],
+  ["/portfolio/", "Portfolio", "portfolio"],
+  ["/about/", "About", "about"],
+  ["/resume/", "Resume", "resume"],
+  ["/entertainment/", "Leisure", "entertainment"],
+  ["/contact/", "Contact", "contact"],
 ];
 
 const iconSvg = (name, size = 20, className = "") =>
-  `<svg class="icon icon-${size} icon-${name}${className ? ` ${className}` : ""}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons.svg#${name}"></use></svg>`;
+  `<svg class="icon icon-${size} icon-${name}${className ? ` ${className}` : ""}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/img/icons.svg#${name}"></use></svg>`;
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;",
@@ -56,14 +56,14 @@ function renderQuickNavigation() {
 function renderFooter() {
   const links = [
     ["Home", "/", "house"],
-    ["Portfolio", "portfolio.html", "briefcase"],
-    ["Leisure", "entertainment.html", "sparkles"],
-    ["About", "about.html", "file-text"],
-    ["Resume", "resume.html", "file-text"],
-    ["Shop", "shop.html", "store"],
-    ["CICS", "cics.html", "sparkles"],
-    ["NISU", "nisu.html", "shield-check"],
-    ["Contact", "contact.html", "mail"],
+    ["Portfolio", "/portfolio/", "briefcase"],
+    ["Leisure", "/entertainment/", "sparkles"],
+    ["About", "/about/", "file-text"],
+    ["Resume", "/resume/", "file-text"],
+    ["Shop", "/shop/", "store"],
+    ["CICS", "/cics/", "sparkles"],
+    ["NISU", "/nisu/", "shield-check"],
+    ["Contact", "/contact/", "mail"],
   ];
 
   const footerNav = links.map(([label, href, icon]) =>
@@ -89,8 +89,8 @@ function renderFooter() {
           </nav>
 
           <nav class="footer-legal-links" aria-label="Legal links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="legal.html">Terms &amp; Disclaimer</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/legal/">Terms &amp; Disclaimer</a>
             <button class="cookie-preferences-button" type="button" data-open-cookie-preferences>Cookie preferences</button>
           </nav>
         </div>
@@ -236,10 +236,10 @@ function initCommandPalette() {
   const list = document.querySelector("#command-list");
   const commands = [
     ...pages.map(([href, label]) => ({ label, description: "Page", href })),
-    { label: "Contact", description: "Page", href: "contact.html" },
+    { label: "Contact", description: "Page", href: "/contact/" },
     { label: "Bebet Mobile Kiosk", description: "Featured App Showcase", href: "/#featured-app" },
-    { label: "Portfolio & Deployed Work", description: "Portfolio", href: "portfolio.html" },
-    { label: "Resume & Background", description: "Resume", href: "resume.html" },
+    { label: "Portfolio & Deployed Work", description: "Portfolio", href: "/portfolio/" },
+    { label: "Resume & Background", description: "Resume", href: "/resume/" },
   ];
   const renderCommands = (query = "") => {
     const normalizedQuery = query.toLowerCase().trim();
@@ -576,7 +576,7 @@ function initProducts() {
       const encodedMessage = encodeURIComponent(message);
       modal.querySelector("#buy-title").textContent = `Buy ${product.name}`;
       modal.querySelector("#buy-description").textContent = `Current listed price: ${product.price}.`;
-      modal.querySelector("#buy-contact").href = `contact.html?product=${encodeURIComponent(product.id)}`;
+      modal.querySelector("#buy-contact").href = `/contact/?product=${encodeURIComponent(product.id)}`;
       modal.querySelector("#payment-note").textContent = `Payment: ${product.paymentDetails}`;
       modal.querySelector("#terms-note").textContent = `Terms: ${product.terms}`;
       modal.showModal();
@@ -596,13 +596,13 @@ function renderCollections() {
   collectionGrid.innerHTML = collections.map((collection) => {
     const itemNames = collection.itemIds.map((id) => {
       const store = storeById.get(id);
-      return store ? `<li><a href="shop.html#store-${escapeHtml(store.id)}">${escapeHtml(store.name)}</a></li>` : "";
+      return store ? `<li><a href="/shop/#store-${escapeHtml(store.id)}">${escapeHtml(store.name)}</a></li>` : "";
     }).join("");
     return `
       <article class="collection-card reveal" id="collection-${escapeHtml(collection.id)}">
         <span class="category-tag">${iconSvg("sparkles", 24)}Collection</span><h3>${escapeHtml(collection.name)}</h3>
         <p>${escapeHtml(collection.description)}</p><ul class="collection-items">${itemNames}</ul>
-        <a class="inline-link" href="shop.html#recommended-picks">Browse related picks ${iconSvg("arrow-up-right", 20, "icon-arrow")}</a>
+        <a class="inline-link" href="/shop/#recommended-picks">Browse related picks ${iconSvg("arrow-up-right", 20, "icon-arrow")}</a>
       </article>`;
   }).join("");
 }
@@ -716,7 +716,7 @@ async function loadDynamicProductsGrid() {
   if (!container) return;
 
   try {
-    const res = await fetch("products.json", { cache: "no-cache" });
+    const res = await fetch("/products.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("Failed to fetch products.json");
     const items = await res.json();
 
@@ -872,7 +872,7 @@ async function loadDynamicProjectsGrid() {
   if (!container) return;
 
   try {
-    const res = await fetch("projects.json", { cache: "no-cache" });
+    const res = await fetch("/projects.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("Failed to fetch projects.json");
     const projects = await res.json();
     // Keep the archived capstone on the portfolio page, not the homepage carousel.
@@ -897,7 +897,7 @@ async function loadDynamicProjectsGrid() {
         ? "#case-studies"
         : document.getElementById("portfolio-section")
           ? "#portfolio-section"
-          : "portfolio.html#case-studies";
+          : "/portfolio/#case-studies";
       container.innerHTML = `<p class="empty-results">Project previews are unavailable right now. <a href="${fallbackTarget}">Browse the project write-ups</a>.</p>`;
     }
     console.warn("loadDynamicProjectsGrid:", err);

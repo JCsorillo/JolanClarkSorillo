@@ -92,7 +92,7 @@
       const status = form.querySelector("[data-review-status]");
       const shareButton = form.querySelector("[data-review-share]");
       if (shareButton) {
-        const inviteUrl = new URL("/contact.html#write-review", window.location.origin).href;
+        const inviteUrl = new URL("/contact/#write-review", window.location.origin).href;
         const shareText = "I'd love to hear your honest feedback. You can leave your own rating and review here:";
         const showLink = (message) => {
           status.replaceChildren(document.createTextNode(message + " "));
