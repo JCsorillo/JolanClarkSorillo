@@ -9,13 +9,13 @@ const music = document.querySelector("#music");
     }
 
 
-/* Browser-based everyday tools: timer, stopwatch, and calculator. */
+/* Browser-based everyday tools: calendar, timer, stopwatch, and calculator. */
 function initQuickToolDialog() {
   const dialog = document.querySelector("#quick-tool-dialog");
   if (!dialog) return;
   const title = dialog.querySelector("#quick-tool-dialog-title");
   const close = dialog.querySelector("[data-close-tool]");
-  const labels = { timer: "Countdown timer", stopwatch: "Stopwatch", calculator: "Calculator" };
+  const labels = { calendar: "Calendar", timer: "Countdown timer", stopwatch: "Stopwatch", calculator: "Calculator" };
   document.querySelectorAll("[data-open-tool]").forEach((button) => {
     button.addEventListener("click", () => {
       const tool = button.dataset.openTool;
