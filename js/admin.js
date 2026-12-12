@@ -22,6 +22,12 @@
   const fmt = (n) => new Intl.NumberFormat("en-PH").format(n || 0);
   const when = (iso) => new Date(iso).toLocaleString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" });
   const say = (msg, ok) => { const m = $("adm-msg"); m.textContent = msg || ""; m.className = "msg" + (ok ? " ok" : ""); };
+  const confirmAction = (title, copy, yes = "Yes, delete") => new Promise((resolve) => {
+    const d = $("adm-confirm");
+    if (!d || typeof d.showModal !== "function") { resolve(window.confirm(copy)); return; }
+    $("adm-confirm-title").textContent = title; $("adm-confirm-copy").textContent = copy; $("adm-confirm-yes").textContent = yes;
+    d.addEventListener("close", () => resolve(d.returnValue === "confirm"), { once: true }); d.showModal();
+  });
 
   const NS = "http://www.w3.org/2000/svg";
   const svg = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
@@ -101,7 +107,11 @@
       head.append(left, right);
       const btns = el("div", "adm-btns");
       const mk = (label, action, cls) => { const b = el("button", cls, label); b.type = "button"; b.addEventListener("click", () => act(r, action, b)); return b; };
-      btns.append(r.approved ? mk("Hide", "hide") : mk("Approve", "approve"), mk("Delete", "delete", "del"));
+      const rank = el("select", "adm-rank"); rank.setAttribute("aria-label", "Featured review position"); rank.append(new Option("Not featured", ""));
+      for (let i = 1; i <= 5; i++) rank.append(new Option("Top " + i, String(i)));
+      rank.value = r.featured_rank ? String(r.featured_rank) : "";
+      rank.addEventListener("change", async () => { const value = rank.value ? Number(rank.value) : null; rank.disabled = true; try { const out = await rpc({ action: "review", id: r.id, reviewAction: "rank", rank: value }); if (out.error) throw new Error(out.error); await load(); say("Featured review position saved.", true); } catch (e) { say(e.message); rank.disabled = false; rank.value = r.featured_rank ? String(r.featured_rank) : ""; } });
+      btns.append(rank, r.approved ? mk("Hide", "hide") : mk("Approve", "approve"), mk("Delete", "delete", "del"));
       row.append(head, el("p", "adm-text", r.message), btns);
       list.append(row);
     });
@@ -128,9 +138,8 @@
   };
 
   const act = async (r, action, btn) => {
-    if (action === "delete") {
-      if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.textContent = "Tap again to delete"; setTimeout(() => { btn.dataset.sure = ""; btn.textContent = "Delete"; }, 3500); return; }
-    }
+    if (action === "delete" && !(await confirmAction("Delete this review?", "This permanently deletes " + r.name + "'s review. This cannot be undone."))) return;
+    if (action === "hide" && !(await confirmAction("Hide this review?", "This removes the review from public pages. You can approve it again later.", "Yes, hide review"))) return;
     say("Saving…", true);
     try {
       const res = await rpc({ action: "review", id: r.id, reviewAction: action });
@@ -149,6 +158,7 @@
     const d = await rpc({ action: "overview" });
     $("adm-auth").hidden = true; $("adm-app").hidden = false; greet();
     render(d);
+    if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
   };
 
   $("adm-login").addEventListener("submit", async (e) => {
