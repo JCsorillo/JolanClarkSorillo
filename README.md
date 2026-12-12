@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.0.9
+**Current version:** 5.1.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.1.0** — Rebuilt the Home capability Bento breakpoints for touch-first phones (including desktop-site mode), gave the odd final tablet card a full-width row, removed the centered orphan-card layout, added the Shop review form and wall, and applied image long-press/drag deterrents consistently. Confirmed the fishing section is placed after the dream-bike/goal cards; reel product gallery images still need the optimized assets uploaded into the repository.
 
 - **v5.0.9** — Changed the Top 30 player to stop after the final track by default, preserving opt-in playlist repeat and single-track repeat; made the review-share button invoke the native device share sheet on the first tap, with the existing accessible sharing menu as fallback.
 
