@@ -1468,7 +1468,7 @@ body.page-inner .portfolio-photo .portrait-caption {
   opacity: 0;
   transform: scale(1.015);
   filter: contrast(1.07) saturate(1.08);
-  transition: opacity 850ms cubic-bezier(.22,.61,.36,1), transform 1.2s ease;
+  transition: opacity 420ms cubic-bezier(.22,.61,.36,1), transform 620ms ease;
   will-change: opacity;
 }
 
@@ -1611,4 +1611,13 @@ html body.page-inner .case-card {
 }
 html body.page-inner .about-photo-frame img {
   transition: opacity 1100ms cubic-bezier(.22, .61, .36, 1), transform 1400ms ease;
+}
+
+
+/* Image interaction deterrent: prevents casual long-press, drag and selection. */
+html body img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
