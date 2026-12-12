@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.2.0
+**Current version:** 5.2.1
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.2.1** — Added the uploaded fishing-rod and spinning-reel photos as cross-fading galleries, made the badminton racket gallery swipeable, replaced the About portrait pause button with tap/hover controls, and hardened review sharing to invoke the Android/iOS native share sheet directly from the click gesture.
 
 - **v5.2.0** — Added clean directory-based routes while retaining the legacy `.html` pages, updated canonical/structured-data/social URLs and internal navigation, rooted asset and JSON fetch paths for nested routes, and kept admin sessions server-validated through Supabase rather than exposing tokens in URLs.
 
