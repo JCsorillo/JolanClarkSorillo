@@ -195,3 +195,76 @@ body[data-page="resume"] #resume-print > .resume-footer {
     background: transparent !important;
   }
 }
+
+
+/* v1.2.0 — use the shared site theme tokens; never pin the resume to white. */
+html[data-theme="light"] body[data-page="resume"] {
+  color-scheme: light !important;
+  background: var(--home-bg, var(--color-bg)) !important;
+  color: var(--home-text, var(--color-text)) !important;
+}
+html[data-theme="dark"] body[data-page="resume"] {
+  color-scheme: dark !important;
+  background: var(--home-bg, var(--color-bg)) !important;
+  color: var(--home-text, var(--color-text)) !important;
+}
+body[data-page="resume"] #resume-print {
+  color: var(--home-text, var(--color-text)) !important;
+  background: var(--color-surface-fallback, var(--home-card)) !important;
+  border-color: var(--home-line, var(--color-border)) !important;
+  box-shadow: 0 18px 60px -42px var(--color-shadow) !important;
+}
+body[data-page="resume"] #resume-print .resume-header,
+body[data-page="resume"] #resume-print > .resume-section,
+body[data-page="resume"] #resume-print > .reviews-section,
+body[data-page="resume"] #resume-print > .resume-footer {
+  color: var(--home-text, var(--color-text)) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: var(--home-line, var(--color-border)) !important;
+}
+body[data-page="resume"] #resume-print > .resume-section {
+  background: color-mix(in srgb, var(--color-surface-fallback, var(--home-card)) 92%, var(--home-bg)) !important;
+  border: 1px solid var(--home-line, var(--color-border)) !important;
+  box-shadow: 0 8px 24px var(--color-shadow, rgba(0,0,0,.06)) !important;
+}
+body[data-page="resume"] #resume-print > .resume-header { border-color: var(--accent, #285a91) !important; }
+body[data-page="resume"] #resume-print :is(h1,h2,h3,dt,strong) { color: var(--home-text, var(--color-text)) !important; }
+body[data-page="resume"] #resume-print :is(p,li,dd,address,.meta,.resume-footer) { color: var(--home-muted, var(--color-muted)) !important; }
+body[data-page="resume"] #resume-print a { color: var(--accent, var(--color-link)) !important; }
+body[data-page="resume"] #resume-print .eyebrow,
+body[data-page="resume"] #resume-print .resume-section h2 { color: var(--accent, #285a91) !important; }
+body[data-page="resume"] #resume-print .print-note,
+body[data-page="resume"] #resume-print .skills-list > div {
+  color: var(--home-muted, var(--color-muted)) !important;
+  background: var(--home-card, var(--color-raised)) !important;
+  border-color: var(--home-line, var(--color-border)) !important;
+}
+body[data-page="resume"] #resume-print .print-note { border-left-color: var(--accent, #285a91) !important; }
+body[data-page="resume"] #resume-print .reviews-section { background: transparent !important; }
+
+/* Resume is a reading document: no delayed blur/reveal layers while scrolling. */
+body[data-page="resume"] :is(.reveal,.reveal.reveal-tile,.mx-pre,.mx-in) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  translate: none !important;
+  filter: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+body[data-page="resume"] #resume-print,
+body[data-page="resume"] #resume-print * {
+  scroll-behavior: auto;
+}
+@media print {
+  body[data-page="resume"] { background: #fff !important; color: #111 !important; }
+  body[data-page="resume"] #resume-print,
+  body[data-page="resume"] #resume-print > .resume-section,
+  body[data-page="resume"] #resume-print > .reviews-section,
+  body[data-page="resume"] #resume-print .skills-list > div {
+    color: #111 !important; background: #fff !important; box-shadow: none !important;
+  }
+  body[data-page="resume"] #resume-print :is(h1,h2,h3,dt,strong,p,li,dd,address,.meta,a) { color: #111 !important; }
+}
