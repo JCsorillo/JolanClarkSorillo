@@ -1,3 +1,17 @@
+## [1.0.10] - 2026-12-13
+
+### Fixed
+- Rebuilt the admin review list as a responsive Bento card grid with consistent gaps, card surfaces, and mobile stacking.
+- Added an authenticated unlock transition so the login panel animates away and the dashboard enters smoothly after the server accepts the passphrase.
+- Added theme-aware skeleton placeholders for dashboard metrics, charts, review cards, and loading feedback while the protected overview is fetched.
+- Added a disabled/verifying state to the unlock button and retained reduced-motion accessibility.
+- Kept authentication server-side; no passphrase, session, or database security behavior was changed.
+
+### Validation
+- Confirmed the existing login flow still obtains its token from the admin-console endpoint before rendering protected data.
+- Checked the login/load block replacement, responsive grid rules, reduced-motion fallback, and cache-busted admin asset references.
+- Live browser/device visual regression remains pending deployment.
+
 ## [1.0.9] - 2026-12-13
 
 ### Fixed
