@@ -13,7 +13,7 @@ export const products = [
       "Application allow-list for kiosk environments",
     ],
     screenshots: [
-      { label: "Bebet Mobile Kiosk Logo", src: "img/bebet-kiosk-logo.svg" },
+      { label: "Bebet Mobile Kiosk Logo", src: "/img/bebet-kiosk-logo.svg" },
     ],
     terms: "Custom licensing & device deployment available upon inquiry.",
     paymentDetails: "Inquire via WhatsApp, Viber, or direct email.",
