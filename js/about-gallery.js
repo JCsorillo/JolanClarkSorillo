@@ -1,6 +1,7 @@
 /* About and personal gear galleries. All sprite frames are local, lazy-lightweight and cache-versioned. */
 (() => {
   const SPRITE = "/img/personal-gear/gear-gallery-sprite.webp?v=1.0.1";
+  const PRODUCT_SPRITE = "/img/personal-gear/fishing-gallery-sprite.avif?v=1.0.0";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const framePosition = (index) => {
     const col = index % 2;
@@ -9,6 +10,12 @@
   };
   const setFrame = (layer, index) => {
     layer.style.backgroundPosition = framePosition(index);
+    layer.dataset.frame = String(index);
+  };
+  const setProductFrame = (layer, index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    layer.style.backgroundPosition = `${column * 50}% ${row * 25}%`;
     layer.dataset.frame = String(index);
   };
 
@@ -103,63 +110,122 @@
     else personal.classList.add("is-paused");
   }
 
-  /* Fishing rod and spinning reel: cross-fade between the uploaded product photos. */
-  const captions = {
-    rod: ["Mavllos MAX Carbon rod overview", "Ceramic guide rings and rod detail"],
-    reel: ["BEARKING spinning reel overview", "Waterproof sealing and drag detail", "Smooth gearing and reel construction"],
+  /* Fishing rod and reel: one shared clock keeps both galleries perfectly in sync. */
+  const productCaptions = {
+    rod: [
+      "Mavllos MAX Carbon rod overview",
+      "EVA comfort handle",
+      "Ceramic guide rings",
+      "Reinforced reel seat",
+      "Rod sections and handle",
+      "Multiple-water rod design",
+    ],
+    reel: [
+      "Unloading alarm sound disc",
+      "Swivel-in rocker arm",
+      "Zinc-alloy toothed drive",
+      "Smooth, durable construction",
+      "9+1 stainless-steel bearings",
+      "Carbon drag washer detail",
+      "Sealing and water-resistant design",
+      "BEARKING product specifications",
+      "20 kg braking-force feature",
+    ],
   };
-  document.querySelectorAll("[data-gear-slideshow]").forEach((root) => {
+  const productGalleries = [...document.querySelectorAll("[data-gear-slideshow]")].map((root) => {
     const kind = root.dataset.gearSlideshow;
-    const frames = kind === "rod" ? [0, 1] : [2, 3, 4];
+    const frames = kind === "rod" ? [0, 1, 2, 3, 4, 5] : [6, 7, 8, 9, 10, 11, 12, 13, 14];
     const layers = [...root.querySelectorAll("[data-gear-layer]")];
     const caption = root.querySelector("[data-gear-caption]");
     const count = root.querySelector("[data-gear-count]");
-    if (layers.length !== 2) return;
-    let index = 0;
-    let active = 0;
-    let timer = 0;
-    let manualPaused = reducedMotion;
-    let hovered = false;
+    if (layers.length !== 2 || !caption || !count || !productCaptions[kind]) return null;
+    setProductFrame(layers[0], frames[0]);
+    setProductFrame(layers[1], frames[1]);
+    caption.textContent = productCaptions[kind][0];
+    count.textContent = "1 / " + frames.length;
+    return { root, kind, frames, layers, caption, count, index: 0, active: 0 };
+  }).filter(Boolean);
+
+  if (productGalleries.length) {
+    let manuallyPaused = reducedMotion;
+    let productTimer = 0;
     let transitioning = false;
-    const isPaused = () => manualPaused || hovered || document.hidden;
-    const update = () => {
-      root.classList.toggle("is-paused", isPaused());
-      root.setAttribute("aria-label", (isPaused() ? "Resume" : "Pause") + " the " + (kind === "rod" ? "fishing rod" : "spinning reel") + " photo slideshow");
+    const hovered = new Set();
+    const isPaused = () => manuallyPaused || hovered.size > 0 || document.hidden;
+    const updatePauseState = () => {
+      const paused = isPaused();
+      productGalleries.forEach(({ root, kind }) => {
+        root.classList.toggle("is-paused", paused);
+        root.setAttribute("aria-pressed", String(paused));
+        root.setAttribute("aria-label", (paused ? "Resume" : "Pause") + " the " + (kind === "rod" ? "fishing rod" : "spinning reel") + " photo slideshow");
+      });
     };
     const schedule = (delay = 4700) => {
-      clearTimeout(timer);
-      if (!isPaused()) timer = setTimeout(advance, delay);
+      clearTimeout(productTimer);
+      if (!isPaused()) productTimer = setTimeout(advanceTogether, delay);
     };
-    const advance = () => {
+    const advanceTogether = () => {
       if (isPaused() || transitioning) return;
       transitioning = true;
-      const nextIndex = (index + 1) % frames.length;
-      const nextLayer = active === 0 ? 1 : 0;
-      setFrame(layers[nextLayer], frames[nextIndex]);
-      layers[nextLayer].classList.remove("is-active");
+      const pending = productGalleries.map((gallery) => {
+        const nextIndex = (gallery.index + 1) % gallery.frames.length;
+        const nextLayer = gallery.active === 0 ? 1 : 0;
+        setProductFrame(gallery.layers[nextLayer], gallery.frames[nextIndex]);
+        gallery.layers[nextLayer].classList.remove("is-active");
+        return { gallery, nextIndex, nextLayer };
+      });
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (isPaused()) { transitioning = false; return; }
-        layers[active].classList.remove("is-active");
-        layers[nextLayer].classList.add("is-active");
-        active = nextLayer;
-        index = nextIndex;
-        caption.textContent = captions[kind][index];
-        count.textContent = (index + 1) + " / " + frames.length;
+        pending.forEach(({ gallery, nextIndex, nextLayer }) => {
+          gallery.layers[gallery.active].classList.remove("is-active");
+          gallery.layers[nextLayer].classList.add("is-active");
+          gallery.active = nextLayer;
+          gallery.index = nextIndex;
+          gallery.caption.textContent = productCaptions[gallery.kind][nextIndex];
+          gallery.count.textContent = (nextIndex + 1) + " / " + gallery.frames.length;
+        });
         setTimeout(() => { transitioning = false; schedule(); }, 950);
       }));
     };
-    root.addEventListener("click", () => { manualPaused = !manualPaused; update(); schedule(300); });
-    root.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); manualPaused = !manualPaused; update(); schedule(300); }
+
+    productGalleries.forEach(({ root }) => {
+      root.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) return;
+        manuallyPaused = !manuallyPaused;
+        updatePauseState();
+        schedule(300);
+      });
+      root.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          manuallyPaused = !manuallyPaused;
+          updatePauseState();
+          schedule(300);
+        }
+      });
+      root.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") {
+          hovered.add(root);
+          updatePauseState();
+          clearTimeout(productTimer);
+        }
+      });
+      root.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") {
+          hovered.delete(root);
+          updatePauseState();
+          schedule();
+        }
+      });
     });
-    root.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovered = true; update(); clearTimeout(timer); } });
-    root.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") { hovered = false; update(); schedule(); } });
-    document.addEventListener("visibilitychange", () => { update(); if (isPaused()) clearTimeout(timer); else schedule(800); });
-    setFrame(layers[0], frames[0]);
-    setFrame(layers[1], frames[1]);
-    update();
+    document.addEventListener("visibilitychange", () => {
+      updatePauseState();
+      if (isPaused()) clearTimeout(productTimer);
+      else schedule(800);
+    });
+    updatePauseState();
     if (!reducedMotion) schedule(2600);
-  });
+  }
 
   /* Badminton: swipe, mouse-drag, arrows and dots all navigate the same gallery. */
   const racket = document.querySelector("[data-racket-gallery]");
@@ -214,5 +280,8 @@
   /* Preload the single optimized sprite once; all galleries reuse it. */
   const preload = new Image();
   preload.src = SPRITE;
+  const productPreload = new Image();
+  productPreload.src = PRODUCT_SPRITE;
   document.documentElement.style.setProperty("--gear-gallery-sprite", `url("${SPRITE}")`);
+  document.documentElement.style.setProperty("--gear-product-gallery-sprite", `url("${PRODUCT_SPRITE}")`);
 })();

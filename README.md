@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.2.4
+**Current version:** 5.2.5
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.2.5** — Added all 15 uploaded fishing product photos (six Mavllos rod frames and nine BEARKING reel frames) in an optimized AVIF sprite. Synchronized both cross-fades on one shared timer, made tap/hover pause control both galleries together, removed the pause hint, and refreshed About asset and service-worker cache versions.
 
 - **v5.2.4** — Fixed remaining nested-route image and icon paths in the product catalog and project showcase, versioned the affected ES-module imports and page entry points, and kept clean and legacy URLs in sync.
 
