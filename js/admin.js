@@ -154,22 +154,82 @@
     $("adm-date").textContent = new Date().toLocaleDateString("en-PH", { timeZone: "Asia/Manila", weekday: "long", month: "long", day: "numeric" });
   };
 
+  let sessionReady = false;
+  const showDashboardSkeleton = () => {
+    const tiles = $("adm-tiles"); tiles.replaceChildren();
+    for (let i = 0; i < 4; i++) {
+      const tile = el("div", "adm-skeleton adm-skeleton-tile");
+      tile.append(el("i"), el("i"), el("i"));
+      tiles.append(tile);
+    }
+    const chart = $("adm-chart"); chart.classList.add("is-skeleton");
+    chart.replaceChildren(el("i", "adm-skeleton-chart"));
+    const donut = $("adm-donut"); donut.replaceChildren(el("i", "adm-skeleton-donut"), el("i", "adm-skeleton-lines"));
+    const reviews = $("adm-reviews"); reviews.replaceChildren();
+    for (let i = 0; i < 3; i++) {
+      const card = el("div", "adm-skeleton adm-skeleton-review");
+      card.append(el("i", "avatar"), el("i", "line"), el("i", "line short"), el("i", "line body"), el("i", "line body"));
+      reviews.append(card);
+    }
+  };
+
   const load = async () => {
-    const d = await rpc({ action: "overview" });
-    $("adm-auth").hidden = true; $("adm-app").hidden = false; greet();
-    render(d);
-    if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
+    const firstLoad = !sessionReady;
+    const app = $("adm-app"), authScreen = $("adm-auth");
+    if (firstLoad) {
+      app.hidden = false;
+      app.classList.add("is-loading", "is-entering");
+      app.setAttribute("aria-busy", "true");
+      showDashboardSkeleton();
+    }
+    try {
+      const d = await rpc({ action: "overview" });
+      greet();
+      render(d);
+      if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
+      if (firstLoad) {
+        sessionReady = true;
+        app.classList.remove("is-loading");
+        app.removeAttribute("aria-busy");
+        authScreen.classList.add("unlock-success");
+        window.setTimeout(() => {
+          authScreen.hidden = true;
+          authScreen.classList.remove("unlock-success");
+          app.classList.remove("is-entering");
+        }, 520);
+      }
+    } catch (error) {
+      if (firstLoad) {
+        app.hidden = true;
+        app.classList.remove("is-loading", "is-entering");
+        app.removeAttribute("aria-busy");
+      }
+      throw error;
+    }
   };
 
   $("adm-login").addEventListener("submit", async (e) => {
-    e.preventDefault(); const m = $("adm-login-msg"); m.textContent = "";
+    e.preventDefault();
+    const m = $("adm-login-msg"), submit = $("adm-login").querySelector('button[type="submit"]');
+    const label = submit.querySelector("span");
+    m.textContent = ""; m.classList.remove("ok");
     const password = $("adm-pass").value;
     $("adm-pass").value = "";
+    submit.disabled = true; submit.classList.add("is-loading");
+    if (label) label.textContent = "Verifying…";
     try {
       const auth = await rpc({ action: "login", password });
       session = auth.token;
+      $("adm-auth").classList.add("unlock-pending");
       await load();
-    } catch (err) { m.textContent = err.message; session = ""; }
+    } catch (err) {
+      m.textContent = err.message; session = "";
+      $("adm-auth").classList.remove("unlock-pending", "unlock-success");
+      $("adm-app").hidden = true;
+    } finally {
+      submit.disabled = false; submit.classList.remove("is-loading");
+      if (label) label.textContent = "Unlock console";
+    }
   });
   $("adm-refresh").addEventListener("click", () => { say("", true); load().catch((e) => say(e.message)); });
   const lock = async () => {
