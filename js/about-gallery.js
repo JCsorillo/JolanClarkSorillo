@@ -27,11 +27,11 @@ if (gallery) {
     [slot.currentPath, slot.incomingPath].filter(Boolean)
   ));
 
-  const randomDelay = () => 5600 + Math.floor(Math.random() * 2600);
+  const randomDelay = () => 3400 + Math.floor(Math.random() * 1100);
   const waitForPaint = () => new Promise((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(resolve));
   });
-  const CLEANUP_AFTER_MS = 1240;
+  const CLEANUP_AFTER_MS = 520;
 
   const updateToggle = () => {
     if (!toggle) return;
