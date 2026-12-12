@@ -138,7 +138,24 @@
         shareButton.setAttribute("aria-haspopup", "true");
         shareButton.setAttribute("aria-expanded", "false");
         const closeMenu = () => { menu.hidden = true; shareButton.setAttribute("aria-expanded", "false"); };
-        shareButton.addEventListener("click", () => {
+        shareButton.addEventListener("click", async () => {
+          // Use the native device share sheet on the first tap whenever supported.
+          // Installed apps such as Messenger or TikTok appear when the OS offers them.
+          if (typeof navigator.share === "function") {
+            try {
+              await navigator.share({ title: "Leave a review for Jolan", text: shareText, url: inviteUrl });
+              status.textContent = "Review invitation shared. Thank you!";
+              closeMenu();
+              return;
+            } catch (err) {
+              if (err?.name === "AbortError") {
+                status.textContent = "Sharing cancelled. Your review link is still available.";
+                return;
+              }
+              status.textContent = "The device share sheet could not open. Choose a sharing option below.";
+            }
+          }
+          // Desktop browsers without Web Share API get the accessible menu.
           const open = menu.hidden;
           menu.hidden = !open;
           shareButton.setAttribute("aria-expanded", String(open));
