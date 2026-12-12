@@ -1,4 +1,4 @@
-/* theme.js v4.1.3 — home and admin-only in-page pull-cord lamp. */
+/* theme.js v4.1.5 — inline pull-cord lamp above homepage reviews and in admin. */
 (() => {
   "use strict";
   const PALETTES = [
@@ -21,7 +21,7 @@
   if (!document.querySelector('link[href^="/css/lamp-theme.css"]')) {
     const styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
-    styleLink.href = "/css/lamp-theme.css?v=1.1.2";
+    styleLink.href = "/css/lamp-theme.css?v=1.1.3";
     document.head.append(styleLink);
   }
 
@@ -64,11 +64,11 @@
     </div>`;
   const mount = () => {
     if (!document.body || document.querySelector("[data-lamp-widget]")) return;
-    const homeActions = document.querySelector(".home-hero-links");
+    const homeReviews = document.querySelector("#reviews.reviews-section, [data-reviews].reviews-section");
     const adminCard = document.querySelector(".auth-card");
-    if (!adminCard && !homeActions) return;
-    const mountPoint = adminCard || homeActions;
-    mountPoint.insertAdjacentHTML(homeActions && !adminCard ? "beforeend" : "afterbegin", lampMarkup);
+    if (!adminCard && !homeReviews) return;
+    const mountPoint = adminCard || homeReviews;
+    mountPoint.insertAdjacentHTML("afterbegin", lampMarkup);
     const widget = document.querySelector("[data-lamp-widget]");
     const trigger = widget.querySelector(".lamp-theme-trigger");
     const panel = widget.querySelector(".lamp-theme-panel");
