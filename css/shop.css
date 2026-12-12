@@ -101,3 +101,7 @@
 .shop-comment-form input,.shop-comment-form textarea{min-width:0;max-width:100%;box-sizing:border-box}
 @media(max-width:560px){.shop-product-meta{align-items:flex-start}.shop-question-hint{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.shop-questions>summary::after,.shop-questions-content{transition:none;animation:none}}
+.shop-product{scroll-margin-top:6.5rem}
+.shop-product.is-flash{animation:shop-flash 1.6s ease 1}
+@keyframes shop-flash{0%,60%{box-shadow:0 0 0 3px var(--accent,#22d3ee)}100%{box-shadow:0 0 0 0 transparent}}
+.shop-share{min-height:2.7rem}
