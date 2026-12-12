@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.0.7
+**Current version:** 5.0.8
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.0.8** — Restored the homepage capability section to a balanced two-column Bento grid with a centered final card; replaced the review-share action with an accessible social sharing menu and clear copy feedback; added personal fishing and badminton equipment details to About. Bumped affected asset references and service-worker cache.
 
 - **v5.0.7** — Scoped responsive inner-page grid adjustments to `.page-inner` so homepage feature grids retain their original layout; refreshed inner stylesheet cache references and service-worker cache.
 - **v5.0.6** — Reworked About portrait changes into a true simultaneous cross-fade and retained outgoing image sources until fade-out completes. Made shared content grids expand incomplete rows, balanced the four portfolio case studies into a two-by-two layout, and changed secondary navigation CTAs from outlined pills to text links. Refreshed shared CSS, gallery script and service-worker cache versions across public pages.
