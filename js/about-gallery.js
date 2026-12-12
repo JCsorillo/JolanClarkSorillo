@@ -1,11 +1,11 @@
 /* About and personal gear galleries. All sprite frames are local, lazy-lightweight and cache-versioned. */
 (() => {
-  const SPRITE = "/img/personal-gear/gear-gallery-sprite.webp?v=1.0.0";
+  const SPRITE = "/img/personal-gear/gear-gallery-sprite.webp?v=1.0.1";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const framePosition = (index) => {
-    const col = index % 3;
-    const row = Math.floor(index / 3);
-    return `${(col / 2) * 100}% ${(row / 2) * 100}%`;
+    const col = index % 2;
+    const row = Math.floor(index / 2);
+    return `${col * 100}% ${(row / 3) * 100}%`;
   };
   const setFrame = (layer, index) => {
     layer.style.backgroundPosition = framePosition(index);
@@ -105,12 +105,12 @@
 
   /* Fishing rod and spinning reel: cross-fade between the uploaded product photos. */
   const captions = {
-    rod: ["Mavllos MAX Carbon rod overview", "Ceramic guide rings", "EVA handle details"],
-    reel: ["BEARKING ASSASSIN 3000 overview", "Sealing and waterproof design", "Swivel rocker arm detail"],
+    rod: ["Mavllos MAX Carbon rod overview", "Ceramic guide rings and rod detail"],
+    reel: ["BEARKING spinning reel overview", "Waterproof sealing and drag detail", "Smooth gearing and reel construction"],
   };
   document.querySelectorAll("[data-gear-slideshow]").forEach((root) => {
     const kind = root.dataset.gearSlideshow;
-    const frames = kind === "rod" ? [0, 1, 2] : [3, 4, 5];
+    const frames = kind === "rod" ? [0, 1] : [2, 3, 4];
     const layers = [...root.querySelectorAll("[data-gear-layer]")];
     const caption = root.querySelector("[data-gear-caption]");
     const count = root.querySelector("[data-gear-count]");
@@ -164,7 +164,7 @@
   /* Badminton: swipe, mouse-drag, arrows and dots all navigate the same gallery. */
   const racket = document.querySelector("[data-racket-gallery]");
   if (racket) {
-    const frames = [6, 7, 8];
+    const frames = [5, 6, 7];
     const labels = [
       "Kawasaki World Championship 2023 Flex Power — full racket",
       "Kawasaki Flex Power — frame and string detail",

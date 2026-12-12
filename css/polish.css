@@ -537,14 +537,14 @@ html body.page-inner .case-card {
 .gear-gallery-block { min-width:0; }
 .gear-gallery-title { margin:0 0 .55rem; font-size:.96rem; letter-spacing:-.01em; }
 .gear-crossfade { position:relative; isolation:isolate; width:100%; aspect-ratio:4/5; overflow:hidden; border:1px solid var(--polish-line); border-radius:1.1rem; background:#f7f9fc; cursor:pointer; touch-action:manipulation; user-select:none; }
-.gear-fade-layer { position:absolute; inset:0; background-image:var(--gear-gallery-sprite); background-size:300% 300%; background-repeat:no-repeat; opacity:0; transition:opacity .95s ease; }
+.gear-fade-layer { position:absolute; inset:0; background-image:var(--gear-gallery-sprite); background-size:200% 400%; background-repeat:no-repeat; opacity:0; transition:opacity .95s ease; }
 .gear-fade-layer.is-active { opacity:1; }
 .gear-gallery-overlay { position:absolute; z-index:2; left:.7rem; right:.7rem; bottom:.7rem; display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.55rem .7rem; border:1px solid rgba(255,255,255,.45); border-radius:.75rem; color:#15212d; background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); font-size:.78rem; line-height:1.35; }
 .gear-gallery-overlay span:first-child { font-weight:650; }
 .gear-gallery-hint { position:absolute; z-index:2; top:.65rem; right:.65rem; padding:.32rem .55rem; border-radius:999px; background:rgba(12,24,36,.62); color:#fff; font-size:.68rem; opacity:.8; }
 .gear-crossfade.is-paused .gear-gallery-hint { opacity:1; background:rgba(20,105,150,.88); }
 .racket-gallery { position:relative; margin-top:1rem; overflow:hidden; border:1px solid var(--polish-line); border-radius:1.1rem; background:#f7f9fc; touch-action:pan-y; user-select:none; }
-.racket-gallery-image { width:100%; aspect-ratio:4/5; background-image:var(--gear-gallery-sprite); background-size:300% 300%; background-repeat:no-repeat; }
+.racket-gallery-image { width:100%; aspect-ratio:4/5; background-image:var(--gear-gallery-sprite); background-size:200% 400%; background-repeat:no-repeat; }
 .racket-gallery-arrow { position:absolute; z-index:2; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:2.35rem; height:2.35rem; border:1px solid rgba(255,255,255,.75); border-radius:50%; color:#15212d; background:rgba(255,255,255,.86); box-shadow:0 4px 16px rgba(0,0,0,.16); font-size:1.5rem; line-height:1; cursor:pointer; }
 .racket-gallery-prev { left:.65rem; }
 .racket-gallery-next { right:.65rem; }
@@ -556,7 +556,6 @@ html body.page-inner .case-card {
 .gear-history { margin-top:1rem; }
 .gear-history h4 { margin:0 0 .5rem; }
 .gear-history ul { margin:.35rem 0 0; padding-left:1.2rem; color:var(--color-muted); line-height:1.7; }
-.about-photo-slideshow { position:relative; }
 .about-photo-controls { margin:.8rem 0 0; color:var(--color-muted); font-size:.86rem; line-height:1.55; }
 .about-photo-slideshow.is-paused::after { content:"Paused"; position:absolute; right:.75rem; top:.75rem; z-index:3; padding:.3rem .6rem; border-radius:999px; background:rgba(20,105,150,.88); color:#fff; font-size:.72rem; }
 @media(max-width:760px) {
