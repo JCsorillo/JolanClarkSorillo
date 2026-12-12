@@ -1,4 +1,4 @@
-/* sw.js v5.0.2 — lets the site install as an app and open offline.
+/* sw.js v5.0.3 — lets the site install as an app and open offline.
    Network-first for pages, styles, scripts and data so updates show up right away;
    the cache is only a fallback when the visitor is offline. Music and video are never cached. */
 const CACHE = "jcs-v5.1.5";

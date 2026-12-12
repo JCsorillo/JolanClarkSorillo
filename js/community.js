@@ -92,31 +92,70 @@
       const status = form.querySelector("[data-review-status]");
       const shareButton = form.querySelector("[data-review-share]");
       if (shareButton) {
+        const inviteUrl = new URL("/contact.html#write-review", window.location.origin).href;
+        const showLink = (message) => {
+          status.replaceChildren(document.createTextNode(message + " "));
+          const link = document.createElement("a");
+          link.href = inviteUrl;
+          link.textContent = inviteUrl;
+          status.append(link);
+        };
+        const copyInvite = async () => {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(inviteUrl);
+              return true;
+            } catch { /* try the browser-compatible fallback below */ }
+          }
+          const field = document.createElement("textarea");
+          field.value = inviteUrl;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.append(field);
+          field.select();
+          field.setSelectionRange(0, field.value.length);
+          let copied = false;
+          try { copied = document.execCommand("copy"); } catch { /* clipboard may be blocked */ }
+          field.remove();
+          return copied;
+        };
         shareButton.addEventListener("click", async () => {
-          const inviteUrl = new URL(window.location.pathname + "#write-review", window.location.origin).href;
-          const shareData = {
-            title: "Leave a review for Jolan",
-            text: "I'd love to hear your honest feedback. You can leave your own rating and review here:",
-            url: inviteUrl,
-          };
           const original = shareButton.innerHTML;
           shareButton.disabled = true;
+          status.textContent = "Preparing your review link…";
           try {
+            const shareData = {
+              title: "Leave a review for Jolan",
+              text: "I'd love to hear your honest feedback. You can leave your own rating and review here:",
+              url: inviteUrl,
+            };
             if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
-              await navigator.share(shareData);
-              status.textContent = "Review invitation ready to share. Thanks for helping spread the word!";
-            } else if (navigator.clipboard && window.isSecureContext) {
-              await navigator.clipboard.writeText(inviteUrl);
-              status.textContent = "Review link copied. Send it to your friends so they can leave their own review.";
+              try {
+                await navigator.share(shareData);
+                status.textContent = "Review invitation shared. Thank you!";
+                return;
+              } catch (err) {
+                if (err && err.name === "AbortError") {
+                  showLink("Sharing was cancelled. You can still copy or send this review link:");
+                  return;
+                }
+                // A failed native share should not end the action: try copying.
+              }
+            }
+            if (await copyInvite()) {
+              status.textContent = "Review link copied! Send it to anyone you'd like to invite.";
               shareButton.innerHTML = '<span aria-hidden="true">✓</span> Link copied';
             } else {
-              status.textContent = "Copy this review link and send it to your friends: " + inviteUrl;
+              showLink("Your browser blocked automatic copying. Tap and hold this link to copy it:");
             }
-          } catch (err) {
-            if (err && err.name !== "AbortError") status.textContent = "Could not open sharing. You can share this link: " + inviteUrl;
+          } catch {
+            showLink("Share this review link:");
           } finally {
             shareButton.disabled = false;
-            if (shareButton.isConnected && shareButton.innerHTML !== '<span aria-hidden="true">✓</span> Link copied') shareButton.innerHTML = original;
+            if (shareButton.isConnected && shareButton.innerHTML !== '<span aria-hidden="true">✓</span> Link copied') {
+              shareButton.innerHTML = original;
+            }
           }
         });
       }
