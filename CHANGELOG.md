@@ -32,3 +32,17 @@ Notable changes to the Jolan Clark A. Sorillo website.
 - Verified the Resume stylesheet and JavaScript asset versions are updated in the canonical route.
 - Verified the back-to-top control uses the existing hidden-state CSS and is initialized from current scroll position.
 - Live mobile/browser visual regression remains pending deployment verification.
+
+## [1.0.4] - 2026-12-13
+
+### Fixed
+- Removed the nested review-form card so the review form is direct content inside one review Bento surface.
+- Removed individual boxed surfaces from competency rows; retained clean separators and readable two-column content on wider screens.
+- Rebalanced Resume Bento columns: summary and experience span full width; competency, projects, and education use intentional responsive columns.
+- Tightened gutters, section gaps, and padding without compressing reading line-height.
+- Added safe-area-aware bottom breathing room so the mobile sticky action bar does not cover the Resume form.
+- Preserved a linear, border-light print/PDF layout.
+
+### Validation
+- Source selectors and mobile/tablet/desktop breakpoint overrides verified in the merged stylesheet candidate.
+- Browser/device visual regression and live deployment confirmation remain pending.
