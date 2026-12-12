@@ -141,7 +141,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/css/polish.css?v=1.2.2">
+  <link rel="stylesheet" href="/css/polish.css?v=1.2.3">
 </head>
 <body class="page-home page-inner" data-page="about">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -217,10 +217,8 @@
           <figcaption data-photo-caption>Black-and-white portrait</figcaption>
         </figure>
       </div>
-      <div class="about-photo-controls">
-        <p>Three photos at a time on desktop; one at a time on mobile. Each photo fades into a different one.</p>
-        <button class="button button-secondary about-photo-toggle" type="button" data-photo-toggle aria-pressed="false">Pause slideshow</button>
-      </div>    </section>
+      <p class="about-photo-controls">Three photos at a time on desktop; one at a time on mobile. Tap a photo to pause or resume the fade, or hover over the gallery with a mouse.</p>
+    </section>
 
     <!-- ACADEMIC & INSTITUTIONAL BACKGROUND -->
     <section class="container section" aria-labelledby="academic-title">
@@ -308,16 +306,38 @@
             <div class="gear-spec"><span>Braided line</span><strong>Silk X8 PE · 150 m</strong></div>
           </div>
           <p class="gear-note">Seller-provided specifications for the 3000 reel: 303 g, 5.2:1 gear ratio, 9+1 bearings and 15 kg listed braking force. Line: white, 150 m, 0.6# / 21 lb. Rod power is not listed until I can verify it from the delivered rod.</p>
-          <div class="gear-photo-grid fishing-photo-grid" aria-label="Fishing rod photos">
-            <figure class="gear-photo gear-photo-feature"><img src="/img/personal-gear/fishing-rod-main.svg" alt="Black and red fishing rod with EVA handle and reel seat" width="420" height="520" loading="lazy" decoding="async"><figcaption>Fishing rod setup</figcaption></figure>
-            <figure class="gear-photo"><img src="/img/personal-gear/fishing-rod-details.svg" alt="Close-up details of the fishing rod handle and reel seat" width="420" height="520" loading="lazy" decoding="async"><figcaption>Handle and reel-seat details</figcaption></figure>
+          <div class="gear-gallery-stack">
+            <section class="gear-gallery-block" aria-label="Mavllos fishing rod photo slideshow">
+              <h4 class="gear-gallery-title">Mavllos MAX Carbon rod</h4>
+              <div class="gear-crossfade" data-gear-slideshow="rod" tabindex="0" role="button" aria-label="Pause the fishing rod photo slideshow">
+                <div class="gear-fade-layer is-active" data-gear-layer></div>
+                <div class="gear-fade-layer" data-gear-layer></div>
+                <div class="gear-gallery-overlay"><span data-gear-caption>Rod overview</span><span data-gear-count>1 / 5</span></div>
+                <span class="gear-gallery-hint">Tap to pause · hover to pause</span>
+              </div>
+            </section>
+            <section class="gear-gallery-block" aria-label="BEARKING spinning reel photo slideshow">
+              <h4 class="gear-gallery-title">BEARKING ASSASSIN 3000 spinning reel</h4>
+              <div class="gear-crossfade" data-gear-slideshow="reel" tabindex="0" role="button" aria-label="Pause the spinning reel photo slideshow">
+                <div class="gear-fade-layer is-active" data-gear-layer></div>
+                <div class="gear-fade-layer" data-gear-layer></div>
+                <div class="gear-gallery-overlay"><span data-gear-caption>Spinning reel overview</span><span data-gear-count>1 / 8</span></div>
+                <span class="gear-gallery-hint">Tap to pause · hover to pause</span>
+              </div>
+            </section>
           </div>
         </article>
         <article class="gear-panel badminton-gear-panel reveal">
           <div class="gear-panel-heading"><p class="eyebrow">Badminton</p><h3>My racket collection.</h3><p>My current favorite is my Kawasaki World Championship 2023 Flex Power racket. I previously owned several ALP rackets and a Yonex, and I've tried other brands too.</p></div>
-          <figure class="gear-photo badminton-photo"><img src="/img/personal-gear/kawasaki-flex-power.svg" alt="Yellow and black Kawasaki World Championship 2023 Flex Power badminton racket" width="420" height="520" loading="lazy" decoding="async"><figcaption><strong>Current favorite</strong> · Kawasaki World Championship 2023 Flex Power</figcaption></figure>
+          <div class="racket-gallery" data-racket-gallery aria-label="Swipe through badminton racket photos">
+            <div class="racket-gallery-image" data-racket-image role="img" aria-label="Kawasaki World Championship 2023 Flex Power badminton racket"></div>
+            <button class="racket-gallery-arrow racket-gallery-prev" type="button" data-racket-prev aria-label="Previous racket photo">‹</button>
+            <button class="racket-gallery-arrow racket-gallery-next" type="button" data-racket-next aria-label="Next racket photo">›</button>
+            <div class="racket-gallery-footer"><span data-racket-caption>Kawasaki World Championship 2023 Flex Power</span><span data-racket-count>1 / 3</span></div>
+            <div class="racket-gallery-dots" data-racket-dots aria-label="Choose racket photo"></div>
+          </div>
+          <p class="gear-note">Swipe left or right to browse the racket photos. You can also use the arrows or dots.</p>
           <div class="gear-history"><h4>Previously owned &amp; tried</h4><ul><li>ALP BBQ 3.0 — one of my favorites.</li><li>Another favorite red ALP racket — model to be identified.</li><li>Yonex — previously owned.</li><li>Other brands — tried over time.</li></ul></div>
-          <p class="gear-note">I'll add the exact model names and more racket photos when I confirm them.</p>
         </article>
       </div>
     </section>
@@ -527,7 +547,7 @@
 
   <div id="site-footer"></div>
   <script type="module" src="/js/main.js?v=2.4.7"></script>
-  <script type="module" src="/js/about-gallery.js?v=1.0.2"></script>
+  <script type="module" src="/js/about-gallery.js?v=1.1.0"></script>
   <script type="module" src="/js/showcase.js?v=2.2.2" defer></script>
   <script type="module" src="/js/community.js?v=2.4.2"></script>
   <script type="module" src="/js/modern.js?v=4.11.1"></script>
