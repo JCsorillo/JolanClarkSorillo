@@ -16,7 +16,7 @@
     form.dataset.bound = "1";
     const reset = () => {
       form.reset(); $("adm-product-id").value = ""; $("adm-product-order").value = "0";
-      $("adm-product-category-custom-wrap").hidden = true; customCategory().value = "";
+      $("adm-product-category-custom-wrap").hidden = true; customCategory().required = false; customCategory().value = "";
       $("adm-product-affiliate").checked = true; $("adm-product-published").checked = true;
       $("adm-product-preview").hidden = true; $("adm-product-preview").replaceChildren();
       form.hidden = true; $("adm-product-status").textContent = "";
@@ -26,6 +26,7 @@
       const knownCategory = CATEGORY_OPTIONS.find(c => c.toLowerCase() === String(p.category || "").toLowerCase());
       categorySelect().value = knownCategory || "__custom__";
       $("adm-product-category-custom-wrap").hidden = !!knownCategory;
+      customCategory().required = !knownCategory;
       customCategory().value = knownCategory ? "" : (p.category || "");
       $("adm-product-price").value = p.price_php ?? "";
       $("adm-product-price-note").value = p.price_note || ""; $("adm-product-link").value = p.link_url || "";
@@ -45,7 +46,7 @@
         const image = node("img", "adm-shop-thumb"); image.alt = p.title + " product photo"; image.loading = "lazy"; image.src = imageUrl(p.image_path); if (!p.image_path) image.hidden = true;
         const details = node("div", "adm-shop-details"), heading = node("div", "adm-shop-title");
         heading.append(node("strong", "", p.title), node("span", "adm-status " + (p.published ? "live" : "pend"), p.published ? "Published" : "Draft"));
-        details.append(heading, node("p", "adm-meta", [p.category, [p.price_php != null ? "Sale ₱" + Number(p.price_php).toLocaleString("en-PH") : "", p.price_note ? "Original ₱" + Number(p.price_note).toLocaleString("en-PH") : ""].filter(Boolean).join(" · ")].filter(Boolean).join(" · ")), node("p", "adm-shop-description", p.description || "No description added."));
+        details.append(heading, node("p", "adm-meta", [p.category, [p.price_php != null ? "Sale ₱" + Number(p.price_php).toLocaleString("en-PH") : "", p.price_note ? "Original " + (Number.isFinite(Number(p.price_note)) ? "₱" + Number(p.price_note).toLocaleString("en-PH") : String(p.price_note)) : ""].filter(Boolean).join(" · ")].filter(Boolean).join(" · ")), node("p", "adm-shop-description", p.description || "No description added."));
         const actions = node("div", "adm-btns");
         const editButton = node("button", "", "Edit"); editButton.type = "button"; editButton.onclick = () => edit(p);
         const toggle = node("button", "", p.published ? "Unpublish" : "Publish"); toggle.type = "button"; toggle.onclick = async () => { try { await rpc({ action: "shop-save", item: { ...p, published: !p.published } }); await load(); say(p.published ? "Product unpublished." : "Product published.", true); } catch (e) { say(e.message); } };
@@ -68,6 +69,7 @@
     categorySelect().addEventListener("change", () => {
       const custom = categorySelect().value === "__custom__";
       $("adm-product-category-custom-wrap").hidden = !custom;
+      customCategory().required = custom;
       if (custom) customCategory().focus(); else customCategory().value = "";
     });
     $("adm-shop-new").onclick = () => { reset(); form.hidden = false; $("adm-product-title").focus(); };
