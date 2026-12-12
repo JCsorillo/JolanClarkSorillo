@@ -263,3 +263,21 @@
   .auth-art .lamp-admin-display .lamp-theme-footer { margin-top: .35rem; }
   .auth-form-wrap { padding-top: 1.2rem; }
 }
+
+/* v1.2.0 — standalone illustrated lamp; no popup, trigger button, or floating control. */
+.lamp-theme-widget.lamp-direct{position:relative!important;inset:auto!important;display:flex!important;width:min(100%,22rem);margin:0 0 1.4rem!important;flex-direction:column;align-items:flex-start;gap:.4rem;color:var(--color-text,#182536);z-index:2}
+#reviews.reviews-section>.lamp-theme-widget.lamp-direct{margin:0 0 1.25rem!important}
+.lamp-direct-scene{position:relative;display:grid;place-items:center;width:100%;min-height:12rem;overflow:hidden;border:1px solid color-mix(in srgb,var(--lamp-color) 32%,var(--color-border,#94a3b8));border-radius:1.2rem;background:radial-gradient(ellipse at 50% 58%,color-mix(in srgb,var(--lamp-color) 20%,transparent),transparent 65%),linear-gradient(145deg,#101827,#1e293b);box-shadow:0 12px 34px rgba(15,23,42,.12)}
+.lamp-direct-beam{position:absolute;inset:0;background:var(--lamp-color);opacity:.08;clip-path:polygon(40% 24%,60% 24%,100% 100%,0 100%);pointer-events:none}
+.lamp-direct-art{position:relative;z-index:1;width:auto;height:10.5rem;overflow:visible;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--lamp-color) 28%,transparent))}
+.lamp-direct-shadow{fill:rgba(0,0,0,.35)}.lamp-direct-base{fill:#334155;stroke:#a8b7c8;stroke-width:1.5}.lamp-direct-arm{fill:none;stroke:#cbd5e1;stroke-width:5;stroke-linecap:round}.lamp-direct-joint{fill:#475569;stroke:#e2e8f0;stroke-width:2}
+.lamp-direct-shade{fill:color-mix(in srgb,var(--lamp-color) 65%,#172536);stroke:var(--lamp-color);stroke-width:2.5}.lamp-direct-shade-edge{fill:none;stroke:#e2e8f0;stroke-width:2}
+.lamp-direct-cord-hit{cursor:grab;touch-action:none;outline:none}.lamp-direct-cord-hit:active{cursor:grabbing}.lamp-direct-cord-hit:focus-visible{filter:drop-shadow(0 0 7px var(--lamp-color))}
+.lamp-direct-cord{fill:none;stroke:#f1f5f9;stroke-width:2.2;stroke-linecap:round}.lamp-direct-cord-tip{fill:var(--lamp-color);stroke:white;stroke-width:1.5}
+.lamp-direct-caption{position:absolute;z-index:2;left:.9rem;bottom:.75rem;display:flex;align-items:center;gap:.5rem;color:white;font-size:.8rem;font-weight:750}.lamp-direct-dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--lamp-color);box-shadow:0 0 12px var(--lamp-color)}
+.lamp-direct-hint{margin:0;color:var(--color-muted,#64748b);font-size:.78rem;line-height:1.4}.lamp-direct-index{color:var(--color-muted,#64748b);font-size:.65rem;font-variant-numeric:tabular-nums}
+.lamp-direct.lamp-admin-display{position:absolute!important;top:50%!important;left:50%!important;width:min(22rem,calc(100% - 2rem))!important;margin:0!important;transform:translate(-50%,-50%);color:#f8fbff}
+.auth-art .lamp-direct-scene{min-height:14rem}.auth-art .lamp-direct-art{height:12rem}.lamp-direct.lamp-admin-display .lamp-direct-hint,.lamp-direct.lamp-admin-display .lamp-direct-index{color:rgba(255,255,255,.8)}
+.lamp-direct-flash .lamp-direct-beam{animation:lamp-direct-flash .4s ease}@keyframes lamp-direct-flash{50%{opacity:.28}}
+@media(max-width:899px){.lamp-direct.lamp-admin-display{top:50%!important;width:min(21rem,calc(100% - 1.5rem))!important}.auth-art .lamp-direct-scene{min-height:10rem}.auth-art .lamp-direct-art{height:8rem}}
+@media(prefers-reduced-motion:reduce){.lamp-direct *,.lamp-direct *:before,.lamp-direct *:after{animation:none!important;transition:none!important}}
