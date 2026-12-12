@@ -9,6 +9,7 @@
   const tabs = root.querySelector("[data-video-tabs]");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let all = [];
+  if (grid) grid.innerHTML = Array.from({ length: 3 }, () => '<div class="sk-card" aria-hidden="true"><span class="sk-thumb"></span><span class="sk-line w70"></span><span class="sk-line w30"></span></div>').join("");
 
   const draw = (year) => {
     const rows = year === "all" ? all : all.filter((v) => String(v.year) === year);

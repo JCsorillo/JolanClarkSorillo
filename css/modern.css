@@ -1508,3 +1508,46 @@ html body img {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* ======================================================================
+   v4.12.0 — effects from the reference reels: particle halo, skeleton loading,
+   spring entrances + hover lift, pinned "How I work" section.
+   ====================================================================== */
+.page-home .home-hero { position: relative; }
+.mx-particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.page-home .home-hero-copy, .page-home .home-hero-portrait { position: relative; z-index: 1; }
+
+/* Skeleton screens: same shape as the real review / video cards, so nothing jumps when data arrives */
+.sk-card { display: grid; gap: .75rem; padding: 1.25rem; border: 1px solid var(--color-border-strong, rgba(127,127,127,.25)); border-radius: var(--radius-card, 1.2rem); background: var(--color-surface-fallback, transparent); }
+.sk-line, .sk-thumb { position: relative; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--color-text, #888) 10%, transparent); }
+.sk-thumb { border-radius: .9rem; aspect-ratio: 16 / 10; }
+.sk-line { height: .8rem; }
+.sk-line.w30 { width: 30%; } .sk-line.w50 { width: 50%; } .sk-line.w70 { width: 70%; } .sk-line.w90 { width: 90%; }
+.sk-line::after, .sk-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--color-text, #fff) 16%, transparent) 50%, transparent 80%); transform: translateX(-100%); animation: sk-shimmer 1.5s ease-in-out infinite; }
+@keyframes sk-shimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .sk-line::after, .sk-thumb::after { animation: none; } }
+
+/* Spring entrance: cards scale in and settle with a small bounce */
+:root { --mx-spring: cubic-bezier(.3, 1.28, .5, 1); }
+.reveal.reveal-tile:not(.is-visible) { transform: translateY(30px) scale(.94); }
+.reveal.reveal-tile { transition-timing-function: var(--mx-spring); transition-duration: 800ms; }
+
+/* Hover lift with a spring (uses `translate`, so it never fights tilt/reveal transforms) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(.glass-card, .card, .skill-card, .inner-card-index, .inner-feature-card, .inner-study-card, .interest-card, .home-gear-card, .store-card, .product-card, .collection-card, .review-card, .case-card, .video-card) {
+    transition: translate .5s var(--mx-spring), box-shadow .3s ease, border-color .3s ease;
+  }
+  :where(.glass-card, .card, .skill-card, .inner-card-index, .inner-feature-card, .inner-study-card, .interest-card, .home-gear-card, .store-card, .product-card, .collection-card, .review-card, .case-card, .video-card):hover {
+    translate: 0 -7px; box-shadow: 0 24px 48px -26px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
+
+/* Pinned section (desktop): the frame holds still while the steps light up one by one */
+@media (min-width: 980px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .how-ai.is-pinned { padding-block: 0; }
+  .how-ai.is-pinned .how-pin { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 4vh, 3rem); }
+  .how-ai.is-pinned .how-ai-step { opacity: .32; scale: .965; transition: opacity .45s ease, scale .55s var(--mx-spring), border-color .3s ease; }
+  .how-ai.is-pinned .how-ai-step.is-on { opacity: 1; scale: 1; }
+  .how-pin-bar { height: 3px; border-radius: 99px; background: color-mix(in srgb, var(--color-text) 12%, transparent); overflow: hidden; }
+  .how-pin-bar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+}

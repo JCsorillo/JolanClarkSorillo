@@ -229,4 +229,30 @@
       b.addEventListener("pointerleave", () => { b.style.translate = ""; });
     });
   }
+
+  /* 10. Pinned "How I work": desktop only. The section holds still while steps light up as you scroll. */
+  (() => {
+    const sec = document.querySelector(".how-ai");
+    if (!sec || reduce || !window.matchMedia("(min-width: 980px) and (hover: hover)").matches) return;
+    const steps = [...sec.querySelectorAll(".how-ai-step")];
+    if (!steps.length) return;
+    const wrap = document.createElement("div"); wrap.className = "how-pin";
+    while (sec.firstChild) wrap.appendChild(sec.firstChild);
+    const bar = document.createElement("div"); bar.className = "how-pin-bar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
+    wrap.appendChild(bar); sec.appendChild(wrap);
+    sec.classList.add("is-pinned");
+    sec.style.minHeight = (100 + steps.length * 60) + "svh";
+    let tick = false;
+    const update = () => {
+      tick = false;
+      const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+      sec.style.setProperty("--p", p.toFixed(3));
+      const n = Math.min(steps.length, Math.floor(p * (steps.length + 0.6)) + 1);
+      steps.forEach((el, i) => el.classList.toggle("is-on", i < n));
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", update);
+    update();
+  })();
 })();

@@ -2,9 +2,9 @@
    Only the public publishable key is used here. Row-level security and the
    record_visit / submit_review functions do the real protection on the server. */
 (() => {
-  const URL = "https://gngthfsnqsjynribsbsv.supabase.co";
+  const SB = "https://gngthfsnqsjynribsbsv.supabase.co";
   const KEY = "sb_publishable_pZSQzOHXAmMvZu9GidcdMw_eQvD-u1p";
-  const ENDPOINT = URL + "/functions/v1/admin-console";
+  const ENDPOINT = SB + "/functions/v1/admin-console";
   const H = { "Content-Type": "application/json", apikey: KEY };
 
   const store = {
@@ -55,9 +55,13 @@
       const q = mode === "top"
         ? "order=rating.desc,created_at.desc&limit=3"
         : "order=created_at.desc&limit=" + PAGE + "&offset=" + offset;
-      const res = await fetch(URL + "/rest/v1/reviews?select=name,rating,message,created_at&" + q, { headers: H });
+      const res = await fetch(SB + "/rest/v1/reviews?select=name,rating,message,created_at&" + q, { headers: H });
       return res.ok ? res.json() : [];
     };
+
+    const skeleton = (n) => Array.from({ length: n }, () =>
+      '<div class="sk-card" aria-hidden="true"><span class="sk-line w30"></span><span class="sk-line w90"></span><span class="sk-line w70"></span><span class="sk-line w50"></span></div>').join("");
+    roots.forEach((root) => { const l = root.querySelector("[data-review-list]"); if (l && !l.children.length) l.innerHTML = skeleton(root.dataset.reviewMode === "top" ? 3 : 4); });
 
     const load = async () => {
       let s = null;
