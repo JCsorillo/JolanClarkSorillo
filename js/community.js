@@ -185,6 +185,9 @@
         } finally { actionButton.disabled = false; }
       });
     });
+    const form = forms[0];
+    if (form) {
+      const status = form.querySelector("[data-review-status]");
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const f = new FormData(form);
