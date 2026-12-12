@@ -1,9 +1,9 @@
 /* theme.js v4.4.0 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
-const PALETTES=[["navy","Arctic cyan","#22d3ee"],["indigo","Indigo","#818cf8"],["emerald","Emerald","#34d399"],["orange","Amber","#fb923c"],["crimson","Rose","#fb7185"],["mono","Moonlight","#cbd5e1"]];
+const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"]]
 const KEY="jcs_accent",valid=v=>PALETTES.some(([id])=>id===v);
-const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:"navy"}catch{return"navy"}};
+const read=()=>{const cur=document.documentElement.dataset.accent;return valid(cur)?cur:"ocean"};
 let selected=read();
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobile=window.matchMedia("(max-width: 899px), (pointer: coarse)");
@@ -17,8 +17,8 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 <g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Tap to change website color"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
 </svg>
 </div>
-<div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Arctic cyan</span><span class="lamp-direct-index" data-lamp-index>01 / 06</span></div>
-<p class="lamp-direct-hint" data-lamp-hint>Pull the cord to change the site's accent color.</p>
+<div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Ocean Studio</span><span class="lamp-direct-index" data-lamp-index>01 / 07</span></div>
+<p class="lamp-direct-hint" data-lamp-hint>Pull the cord to switch the site's color mix.</p>
 </section>`;
 function mount(){
  if(!document.body||document.querySelector("[data-lamp-widget]"))return;
@@ -35,11 +35,11 @@ function mount(){
  if(admin&&!mobileAdmin)widget.classList.add("lamp-admin-display");
  const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
  let startY=null,delta=0,dragged=false,suppressClick=false;
- function apply(id){
+ function apply(id,persist=true){
   selected=id;document.documentElement.dataset.accent=id;
-  try{localStorage.setItem(KEY,id)}catch{}
+  if(persist){try{localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette="manual"}
   const p=PALETTES.find(([key])=>key===id);
-  name.textContent=p[1];index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / 06";
+  name.textContent=p[1];index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
   widget.style.setProperty("--lamp-color",p[2]);
   hint.textContent=mobile.matches?"Tap the lamp's pull cord to change the site's accent color.":"Pull the cord down and release to change the site's accent color.";
   if(!motion.matches){widget.classList.remove("lamp-direct-flash");void widget.offsetWidth;widget.classList.add("lamp-direct-flash")}
@@ -52,7 +52,7 @@ function mount(){
  cord.addEventListener("pointercancel",()=>{startY=null;reset()});
  cord.addEventListener("click",()=>{if(suppressClick)return;advance();widget.classList.add("lamp-direct-pulled");window.setTimeout(()=>widget.classList.remove("lamp-direct-pulled"),420)});
  cord.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();advance()}});
- apply(selected);
+ apply(selected,false);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
