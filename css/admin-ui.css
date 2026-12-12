@@ -238,3 +238,16 @@ a{color:inherit}
 .bar-actions .icon-action:active{transform:translateY(0) scale(.96)}
 @media(max-width:420px){.bar-actions{gap:.4rem}.bar-actions .icon-action{width:2.55rem;height:2.55rem;min-height:2.55rem}}
 @media(prefers-reduced-motion:reduce){.bar-actions .icon-action{transition:none}}
+
+/* Admin unlock feedback: accessible progress state and dashboard-shaped skeleton. */
+.auth-card .primary:disabled{cursor:wait;opacity:.88;transform:none}
+.auth-card .primary.is-loading{justify-content:center;gap:.65rem}
+.adm-login-loading{margin-top:1rem;padding:.9rem;border:1px solid var(--line);border-radius:1rem;background:var(--panel2);animation:adm-login-in .28s ease both}
+.adm-login-loading[hidden]{display:none}
+.adm-login-loading p{margin:0 0 .7rem;color:var(--muted);font-size:.82rem;font-weight:650}
+.adm-skeleton-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.adm-skeleton-tile{height:3.4rem;border-radius:.65rem;background:linear-gradient(100deg,var(--line) 20%,color-mix(in srgb,var(--panel) 75%,white) 38%,var(--line) 58%);background-size:220% 100%;animation:adm-shimmer 1.35s ease-in-out infinite}
+.adm-skeleton-chart{height:4.8rem;margin-top:.55rem;border-radius:.65rem;background:linear-gradient(100deg,var(--line) 20%,color-mix(in srgb,var(--panel) 75%,white) 38%,var(--line) 58%);background-size:220% 100%;animation:adm-shimmer 1.35s ease-in-out infinite .12s}
+@keyframes adm-shimmer{to{background-position-x:-220%}}
+@keyframes adm-login-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.adm-login-loading,.adm-skeleton-tile,.adm-skeleton-chart{animation:none}}
