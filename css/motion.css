@@ -114,24 +114,7 @@
   box-shadow: 0 8px 22px var(--color-shadow), 0 0 0 1px color-mix(in srgb, var(--home-text) 10%, transparent);
 }
 
-@supports (view-transition-name: root) {
-  ::view-transition-old(root) {
-    animation: none;
-  }
-
-  ::view-transition-new(root) {
-    animation: theme-circle-reveal 680ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  }
-}
-
-@keyframes theme-circle-reveal {
-  from {
-    clip-path: circle(0 at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%));
-  }
-  to {
-    clip-path: circle(var(--theme-transition-radius, 150vmax) at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%));
-  }
-}
+/* Theme circle reveal moved to site-unified.css so every route gets the same transition. */
 
 :root {
   --marquee-ink: rgba(11, 11, 13, 0.018);
