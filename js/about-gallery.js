@@ -1,4 +1,4 @@
-/* About and personal gear galleries. All sprite frames are local, lazy-lightweight and cache-versioned. */
+/* About and personal gear galleries v1.3.0. */
 (() => {
   const SPRITE = "/img/personal-gear/gear-gallery-sprite.webp?v=2.0.0";
   const PRODUCT_SPRITE = "/img/personal-gear/fishing-gallery-sprite.avif?v=2.0.0";
@@ -227,54 +227,75 @@
     if (!reducedMotion) schedule(2600);
   }
 
-  /* Badminton: swipe, mouse-drag, arrows and dots all navigate the same gallery. */
+  /* Badminton gallery: real uploaded photos, touch swipe, mouse drag, arrows and dots. */
   const racket = document.querySelector("[data-racket-gallery]");
   if (racket) {
-    const frames = [5, 6, 7];
-    const labels = [
-      "Kawasaki World Championship 2023 Flex Power — full racket",
-      "Kawasaki Flex Power — frame and string detail",
-      "Kawasaki Flex Power — shaft and frame close-up",
+    const photos = [
+      { src: "/img/personal-gear/kawasaki-racket-01.svg?v=1.0.0", label: "Kawasaki Flex Power — shaft detail" },
+      { src: "/img/personal-gear/kawasaki-racket-02.svg?v=1.0.0", label: "Kawasaki Flex Power — frame and string detail" },
+      { src: "/img/personal-gear/kawasaki-racket-03.svg?v=1.0.0", label: "Kawasaki World Championship 2023 Flex Power — full racket" },
     ];
-    const image = racket.querySelector("[data-racket-image]");
+    const imageFrame = racket.querySelector("[data-racket-image]");
     const caption = racket.querySelector("[data-racket-caption]");
     const count = racket.querySelector("[data-racket-count]");
     const dots = racket.querySelector("[data-racket-dots]");
-    let index = 0;
-    let pointerStart = null;
-    const render = () => {
-      setFrame(image, frames[index]);
-      image.setAttribute("aria-label", labels[index]);
-      caption.textContent = labels[index];
-      count.textContent = (index + 1) + " / " + frames.length;
-      [...dots.children].forEach((dot, i) => {
-        dot.classList.toggle("is-active", i === index);
-        dot.setAttribute("aria-current", i === index ? "true" : "false");
+    if (imageFrame && caption && count && dots) {
+      let index = 0;
+      let pointerStart = null;
+      imageFrame.replaceChildren();
+      imageFrame.setAttribute("role", "group");
+      imageFrame.setAttribute("aria-label", "Badminton racket photograph");
+      const photo = document.createElement("img");
+      photo.className = "racket-gallery-photo";
+      photo.alt = "";
+      photo.decoding = "async";
+      photo.fetchPriority = "high";
+      photo.draggable = false;
+      imageFrame.append(photo);
+      const render = () => {
+        const item = photos[index];
+        photo.src = item.src;
+        photo.alt = item.label;
+        imageFrame.setAttribute("aria-label", item.label);
+        caption.textContent = item.label;
+        count.textContent = (index + 1) + " / " + photos.length;
+        [...dots.children].forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === index);
+          if (i === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      };
+      const go = (delta) => { index = (index + delta + photos.length) % photos.length; render(); };
+      dots.replaceChildren();
+      photos.forEach((item, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "racket-gallery-dot";
+        dot.setAttribute("aria-label", "Show racket photo " + (i + 1));
+        dot.addEventListener("click", () => { index = i; render(); });
+        dots.append(dot);
       });
-    };
-    const go = (delta) => { index = (index + delta + frames.length) % frames.length; render(); };
-    frames.forEach((_, i) => {
-      const dot = document.createElement("button");
-      dot.type = "button"; dot.className = "racket-gallery-dot";
-      dot.setAttribute("aria-label", "Show racket photo " + (i + 1));
-      dot.addEventListener("click", () => { index = i; render(); });
-      dots.append(dot);
-    });
-    racket.querySelector("[data-racket-prev]").addEventListener("click", () => go(-1));
-    racket.querySelector("[data-racket-next]").addEventListener("click", () => go(1));
-    racket.addEventListener("pointerdown", (event) => { if (event.target.closest("button")) return; pointerStart = event.clientX; });
-    racket.addEventListener("pointerup", (event) => {
-      if (pointerStart === null) return;
-      const delta = event.clientX - pointerStart;
-      pointerStart = null;
-      if (Math.abs(delta) > 38) go(delta < 0 ? 1 : -1);
-    });
-    racket.addEventListener("pointercancel", () => { pointerStart = null; });
-    racket.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
-      if (event.key === "ArrowRight") { event.preventDefault(); go(1); }
-    });
-    render();
+      racket.querySelector("[data-racket-prev]")?.addEventListener("click", () => go(-1));
+      racket.querySelector("[data-racket-next]")?.addEventListener("click", () => go(1));
+      racket.tabIndex = 0;
+      racket.addEventListener("pointerdown", (event) => {
+        if (event.target.closest("button") || event.pointerType === "mouse" && event.button !== 0) return;
+        pointerStart = { x: event.clientX, y: event.clientY };
+      });
+      racket.addEventListener("pointerup", (event) => {
+        if (!pointerStart) return;
+        const dx = event.clientX - pointerStart.x;
+        const dy = event.clientY - pointerStart.y;
+        pointerStart = null;
+        if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) go(dx < 0 ? 1 : -1);
+      });
+      racket.addEventListener("pointercancel", () => { pointerStart = null; });
+      racket.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
+        if (event.key === "ArrowRight") { event.preventDefault(); go(1); }
+      });
+      render();
+    }
   }
 
   /* Preload the single optimized sprite once; all galleries reuse it. */
