@@ -556,6 +556,7 @@ html body.page-inner .case-card {
 .gear-history { margin-top:1rem; }
 .gear-history h4 { margin:0 0 .5rem; }
 .gear-history ul { margin:.35rem 0 0; padding-left:1.2rem; color:var(--color-muted); line-height:1.7; }
+.about-photo-slideshow { position:relative; }
 .about-photo-controls { margin:.8rem 0 0; color:var(--color-muted); font-size:.86rem; line-height:1.55; }
 .about-photo-slideshow.is-paused::after { content:"Paused"; position:absolute; right:.75rem; top:.75rem; z-index:3; padding:.3rem .6rem; border-radius:999px; background:rgba(20,105,150,.88); color:#fff; font-size:.72rem; }
 @media(max-width:760px) {
