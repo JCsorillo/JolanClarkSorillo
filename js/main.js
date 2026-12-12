@@ -409,6 +409,15 @@ function initQuickNavigation() {
     ${isHomePage ? renderQuickNavigation() : ""}`;
   document.body.append(floatingNav);
   const button = floatingNav.querySelector("[data-back-to-top]");
+  // Keep the floating control out of the way at the top; reveal after the visitor scrolls.
+  const updateBackToTopVisibility = () => {
+    const shouldShow = window.scrollY > Math.max(180, window.innerHeight * 0.22);
+    button.hidden = !shouldShow;
+    floatingNav.classList.toggle("back-to-top-visible", shouldShow);
+  };
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+  window.addEventListener("resize", updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
 
   const updateConsentOffset = () => {
     const consent = document.querySelector(".cookie-consent-banner");
