@@ -2,6 +2,10 @@
 (() => {
   const $ = id => document.getElementById(id);
   let items = [], refreshShop = null;
+  const CATEGORY_OPTIONS = ["Helmets", "Electronics", "Mobile & Accessories", "Computers & Tech", "Home & Living", "Fashion", "Beauty & Personal Care", "Sports & Outdoors", "Automotive", "Gaming", "Tools & Hardware"];
+  const categorySelect = () => $("adm-product-category");
+  const customCategory = () => $("adm-product-category-custom");
+  const categoryValue = () => categorySelect().value === "__custom__" ? customCategory().value.trim() : categorySelect().value;
   const imageUrl = path => path ? "https://gngthfsnqsjynribsbsv.supabase.co/storage/v1/object/public/shop/" + path : "";
   const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const ask = (confirmAction, title, text, label) => confirmAction(title, text, label);
@@ -12,13 +16,18 @@
     form.dataset.bound = "1";
     const reset = () => {
       form.reset(); $("adm-product-id").value = ""; $("adm-product-order").value = "0";
+      $("adm-product-category-custom-wrap").hidden = true; customCategory().value = "";
       $("adm-product-affiliate").checked = true; $("adm-product-published").checked = true;
       $("adm-product-preview").hidden = true; $("adm-product-preview").replaceChildren();
       form.hidden = true; $("adm-product-status").textContent = "";
     };
     const edit = p => {
       $("adm-product-id").value = p.id; $("adm-product-title").value = p.title || "";
-      $("adm-product-category").value = p.category || ""; $("adm-product-price").value = p.price_php ?? "";
+      const knownCategory = CATEGORY_OPTIONS.find(c => c.toLowerCase() === String(p.category || "").toLowerCase());
+      categorySelect().value = knownCategory || "__custom__";
+      $("adm-product-category-custom-wrap").hidden = !!knownCategory;
+      customCategory().value = knownCategory ? "" : (p.category || "");
+      $("adm-product-price").value = p.price_php ?? "";
       $("adm-product-price-note").value = p.price_note || ""; $("adm-product-link").value = p.link_url || "";
       $("adm-product-description").value = p.description || ""; $("adm-product-order").value = p.sort_order || 0;
       $("adm-product-affiliate").checked = !!p.is_affiliate; $("adm-product-published").checked = !!p.published;
@@ -36,7 +45,7 @@
         const image = node("img", "adm-shop-thumb"); image.alt = p.title + " product photo"; image.loading = "lazy"; image.src = imageUrl(p.image_path); if (!p.image_path) image.hidden = true;
         const details = node("div", "adm-shop-details"), heading = node("div", "adm-shop-title");
         heading.append(node("strong", "", p.title), node("span", "adm-status " + (p.published ? "live" : "pend"), p.published ? "Published" : "Draft"));
-        details.append(heading, node("p", "adm-meta", [p.category, p.price_php != null ? "₱" + Number(p.price_php).toLocaleString("en-PH") : p.price_note].filter(Boolean).join(" · ")), node("p", "adm-shop-description", p.description || "No description added."));
+        details.append(heading, node("p", "adm-meta", [p.category, [p.price_php != null ? "Sale ₱" + Number(p.price_php).toLocaleString("en-PH") : "", p.price_note ? "Original ₱" + Number(p.price_note).toLocaleString("en-PH") : ""].filter(Boolean).join(" · ")].filter(Boolean).join(" · ")), node("p", "adm-shop-description", p.description || "No description added."));
         const actions = node("div", "adm-btns");
         const editButton = node("button", "", "Edit"); editButton.type = "button"; editButton.onclick = () => edit(p);
         const toggle = node("button", "", p.published ? "Unpublish" : "Publish"); toggle.type = "button"; toggle.onclick = async () => { try { await rpc({ action: "shop-save", item: { ...p, published: !p.published } }); await load(); say(p.published ? "Product unpublished." : "Product published.", true); } catch (e) { say(e.message); } };
@@ -56,6 +65,11 @@
       }
     }
     refreshShop = load;
+    categorySelect().addEventListener("change", () => {
+      const custom = categorySelect().value === "__custom__";
+      $("adm-product-category-custom-wrap").hidden = !custom;
+      if (custom) customCategory().focus(); else customCategory().value = "";
+    });
     $("adm-shop-new").onclick = () => { reset(); form.hidden = false; $("adm-product-title").focus(); };
     $("adm-product-cancel").onclick = reset;
     $("adm-product-image").onchange = () => {
@@ -73,7 +87,7 @@
           const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
           imagePath = (await rpc({ action: "shop-upload", data: String(dataUrl).split(",")[1] })).path;
         }
-        const item = { id: $("adm-product-id").value || undefined, title: $("adm-product-title").value.trim(), category: $("adm-product-category").value.trim(), price_php: $("adm-product-price").value || null, price_note: $("adm-product-price-note").value.trim(), link_url: $("adm-product-link").value.trim(), description: $("adm-product-description").value.trim(), image_path: imagePath, sort_order: Number($("adm-product-order").value || 0), is_affiliate: $("adm-product-affiliate").checked, published: $("adm-product-published").checked };
+        const item = { id: $("adm-product-id").value || undefined, title: $("adm-product-title").value.trim(), category: categoryValue(), price_php: $("adm-product-price").value || null, price_note: $("adm-product-price-note").value || null, link_url: $("adm-product-link").value.trim(), description: $("adm-product-description").value.trim(), image_path: imagePath, sort_order: Number($("adm-product-order").value || 0), is_affiliate: $("adm-product-affiliate").checked, published: $("adm-product-published").checked };
         await rpc({ action: "shop-save", item }); reset(); await load(); say("Product saved.", true);
       } catch (err) { status.textContent = err.message; } finally { save.disabled = false; }
     };
