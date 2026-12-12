@@ -486,3 +486,60 @@ html body.page-inner .case-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* v1.2.2 — restore the homepage capability Bento and add accessible review sharing menu. */
+@media (min-width: 701px) {
+  html body.page-home .home-about .feature-grid#skills {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(.9rem, 1.5vw, 1.25rem) !important;
+    align-items: stretch;
+  }
+  html body.page-home .home-about .feature-grid#skills > .skill-card {
+    grid-column: auto !important;
+    width: auto !important;
+    min-width: 0;
+    min-height: 12rem;
+    justify-self: stretch;
+  }
+  html body.page-home .home-about .feature-grid#skills > .skill-card:last-child {
+    grid-column: 1 / -1 !important;
+    width: min(100%, 50%) !important;
+    justify-self: center;
+  }
+}
+@media (max-width: 700px) {
+  html body.page-home .home-about .feature-grid#skills { display: grid !important; grid-template-columns: minmax(0,1fr) !important; }
+  html body.page-home .home-about .feature-grid#skills > .skill-card { grid-column: auto !important; width: auto !important; min-height: 0; }
+}
+.review-share-menu {
+  position: absolute; z-index: 30; display: grid; gap: .35rem; width: min(19rem, calc(100vw - 2.5rem));
+  margin-top: .45rem; padding: .55rem; border: 1px solid var(--color-border, #cbd5e1); border-radius: 1rem;
+  background: var(--color-surface, #fff); color: var(--color-text, #172033); box-shadow: 0 18px 48px rgba(15,23,42,.18);
+}
+.review-share-menu[hidden] { display: none !important; }
+.review-share-menu button { min-height: 2.65rem; padding: .55rem .8rem; border: 0; border-radius: .65rem; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.review-share-menu button:hover, .review-share-menu button:focus-visible { background: color-mix(in srgb, var(--accent, #4263eb) 12%, transparent); outline-offset: 1px; }
+.review-form-actions { position: relative; }
+
+/* Personal equipment panels on the About page. */
+.personal-gear-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,2vw,1.4rem); align-items:start; }
+.gear-panel { min-width:0; padding:clamp(1.1rem,2.5vw,1.6rem); border:1px solid var(--polish-line); border-radius:var(--polish-radius-lg,1.35rem); background:var(--color-surface,rgba(255,255,255,.7)); box-shadow:var(--polish-shadow); }
+.gear-panel-heading h3 { margin:.25rem 0 .65rem; font-size:clamp(1.35rem,2.3vw,1.8rem); }
+.gear-panel-heading p:last-child { color:var(--color-muted); line-height:1.7; }
+.gear-spec-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin:1rem 0; }
+.gear-spec { display:grid; gap:.2rem; padding:.8rem; border:1px solid var(--polish-line); border-radius:.9rem; background:color-mix(in srgb,var(--color-surface) 70%,transparent); }
+.gear-spec span { color:var(--color-muted); font-size:.76rem; }
+.gear-spec strong { font-size:.98rem; }
+.gear-note { color:var(--color-muted); font-size:.86rem; line-height:1.6; }
+.gear-photo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; margin-top:1rem; }
+.gear-photo { min-width:0; margin:0; overflow:hidden; border:1px solid var(--polish-line); border-radius:1rem; background:var(--color-card,rgba(255,255,255,.5)); }
+.gear-photo img { display:block; width:100%; height:100%; aspect-ratio:4/5; object-fit:cover; }
+.gear-photo figcaption { padding:.7rem .8rem; color:var(--color-muted); font-size:.82rem; line-height:1.45; }
+.badminton-photo { margin-top:1rem; }
+.badminton-photo img { max-height:30rem; object-fit:contain; background:#101010; }
+.gear-history { margin-top:1rem; }
+.gear-history h4 { margin:0 0 .5rem; }
+.gear-history ul { margin:.35rem 0 0; padding-left:1.2rem; color:var(--color-muted); line-height:1.7; }
+@media(max-width:760px){ .personal-gear-grid { grid-template-columns:minmax(0,1fr); } }
