@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.2.9
+**Current version:** 5.3.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v5.3.0** — Expanded the private admin console with explicit Yes/No confirmation for review hide/delete, manual Top 1–5 review ranking, a direct Main site shortcut, and a secure affiliate product manager with photo uploads, product editing/publishing/deletion, and question moderation. Activated the public Shop catalog with linked product images/cards and product Q&A. Product questions are limited to five per 10 minutes per hashed client fingerprint, visible for 30 days, and pruned automatically when new questions arrive. Added database RLS-protected comment/rate-limit tables and admin-only service-role access.
 
 - **v5.2.9** — Fixed the Contact-page review-share action so Android browsers invoke the native device share sheet directly without relying on inconsistent `canShare()` checks; refreshed both Contact route script references.
 
