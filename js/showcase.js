@@ -1,6 +1,6 @@
 // v2.2.2
 const iconSvg = (name, size = 20) =>
-  `<svg class="icon icon-${size} icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons.svg#${name}"></use></svg>`;
+  `<svg class="icon icon-${size} icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/img/icons.svg#${name}"></use></svg>`;
 
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;",
@@ -366,7 +366,7 @@ const contactCards = [
 function renderContactStack(mount) {
   mount.innerHTML = `
     <div class="contact-stack-profile">
-      <img src="img/intro-bg.webp" alt="" width="56" height="56">
+      <img src="/img/intro-bg.webp" alt="" width="56" height="56">
       <div class="contact-stack-profile-copy">
         <strong>Jolan Clark A. Sorillo</strong>
         <span>IT Support and Web Developer</span>
