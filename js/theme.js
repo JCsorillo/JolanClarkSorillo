@@ -1,4 +1,4 @@
-/* theme.js v4.1.5 — inline pull-cord lamp above homepage reviews and in admin. */
+/* theme.js v4.1.6 — homepage review control + always-visible interactive lamp in admin artwork. */
 (() => {
   "use strict";
   const PALETTES = [
@@ -21,7 +21,7 @@
   if (!document.querySelector('link[href^="/css/lamp-theme.css"]')) {
     const styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
-    styleLink.href = "/css/lamp-theme.css?v=1.1.3";
+    styleLink.href = "/css/lamp-theme.css?v=1.1.4";
     document.head.append(styleLink);
   }
 
@@ -65,11 +65,20 @@
   const mount = () => {
     if (!document.body || document.querySelector("[data-lamp-widget]")) return;
     const homeReviews = document.querySelector("#reviews.reviews-section, [data-reviews].reviews-section");
-    const adminCard = document.querySelector(".auth-card");
-    if (!adminCard && !homeReviews) return;
-    const mountPoint = adminCard || homeReviews;
-    mountPoint.insertAdjacentHTML("afterbegin", lampMarkup);
-    const widget = document.querySelector("[data-lamp-widget]");
+    const adminArt = document.querySelector(".auth-art");
+    const isAdmin = Boolean(adminArt && document.querySelector(".auth-card"));
+    if (!isAdmin && !homeReviews) return;
+    const mountPoint = isAdmin ? adminArt : homeReviews;
+    mountPoint.insertAdjacentHTML(isAdmin ? "beforeend" : "afterbegin", lampMarkup);
+    const widget = mountPoint.querySelector("[data-lamp-widget]");
+    if (isAdmin) {
+      widget.classList.add("lamp-admin-display");
+      const triggerButton = widget.querySelector(".lamp-theme-trigger");
+      const panelElement = widget.querySelector(".lamp-theme-panel");
+      triggerButton.hidden = true;
+      panelElement.hidden = false;
+      widget.querySelector(".lamp-theme-close").hidden = true;
+    }
     const trigger = widget.querySelector(".lamp-theme-trigger");
     const panel = widget.querySelector(".lamp-theme-panel");
     const cord = widget.querySelector("[data-lamp-cord]");
@@ -101,11 +110,13 @@
       widget.classList.toggle("is-open", open);
       if (open) cord.focus({ preventScroll: true });
     };
-    trigger.addEventListener("click", () => setOpen(panel.hidden));
-    close.addEventListener("click", () => { setOpen(false); trigger.focus(); });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !panel.hidden) { setOpen(false); trigger.focus(); }
-    });
+    if (!isAdmin) {
+      trigger.addEventListener("click", () => setOpen(panel.hidden));
+      close.addEventListener("click", () => { setOpen(false); trigger.focus(); });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !panel.hidden) { setOpen(false); trigger.focus(); }
+      });
+    }
     let startY = null;
     let lastDelta = 0;
     let suppressClick = false;
