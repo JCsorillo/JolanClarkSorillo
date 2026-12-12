@@ -1,3 +1,18 @@
+## [1.0.11] - 2026-12-13
+
+### Changed
+- Replaced the admin Shop category free-text field with a category selector and an Other / Custom option that reveals a custom category input.
+- Renamed product pricing fields to Sale price and Original price while preserving the existing database fields for compatibility.
+- Updated public product cards to show a SALE label, the active selling price, and a smaller crossed-out original price; savings are calculated only when the original price is higher.
+- Converted each product's Questions & comments area into a native accessible disclosure dropdown that works on mobile and desktop.
+- Bumped Shop/admin asset cache versions so browsers request the updated assets.
+
+### Validation
+- Confirmed both admin entry routes and both public Shop routes receive the matching changes.
+- Confirmed the product questions form remains inside each product's own disclosure and no general visitor-review section is reintroduced.
+- Confirmed existing storage fields price_php and price_note are retained; no database migration is required.
+- Source-level checks completed; live browser/device and production deployment verification remain outstanding.
+
 ## [1.0.10] - 2026-12-13
 
 ### Fixed
