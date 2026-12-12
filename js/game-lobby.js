@@ -195,7 +195,7 @@ if (carousel) {
     description.textContent = game.description;
     instructions.textContent = game.instructions;
     number.textContent = `${String(index + 1).padStart(2, "0")} / ${String(games.length).padStart(2, "0")}`;
-    play.href = `game.html?game=${game.key}`;
+    play.href = `/game/?game=${game.key}`;
     play.setAttribute("aria-label", `Play ${game.name}`);
     playLabel.textContent = `Play ${game.name}`;
     dots.querySelectorAll("button").forEach((dot, dotIndex) => {

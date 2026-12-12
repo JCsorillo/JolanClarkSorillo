@@ -4795,8 +4795,8 @@ html:has(body.page-home) {
 }
 
 /* Contact Button as solid White Button at bottom of hamburger list */
-.nav-menu a[href="contact.html"],
-.page-home .nav-menu a[href="contact.html"] {
+.nav-menu a[href="/contact/"],
+.page-home .nav-menu a[href="/contact/"] {
   background: #ffffff !important;
   color: #000000 !important;
   font-size: 1.05rem !important;
@@ -4809,8 +4809,8 @@ html:has(body.page-home) {
   box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25) !important;
 }
 
-.nav-menu a[href="contact.html"]:hover,
-.page-home .nav-menu a[href="contact.html"]:hover {
+.nav-menu a[href="/contact/"]:hover,
+.page-home .nav-menu a[href="/contact/"]:hover {
   background: #f0f0f0 !important;
   color: #000000 !important;
   transform: translateY(-1px) !important;
@@ -4821,8 +4821,8 @@ html:has(body.page-home) {
   box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25) !important;
 }
 
-.nav-menu a[href="contact.html"]:hover,
-.page-home .nav-menu a[href="contact.html"]:hover {
+.nav-menu a[href="/contact/"]:hover,
+.page-home .nav-menu a[href="/contact/"]:hover {
   background: #f0f0f0 !important;
   color: #000000 !important;
   transform: translateY(-1px) !important;
@@ -5467,7 +5467,7 @@ html:has(body.page-home) {
   font-size: .95rem;
   text-decoration: none;
 }
-.site-header-fallback .nav-menu a[href="contact.html"] {
+.site-header-fallback .nav-menu a[href="/contact/"] {
   margin-top: .35rem;
   border-radius: 999px !important;
 }

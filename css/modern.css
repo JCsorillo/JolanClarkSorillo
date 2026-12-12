@@ -565,7 +565,7 @@
     background: color-mix(in srgb, var(--color-bg) 82%, transparent);
     border-color: color-mix(in srgb, var(--accent) 25%, var(--color-border-strong));
   }
-  html body .site-header .nav-menu a:not([href="contact.html"]) {
+  html body .site-header .nav-menu a:not([href="/contact/"]) {
     color: var(--color-text) !important;
     opacity: 0;
     transform: translateX(-14px);
@@ -581,8 +581,8 @@
   html body .site-header .nav-menu a:nth-child(7) { --mi: 6; }
   html body .site-header .nav-menu a:nth-child(8) { --mi: 7; }
   html body .site-header .nav-menu a:nth-child(9) { --mi: 8; }
-  html body .site-header .nav-menu a:not([href="contact.html"]):hover,
-  html body .site-header .nav-menu a:not([href="contact.html"]):focus-visible {
+  html body .site-header .nav-menu a:not([href="/contact/"]):hover,
+  html body .site-header .nav-menu a:not([href="/contact/"]):focus-visible {
     background: var(--accent-soft) !important;
     color: var(--color-text) !important;
   }
@@ -591,7 +591,7 @@
     color: var(--color-text) !important;
     border-left-color: var(--accent) !important;
   }
-  html body .site-header .nav-menu a[href="contact.html"] {
+  html body .site-header .nav-menu a[href="/contact/"] {
     background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
     color: var(--accent-ink) !important;
     justify-content: center;

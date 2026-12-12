@@ -33,7 +33,7 @@
     "description": "Tested and recommended mobile peripherals, gaming gear, cables, and workstation setup essentials.",
     "image": "img/2.webp",
     "linkText": "Browse Recommended Gear",
-    "linkUrl": "shop.html#recommended-picks",
+    "linkUrl": "/shop/#recommended-picks",
     "isPrimary": false,
     "colSpan": 6,
     "isDemo": false

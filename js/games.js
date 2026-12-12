@@ -129,7 +129,7 @@ export function initEntertainmentGames() {
     button.textContent = "Play again";
     const back = document.createElement("a");
     back.className = "game-result-back";
-    back.href = "entertainment.html#play";
+    back.href = "/entertainment/#play";
     back.textContent = "Back to arcade";
     overlay.append(heading, message, button, back);
     panel.append(overlay);
