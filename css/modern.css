@@ -519,10 +519,9 @@
     .page-home .home-about .feature-grid#skills > :nth-child(9) { grid-column: span 3 !important; }
   }
 
-  /* Contact band: breathing room under the last card on every page.
-     (style.css forces padding-bottom: 0 !important on .page-home .home-contact, so this must be !important too.) */
-  html body main .section.home-contact { padding-bottom: clamp(5rem, 12vw, 7rem) !important; }
-  html body main.resume-wrap .section.home-contact { padding-bottom: clamp(1.5rem, 5vw, 3rem) !important; }
+  /* Keep the contact CTA directly connected to the shared footer on every page. */
+  html body main .section.home-contact { padding-bottom: 0 !important; }
+  html body main.resume-wrap .section.home-contact { padding-bottom: 0 !important; }
 
   /* ---------- E. Install toast + privacy buttons ---------- */
   .mx-install {
