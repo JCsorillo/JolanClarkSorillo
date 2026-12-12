@@ -1432,3 +1432,79 @@
   .quick-tools-launcher .quick-tool-launch strong { font-size: .56rem; letter-spacing: -.02em; }
   .quick-tools-launcher .quick-tool-icon { width: 2.1rem; height: 2.1rem; }
 }
+
+
+/* v4.15.0 — device-aware capability Bento and image interaction deterrents */
+.page-home .home-about .feature-grid#skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  align-items: stretch;
+  gap: clamp(.75rem, 1.5vw, 1.1rem);
+}
+.page-home .home-about .feature-grid#skills > .skill-card {
+  grid-column: auto !important;
+  width: auto !important;
+  min-width: 0;
+  min-height: 0;
+  justify-self: stretch;
+}
+.page-home .home-about .feature-grid#skills > :last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+  width: auto !important;
+  justify-self: stretch !important;
+}
+@media (max-width: 760px), (max-device-width: 760px) {
+  .page-home .home-about .feature-grid#skills {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .page-home .home-about .feature-grid#skills > *,
+  .page-home .home-about .feature-grid#skills > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 0;
+    justify-self: stretch !important;
+  }
+}
+/* A phone using "Desktop site" may report a desktop-sized layout viewport.
+   Coarse pointer + no hover still identifies touch-first browsing in that mode. */
+@media (pointer: coarse) and (hover: none) and (max-width: 1100px) {
+  .page-home .home-about .feature-grid#skills {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .page-home .home-about .feature-grid#skills > *,
+  .page-home .home-about .feature-grid#skills > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 0;
+    justify-self: stretch !important;
+  }
+}
+@media (min-width: 981px) and (hover: hover) and (pointer: fine) {
+  .page-home .home-about .feature-grid#skills {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(.9rem, 1.4vw, 1.2rem);
+  }
+  .page-home .home-about .feature-grid#skills > * {
+    width: auto !important;
+    min-height: 0;
+    justify-self: stretch;
+  }
+  .page-home .home-about .feature-grid#skills > :nth-child(1) { grid-column: span 4 !important; }
+  .page-home .home-about .feature-grid#skills > :nth-child(2),
+  .page-home .home-about .feature-grid#skills > :nth-child(3) { grid-column: span 2 !important; }
+  .page-home .home-about .feature-grid#skills > :nth-child(4),
+  .page-home .home-about .feature-grid#skills > :nth-child(5),
+  .page-home .home-about .feature-grid#skills > :nth-child(6) { grid-column: span 2 !important; }
+  .page-home .home-about .feature-grid#skills > :nth-child(7) { grid-column: span 4 !important; }
+  .page-home .home-about .feature-grid#skills > :nth-child(8),
+  .page-home .home-about .feature-grid#skills > :nth-child(9) { grid-column: span 3 !important; }
+}
+/* Discourage casual image saving, dragging and long-press actions site-wide.
+   This cannot prevent screenshots or extraction from the browser's network tools. */
+html body img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
