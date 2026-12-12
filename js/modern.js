@@ -1,6 +1,7 @@
-/* modern.js v4.0.0 — motion + mobile polish. Safe to fail: nothing here is required for content. */
+/* modern.js v4.14.0 — motion + mobile polish. Safe to fail: nothing here is required for content. */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const parallax = !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const doc = document.documentElement;
   const SPOT = ".glass-card, .card, .skill-card, .inner-card-index, .inner-feature-card, .inner-study-card, .interest-card, .home-gear-card, .store-card, .product-card, .collection-card, .how-ai-step";
 
@@ -17,7 +18,7 @@
       const max = doc.scrollHeight - window.innerHeight;
       const y = window.scrollY;
       doc.style.setProperty("--mx-progress", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
-      if (!reduce) doc.style.setProperty("--mx-py", `${Math.round(y * -0.08)}px`);
+      if (parallax) doc.style.setProperty("--mx-py", `${Math.round(y * -0.08)}px`);
       ticking = false;
     });
   };
