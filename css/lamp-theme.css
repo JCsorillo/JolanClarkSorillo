@@ -1,3 +1,13 @@
+/* v1.5.0 — lamp cord meets the shade edge; tactile pull + animated accent interpolation. */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #22d3ee; }
+@property --accent-soft { syntax: "<color>"; inherits: true; initial-value: rgba(34,211,238,.14); }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #021417; }
+html { transition: --accent .58s cubic-bezier(.22,.8,.25,1), --accent-soft .58s cubic-bezier(.22,.8,.25,1), --accent-ink .58s cubic-bezier(.22,.8,.25,1); }
+.lamp-direct-cord-hit { transform-box: fill-box; transform-origin: 50% 0; transition: transform .24s cubic-bezier(.2,.85,.25,1.25); }
+.lamp-direct-cord-hit.is-dragging { transition: none; }
+.lamp-direct-pulled .lamp-direct-cord-hit { transform: translateY(15px); }
+.lamp-direct-cord, .lamp-direct-cord-tip { transition: stroke .45s ease, fill .45s ease; }
+
 /* v1.3.0 — standalone lamp illustration: no card, frame, panel, or launcher. */
 .lamp-theme-widget.lamp-direct{--lamp-color:var(--accent,#22d3ee);position:relative!important;inset:auto!important;display:flex!important;width:min(100%,18rem);margin:0 auto 1.25rem!important;padding:0!important;flex-direction:column;align-items:center;gap:.2rem;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--color-text,#182536);z-index:2}
 #reviews.reviews-section>.lamp-theme-widget.lamp-direct{margin:0 auto 1.25rem!important}
@@ -33,3 +43,12 @@
 .page-home .home-hero-lamp-slot .lamp-direct-hint{font-size:clamp(.68rem,.9vw,.78rem)}
 @media(max-width:640px){.page-home .home-hero-lamp-slot{justify-self:center;width:min(78%,20rem);max-height:25rem;aspect-ratio:.9}.page-home .home-hero-lamp-slot .lamp-direct-art{height:min(70%,18rem)}}
 @media(prefers-reduced-motion:reduce){.page-home .home-hero-lamp-slot .lamp-direct-art{filter:none}}
+
+/* v1.5.0 — smooth color change on lamp hardware and pull/release feedback. */
+.lamp-direct-shade { transition: fill .55s ease, stroke .55s ease, filter .55s ease; }
+.lamp-direct-dot, .lamp-direct-beam { transition: background-color .55s ease, box-shadow .55s ease, opacity .3s ease; }
+.lamp-direct-cord-tip { transition: fill .55s ease, stroke .55s ease, transform .24s cubic-bezier(.2,.85,.25,1.25); }
+@media(prefers-reduced-motion:reduce){
+  html { transition: none !important; }
+  .lamp-direct-cord-hit,.lamp-direct-shade,.lamp-direct-dot,.lamp-direct-beam,.lamp-direct-cord-tip { transition: none !important; }
+}
