@@ -236,13 +236,14 @@
     if (!reducedMotion) schedule(2600);
   }
 
-  /* Badminton gallery: real uploaded photos, touch swipe, mouse drag, arrows and dots. */
+  /* Badminton gallery: use the validated original 2×4 photo sprite.
+     The string-bed close-up is shown first, followed by the shaft and full-racket views. */
   const racket = document.querySelector("[data-racket-gallery]");
   if (racket) {
     const photos = [
-      { src: "/img/personal-gear/kawasaki-racket-01.svg?v=1.0.0", label: "Kawasaki Flex Power — shaft detail" },
-      { src: "/img/personal-gear/kawasaki-racket-02.svg?v=1.0.0", label: "Kawasaki Flex Power — frame and string detail" },
-      { src: "/img/personal-gear/kawasaki-racket-03.svg?v=1.0.0", label: "Kawasaki World Championship 2023 Flex Power — full racket" },
+      { frame: 1, label: "Kawasaki Flex Power — string-bed close-up" },
+      { frame: 0, label: "Kawasaki Flex Power — shaft detail" },
+      { frame: 2, label: "Kawasaki World Championship 2023 Flex Power — full racket" },
     ];
     const imageFrame = racket.querySelector("[data-racket-image]");
     const caption = racket.querySelector("[data-racket-caption]");
@@ -252,19 +253,13 @@
       let index = 0;
       let pointerStart = null;
       imageFrame.replaceChildren();
-      imageFrame.setAttribute("role", "group");
+      imageFrame.setAttribute("role", "img");
       imageFrame.setAttribute("aria-label", "Badminton racket photograph");
-      const photo = document.createElement("img");
-      photo.className = "racket-gallery-photo";
-      photo.alt = "";
-      photo.decoding = "async";
-      photo.fetchPriority = "high";
-      photo.draggable = false;
-      imageFrame.append(photo);
+      imageFrame.style.backgroundImage = `url("${SPRITE}")`;
+      imageFrame.style.backgroundSize = "200% 400%";
       const render = () => {
         const item = photos[index];
-        photo.src = item.src;
-        photo.alt = item.label;
+        imageFrame.style.setProperty("background-position", framePosition(item.frame), "important");
         imageFrame.setAttribute("aria-label", item.label);
         caption.textContent = item.label;
         count.textContent = (index + 1) + " / " + photos.length;
