@@ -189,8 +189,7 @@
 }
 
 
-/* v1.1.4 — admin login uses the lamp illustration itself, not a floating trigger/popover. */
-.auth-art { aria-hidden: false; }
+/* v1.1.5 — responsive admin lamp, visible on phone and desktop. */
 .auth-art .lamp-admin-display {
   position: absolute;
   z-index: 3;
@@ -234,4 +233,33 @@
   .auth-art .lamp-admin-display *,
   .auth-art .lamp-admin-display *::before,
   .auth-art .lamp-admin-display *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 899px) {
+  .auth { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .auth-art {
+    display: block;
+    min-height: 18rem;
+    margin: .65rem .65rem 0;
+    border-radius: 1.5rem;
+  }
+  .auth-art-inner { min-height: 18rem; padding: 1rem; }
+  .auth-art-inner > h2,
+  .auth-art-inner > p,
+  .auth-art-inner > .art-chips { display: none; }
+  .auth-art .lamp-admin-display {
+    top: 50%;
+    width: min(22rem, calc(100% - 1.5rem));
+  }
+  .auth-art .lamp-admin-display .lamp-theme-panel { padding: .8rem; }
+  .auth-art .lamp-admin-display .lamp-theme-kicker { font-size: .52rem; }
+  .auth-art .lamp-admin-display .lamp-theme-panel h2 { font-size: 1.05rem; }
+  .auth-art .lamp-admin-display .lamp-scene {
+    height: 7.2rem;
+    margin: .35rem 0;
+  }
+  .auth-art .lamp-admin-display .lamp-scene-art { height: 6.7rem; }
+  .auth-art .lamp-admin-display .lamp-theme-instructions { font-size: .64rem; }
+  .auth-art .lamp-admin-display .lamp-theme-footer { margin-top: .35rem; }
+  .auth-form-wrap { padding-top: 1.2rem; }
 }
