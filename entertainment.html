@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=2.2.6">
   <link rel="stylesheet" href="css/style.css?v=2.2.12">
   <link rel="stylesheet" href="css/inner.css?v=1.2.0">
-  <link rel="stylesheet" href="css/lively.css?v=3.4.0">
+  <link rel="stylesheet" href="css/lively.css?v=3.5.0">
   <link rel="stylesheet" href="css/showcase.css?v=4.8.6">
   <link rel="stylesheet" href="css/theme.css?v=1.1.0">
   <link rel="stylesheet" href="css/modern.css?v=4.14.0">
@@ -81,6 +81,7 @@
 
       <dialog class="quick-tool-dialog" id="quick-tool-dialog" aria-labelledby="quick-tool-dialog-title">
         <div class="quick-tool-dialog-card">
+          <header class="quick-tool-dialog-header"><div><p class="calendar-eyebrow">QUICK TOOL</p><h2 id="quick-tool-dialog-title">Calendar</h2></div><button class="quick-tool-close" type="button" data-close-tool aria-label="Close tool">×</button></header>
           <section class="quick-tool-modal-panel quick-tool-calendar-panel" data-tool-panel="calendar" hidden>
             <section class="calendar-panel" aria-labelledby="calendar-title">
         <div class="calendar-heading">
@@ -104,11 +105,8 @@
         <div class="calendar-grid calendar-days" id="calendar-days" role="group" aria-label="Choose a date"></div>
         <p class="calendar-selection" id="calendar-selection" aria-live="polite">Today in Iloilo</p>
       </section>
+            <button class="quick-tool-calendar-close" type="button" data-close-tool>Close calendar</button>
           </section>
-          <header class="quick-tool-dialog-header">
-            <div><p class="calendar-eyebrow">QUICK TOOL</p><h2 id="quick-tool-dialog-title">Timer</h2></div>
-            <button class="quick-tool-close" type="button" data-close-tool aria-label="Close tool">×</button>
-          </header>
           <section class="quick-tool-modal-panel" data-tool-panel="timer" hidden>
             <div class="tool-time-inputs"><label>Minutes<input id="timer-minutes" type="number" min="0" max="999" value="5" inputmode="numeric"></label><label>Seconds<input id="timer-seconds-input" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div>
             <output class="tool-digital-readout" id="timer-display" aria-live="off">05:00</output>
