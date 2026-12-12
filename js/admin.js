@@ -161,11 +161,67 @@
     $("adm-date").textContent = new Date().toLocaleDateString("en-PH", { timeZone: "Asia/Manila", weekday: "long", month: "long", day: "numeric" });
   };
 
+  let sessionReady = false;
+  const showDashboardSkeleton = () => {
+    const tiles = $("adm-tiles"); tiles.replaceChildren();
+    for (let i = 0; i < 4; i++) {
+      const tile = el("div", "adm-skeleton-tile");
+      tiles.append(tile);
+    }
+    const chart = $("adm-chart");
+    if (chart) { chart.replaceChildren(el("i", "adm-skeleton-chart")); }
+    const donut = $("adm-donut");
+    if (donut) { donut.replaceChildren(el("i", "adm-skeleton-donut")); }
+    const reviews = $("adm-reviews");
+    if (reviews) {
+      reviews.replaceChildren();
+      for (let i = 0; i < 3; i++) {
+        const row = el("div", "adm-skeleton-review");
+        row.append(el("i", "avatar"), el("i", "line"), el("i", "line short"), el("i", "line body"));
+        reviews.append(row);
+      }
+    }
+  };
+
   const load = async () => {
-    const d = await rpc({ action: "overview" });
-    $("adm-auth").hidden = true; $("adm-app").hidden = false; greet();
-    render(d);
-    if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
+    const firstUnlock = !sessionReady;
+    const authScreen = $("adm-auth"), app = $("adm-app");
+    if (firstUnlock) {
+      app.hidden = false;
+      app.classList.add("is-loading");
+      app.setAttribute("aria-busy", "true");
+      showDashboardSkeleton();
+      authScreen.classList.add("unlock-pending");
+    }
+    try {
+      const d = await rpc({ action: "overview" });
+      greet();
+      render(d);
+      if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
+      if (firstUnlock) {
+        sessionReady = true;
+        authScreen.classList.add("unlock-success");
+        app.classList.remove("is-loading");
+        app.classList.add("is-entering");
+        app.removeAttribute("aria-busy");
+        window.setTimeout(() => {
+          authScreen.hidden = true;
+          authScreen.classList.remove("unlock-pending", "unlock-success");
+        }, 420);
+        window.setTimeout(() => app.classList.remove("is-entering"), 700);
+      } else {
+        authScreen.hidden = true;
+        app.hidden = false;
+      }
+    } catch (error) {
+      if (firstUnlock) {
+        app.hidden = true;
+        app.classList.remove("is-loading", "is-entering");
+        app.removeAttribute("aria-busy");
+        authScreen.classList.remove("unlock-pending", "unlock-success");
+      }
+      throw error;
+    }
   };
 
   const attemptLogin = async () => {
