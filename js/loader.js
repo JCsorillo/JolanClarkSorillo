@@ -1,4 +1,4 @@
-/* Navigation helper v1.2.0 — no blocking loader or page-transition curtain.
+/* Navigation helper v1.2.1 — no blocking loader or page-transition curtain.
    Keep internal-link intent prefetching so navigation remains responsive. */
 (() => {
   const seen = new Set();
@@ -8,7 +8,7 @@
       const url = new URL(anchor.href, location.href);
       return url.origin === location.origin &&
         !(url.pathname === location.pathname && url.search === location.search) &&
-        /(\\/|\\.html)$/.test(url.pathname);
+        (url.pathname.endsWith("/") || url.pathname.endsWith(".html"));
     } catch { return false; }
   };
   const prefetch = (event) => {
