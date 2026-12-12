@@ -1,4 +1,4 @@
-/* theme.js v4.1.0 — header-integrated interactive pull-cord lamp. */
+/* theme.js v4.1.2 — in-page interactive pull-cord lamp. */
 (() => {
   "use strict";
   const PALETTES = [
@@ -21,7 +21,7 @@
   if (!document.querySelector('link[href^="/css/lamp-theme.css"]')) {
     const styleLink = document.createElement("link");
     styleLink.rel = "stylesheet";
-    styleLink.href = "/css/lamp-theme.css?v=1.1.1";
+    styleLink.href = "/css/lamp-theme.css?v=1.1.2";
     document.head.append(styleLink);
   }
 
@@ -64,10 +64,10 @@
     </div>`;
   const mount = () => {
     if (!document.body || document.querySelector("[data-lamp-widget]")) return;
-    const headerActions = document.querySelector(".site-header .nav-actions");
+    const homeActions = document.querySelector(".home-hero-links");
     const adminCard = document.querySelector(".auth-card");
-    const mountPoint = headerActions || adminCard || document.body;
-    mountPoint.insertAdjacentHTML(headerActions ? "beforeend" : "afterbegin", lampMarkup);
+    const mountPoint = adminCard || homeActions || document.body;
+    mountPoint.insertAdjacentHTML(homeActions && !adminCard ? "beforeend" : "afterbegin", lampMarkup);
     const widget = document.querySelector("[data-lamp-widget]");
     const trigger = widget.querySelector(".lamp-theme-trigger");
     const panel = widget.querySelector(".lamp-theme-panel");
