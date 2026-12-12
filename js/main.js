@@ -9,7 +9,7 @@ const pages = [
   ["portfolio.html", "Portfolio", "portfolio"],
   ["about.html", "About", "about"],
   ["resume.html", "Resume", "resume"],
-  ["entertainment.html", "Entertainment", "entertainment"],
+  ["entertainment.html", "Play", "entertainment"],
   ["contact.html", "Contact", "contact"],
 ];
 
@@ -57,7 +57,7 @@ function renderFooter() {
   const links = [
     ["Home", "/", "house"],
     ["Portfolio", "portfolio.html", "briefcase"],
-    ["Entertainment", "entertainment.html", "sparkles"],
+    ["Play", "entertainment.html", "sparkles"],
     ["About", "about.html", "file-text"],
     ["Resume", "resume.html", "file-text"],
     ["Shop", "shop.html", "store"],
