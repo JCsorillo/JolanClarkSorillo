@@ -132,7 +132,7 @@ body[data-page="resume"] #resume-print > .resume-footer {
 body[data-page="resume"] #resume-print > .resume-section {
   background: color-mix(in srgb, var(--color-surface-fallback, var(--home-card)) 92%, var(--home-bg)) !important;
   border: 1px solid var(--home-line, var(--color-border)) !important;
-  box-shadow: 0 8px 24px var(--color-shadow, rgba(0,0,0,.06)) !important;
+  box-shadow: 0 8px 24px var(--color-shadow, rgb(var(--shadow-rgb, 0 0 0) / .06)) !important;
 }
 body[data-page="resume"] #resume-print > .resume-header { border-color: var(--accent, #285a91) !important; }
 body[data-page="resume"] #resume-print :is(h1,h2,h3,dt,strong) { color: var(--home-text, var(--color-text)) !important; }
@@ -892,7 +892,7 @@ body[data-page="resume"] #resume-print :is(img,video,iframe) { max-width: 100%; 
   html[data-theme="dark"] body[data-page="resume"] #resume-print .reviews-section > .review-form.card {
     background-color: color-mix(in srgb, var(--color-surface-fallback) 92%, transparent) !important;
     box-shadow: 0 1px 0 color-mix(in srgb, #fff 9%, transparent) inset,
-      0 18px 40px -22px rgba(0, 0, 0, .75) !important;
+      0 18px 40px -22px rgb(var(--shadow-rgb, 0 0 0) / .75) !important;
   }
 
   body[data-page="resume"] #resume-print .reviews-section > .review-form.card :is(input[type="text"], textarea) {

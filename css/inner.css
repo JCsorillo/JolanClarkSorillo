@@ -41,6 +41,7 @@ html:has(body:not(.page-home))[data-theme="dark"] {
 
 body:not(.page-home) {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--inner-bg);
   color: var(--inner-text);
   --inner-bg: #eeece9;
@@ -87,7 +88,7 @@ body:not(.page-home) .site-header {
   border-color: transparent;
   border-radius: 999px;
   background: color-mix(in srgb, var(--inner-bg) 88%, transparent);
-  box-shadow: 0 8px 26px rgba(10, 10, 12, 0.05);
+  box-shadow: 0 8px 26px rgb(var(--shadow-rgb, 10 10 12) / 0.05);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
 }
@@ -785,7 +786,7 @@ body.page-inner .site-header {
   border: 1px solid transparent;
   border-radius: 999px;
   background: color-mix(in srgb, var(--inner-bg) 88%, transparent);
-  box-shadow: 0 8px 26px rgba(10, 10, 12, 0.05);
+  box-shadow: 0 8px 26px rgb(var(--shadow-rgb, 10 10 12) / 0.05);
   backdrop-filter: blur(18px) saturate(160%);
 }
 
@@ -949,7 +950,7 @@ body:not(.page-home) .portfolio-intro-note h2 {
   bottom: 0;
   left: 0;
   padding: 1.5rem 1rem 0.9rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  background: linear-gradient(rgb(var(--shadow-rgb, 0 0 0) / 0) 0%, rgb(var(--shadow-rgb, 0 0 0) / 0.034) 12.5%, rgb(var(--shadow-rgb, 0 0 0) / 0.122) 25%, rgb(var(--shadow-rgb, 0 0 0) / 0.247) 37.5%, rgb(var(--shadow-rgb, 0 0 0) / 0.39) 50%, rgb(var(--shadow-rgb, 0 0 0) / 0.533) 62.5%, rgb(var(--shadow-rgb, 0 0 0) / 0.658) 75%, rgb(var(--shadow-rgb, 0 0 0) / 0.746) 87.5%, rgb(var(--shadow-rgb, 0 0 0) / 0.78) 100%);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 600;
@@ -1362,12 +1363,12 @@ body.page-inner .entertainment-skip {
 
 /* Arcade refresh: deliberate rhythm, balanced cards and a roomier play surface. */
 body.page-inner .game-catalogue { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.7rem,1.5vw,1.1rem); align-items:stretch; }
-body.page-inner .game-catalogue-card { min-height:17rem; padding:clamp(1rem,1.8vw,1.4rem); gap:.35rem; border-radius:1.35rem; box-shadow:0 8px 24px rgba(20,24,32,.035); transition:transform 220ms ease,border-color 220ms ease,box-shadow 220ms ease; }
+body.page-inner .game-catalogue-card { min-height:17rem; padding:clamp(1rem,1.8vw,1.4rem); gap:.35rem; border-radius:1.35rem; box-shadow:0 8px 24px rgb(var(--shadow-rgb, 20 24 32) / .035); transition:transform 220ms ease,border-color 220ms ease,box-shadow 220ms ease; }
 body.page-inner .game-catalogue-card h3 { margin:.45rem 0 .25rem; }
 body.page-inner .game-catalogue-card p { margin:0 0 .45rem; line-height:1.5; }
 body.page-inner .game-catalogue-card .game-card-how { margin-top:auto; padding-top:.65rem; font-size:.82rem; }
 body.page-inner .game-catalogue-card .game-card-play { margin-top:.5rem; }
-body.page-inner .game-catalogue-card:hover { transform:translateY(-4px); box-shadow:0 16px 32px rgba(20,24,32,.09); }
+body.page-inner .game-catalogue-card:hover { transform:translateY(-4px); box-shadow:0 16px 32px rgb(var(--shadow-rgb, 20 24 32) / .09); }
 body.page-inner .game-playground { max-width:66rem; }
 body.page-inner .game-stage-panel { min-height:0; padding:clamp(1rem,3vw,2rem)!important; border-radius:1.6rem; background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--inner-text) 5%,transparent),transparent 65%),var(--inner-card)!important; }
 body.page-inner .game-start-screen { min-height:clamp(18rem,42vw,24rem); gap:.5rem; }
@@ -1428,7 +1429,7 @@ body.page-inner .portfolio-photo img {
 }
 
 body.page-inner .portfolio-photo .portrait-caption {
-  background: linear-gradient(180deg, transparent 0%, rgba(5, 12, 22, .28) 42%, rgba(5, 12, 22, .88) 100%);
+  background: linear-gradient(180deg, rgb(var(--shadow-rgb, 5 12 22) / 0.0) 0%, rgb(var(--shadow-rgb, 5 12 22) / 0.021) 7%, rgb(var(--shadow-rgb, 5 12 22) / 0.073) 14%, rgb(var(--shadow-rgb, 5 12 22) / 0.14) 21%, rgb(var(--shadow-rgb, 5 12 22) / 0.207) 28%, rgb(var(--shadow-rgb, 5 12 22) / 0.259) 35%, rgb(var(--shadow-rgb, 5 12 22) / 0.28) 42%, rgb(var(--shadow-rgb, 5 12 22) / 0.324) 51.7%, rgb(var(--shadow-rgb, 5 12 22) / 0.436) 61.3%, rgb(var(--shadow-rgb, 5 12 22) / 0.58) 71%, rgb(var(--shadow-rgb, 5 12 22) / 0.724) 80.7%, rgb(var(--shadow-rgb, 5 12 22) / 0.836) 90.3%, rgb(var(--shadow-rgb, 5 12 22) / 0.88) 100%);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -1446,7 +1447,7 @@ body.page-inner .portfolio-photo .portrait-caption {
   border: 1px solid color-mix(in srgb, var(--inner-line) 72%, transparent);
   border-radius: 1.35rem;
   background: #101827;
-  box-shadow: 0 18px 44px -30px rgba(8, 18, 34, .55);
+  box-shadow: 0 18px 44px -30px rgb(var(--shadow-rgb, 8 18 34) / .55);
   isolation: isolate;
 }
 
@@ -1480,7 +1481,7 @@ body.page-inner .portfolio-photo .portrait-caption {
 .about-photo-slideshow .about-photo-card figcaption {
   z-index: 2;
   padding: 2.5rem 1.1rem 1rem;
-  background: linear-gradient(180deg, transparent, rgba(5, 10, 20, .76));
+  background: linear-gradient(180deg, rgb(var(--shadow-rgb, 5 10 20) / 0) 0%, rgb(var(--shadow-rgb, 5 10 20) / 0.033) 12.5%, rgb(var(--shadow-rgb, 5 10 20) / 0.119) 25%, rgb(var(--shadow-rgb, 5 10 20) / 0.24) 37.5%, rgb(var(--shadow-rgb, 5 10 20) / 0.38) 50%, rgb(var(--shadow-rgb, 5 10 20) / 0.52) 62.5%, rgb(var(--shadow-rgb, 5 10 20) / 0.641) 75%, rgb(var(--shadow-rgb, 5 10 20) / 0.727) 87.5%, rgb(var(--shadow-rgb, 5 10 20) / 0.76) 100%);
   font-size: .9rem;
   letter-spacing: .01em;
 }

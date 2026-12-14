@@ -58,13 +58,19 @@ for pid,name,use,c1,c2,c3,lt,dk in P:
             sel=f'html[data-accent="{pid}"][data-theme="dark"]'
             surf=rgba(card,.82); rais=rgba(raised,.9); nav=rgba(bg,.86); navs=rgba(bg,.95); top=rgba(muted,.07)
             bord=rgba(muted,.16); bords=rgba(muted,.28)
+        sh=from_hls(h1,.12,.55) if theme=="light" else from_hls(h1,.03,.60)
+        shr=" ".join(str(round(v*255)) for v in rgb(sh))
+        sa=(.12,.07,.22) if theme=="light" else (.34,.2,.5)
         out.append(f"  {sel} {{")
         for k,v in [("--accent",a1),("--accent-2",a2),("--accent-3",a3),("--accent-ink",ink),("--accent-soft",rgba(a1,.14)),("--glow",rgba(a1,.45)),
                     ("--mix",f"linear-gradient(120deg, {a1}, {a2} 60%, {a3})"),("--mix-soft",f"linear-gradient(120deg, {rgba(a1,.16)}, {rgba(a2,.14)} 60%, {rgba(a3,.12)})"),
                     ("--home-bg",bg),("--home-text",text),("--home-muted",muted),("--home-line",line),("--home-card",card),
                     ("--color-bg",bg),("--color-surface",surf),("--color-raised",rais),("--color-surface-fallback",fallback),
                     ("--color-border",bord),("--color-border-strong",bords),("--color-card-top",top),("--color-text",text),("--color-muted",muted),
-                    ("--color-nav",nav),("--color-nav-scrolled",navs),("--color-footer",footer),("color-scheme",theme)]:
+                    ("--color-nav",nav),("--color-nav-scrolled",navs),("--color-footer",footer),
+                    ("--shadow-rgb",shr),("--color-shadow",f"rgb({shr} / {sa[0]})"),
+                    ("--shadow-card",f"0 2px 8px rgb({shr} / {sa[1]}), 0 18px 48px rgb({shr} / {sa[0]})"),
+                    ("--shadow-modal",f"0 24px 80px rgb({shr} / {sa[2]})"),("color-scheme",theme)]:
             out.append(f"    {k}: {v};")
         out.append("  }")
 out.append("}")
@@ -79,6 +85,30 @@ out.append("""
   html:not([data-theme="dark"]) body .mx-bg .b3 { background: radial-gradient(circle, color-mix(in srgb, var(--accent-3) 30%, transparent) 0%, transparent 64%); }
   html[data-accent] .eyebrow::before { background: var(--mix); }
   html[data-accent] ::selection { background: color-mix(in srgb, var(--accent-2) 35%, transparent); }
+}
+""")
+out.append("""
+/* Design-polish pass (17 tips): one place, token driven. */
+@media screen {
+  /* 5 · buttons stay on one line; groups wrap instead */
+  .button, .btn { white-space: nowrap; }
+  .button-row, .card-actions, .hero-actions { flex-wrap: wrap; }
+  /* 7 · slashed zeros wherever digits are monospaced */
+  code, pre, kbd, samp, .mono, .giant-clock-digits, .giant-clock-sub, .player-time-text,
+  .tool-digital-readout, .calculator-display, .mx-tile small, .how-ai-step::before, .cctv-feed {
+    font-variant-numeric: slashed-zero tabular-nums; font-feature-settings: "zero" 1, "tnum" 1;
+  }
+  /* 8 · overlapping glow blobs fade as one group, not one by one */
+  .mx-bg { opacity: 0.55; }
+  .mx-bg .blob { opacity: 1; }
+  /* 11 · focus rings where an outline was removed */
+  .player-seekbar:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 5px; }
+  .shop-search:has(input:focus-visible), .search-control:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .lamp-direct-cord-hit:focus-visible { outline: 3px solid var(--color-focus, var(--accent)); outline-offset: 4px; }
+  /* 17 · hang the opening quote of reviews in the margin */
+  .review-card p { text-indent: -0.42em; hanging-punctuation: first; }
+  .review-card p::before { content: "\\201C"; }
+  .review-card p::after { content: "\\201D"; }
 }
 """)
 open("css/palettes.css","w").write("\n".join(out)+"\n")

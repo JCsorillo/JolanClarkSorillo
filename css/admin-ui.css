@@ -47,6 +47,7 @@ a{color:inherit}
 .primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .msg{min-height:1.4em;margin-top:.7rem;font-size:.9rem;color:var(--bad)}
 .msg.ok{color:var(--ok)}
+.msg:not(:empty)::before{content:"\26A0\FE0E  ";font-weight:700}.msg.ok:not(:empty)::before{content:"\2713  "}
 .secure{display:flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
 .secure i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);flex:none}
 .back{display:inline-block;margin-top:.9rem;padding:.4rem 0;font-size:.88rem;color:var(--muted);text-decoration:none}

@@ -15,9 +15,9 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 
 .site-header {
   border-color: color-mix(in srgb, var(--accent, #4263eb) 20%, var(--color-border, transparent));
-  box-shadow: 0 12px 36px -22px rgba(0,0,0,.42);
+  box-shadow: 0 12px 36px -22px rgb(var(--shadow-rgb, 0 0 0) / .42);
 }
-.site-header.is-condensed { box-shadow: 0 16px 42px -24px rgba(0,0,0,.55); }
+.site-header.is-condensed { box-shadow: 0 16px 42px -24px rgb(var(--shadow-rgb, 0 0 0) / .55); }
 .nav-shell { min-height: 3.8rem; }
 .nav-links > a:not(.button) { transition: color .2s ease, background .2s ease, transform .2s ease; }
 .nav-links > a:not(.button):hover { transform: translateY(-1px); }
@@ -516,7 +516,7 @@ html body.page-inner .case-card {
 .review-share-menu {
   position: absolute; z-index: 30; display: grid; gap: .35rem; width: min(19rem, calc(100vw - 2.5rem));
   margin-top: .45rem; padding: .55rem; border: 1px solid var(--color-border, #cbd5e1); border-radius: 1rem;
-  background: var(--color-surface, #fff); color: var(--color-text, #172033); box-shadow: 0 18px 48px rgba(15,23,42,.18);
+  background: var(--color-surface, #fff); color: var(--color-text, #172033); box-shadow: 0 18px 48px rgb(var(--shadow-rgb, 15 23 42) / .18);
 }
 .review-share-menu[hidden] { display: none !important; }
 .review-share-menu button { min-height: 2.65rem; padding: .55rem .8rem; border: 0; border-radius: .65rem; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
