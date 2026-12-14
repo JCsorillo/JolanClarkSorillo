@@ -1135,7 +1135,7 @@ const runModule = () => {
   try { initSpotifyFacades(); } catch (e) { console.error("initSpotifyFacades error:", e); }
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
-  import("./fx.js").then(({ initMotion }) => initMotion()).catch(() => {
+  import("./fx.js?v=1.1.0").then(({ initMotion }) => initMotion()).catch(() => {
     console.warn("Motion module could not be loaded.");
   });
   import("./lively.js?v=3.2.0").catch((error) => {
