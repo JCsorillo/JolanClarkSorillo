@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.3.0
+**Current version:** 1.1.2
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,8 @@
 A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
 
 ### Changelog
+
+- **v1.1.2** — Removed repetitive AI-style visual patterns, simplified homepage content, reduced scroll and cursor effects, and corrected sitemap/canonical coverage while preserving the established HTML/CSS/JavaScript architecture.
 
 - **v5.3.0** — Expanded the private admin console with explicit Yes/No confirmation for review hide/delete, manual Top 1–5 review ranking, a direct Main site shortcut, and a secure affiliate product manager with photo uploads, product editing/publishing/deletion, and question moderation. Activated the public Shop catalog with linked product images/cards and product Q&A. Product questions are limited to five per 10 minutes per hashed client fingerprint, visible for 30 days, and pruned automatically when new questions arrive. Added database RLS-protected comment/rate-limit tables and admin-only service-role access.
 
@@ -61,7 +63,7 @@ Work happens directly on `main`; GitHub Pages deploys from `main` within a minut
 
 ### Main pages
 
-- `index.html` is Home and the shop/recommendations page.
+- `index.html` is the Home page and professional overview.
 - `/shop/` is the full catalog for apps, recommendations, and collections.
 - `/portfolio/` contains personal background, experience, projects, and education.
 - `/resume/` is the printable resume.
