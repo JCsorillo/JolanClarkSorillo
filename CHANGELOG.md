@@ -1,3 +1,20 @@
+## [1.1.0] - 2026-12-14
+
+### Improved
+- Added a restrained editorial polish layer without introducing a React/Tailwind dependency or replacing the established page structure.
+- Harmonized gradient treatments, ambient background colors, button fills, and card shadows around the active palette hue while preserving all eight lamp color choices.
+- Reduced decorative motion and hover lift; the homepage headline and hero use calmer, more intentional motion.
+- Improved small metadata legibility, button label wrapping, mobile min-width behavior, and code typography with slashed-zero numerals.
+- Preserved visible keyboard focus styling and reduced-motion support.
+- Applied mobile-safe viewport sizing to the desktop homepage hero.
+
+### Design direction
+- Use 21st.dev as a curated reference for craft and component quality, not as a reason to paste in a generic React component kit.
+- Preserve the custom lamp, page-specific features, content, and existing HTML/CSS/JavaScript architecture.
+
+### Validation
+- Source-level changes and cache-busting updates recorded; live browser screenshots, real-device overflow checks, and performance profiling remain to be completed after deployment.
+
 ## [1.0.13] - 2026-12-13
 
 ### Fixed
