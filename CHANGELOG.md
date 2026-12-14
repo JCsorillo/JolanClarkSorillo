@@ -1,3 +1,23 @@
+## [1.1.1] - 2026-12-14
+
+### Fixed
+- Removed the conflicting hero-heading gradient backgrounds that caused a solid blue rectangle with invisible text on mobile.
+- Restored a solid, theme-aware hero heading color with no gradient text clipping.
+- Changed all eight palette families to monochromatic accent shades while preserving their existing primary colors, light/dark surfaces, and palette names.
+- Updated the palette generator so future regeneration preserves the same-hue accent system.
+- Changed card and glass shadows to use the active accent hue, reduced the strength and length of repeated section separators, and raised the minimum small metadata size.
+- Removed duplicate homepage hero copy and consolidated the availability detail so the first screen has a clearer hierarchy.
+- Completed Twitter title and description metadata for About, CICS, NISU, and Shop routes.
+
+### Design direction
+- Applied 21st.dev's text-first hero guidance: clear statement, supporting copy, a small number of actions, and authentic project evidence.
+- Kept the existing HTML/CSS/JavaScript architecture and signature interactive lamp; no React/Tailwind migration or generic component bundle was added.
+- Applied the video's 17-point checklist selectively: monochromatic palettes, quieter dividers, eased motion, readable type, coherent shadows, and existing focus/reduced-motion behavior.
+
+### Validation
+- Source-level CSS, palette-generator, metadata, and responsive-rule checks completed.
+- Live mobile screenshot comparison and real-device performance profiling remain to be confirmed after deployment.
+
 ## [1.1.0] - 2026-12-14
 
 ### Improved
