@@ -1,6 +1,7 @@
 /* lively.js - v3.2.0 Interactive Polish & Controls */
 
 export function initLivelyEffects() {
+  if (document.body?.dataset.page === "home") return;
   initScrollProgressBar();
   initGiantClockPanel();
   initCalendarPanel();
