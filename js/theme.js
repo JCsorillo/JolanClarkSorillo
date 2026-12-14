@@ -49,6 +49,9 @@ function mount(){
    name.textContent=dark?"Dark mode":"Light mode";
    index.textContent=dark?"02 / 02":"01 / 02";
    widget.style.setProperty("--lamp-color","var(--color-text)");
+   widget.setAttribute("aria-label","Light and dark mode switch");
+   cord.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+   widget.querySelector(".lamp-direct-art")?.setAttribute("aria-label",dark?"Desk lamp. Dark mode is active. Tap the pull cord for light mode.":"Desk lamp. Light mode is active. Tap the pull cord for dark mode.");
    hint.textContent="Tap the lamp cord to switch between light and dark.";
    return;
   }
