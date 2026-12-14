@@ -11,17 +11,17 @@ const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:"auto"}c
 let selected=read();
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobile=window.matchMedia("(max-width: 899px), (pointer: coarse)");
-const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget aria-label="Website color lamp">
+const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget aria-label="Light and dark mode switch">
 <div class="lamp-direct-scene">
 <div class="lamp-direct-beam" aria-hidden="true"></div>
-<svg class="lamp-direct-art" viewBox="45 15 150 225" role="img" aria-label="Illustrated desk lamp. Tap its pull cord to change the website color.">
+<svg class="lamp-direct-art" viewBox="45 15 150 225" role="img" aria-label="Illustrated lamp for switching between light and dark mode.">
 <ellipse class="lamp-direct-shadow" cx="105" cy="220" rx="48" ry="8"/><path class="lamp-direct-base" d="M61 215 Q105 202 149 215 Q105 229 61 215Z"/>
 <path class="lamp-direct-arm" d="M105 207 L82 132 L119 82"/><circle class="lamp-direct-joint" cx="82" cy="132" r="6"/>
 <path class="lamp-direct-shade" d="M83 49 Q119 28 155 49 L170 81 Q119 98 68 81Z"/><path class="lamp-direct-shade-edge" d="M68 81 Q119 98 170 81"/>
-<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Tap to change website color"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
+<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Switch between light and dark mode"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
 </svg>
 </div>
-<div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Ocean Studio</span><span class="lamp-direct-index" data-lamp-index>01 / 07</span></div>
+<div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Light mode</span><span class="lamp-direct-index" data-lamp-index>01 / 02</span></div>
 <p class="lamp-direct-hint" data-lamp-hint>Pull the cord to switch the site's color mix.</p>
 </section>`;
 function mount(){
@@ -48,11 +48,12 @@ function mount(){
    selected=dark?"dark":"light";
    name.textContent=dark?"Dark mode":"Light mode";
    index.textContent=dark?"02 / 02":"01 / 02";
+   cord.setAttribute("aria-pressed",String(dark));
    widget.style.setProperty("--lamp-color","var(--color-text)");
    widget.setAttribute("aria-label","Light and dark mode switch");
    cord.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
    widget.querySelector(".lamp-direct-art")?.setAttribute("aria-label",dark?"Desk lamp. Dark mode is active. Tap the pull cord for light mode.":"Desk lamp. Light mode is active. Tap the pull cord for dark mode.");
-   hint.textContent="Tap the lamp cord to switch between light and dark.";
+   hint.textContent=mobile.matches?"Tap the lamp cord to switch between light and dark.":"Pull the cord to switch between light and dark.";
    return;
   }
   selected=id;const accent=id==="auto"?AUTO:id;document.documentElement.dataset.accent=accent;
