@@ -1,17 +1,20 @@
 ## [1.1.3] - 2026-12-14
 
 ### Changed
-- Reorganized the homepage around a concise client journey: introduction, selected work, services, featured application, relevant experience, process, FAQ, reviews, and contact.
+- Reorganized the homepage around a concise client journey: introduction, services, selected work, featured application, relevant experience, process, FAQ, reviews, and contact.
 - Replaced the colorful homepage palette lamp behavior with a monochrome light/dark switch; other pages retain their existing palette selector.
 - Removed homepage-only ambient aurora, marquee/reveal motion, particle canvas, and decorative interaction layers.
 - Replaced personal-interest and repeated skills content on the homepage with clear service descriptions and verifiable professional background.
 - Updated the visible FAQ and matching FAQ structured data to focus on prospective clients.
-- Preserved the existing "Have a problem to solve?" contact section and footer mount without changing their markup.
+- Replaced three-across service, experience, and process tiles with editorial rows; removed redundant numbering and raised small text sizes.
+- Preserved the existing contact section and footer mount without changing their markup.
+- Added an atomic private-schema rate limiter and deployed admin-console v13. Global requests, admin login/session actions, public RPC calls, store reads, and comment submissions now have action-specific limits. The rate-limit RPC is executable only by service_role.
 
 ### Validation
 - Confirmed the homepage JSON-LD parses and its FAQ entries match the visible FAQ.
 - Confirmed the dynamic project showcase hook, Mobile Kiosk section, reviews section, contact CTA, and footer mount remain present.
 - Confirmed the homepage lamp now toggles the shared light/dark theme and announces the correct action to assistive technology.
+- Verified the atomic limiter allows requests up to the configured threshold, rejects the next request, and cannot be executed by anon or authenticated roles.
 - Source-level validation completed; live responsive browser regression and production deployment checks remain outstanding.
 
 ## [1.1.2] - 2026-12-14
