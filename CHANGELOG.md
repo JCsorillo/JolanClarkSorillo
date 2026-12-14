@@ -1,3 +1,18 @@
+## [1.2.0] - 2026-12-14
+
+### Changed
+- Put selected client work immediately after the homepage introduction so visitors see real project evidence before the service list.
+- Replaced the homepage's animated phone-preview carousel with three concise, text-first live project rows; the full interactive showcase remains on the Portfolio page.
+- Preserved the featured Mobile Kiosk section, professional background, process, FAQ, reviews, and the existing Have a Problem? contact section.
+- Kept the homepage lamp as a monochrome light/dark control; other pages retain their existing palette behavior.
+- Left the Have a Problem? section markup and shared footer mount unchanged.
+
+### Validation
+- Confirmed homepage section order and preserved the contact CTA/footer markup.
+- Confirmed the homepage project list uses existing project records and only renders verified HTTP(S) links.
+- Confirmed the full Portfolio page retains the interactive project carousel.
+- Source-level validation only; visual verification on deployed mobile and desktop browsers remains necessary.
+
 ## [1.1.3] - 2026-12-14
 
 ### Changed
