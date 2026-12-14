@@ -1,7 +1,10 @@
 /* lively.js - v3.2.0 Interactive Polish & Controls */
 
 export function initLivelyEffects() {
-  if (document.body?.dataset.page === "home") return;
+  if (document.body?.dataset.page === "home") {
+    initGamePreviewCarousel();
+    return;
+  }
   initScrollProgressBar();
   initGiantClockPanel();
   initCalendarPanel();
