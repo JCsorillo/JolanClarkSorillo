@@ -1,4 +1,4 @@
-/* Visual refinement layer v1.5.0
+/* Visual refinement layer v1.6.0
    Shared visual system: clearer hierarchy, calmer surfaces, stronger mobile rhythm.
    Loaded after each page's existing styles; no framework or runtime dependency. */
 
@@ -548,3 +548,85 @@ html body.page-home .site-footer {
 #write-review{scroll-margin-top:7rem}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* v1.6.0 — editorial polish: one coherent accent, quieter motion, readable controls.
+   Adapted to the existing HTML/CSS design system; no framework or component dependency. */
+:root {
+  --color-shadow: color-mix(in srgb, var(--accent, var(--color-accent, #4263eb)) 14%, transparent);
+  --polish-shadow: 0 22px 58px -40px color-mix(in srgb, var(--accent, #4263eb) 28%, transparent);
+  --polish-line: color-mix(in srgb, var(--accent, #4263eb) 16%, var(--color-border, #dbe2ea));
+  --ease-standard: cubic-bezier(.22,.68,0,1);
+}
+html[data-accent] {
+  --mix: linear-gradient(135deg, color-mix(in srgb, var(--accent) 86%, white), var(--accent) 58%, color-mix(in srgb, var(--accent) 88%, black));
+  --mix-soft: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--accent) 4%, transparent));
+  --aurora-sky: color-mix(in srgb, var(--accent) 22%, transparent);
+  --aurora-lavender: color-mix(in srgb, var(--accent) 14%, transparent);
+  --aurora-mint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --aurora-peach: color-mix(in srgb, var(--accent) 7%, transparent);
+  --aurora-static-sky: color-mix(in srgb, var(--accent) 13%, transparent);
+  --aurora-static-lavender: color-mix(in srgb, var(--accent) 9%, transparent);
+  --aurora-static-mint: color-mix(in srgb, var(--accent) 7%, transparent);
+  --aurora-static-peach: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+body .aurora-blob { opacity: .48; }
+.page-main > * { min-width: 0; }
+:where(img, video, iframe, canvas, svg) { max-width: 100%; }
+:where(.card, .glass-card, .project-card, .skill-card, .timeline-entry, .job-entry,
+       .contact-card, .contact-form-panel, .resume-section, .inner-feature-card,
+       .inner-study-card, .interest-card, .faq-item, .store-card, .product-card,
+       .collection-card, .home-gear-card, .home-gear-panel) { box-shadow: var(--polish-shadow); }
+@media (hover:hover) and (pointer:fine) {
+  :where(.card, .glass-card, .project-card, .skill-card, .contact-card, .inner-feature-card,
+         .inner-study-card, .interest-card, .store-card, .product-card, .collection-card):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 48px -34px color-mix(in srgb, var(--accent, #4263eb) 32%, transparent);
+  }
+}
+html[data-accent] .button:not(.button-secondary),
+html[data-accent] .btn-primary {
+  background-image: var(--mix);
+  box-shadow: 0 9px 22px -15px var(--glow, var(--color-shadow));
+}
+.button, .button-secondary, .filter-button, .platform-chip { transition-timing-function: var(--ease-standard); }
+:where(.button, .button-secondary, .filter-button, .platform-chip) { white-space: nowrap; line-height: 1.25; }
+.home-hero-links { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
+.home-hero-links > * { max-width:100%; }
+.page-home .home-hero h1 {
+  background: linear-gradient(105deg, color-mix(in srgb, var(--accent, #4263eb) 82%, var(--color-text, #111827)), var(--accent, #4263eb));
+  background-size: 100% 100%;
+  animation: none !important;
+}
+.page-home .home-hero-portrait { animation: none !important; }
+.page-home .home-hero-watermark { opacity: .18; }
+.page-home .home-hero-copy { animation: editorial-enter 480ms var(--ease-standard) both; }
+.page-home .home-hero-copy > * { animation: none !important; }
+.hero-chips li::before { background: var(--accent, var(--color-accent)); box-shadow:none; animation:none !important; }
+@keyframes editorial-enter {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+:where(small, .eyebrow, .section-kicker, .home-hero-meta, .calendar-eyebrow,
+       .calendar-timezone, .clock-location, .case-card dt, .project-preview-summary-label,
+       .project-preview-summary-status) {
+  font-size: max(.72rem, .78em);
+  font-weight: 650;
+  line-height: 1.45;
+}
+:where(.calendar-timezone, .clock-location) { letter-spacing: .07em; }
+pre, code, kbd, samp { font-variant-numeric: slashed-zero; font-feature-settings: "zero" 1; }
+:where(.page-main, .page-main section, .page-main article, .page-main .container) {
+  scroll-margin-top: calc(var(--nav-h, 4.5rem) + 1rem);
+}
+@media (min-width: 881px) { .page-home .home-hero { min-height: min(52rem, 100svh); } }
+@media (max-width: 640px) {
+  .page-main, .page-main > *, .page-home .home-hero > * { min-width:0; }
+  .home-hero-links { gap:.6rem; }
+  .home-hero-links > * { flex:0 1 auto; }
+  .page-home .home-hero-watermark { opacity:.12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .home-hero-copy, .page-home .home-hero h1,
+  .page-home .home-hero-portrait, .hero-chips li::before { animation:none !important; }
+}
