@@ -47,8 +47,8 @@ import { shareLink } from "./share.js?v=1.0.0";
     const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
     const card = (r, pending) =>
       '<article class="review-card' + (pending ? " is-pending" : "") + '"><div class="review-stars" aria-label="' + r.rating + ' out of 5">' + stars(r.rating) + "</div>" +
-      (pending ? '<span class="review-badge">Waiting for approval · only you can see this</span>' : "") +
-      "<p>" + esc(r.message) + "</p><footer>" + esc(r.name) + " · " +
+      (pending ? '<span class="review-badge">Waiting for approval, only you can see this</span>' : "") +
+      "<p>" + esc(r.message) + "</p><footer>" + esc(r.name) + ", " +
       new Date(r.created_at || Date.now()).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" }) + "</footer></article>";
     const readPending = () => { try { return JSON.parse(store.get("jcs_pending_review") || "null"); } catch { return null; } };
 

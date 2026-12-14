@@ -1,6 +1,6 @@
 import { products } from "./products.js?v=1.0.1";
 import { collections, stores } from "./stores.js";
-import { createProjectCarousel } from "./showcase.js?v=2.2.3";
+import { createProjectCarousel } from "./showcase.js?v=5.4.1";
 
 document.documentElement.classList.add("has-js");
 
@@ -62,7 +62,7 @@ function renderFooter() {
     ["About", "/about/", "file-text"],
     ["Resume", "/resume/", "file-text"],
     ["Shop", "/shop/", "store"],
-    ["CICS", "/cics/", "sparkles"],
+    ["CICS", "/cics/", "file-text"],
     ["NISU", "/nisu/", "shield-check"],
     ["Contact", "/contact/", "mail"],
   ];
@@ -180,7 +180,7 @@ function initCommandPalette() {
         <label class="visually-hidden" for="command-search">Search pages, apps, and collections</label>
         <input class="command-search" id="command-search" type="search" placeholder="Search pages, apps, and collections" autocomplete="off">
         <nav class="command-list" id="command-list" aria-label="Quick results"></nav>
-        <p class="palette-hint">Press Esc to close · Ctrl/Cmd + K to open</p>
+        <p class="palette-hint">Press Esc to close, Ctrl/Cmd + K to open</p>
       </div>
     </dialog>`);
   const dialog = document.querySelector("#command-palette");
@@ -608,7 +608,7 @@ function renderCollections() {
     }).join("");
     return `
       <article class="collection-card reveal" id="collection-${escapeHtml(collection.id)}">
-        <span class="category-tag">${iconSvg("sparkles", 24)}Collection</span><h3>${escapeHtml(collection.name)}</h3>
+        <span class="category-tag">${iconSvg("tag", 24)}Collection</span><h3>${escapeHtml(collection.name)}</h3>
         <p>${escapeHtml(collection.description)}</p><ul class="collection-items">${itemNames}</ul>
         <a class="inline-link" href="/shop/#recommended-picks">Browse related picks ${iconSvg("arrow-up-right", 20, "icon-arrow")}</a>
       </article>`;
@@ -1139,10 +1139,10 @@ const runModule = () => {
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
 
-  import("./lively.js?v=3.2.1").catch((error) => {
+  import("./lively.js?v=5.4.1").catch((error) => {
     console.error("Could not load interactive page enhancements.", error);
   });
-  import("./theme.js?v=4.1.3").catch((error) => {
+  import("./theme.js?v=5.4.1").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };

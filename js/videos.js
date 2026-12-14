@@ -19,7 +19,7 @@
           '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">' +
           '<span class="video-play" aria-hidden="true"></span>' +
         "</button>" +
-        '<div class="video-meta"><h3>' + esc(v.title) + '</h3><p>Around ' + v.year + ' · <a href="https://youtu.be/' + esc(v.youtube_id) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p></div>' +
+        '<div class="video-meta"><h3>' + esc(v.title) + '</h3><p>Around ' + v.year + ', <a href="https://youtu.be/' + esc(v.youtube_id) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p></div>' +
       "</article>").join("");
   };
 

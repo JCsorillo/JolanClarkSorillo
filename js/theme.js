@@ -1,7 +1,7 @@
 /* theme.js v5.1.0 — monochrome homepage lamp toggles light/dark; other pages retain palette selection. */
 (() => {
 "use strict";
-const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Auto · suits each page","#a1a1aa"]]
+const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Auto (suits each page)","#a1a1aa"]]
 const KEY="jcs_accent",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
 const AUTO=seg==="shop"?"sunrise":(seg==="entertainment"||seg.indexOf("game")===0)?"neon":"ocean";
@@ -58,7 +58,7 @@ function mount(){
   }
   selected=id;const accent=id==="auto"?AUTO:id;document.documentElement.dataset.accent=accent;
   if(persist){try{id==="auto"?localStorage.removeItem(KEY):localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette=id==="auto"?"auto":"manual"}
-  name.textContent=id==="auto"?"Auto · "+nameOf(AUTO):nameOf(id);
+  name.textContent=id==="auto"?"Auto: "+nameOf(AUTO):nameOf(id);
   index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
   widget.style.setProperty("--lamp-color",colorOf(accent));
   hint.textContent=mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";

@@ -84,8 +84,8 @@ function initCctvDemo() {
   const updatePosition = () => {
     const panText = `${pan}°`;
     const tiltText = `${tilt}°`;
-    position.textContent = `PTZ · PAN ${panText} / TILT ${tiltText}`;
-    telemetry.textContent = `${pan === 0 && tilt === 0 ? "Center" : "Adjusted"} · ${panText} / ${tiltText}`;
+    position.textContent = `PTZ – PAN ${panText} / TILT ${tiltText}`;
+    telemetry.textContent = `${pan === 0 && tilt === 0 ? "Center" : "Adjusted"} – ${panText} / ${tiltText}`;
     feed.style.setProperty("--camera-pan", `${pan / 3}%`);
     feed.style.setProperty("--camera-tilt", `${tilt / 4}%`);
   };
@@ -164,7 +164,7 @@ function appendProjectDetails(container, project) {
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = `${project.linkText || "Open live site"} ↗`;
+    link.textContent = `${project.linkText || "Open live site"}`;
     container.append(link);
   }
 }

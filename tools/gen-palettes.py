@@ -5,12 +5,12 @@ import colorsys, json
 # id, name, best-for, primary hue, same-hue mid/deep shades, light page tint, dark page tint
 P = [
  ("ocean",   "Ocean Studio",     "Portfolio",  "#0e9fbc", "#0a778d", "#053b45", "#e4f3f7", "#08202c"),
- ("sunrise", "Market Sunrise",   "Shop",       "#f59e0b", "#c57f08", "#7b4f05", "#fff0de", "#2a140f"),
+ ("sunrise", "Market Sunrise",   "Shop",       "#f59e0b", "#c57f08", "#7b4f05", "#fdeeea", "#2a140f"),
  ("neon",    "Neon Arcade",      "Leisure",    "#8b5cf6", "#692cf3", "#450bc7", "#f1e9ff", "#1a0f33"),
  ("forest",  "Forest Calm",      "Calm",       "#10b981", "#0c8a60", "#06442f", "#e6f4e8", "#0a2119"),
  ("aurora",  "Aurora",           "Creative",   "#3b82f6", "#0b63f3", "#0845aa", "#e7efff", "#0c1a35"),
  ("rose",    "Rose Quartz",      "Soft",       "#f43f5e", "#f10f36", "#aa0a25", "#ffe8ee", "#2a1020"),
- ("gold",    "Midnight Gold",    "Premium",    "#eab308", "#b98d06", "#6f5504", "#fbf2d6", "#0e1530"),
+ ("gold",    "Midnight Gold",    "Premium",    "#eab308", "#b98d06", "#6f5504", "#eef0f7", "#0e1530"),
 ]
 
 def rgb(h): h=h.lstrip('#'); return tuple(int(h[i:i+2],16)/255 for i in (0,2,4))
@@ -85,6 +85,23 @@ out.append("""
   html:not([data-theme="dark"]) body .mx-bg .b3 { background: radial-gradient(circle, color-mix(in srgb, var(--accent-3) 30%, transparent) 0%, transparent 64%); }
   html[data-accent] .eyebrow::before { background: var(--mix); }
   html[data-accent] ::selection { background: color-mix(in srgb, var(--accent-2) 35%, transparent); }
+}
+""")
+out.append("""
+/* Plain-and-human pass: no glows, no scroll fades, no pulsing dots, no pill labels, no colored left rules. */
+@media screen {
+  .aurora-blob, .mx-bg .blob, .mx-bg .ribbon, .page-home .home-hero::before { display: none !important; }
+  .mx-bg { opacity: 1; }
+  /* 1 · no arrow icons on buttons and links */
+  .button .icon-arrow-up-right, .button .icon-external-link, .button .icon-arrow, .inline-link .icon-arrow, .inline-link .icon-arrow-up-right, .social-links a .icon-arrow { display: none !important; }
+  .reveal, .reveal:not(.is-visible), .reveal.reveal-tile, .reveal.reveal-tile:not(.is-visible), .mx-pre, .mx-in,
+  .mx-split .mx-w > span { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; animation: none !important; }
+  .live-green-dot, .clock-live-indicator, .hero-chips li::before { animation: none !important; box-shadow: none !important; }
+  .inner-card-index, #role-pathways .inner-card-index, .interest-kicker, .category-tag { display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; letter-spacing: .02em; text-transform: none; font-size: .88rem; font-weight: 600; color: var(--color-muted); }
+  #role-pathways .inner-feature-card { background: none; border: 0; border-top: 1px solid var(--color-border-strong); border-radius: 0; box-shadow: none; padding: 1.1rem 0 0; }
+  .shop-hero-copy h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -.04em; line-height: 1.05; }
+  .shop-hero { background: var(--color-surface); }
+  .bfar-capstone-copy .bfar-capstone-note, .case-note { border: 1px solid var(--color-border-strong); border-radius: .7rem; }
 }
 """)
 out.append("""

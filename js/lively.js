@@ -222,7 +222,7 @@ function initCalendarPanel() {
     }
 
     if (selectionLabel) {
-      selectionLabel.textContent = (sameDay(selected, today) ? "Today · " : "Selected · ") +
+      selectionLabel.textContent = (sameDay(selected, today) ? "Today: " : "Selected: ") +
         selectedFormatter.format(selected);
     }
   };

@@ -109,13 +109,13 @@ export function createProjectCarousel(container) {
       info.innerHTML = `
         <div class="project-preview-meta">
           <span class="project-preview-category">${escapeHtml(project.category || "Project")}</span>
-          <span>${escapeHtml(project.year || "")}${project.status ? ` · ${escapeHtml(project.status)}` : ""}</span>
+          <span>${escapeHtml(project.year || "")}${project.status ? `, ${escapeHtml(project.status)}` : ""}</span>
         </div>
         <h3>${escapeHtml(title)}</h3>
         <p class="project-preview-description">${escapeHtml(project.description || "")}</p>
         ${features ? `<ul class="project-preview-features">${features}</ul>` : ""}
         ${tech ? `<div class="project-preview-chips">${tech}</div>` : ""}
-        ${url ? `<a class="project-preview-open" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkText || "Open live site")} <span aria-hidden="true">↗</span></a>` : ""}
+        ${url ? `<a class="project-preview-open" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkText || "Open live site")}</a>` : ""}
 `;
       info.classList.remove("is-swapping");
       announcement.textContent = `${title}, project ${activeIndex + 1} of ${projects.length}`;
@@ -279,7 +279,7 @@ export function createProjectCarousel(container) {
                   <span class="project-preview-summary-mark">${escapeHtml(letter)}</span>
                   <span class="project-preview-summary-name">${escapeHtml(title)}</span>
                   <span class="project-preview-summary-label">ACADEMIC CAPSTONE</span>
-                  <span class="project-preview-summary-status">PRIVATE ARCHIVE · REBUILD PLANNED</span>
+                  <span class="project-preview-summary-status">PRIVATE ARCHIVE, REBUILD PLANNED</span>
                 </div>
               </div>` : `
               <a class="project-preview-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} live site">
@@ -382,7 +382,7 @@ function renderContactStack(mount) {
           <div class="contact-stack-card-content" ${index === 0 ? "" : "inert"}>
             <div class="contact-stack-card-brand">${iconSvg(card.icon)}<span>${card.name}</span></div>
             <div class="contact-stack-card-detail">${card.detail}</div>
-            <a class="contact-stack-card-action" href="${card.link}" ${card.newTab ? 'target="_blank" rel="noopener noreferrer"' : ""}>${card.linkText} <span aria-hidden="true">↗</span></a>
+            <a class="contact-stack-card-action" href="${card.link}" ${card.newTab ? 'target="_blank" rel="noopener noreferrer"' : ""}>${card.linkText}</a>
           </div>
         </article>`).join("")}
     </div>`;
