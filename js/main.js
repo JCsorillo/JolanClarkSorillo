@@ -132,7 +132,7 @@ function initStaticIcons() {
     const label = link.textContent.replace(/[↗→]/g, "").trim();
     if (!socialIcons[label] || link.querySelector(".icon")) return;
     link.childNodes.forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\\s*[↗→]\\s*$/, "");
+      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\s*[↗→]\\s*$/, "");
     });
     link.querySelectorAll('[aria-hidden="true"]').forEach((element) => {
       if (/^[↗→]$/.test(element.textContent.trim())) element.remove();
@@ -145,7 +145,7 @@ function initStaticIcons() {
       if (/^[↗→]$/.test(element.textContent.trim())) element.remove();
     });
     link.childNodes.forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\\s*[↗→]\\s*$/, "");
+      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\s*[↗→]\\s*$/, "");
     });
   });
 
@@ -154,7 +154,7 @@ function initStaticIcons() {
       if (/^[↗→]$/.test(element.textContent.trim())) element.remove();
     });
     button.childNodes.forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\\s*[↗→]\\s*$/, "");
+      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\s*[↗→]\\s*$/, "");
     });
     if (button.querySelector(".icon")) return;
     const label = button.textContent.trim();
