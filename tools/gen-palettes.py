@@ -111,26 +111,6 @@ out.append("""
   .review-card p::after { content: "\\201D"; }
 }
 """)
-out.append("""
-/* Monochromatic overrides: enforce a single hue even if palette seed data changes.
-   Light themes darken the accent for stronger ink contrast; dark themes lighten it. */
-@media screen {
-  html[data-accent]:not([data-theme="dark"]) {
-    --accent-2: color-mix(in hsl, var(--accent) 88%, black);
-    --accent-3: color-mix(in hsl, var(--accent) 76%, black);
-  }
-  html[data-accent][data-theme="dark"] {
-    --accent-2: color-mix(in hsl, var(--accent) 88%, white);
-    --accent-3: color-mix(in hsl, var(--accent) 76%, white);
-  }
-  html[data-accent] {
-    --mix: linear-gradient(120deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
-    --mix-soft: linear-gradient(120deg,
-      color-mix(in srgb, var(--accent) 16%, transparent),
-      color-mix(in srgb, var(--accent-2) 14%, transparent) 60%,
-      color-mix(in srgb, var(--accent-3) 12%, transparent));
-  }
-}\n""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
