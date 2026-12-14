@@ -887,34 +887,6 @@ async function loadDynamicProjectsGrid() {
     const pageProjects = document.body?.dataset.page === "home"
       ? projects.filter((project) => project.title !== "BFAR Estancia")
       : projects;
-    if (document.body?.dataset.page === "home") {
-      // The homepage uses a concise, text-first project list. The interactive
-      // preview carousel remains available on the full Portfolio page.
-      const selectedTitles = ["SK-Bangkal", "Ahlia-Daile", "Angel-Mae"];
-      const selectedProjects = selectedTitles
-        .map((title) => pageProjects.find((project) => project.title === title))
-        .filter(Boolean);
-
-      container.classList.add("home-project-list");
-      container.innerHTML = selectedProjects.map((project) => {
-        let projectUrl = "";
-        try {
-          const parsed = new URL(project.url || "", window.location.href);
-          if (parsed.protocol === "https:" || parsed.protocol === "http:") projectUrl = parsed.href;
-        } catch {}
-        return `
-          <article class="home-project-row">
-            <div class="home-project-copy">
-              <p class="home-project-category">${escapeHtml(project.category || "Website project")}</p>
-              <h3>${escapeHtml(project.title || "Project")}</h3>
-              <p>${escapeHtml(project.description || "")}</p>
-            </div>
-            ${projectUrl ? `<a class="home-project-link" href="${projectUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkText || "Visit live project")}</a>` : ""}
-          </article>`;
-      }).join("");
-      return;
-    }
-
     const featuredTitles = ["SK-Bangkal"];
     const featured = featuredTitles
       .map((title) => pageProjects.find((project) => project.title === title))
