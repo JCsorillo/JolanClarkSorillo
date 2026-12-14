@@ -1,3 +1,19 @@
+## [1.1.4] - 2026-12-14
+
+### Changed
+- Restored the homepage's personal-interest section, Spotify playlists, local Top 15 music player, and interactive arcade preview from the pre-reorganization homepage.
+- Kept the existing professional introduction, services, selected work, featured application, experience, process, FAQ, reviews, contact section, and footer.
+- Kept reviews near the bottom, immediately before the existing contact section.
+- Re-enabled only the game-preview carousel on the homepage; other homepage motion effects remain disabled.
+- Loaded the local music player only when its homepage playlist is present. Spotify embeds remain gated by the existing media-cookie consent.
+
+### Validation
+- Confirmed all three restored sections appear once and in the intended order before FAQ and reviews.
+- Confirmed the local player module is imported only when the playlist exists.
+- Confirmed homepage game carousel initialization is enabled without re-enabling unrelated motion effects.
+- Confirmed contact and footer markup remain unchanged.
+- Source-level validation only; live browser playback and mobile interaction still require a deployed-device check.
+
 
 ## [1.1.3] - 2026-12-14
 
