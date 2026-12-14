@@ -687,3 +687,18 @@ html[data-accent] .beyond-games .game-filter.is-active {
   .page-home .project-explorer:hover,
   .page-home .cctv-card:hover { transform: none; }
 }
+
+
+/* Plain-text hero capability line and restrained status indicators. */
+.page-home .home-hero-capabilities {
+  max-width: 42rem;
+  margin: 1.1rem 0 0;
+  color: var(--color-muted);
+  font-size: clamp(.98rem, 1.3vw, 1.08rem);
+  line-height: 1.6;
+}
+.availability-dot,
+.clock-live-indicator {
+  animation: none !important;
+  box-shadow: none !important;
+}
