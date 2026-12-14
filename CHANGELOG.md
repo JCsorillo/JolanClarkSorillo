@@ -3,7 +3,7 @@
 ### Fixed
 - Removed the conflicting hero-heading gradient backgrounds that caused a solid blue rectangle with invisible text on mobile.
 - Restored a solid, theme-aware hero heading color with no gradient text clipping.
-- Changed all eight palette families to monochromatic accent shades while preserving their existing primary colors, light/dark surfaces, and palette names.
+- Changed all seven named palette families to monochromatic accent shades while preserving their primary colors, light/dark surfaces, palette names, and the Auto option.
 - Updated the palette generator so future regeneration preserves the same-hue accent system.
 - Changed card and glass shadows to use the active accent hue, reduced the strength and length of repeated section separators, and raised the minimum small metadata size.
 - Removed duplicate homepage hero copy and consolidated the availability detail so the first screen has a clearer hierarchy.
