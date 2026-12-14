@@ -639,3 +639,51 @@ html[data-accent] .video-tabs button[aria-pressed="true"],
 html[data-accent] .beyond-games .game-filter.is-active {
   background-image: var(--mix);
 }
+
+
+/* v1.6.2 — content-first motion policy.
+   Keep all content visible immediately; avoid scroll-triggered fades, blur, and parallax gimmicks. */
+.reveal,
+.reveal.reveal-tile,
+.mx-pre,
+.mx-in {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.home-hero-watermark-track,
+.home-hero-watermark-row,
+.home-hero-watermark-group,
+.mx-marquee-row,
+.hero-chips li,
+.page-home .home-hero-portrait,
+.mx-ring::before {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.page-home .home-hero-watermark { opacity: .22; }
+.aurora-background { opacity: .48; }
+.aurora-blob {
+  opacity: .24 !important;
+  filter: blur(26px) !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.mx-bg,
+.mx-cursor,
+.mx-progress { display: none !important; }
+
+@media (hover: hover) and (pointer: fine) {
+  .page-home .playlist-card:hover,
+  .page-home .interest-card:hover,
+  .page-home .home-about .skill-card:hover,
+  .page-home .project-explorer:hover,
+  .page-home .cctv-card:hover { transform: none; }
+}
