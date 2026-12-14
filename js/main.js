@@ -1136,7 +1136,7 @@ const runModule = () => {
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
 
-  import("./lively.js?v=3.2.0").catch((error) => {
+  import("./lively.js?v=3.2.1").catch((error) => {
     console.error("Could not load interactive page enhancements.", error);
   });
   import("./theme.js?v=4.1.3").catch((error) => {
