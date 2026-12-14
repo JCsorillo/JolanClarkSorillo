@@ -1,3 +1,21 @@
+## [1.1.2] - 2026-12-14
+
+### Changed
+- Removed the duplicated skills marquee and repeated hero watermark; the hero now uses one concise capability line and keeps the interactive lamp.
+- Removed redundant homepage role-pathway, simulated CCTV dashboard, duplicate workstation-spec, playlist, and arcade-preview sections. The dedicated Portfolio, Resume, About, and Leisure pages remain the detailed destinations.
+- Kept the homepage bento summary but removed its animated border and count-up effect; the displayed connection speed remains a static, stated value.
+- Removed scroll-triggered fade/blur reveals, cursor spotlights, 3D card and portrait tilt, cursor glow, button ripples, moving text, magnetic links, and pinned-scroll sections.
+- Removed automatically injected decorative heading icons and outbound arrows. Icons remain only where they help identify a contact method or functional control.
+- Reduced ambient background intensity and stopped pulsing status indicators while preserving the theme palettes, lamp, and dark/light mode.
+- Added the Shop route to the XML sitemap and added the canonical URL to the intentionally noindex Leisure route.
+- Simplified the shared motion script to the small clock and cookie-preference behaviors still needed by the pages.
+
+### Validation
+- Checked all 12 homepage sections after consolidation and confirmed the removed section IDs had no internal homepage links.
+- Confirmed the Shop route is indexable and included in the sitemap; Leisure remains noindex and excluded.
+- Updated shared CSS and JavaScript cache references across the legacy and directory route documents.
+- Source-level checks completed; live browser/device regression and Search Console recrawl remain deployment checks.
+
 ## [1.1.1] - 2026-12-14
 
 ### Fixed
