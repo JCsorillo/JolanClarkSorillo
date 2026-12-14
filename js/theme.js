@@ -43,6 +43,15 @@ function mount(){
  const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
  let startY=null,delta=0,dragged=false,suppressClick=false;
  function apply(id,persist=true){
+  if(document.body.dataset.page==="home"){
+   const dark=document.documentElement.dataset.theme==="dark";
+   selected=dark?"dark":"light";
+   name.textContent=dark?"Dark mode":"Light mode";
+   index.textContent=dark?"02 / 02":"01 / 02";
+   widget.style.setProperty("--lamp-color","var(--color-text)");
+   hint.textContent="Tap the lamp cord to switch between light and dark.";
+   return;
+  }
   selected=id;const accent=id==="auto"?AUTO:id;document.documentElement.dataset.accent=accent;
   if(persist){try{id==="auto"?localStorage.removeItem(KEY):localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette=id==="auto"?"auto":"manual"}
   name.textContent=id==="auto"?"Auto · "+nameOf(AUTO):nameOf(id);
@@ -73,6 +82,7 @@ function mount(){
  cord.addEventListener("click",()=>{if(suppressClick)return;advance();widget.classList.add("lamp-direct-pulled");window.setTimeout(()=>widget.classList.remove("lamp-direct-pulled"),420)});
  cord.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();advance()}});
  apply(selected,false);
+ if(document.body.dataset.page==="home") new MutationObserver(()=>apply(selected,false)).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
