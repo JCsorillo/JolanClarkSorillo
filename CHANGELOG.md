@@ -1,3 +1,17 @@
+## [1.2.0] - 2026-12-14
+
+### Changed
+- Reordered the homepage around the client journey: clear offer, services, selected work, featured application, real-world background, working process, reviews, FAQ, and the existing contact section.
+- Kept the “Have a problem to solve?” contact section at the end of the main content and left the shared footer untouched.
+- Replaced the “vibe coding” contact pitch with plain client-facing language.
+- Improved the homepage lamp control's accessible name, pressed state, and light/dark instruction while retaining its black-and-white behavior.
+- Bumped homepage stylesheet and lamp script cache references and refreshed the service-worker cache version and core assets.
+
+### Validation
+- Confirmed all nine homepage sections are present and in the intended order.
+- Confirmed the contact section remains the final section inside main and the footer mount point stays in its original position.
+- Confirmed homepage-only monochrome styling remains scoped to the homepage; other pages keep their existing accent palettes.
+
 ## [1.1.3] - 2026-12-14
 
 ### Changed
