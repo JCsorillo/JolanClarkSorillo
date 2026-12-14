@@ -9,34 +9,8 @@ const formatManilaTime = (options) => new Intl.DateTimeFormat("en-PH", {
 }).format(new Date());
 
 export function initScrollReveals() {
-  const elements = [...document.querySelectorAll(".reveal:not(.is-visible)")];
-  if (!elements.length) return;
-
-  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-    elements.forEach((element) => element.classList.add("reveal-tile", "is-visible"));
-    return;
-  }
-
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12 });
-  }
-
-  const sectionCounts = new Map();
-  elements.forEach((element) => {
-    if (observedReveals.has(element)) return;
-    observedReveals.add(element);
-    element.classList.add("reveal-tile");
-    const section = element.closest("section") || document.body;
-    const count = sectionCounts.get(section) || 0;
-    element.style.setProperty("--reveal-delay", count < 5 ? `${count * 35}ms` : "0ms");
-    sectionCounts.set(section, count + 1);
-    revealObserver.observe(element);
+  document.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => {
+    element.classList.add("reveal-tile", "is-visible");
   });
 }
 
@@ -225,7 +199,5 @@ export function initMotion() {
   initScrollReveals();
   if (motionInitialized) return;
   motionInitialized = true;
-  initPointerAccents();
   initCctvDemo();
-  initHeroMarquee();
 }
