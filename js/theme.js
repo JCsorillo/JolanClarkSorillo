@@ -1,4 +1,4 @@
-/* theme.js v5.1.0 — monochrome homepage lamp toggles light/dark; other pages retain palette selection. */
+/* theme.js v5.1.1 — accessible monochrome homepage lamp; other pages retain palette selection. */
 (() => {
 "use strict";
 const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Auto · suits each page","#a1a1aa"]]
@@ -18,7 +18,7 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 <ellipse class="lamp-direct-shadow" cx="105" cy="220" rx="48" ry="8"/><path class="lamp-direct-base" d="M61 215 Q105 202 149 215 Q105 229 61 215Z"/>
 <path class="lamp-direct-arm" d="M105 207 L82 132 L119 82"/><circle class="lamp-direct-joint" cx="82" cy="132" r="6"/>
 <path class="lamp-direct-shade" d="M83 49 Q119 28 155 49 L170 81 Q119 98 68 81Z"/><path class="lamp-direct-shade-edge" d="M68 81 Q119 98 170 81"/>
-<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Switch between light and dark mode"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
+<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Switch between light and dark mode" aria-pressed="false"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
 </svg>
 </div>
 <div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Light mode</span><span class="lamp-direct-index" data-lamp-index>01 / 02</span></div>
@@ -53,7 +53,7 @@ function mount(){
    widget.setAttribute("aria-label","Light and dark mode switch");
    cord.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
    widget.querySelector(".lamp-direct-art")?.setAttribute("aria-label",dark?"Desk lamp. Dark mode is active. Tap the pull cord for light mode.":"Desk lamp. Light mode is active. Tap the pull cord for dark mode.");
-   hint.textContent=mobile.matches?"Tap the lamp cord to switch between light and dark.":"Pull the cord to switch between light and dark.";
+   hint.textContent=mobile.matches?"Tap the lamp cord to switch between light and dark mode.":"Pull the cord to switch between light and dark mode.";
    return;
   }
   selected=id;const accent=id==="auto"?AUTO:id;document.documentElement.dataset.accent=accent;
