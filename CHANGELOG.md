@@ -1,3 +1,18 @@
+## [1.1.5] - 2026-12-14
+
+### Fixed
+- Reinstated explicit homepage section ordering so every existing section renders in the intended sequence.
+- Kept interests, Spotify playlists, local music player, and the interactive arcade preview on the homepage.
+- Kept reviews immediately above the existing Have a Problem? contact section and footer.
+- Preserved the monochrome homepage light/dark lamp behavior.
+- No content or assets were removed.
+
+### Validation
+- Verified the homepage HTML contains the music, playlist, and arcade sections and their existing interactive hooks.
+- Verified CSS order rules cover all homepage sections and place reviews near the bottom.
+- Verified the stylesheet cache reference was updated.
+- Source-level validation only.
+
 ## [1.1.4] - 2026-12-14
 
 ### Changed
