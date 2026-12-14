@@ -1,4 +1,4 @@
-/* theme.js v4.5.0 — homepage hero lamp; tap on mobile, pull on desktop. */
+/* theme.js v5.1.0 — monochrome homepage lamp toggles light/dark; other pages retain palette selection. */
 (() => {
 "use strict";
 const PALETTES=[["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Auto · suits each page","#a1a1aa"]]
@@ -51,7 +51,20 @@ function mount(){
   hint.textContent=mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";
   if(!motion.matches){widget.classList.remove("lamp-direct-flash");void widget.offsetWidth;widget.classList.add("lamp-direct-flash")}
  }
- function advance(){const n=(PALETTES.findIndex(([id])=>id===selected)+1)%PALETTES.length;apply(PALETTES[n][0])}
+ function advance(){
+  if(document.body.dataset.page==="home"){
+   const toggle=document.querySelector(".theme-toggle");
+   if(toggle) toggle.click();
+   else {
+    const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem("theme",next)}catch{}
+   }
+   apply(selected,false);
+   return;
+  }
+  const n=(PALETTES.findIndex(([id])=>id===selected)+1)%PALETTES.length;apply(PALETTES[n][0]);
+}
  function reset(){widget.classList.remove("is-pulling");cord.style.transform=""}
  cord.addEventListener("pointerdown",e=>{if(mobile.matches)return;startY=e.clientY;delta=0;dragged=false;cord.setPointerCapture?.(e.pointerId);widget.classList.add("is-pulling","is-dragging");e.preventDefault()});
  cord.addEventListener("pointermove",e=>{if(startY===null)return;delta=Math.max(0,Math.min(90,e.clientY-startY));if(delta>8)dragged=true;cord.style.transform=`translateY(${delta}px)`});
