@@ -1133,6 +1133,9 @@ const runModule = () => {
   try { initAnimatedCounters(); } catch (e) { console.error("initAnimatedCounters error:", e); }
   try { initConsent(); } catch (e) { console.error("initConsent error:", e); }
   try { initSpotifyFacades(); } catch (e) { console.error("initSpotifyFacades error:", e); }
+  if (document.querySelector("[data-local-playlist]")) {
+    import("./music.js?v=1.0.0").catch((error) => console.error("Could not load the homepage music player.", error));
+  }
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
 
