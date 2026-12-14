@@ -10,6 +10,8 @@ A personal professional portfolio hosted on GitHub Pages, showcasing IT support,
 
 ### Changelog
 
+- **v1.2.0** — Reordered the homepage around client needs, moved services ahead of selected work, placed reviews before the FAQ, preserved the final contact section and footer, refined the black-and-white lamp's accessibility, and refreshed homepage cache versions.
+
 - **v1.1.3** — Reorganized the homepage into a client-first monochrome layout, retained the light/dark lamp control, and added atomic server-side request rate limits for the management API.
 
 - **v1.1.2** — Removed repetitive AI-style visual patterns, simplified homepage content, reduced scroll and cursor effects, and corrected sitemap/canonical coverage while preserving the established HTML/CSS/JavaScript architecture.
