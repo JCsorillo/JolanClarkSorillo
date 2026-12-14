@@ -3156,49 +3156,18 @@ html:has(body.page-home) {
   scroll-margin-top: 6rem;
 }
 
-.page-home .page-main > #home {
-  order: 0;
-}
-
-.page-home .page-main > #about {
-  order: 1;
-}
-
-.page-home .page-main > #workstation-specs {
-  order: 2;
-}
-
-.page-home .page-main > #featured-app {
-  order: 3;
-}
-
-.page-home .page-main > #gallery-section {
-  display: none;
-}
-
-.page-home .page-main > #cctv-showcase {
-  order: 4;
-}
-
-.page-home .page-main > #portfolio-section {
-  order: 5;
-}
-
-.page-home .page-main > #playlists {
-  order: 6;
-}
-
-.page-home .page-main > #interests {
-  order: 7;
-}
-
-.page-home .page-main > #faq-section {
-  order: 8;
-}
-
-.page-home .page-main > #contact-section {
-  order: 9;
-}
+.page-home .page-main > #home { order: 0; }
+.page-home .page-main > #portfolio-section { order: 1; }
+.page-home .page-main > #featured-app { order: 2; }
+.page-home .page-main > #services-section { order: 3; }
+.page-home .page-main > #experience-section { order: 4; }
+.page-home .page-main > #how-i-work { order: 5; }
+.page-home .page-main > #interests { order: 6; }
+.page-home .page-main > #playlists { order: 7; }
+.page-home .page-main > #arcade-preview { order: 8; }
+.page-home .page-main > #faq-section { order: 9; }
+.page-home .page-main > #reviews { order: 10; }
+.page-home .page-main > #contact-section { order: 11; }
 
 .page-home .site-header {
   top: 1rem;
