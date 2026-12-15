@@ -275,13 +275,9 @@ function organizeClosingSections() {
   const faq = main.querySelector("#faq-section");
   const contact = main.querySelector("#contact-section");
 
-  // Keep the final visitor journey consistent wherever these shared sections exist:
-  // reviews (social proof) -> FAQ (answer objections) -> contact CTA -> footer.
-  if (contact) {
-    [reviews, faq, contact].filter(Boolean).forEach((section) => main.append(section));
-  } else if (reviews && faq) {
-    main.append(reviews, faq);
-  }
+  // Keep the closing order consistent wherever these shared sections exist:
+  // FAQ -> contact CTA ("Have a problem to solve?") -> reviews -> footer.
+  [faq, contact, reviews].filter(Boolean).forEach((section) => main.append(section));
 }
 
 function initShell() {
