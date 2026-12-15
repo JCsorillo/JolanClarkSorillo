@@ -1,7 +1,7 @@
 /* Public storefront v1.1.0 — category filters, responsive cards and 30-day product questions. */
 (() => {
   let shareMod = null;
-  import("/js/share.js?v=1.0.0").then(m => { shareMod = m; }).catch(() => {});
+  import("/js/share.js?v=5.8.0").then(m => { shareMod = m; }).catch(() => {});
   const SITE = "https://jolanclarksorillo.site";
   const doShare = (title, text, url) => {
     if (shareMod) return shareMod.shareLink({ title, text, url });

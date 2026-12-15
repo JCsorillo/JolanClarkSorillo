@@ -1,7 +1,7 @@
 /* community.js — visitor counter + reviews, backed by Supabase (RPC only; no SDK).
    Only the public publishable key is used here. Row-level security and the
    record_visit / submit_review functions do the real protection on the server. */
-import { shareLink } from "./share.js?v=1.0.0";
+import { shareLink } from "./share.js?v=5.8.0";
 
 (() => {
   const SB = "https://gngthfsnqsjynribsbsv.supabase.co";

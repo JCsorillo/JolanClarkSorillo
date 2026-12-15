@@ -1,5 +1,5 @@
 /* ==========================================================================
-   modern.css  v4.16.1 — design layer for jolanclarksorillo.site
+   modern.css  v4.16.0 — design layer for jolanclarksorillo.site
    Loads LAST (after theme.css). Uses the existing palette tokens
    (--accent, --accent-soft, --glow, --color-*) so the footer color switcher
    and light/dark mode keep working. Everything animated respects
@@ -39,11 +39,11 @@
     content: "";
     position: absolute;
     top: 0;
-    left: clamp(1rem, 3vw, 2.5rem);
-    right: clamp(1rem, 3vw, 2.5rem);
+    left: 0;
+    right: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 38%, var(--color-border-strong)) 18%, color-mix(in srgb, var(--accent-2) 30%, var(--color-border-strong)) 82%, transparent);
-    opacity: 0.38;
+    opacity: 0.8;
   }
   main .section.home-contact::before { display: none; }
 
@@ -78,8 +78,8 @@
     background-color: color-mix(in srgb, var(--color-surface-fallback) 88%, transparent);
     box-shadow:
       0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset,
-      0 1px 2px color-mix(in srgb, var(--accent) 8%, transparent),
-      0 14px 34px -18px color-mix(in srgb, var(--accent) 28%, transparent);
+      0 1px 2px color-mix(in srgb, var(--color-text) 8%, transparent),
+      0 14px 34px -18px color-mix(in srgb, var(--color-text) 30%, transparent);
     transition: transform 320ms var(--mx-ease), box-shadow 320ms var(--mx-ease), border-color 240ms ease, background-color 240ms ease;
   }
   html[data-theme="dark"] :where(.how-ai-step, .glass-card, .card, .skill-card, .inner-card-index, .inner-feature-card,
@@ -146,6 +146,7 @@
     -webkit-text-fill-color: currentColor;
     padding-bottom: 0.08em;
   }
+  @keyframes mx-hue { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 
   .hero-chips {
     display: flex;

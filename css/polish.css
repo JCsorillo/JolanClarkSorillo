@@ -1,11 +1,11 @@
-/* Visual refinement layer v1.6.1
+/* Visual refinement layer v1.6.0
    Shared visual system: clearer hierarchy, calmer surfaces, stronger mobile rhythm.
    Loaded after each page's existing styles; no framework or runtime dependency. */
 
 :root {
   --polish-radius: 1.35rem;
   --polish-radius-lg: 1.9rem;
-  --polish-shadow: 0 24px 70px -42px color-mix(in srgb, var(--accent, #4263eb) 34%, transparent);
+  --polish-shadow: 0 24px 70px -42px color-mix(in srgb, var(--color-text, #111827) 35%, transparent);
   --polish-line: color-mix(in srgb, var(--accent, #4263eb) 18%, var(--color-border, #dbe2ea));
 }
 
@@ -206,7 +206,7 @@ textarea:focus-visible, select:focus-visible {
 /* Visual system refinement v1.1.0 — Modern Tech Editorial + Glass Bento */
 :root {
   --visual-glass-border: color-mix(in srgb, var(--color-border, #64748b) 58%, transparent);
-  --visual-glass-shadow: 0 18px 52px -32px color-mix(in srgb, var(--accent, #2563eb) 30%, transparent);
+  --visual-glass-shadow: 0 18px 52px -32px color-mix(in srgb, var(--color-text, #0f172a) 32%, transparent);
   --visual-glass-highlight: color-mix(in srgb, #fff 58%, transparent);
   --visual-radius: clamp(1.05rem, 1.8vw, 1.55rem);
 }
@@ -594,9 +594,8 @@ html[data-accent] .btn-primary {
 .home-hero-links { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
 .home-hero-links > * { max-width:100%; }
 .page-home .home-hero h1 {
-  color: var(--home-text, var(--color-text, #111827));
   background: none;
-  background-image: none;
+  color: var(--home-text, var(--color-text, #111827));
   -webkit-text-fill-color: currentColor;
   animation: none !important;
 }
@@ -612,7 +611,7 @@ html[data-accent] .btn-primary {
 :where(small, .eyebrow, .section-kicker, .home-hero-meta, .calendar-eyebrow,
        .calendar-timezone, .clock-location, .case-card dt, .project-preview-summary-label,
        .project-preview-summary-status) {
-  font-size: max(.75rem, .8em);
+  font-size: max(.72rem, .78em);
   font-weight: 650;
   line-height: 1.45;
 }
@@ -638,67 +637,4 @@ html[data-accent] .mx-install-actions .mx-install-yes,
 html[data-accent] .video-tabs button[aria-pressed="true"],
 html[data-accent] .beyond-games .game-filter.is-active {
   background-image: var(--mix);
-}
-
-
-/* v1.6.2 — content-first motion policy.
-   Keep all content visible immediately; avoid scroll-triggered fades, blur, and parallax gimmicks. */
-.reveal,
-.reveal.reveal-tile,
-.mx-pre,
-.mx-in {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
-  filter: none !important;
-  transition: none !important;
-  animation: none !important;
-  will-change: auto !important;
-}
-
-.home-hero-watermark-track,
-.home-hero-watermark-row,
-.home-hero-watermark-group,
-.mx-marquee-row,
-.hero-chips li,
-.page-home .home-hero-portrait,
-.mx-ring::before {
-  animation: none !important;
-  will-change: auto !important;
-}
-
-.page-home .home-hero-watermark { opacity: .22; }
-.aurora-background { opacity: .48; }
-.aurora-blob {
-  opacity: .24 !important;
-  filter: blur(26px) !important;
-  animation: none !important;
-  will-change: auto !important;
-}
-
-.mx-bg,
-.mx-cursor,
-.mx-progress { display: none !important; }
-
-@media (hover: hover) and (pointer: fine) {
-  .page-home .playlist-card:hover,
-  .page-home .interest-card:hover,
-  .page-home .home-about .skill-card:hover,
-  .page-home .project-explorer:hover,
-  .page-home .cctv-card:hover { transform: none; }
-}
-
-
-/* Plain-text hero capability line and restrained status indicators. */
-.page-home .home-hero-capabilities {
-  max-width: 42rem;
-  margin: 1.1rem 0 0;
-  color: var(--color-muted);
-  font-size: clamp(.98rem, 1.3vw, 1.08rem);
-  line-height: 1.6;
-}
-.availability-dot,
-.clock-live-indicator {
-  animation: none !important;
-  box-shadow: none !important;
 }

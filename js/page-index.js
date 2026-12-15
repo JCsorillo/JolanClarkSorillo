@@ -8,4 +8,4 @@ const loadWhenNear = (selector, loader) => {
       }, { rootMargin: "250px 0px" });
       observer.observe(target);
     };
-    loadWhenNear("#playlists", () => import("./music.js?v=3.1.1"));
+    loadWhenNear("#playlists", () => import("./music.js?v=5.8.0"));

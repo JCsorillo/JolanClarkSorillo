@@ -1,10 +1,6 @@
 /* lively.js - v3.2.0 Interactive Polish & Controls */
 
 export function initLivelyEffects() {
-  if (document.body?.dataset.page === "home") {
-    initGamePreviewCarousel();
-    return;
-  }
   initScrollProgressBar();
   initGiantClockPanel();
   initCalendarPanel();
@@ -17,7 +13,7 @@ function initGamePreviewCarousel() {
   const carousel = document.querySelector("[data-game-carousel]");
   if (!carousel) return;
 
-  import("./game-lobby.js?v=2.2.8").then(() => {
+  import("./game-lobby.js?v=5.8.0").then(() => {
     const next = carousel.querySelector("[data-game-preview-next]");
     if (!next) return;
 

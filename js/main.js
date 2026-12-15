@@ -1,6 +1,6 @@
-import { products } from "./products.js?v=1.0.1";
+import { products } from "./products.js?v=5.8.0";
 import { collections, stores } from "./stores.js";
-import { createProjectCarousel } from "./showcase.js?v=5.4.1";
+import { createProjectCarousel } from "./showcase.js?v=5.8.0";
 
 document.documentElement.classList.add("has-js");
 
@@ -58,7 +58,7 @@ function renderFooter() {
   const links = [
     ["Home", "/", "house"],
     ["Portfolio", "/portfolio/", "briefcase"],
-    ["Leisure", "/entertainment/", "file-text"],
+    ["Leisure", "/entertainment/", "package"],
     ["About", "/about/", "file-text"],
     ["Resume", "/resume/", "file-text"],
     ["Shop", "/shop/", "store"],
@@ -104,8 +104,45 @@ function renderFooter() {
 }
 
 function initStaticIcons() {
-  // Icons are reserved for controls and contact methods that benefit from recognition.
-  // Headings remain typographic; links and buttons do not receive automatic arrow decorations.
+  const headingIcons = {
+    "featured-title": "package",
+    "home-app-title": "package",
+    "apps-title": "package",
+    "picks-title": "tag",
+    "collections-title": "tag",
+    "skills-title": "shield-check",
+    "experience-title": "briefcase",
+    "projects-title": "file-text",
+    "education-title": "file-text",
+    "faq-title": "message-circle",
+  };
+  Object.entries(headingIcons).forEach(([id, icon]) => {
+    const heading = document.getElementById(id);
+    if (!heading) return;
+    heading.classList.add("icon-heading");
+    heading.insertAdjacentHTML("afterbegin", iconSvg(icon, 24));
+  });
+  const contactHeading = document.querySelector(".contact-form-panel .section-heading h2");
+  if (contactHeading) {
+    contactHeading.classList.add("icon-heading");
+    contactHeading.insertAdjacentHTML("afterbegin", iconSvg("mail", 24));
+  }
+  const resumeIcons = {
+    Profile: "file-text",
+    Skills: "shield-check",
+    Education: "file-text",
+    Recognition: "shield-check",
+    "Professional experience": "briefcase",
+    "Selected projects": "briefcase",
+    "Additional information": "file-text",
+  };
+  document.querySelectorAll(".resume-section h2").forEach((heading) => {
+    const icon = resumeIcons[heading.textContent.trim()];
+    if (!icon) return;
+    heading.classList.add("icon-heading");
+    heading.insertAdjacentHTML("afterbegin", iconSvg(icon, 24));
+  });
+
   document.querySelectorAll(".contact-card h3").forEach((heading) => {
     const icon = {
       WhatsApp: "whatsapp",
@@ -130,14 +167,12 @@ function initStaticIcons() {
   };
   document.querySelectorAll(".social-links a").forEach((link) => {
     const label = link.textContent.replace(/[↗→]/g, "").trim();
-    if (!socialIcons[label] || link.querySelector(".icon")) return;
-    link.childNodes.forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\s*[↗→]\s*$/, "");
-    });
-    link.querySelectorAll('[aria-hidden="true"]').forEach((element) => {
-      if (/^[↗→]$/.test(element.textContent.trim())) element.remove();
-    });
-    link.insertAdjacentHTML("afterbegin", iconSvg(socialIcons[label]));
+    if (socialIcons[label]) {
+      link.childNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\s*[↗→]\s*$/, "");
+      });
+      link.insertAdjacentHTML("afterbegin", iconSvg(socialIcons[label]));
+    }
   });
 
   document.querySelectorAll(".inline-link").forEach((link) => {
@@ -150,26 +185,39 @@ function initStaticIcons() {
   });
 
   document.querySelectorAll(".button").forEach((button) => {
+    if (button.querySelector(".icon")) return;
+    const label = button.textContent.trim();
+    const icon = label.startsWith("Download") ? "download"
+      : label.startsWith("View Resume") || label.startsWith("Resume") ? "file-text"
+      : label.startsWith("View on") ? "external-link"
+        : label.startsWith("Search") ? "search"
+          : label.startsWith("Go to Shop") ? "store"
+            : label.startsWith("Go to Home") ? "house"
+              : label.startsWith("Portfolio and Education") ? "briefcase"
+            : label.startsWith("Print") ? "file-text"
+              : label.startsWith("Inquire") ? "message-circle"
+                : label.includes("email") || label.includes("Email") ? "mail"
+                  : /[↗→]/.test(label) || label.startsWith("Show more") ? "arrow-up-right" : "";
+    if (!icon) return;
     button.querySelectorAll('[aria-hidden="true"]').forEach((element) => {
       if (/^[↗→]$/.test(element.textContent.trim())) element.remove();
     });
     button.childNodes.forEach((node) => {
       if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/\s*[↗→]\s*$/, "");
     });
-    if (button.querySelector(".icon")) return;
-    const label = button.textContent.trim();
-    const icon = label.startsWith("Download") ? "download"
-      : label.startsWith("View Resume") || label.startsWith("Resume") ? "file-text"
-      : label.startsWith("View on") ? "external-link"
-      : label.startsWith("Search") ? "search"
-      : label.startsWith("Go to Shop") ? "store"
-      : label.startsWith("Go to Home") ? "house"
-      : label.startsWith("Portfolio and Education") ? "briefcase"
-      : label.startsWith("Print") ? "file-text"
-      : label.startsWith("Inquire") ? "message-circle"
-      : label.includes("email") || label.includes("Email") ? "mail"
-      : "";
-    if (icon) button.insertAdjacentHTML("beforeend", iconSvg(icon, 20));
+    if (icon === "arrow-up-right" || icon === "external-link") return;
+    button.insertAdjacentHTML("beforeend", iconSvg(icon, 20));
+  });
+
+  document.querySelectorAll(".footer-column h2").forEach((heading) => {
+    if (heading.querySelector(".icon")) return;
+    const icon = socialIcons[heading.textContent.trim()] || ({
+      Shop: "store",
+      Portfolio: "briefcase",
+      Resume: "file-text",
+      Contact: "mail",
+    }[heading.textContent.trim()]);
+    if (icon) heading.insertAdjacentHTML("afterbegin", iconSvg(icon));
   });
 }
 
@@ -1133,16 +1181,15 @@ const runModule = () => {
   try { initAnimatedCounters(); } catch (e) { console.error("initAnimatedCounters error:", e); }
   try { initConsent(); } catch (e) { console.error("initConsent error:", e); }
   try { initSpotifyFacades(); } catch (e) { console.error("initSpotifyFacades error:", e); }
-  if (document.querySelector("[data-local-playlist]")) {
-    import("./music.js?v=1.0.0").catch((error) => console.error("Could not load the homepage music player.", error));
-  }
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
-
-  import("./lively.js?v=5.4.1").catch((error) => {
+  import("./fx.js").then(({ initMotion }) => initMotion()).catch(() => {
+    console.warn("Motion module could not be loaded.");
+  });
+  import("./lively.js?v=5.8.0").catch((error) => {
     console.error("Could not load interactive page enhancements.", error);
   });
-  import("./theme.js?v=5.4.1").catch((error) => {
+  import("./theme.js?v=5.8.0").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };
