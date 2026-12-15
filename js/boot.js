@@ -9,7 +9,7 @@
   /* Palettes are 2-3 colour mixes. "Auto" (no saved choice) picks the mix that suits the page:
      shop -> Market Sunrise, leisure pages -> Neon Arcade, everything else -> Ocean Studio. */
   var seg = (location.pathname.split("/")[1] || "").replace(/\.html$/, "");
-  var auto = seg === "shop" ? "sunrise" : (seg === "entertainment" || seg.indexOf("game") === 0) ? "neon" : "ocean";
+  var auto = "ocean";
   var accent = auto, manual = false;
   try {
     var a = localStorage.getItem("jcs_accent");

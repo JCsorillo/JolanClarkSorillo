@@ -62,8 +62,8 @@ for pid,name,use,c1,c2,c3,lt,dk in P:
         shr=" ".join(str(round(v*255)) for v in rgb(sh))
         sa=(.12,.07,.22) if theme=="light" else (.34,.2,.5)
         out.append(f"  {sel} {{")
-        for k,v in [("--accent",a1),("--accent-2",a2),("--accent-3",a3),("--accent-ink",ink),("--accent-soft",rgba(a1,.14)),("--glow",rgba(a1,.45)),
-                    ("--mix",f"linear-gradient(120deg, {a1}, {a2} 60%, {a3})"),("--mix-soft",f"linear-gradient(120deg, {rgba(a1,.16)}, {rgba(a2,.14)} 60%, {rgba(a3,.12)})"),
+        for k,v in [("--accent",a1),("--accent-2",a1),("--accent-3",a1),("--accent-ink",ink),("--accent-soft",rgba(a1,.14)),("--glow",rgba(a1,.45)),
+                    ("--mix",f"linear-gradient({a1}, {a1})"),("--mix-soft",f"linear-gradient({rgba(a1,.14)}, {rgba(a1,.14)})"),
                     ("--home-bg",bg),("--home-text",text),("--home-muted",muted),("--home-line",line),("--home-card",card),
                     ("--color-bg",bg),("--color-surface",surf),("--color-raised",rais),("--color-surface-fallback",fallback),
                     ("--color-border",bord),("--color-border-strong",bords),("--color-card-top",top),("--color-text",text),("--color-muted",muted),
