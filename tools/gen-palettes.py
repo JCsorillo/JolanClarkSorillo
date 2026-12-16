@@ -100,6 +100,9 @@ out.append("""
   #role-pathways .inner-feature-card { background: none; border: 0; border-top: 1px solid var(--color-border-strong); border-radius: 0; box-shadow: none; padding: 1.1rem 0 0; }
   .shop-hero-copy h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -.04em; line-height: 1.05; }
   .shop-hero { background: var(--color-surface); }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; padding: 0; }
+  .hero-chips li { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; font-weight: 500; color: var(--color-muted); backdrop-filter: none; }
+  .hero-chips li::before { display: none; }
   .bfar-capstone-copy .bfar-capstone-note, .case-note { border: 1px solid var(--color-border-strong); border-radius: .7rem; }
 }
 """)
