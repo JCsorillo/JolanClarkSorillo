@@ -130,6 +130,31 @@ out.append("""
   .review-card p::after { content: "\\201D"; }
 }
 """)
+out.append("""
+/* Contact close follows the page theme (no forced black band); reviews sit between contact and footer. */
+@media screen {
+  html body[data-page] main #contact-section,
+  html body.page-home main #contact-section.section.home-contact {
+    background: var(--color-bg) !important; color: var(--color-text) !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+  html body[data-page] main #contact-section::before { display: none !important; }
+  html body[data-page] main #contact-section .section-heading h2,
+  html body[data-page] main #contact-section .contact-stack-profile-copy strong,
+  html body[data-page] main #contact-section .contact-stack-profile-copy > span,
+  html body[data-page] main #contact-section .contact-local-time { color: var(--color-text) !important; }
+  html body[data-page] main #contact-section .eyebrow,
+  html body[data-page] main #contact-section .section-heading p:last-child { color: var(--color-muted) !important; }
+  html body[data-page] main #contact-section .button:not(.button-secondary) {
+    border-color: var(--accent) !important; background: var(--accent) !important; color: var(--accent-ink, #fff) !important;
+  }
+  html body[data-page] main #contact-section .button-secondary {
+    border-color: var(--color-border-strong, var(--color-border)) !important; background: transparent !important; color: var(--color-text) !important;
+  }
+  html body[data-page] main #contact-section .contact-stack-card { box-shadow: 0 1rem 2.4rem rgb(var(--shadow-rgb, 15 35 55) / .12); }
+  html body.page-home .page-main > #reviews { order: 12 !important; }
+}
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
