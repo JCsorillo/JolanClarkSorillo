@@ -131,6 +131,7 @@ out.append("""
 }
 """)
 out.append("""
+@media print { #faq-section { display:none !important; } }
 /* Contact close follows the page theme (no forced black band); reviews sit between contact and footer. */
 @media screen {
   html body[data-page] main #contact-section,
