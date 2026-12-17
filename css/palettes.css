@@ -532,3 +532,12 @@
   html body.page-home .page-main > #reviews { order: 12 !important; }
 }
 
+
+/* Touch targets: enlarge hit areas without changing the look. */
+@media screen {
+  .game-carousel-dots button { position: relative; }
+  .game-carousel-dots button::after { content: ""; position: absolute; inset: -.75rem -.4rem; }
+  .game-library-count, .home-games-section a.text-link, .cookie-preferences-button { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  @media (pointer: coarse) { .page-main section > p > a:only-child, .home-music-more a { min-height: 2.75rem; display: inline-flex; align-items: center; } }
+}
+

@@ -156,6 +156,15 @@ out.append("""
   html body.page-home .page-main > #reviews { order: 12 !important; }
 }
 """)
+out.append("""
+/* Touch targets: enlarge hit areas without changing the look. */
+@media screen {
+  .game-carousel-dots button { position: relative; }
+  .game-carousel-dots button::after { content: ""; position: absolute; inset: -.75rem -.4rem; }
+  .game-library-count, .home-games-section a.text-link, .cookie-preferences-button { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  @media (pointer: coarse) { .page-main section > p > a:only-child, .home-music-more a { min-height: 2.75rem; display: inline-flex; align-items: center; } }
+}
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
