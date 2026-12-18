@@ -1,3 +1,11 @@
+## [1.5.1] - 2026-12-19
+
+### Fixed
+- Switched the animated icon runtime to the documented lightweight Lottie player build, which is sufficient for the selected menu and arrow icons.
+- Keep the static menu/arrow fallback visible until the Lottie SVG has actually loaded; restore it if the animation data fails.
+- Force animated SVG strokes to inherit the current theme text color.
+- Refreshed shared theme and main-script cache versions across all public, shop, admin and game routes.
+
 ## [1.5.0] - 2026-12-19
 
 ### Added
