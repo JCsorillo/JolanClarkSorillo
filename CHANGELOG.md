@@ -1,3 +1,12 @@
+## [1.4.3] - 2026-12-19
+
+### Fixed
+- Corrected the mobile floating dock's Message me button contrast in both light and dark modes. The late-loaded modern stylesheet had hard-coded a dark text color with `!important`, overriding the theme-aware CTA colors. The button now uses the active accent background and its matching high-contrast accent text token.
+- Bumped the modern stylesheet cache version across public routes so mobile browsers fetch the correction.
+
+### Validation
+- Verified the hard-coded `#04141a` CTA color rule is replaced, the new accent foreground is applied to both `color` and `-webkit-text-fill-color`, and public routes reference `modern.css?v=5.8.3`. Deployment status checked after push.
+
 ## [1.4.2] - 2026-12-19
 
 ### Fixed
