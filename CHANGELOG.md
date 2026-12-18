@@ -1,3 +1,14 @@
+## [1.2.0] - 2026-12-18
+
+### Improved
+- Refined shared typography with balanced headings, consistent reading line-height, and clearer section rhythm.
+- Reduced decorative surface noise by softening card borders, top-edge highlights, and heavy shadows while preserving existing content, controls, and page layouts.
+- Applied the shared stylesheet cache update to the canonical pages so browsers request the new design layer.
+
+### Validation
+- Confirmed the shared stylesheet change and updated cache references in the touched routes.
+- Source-level review only; live browser rendering, mobile-device checks, and performance profiling still need deployment verification.
+
 ## [1.1.0] - 2026-12-14
 
 ### Improved
