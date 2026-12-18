@@ -1,6 +1,7 @@
 ## [1.5.1] - 2026-12-19
 
 ### Fixed
+- If the visitor opens the menu before the remote animation asset finishes loading, the icon now synchronizes to the already-open state as soon as it becomes available.
 - Switched the animated icon runtime to the documented lightweight Lottie player build, which is sufficient for the selected menu and arrow icons.
 - Keep the static menu/arrow fallback visible until the Lottie SVG has actually loaded; restore it if the animation data fails.
 - Force animated SVG strokes to inherit the current theme text color.
