@@ -448,7 +448,7 @@
     font-size: 0.85rem;
   }
   .how-ai-step { padding-top: clamp(4.2rem, 7vw, 4.8rem); }
-  .credential-chip, .availability-dot-pill, .home-availability {
+  .credential-chip, .availability-dot-pill {
     border-radius: 999px;
     box-shadow:
       inset 2px 2px 4px color-mix(in srgb, #fff 60%, transparent),
