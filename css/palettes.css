@@ -574,3 +574,13 @@ html body.page-home .page-main > #lamp-section{order:9}
   }
 }
 
+
+/* Color discipline (60 / 30 / 10): the accent marks actions only, three elements per screen at most. */
+@media screen {
+  body[data-page="resume"] #resume-print .resume-section h2,
+  html body[data-page="resume"] main #resume-print .resume-section h2 { color: var(--color-text) !important; }
+  .interest-kicker { color: var(--color-muted) !important; }
+  .inner-card-link, .cookie-consent-eyebrow { color: var(--color-text) !important; }
+  .inner-card-link { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; }
+}
+

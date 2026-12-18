@@ -22,7 +22,6 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 </svg>
 </div>
 <div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Ocean Studio</span><span class="lamp-direct-index" data-lamp-index>01 / 07</span></div>
-<button type="button" class="lamp-direct-color" data-lamp-color>Change color</button>
 <p class="lamp-direct-hint" data-lamp-hint>Pull the cord to switch the site's color mix.</p>
 </section>`;
 function placeHomeSlot(){
@@ -56,7 +55,7 @@ function mount(){
  else target.insertAdjacentHTML(admin||homeSlot||shopSlot||leisureSlot||pageSlot?"beforeend":"afterbegin",markup);
  const widget=target.querySelector("[data-lamp-widget]");
  if(admin&&!mobileAdmin)widget.classList.add("lamp-admin-display");
- const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]"),colorBtn=widget.querySelector("[data-lamp-color]");
+ const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
  const lightsOn=()=>!window.__jcsLights||window.__jcsLights.isOn();
  const act=()=>{if(admin||!window.__jcsLights)advance();else window.__jcsLights.toggle()};
  function hintText(){if(admin)return mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";if(!lightsOn())return mobile.matches?"Lights are off. A reading light follows your scroll; drag to aim it. Tap the cord or the button to switch back on.":"Lights are off. Your mouse is the flashlight. Pull the cord or press Esc to switch back on.";return mobile.matches?"Tap the lamp's pull cord to turn the lights off.":"Pull the cord to turn the lights off. Your mouse becomes a flashlight."}
@@ -78,8 +77,7 @@ function mount(){
  cord.addEventListener("pointercancel",()=>{startY=null;reset()});
  cord.addEventListener("click",()=>{if(suppressClick)return;act();widget.classList.add("lamp-direct-pulled");window.setTimeout(()=>widget.classList.remove("lamp-direct-pulled"),420)});
  cord.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}});
- if(colorBtn){if(!admin)colorBtn.hidden=false;else colorBtn.hidden=true;colorBtn.addEventListener("click",advance)}
- window.addEventListener("jcs:lights",()=>{hint.textContent=hintText();cord.setAttribute("aria-label",lightsOn()?"Pull to turn the lights off":"Pull to turn the lights on")});
+  window.addEventListener("jcs:lights",()=>{hint.textContent=hintText();cord.setAttribute("aria-label",lightsOn()?"Pull to turn the lights off":"Pull to turn the lights on")});
  apply(selected,false);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();

@@ -198,6 +198,16 @@ out.append("""
   }
 }
 """)
+out.append("""
+/* Color discipline (60 / 30 / 10): the accent marks actions only, three elements per screen at most. */
+@media screen {
+  body[data-page="resume"] #resume-print .resume-section h2,
+  html body[data-page="resume"] main #resume-print .resume-section h2 { color: var(--color-text) !important; }
+  .interest-kicker { color: var(--color-muted) !important; }
+  .inner-card-link, .cookie-consent-eyebrow { color: var(--color-text) !important; }
+  .inner-card-link { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; }
+}
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
