@@ -1232,3 +1232,37 @@ html body::before, html body::after { background-image: none !important; display
     overflow:hidden !important;
   }
 }
+
+
+/* v1.5.0 — MaxiBestOf-inspired editorial accent and restrained interaction states. */
+@media screen {
+  html[data-accent="editorial"] .button:not(.button-secondary),
+  html[data-accent="editorial"] .page-home .button:not(.button-secondary) {
+    background:var(--accent) !important;
+    border-color:var(--accent) !important;
+    color:#fff !important;
+    -webkit-text-fill-color:#fff !important;
+  }
+  html[data-accent="editorial"] .button:not(.button-secondary):hover,
+  html[data-accent="editorial"] .button:not(.button-secondary):focus-visible {
+    background:color-mix(in srgb,var(--accent) 88%,#000) !important;
+    border-color:var(--accent) !important;
+    color:#fff !important;
+    box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent) !important;
+  }
+  html[data-accent="editorial"] .nav-menu a[aria-current="page"] {
+    border-left-color:var(--accent) !important;
+  }
+  html[data-accent="editorial"] :is(.inline-link,.footer-nav-link:hover,.home-text-link:hover) {
+    color:var(--accent) !important;
+  }
+  html[data-accent="editorial"] :is(.section-heading .eyebrow,.home-hero-name,.interest-kicker,.game-card-index) {
+    color:var(--accent) !important;
+  }
+  html[data-accent="editorial"] :is(button,a):focus-visible {
+    outline-color:var(--accent) !important;
+  }
+  html[data-accent="editorial"] .home-text-link:not(.is-muted) {
+    border-color:var(--accent) !important;
+  }
+}
