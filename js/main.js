@@ -9,7 +9,6 @@ const pages = [
   ["/portfolio/", "Portfolio", "portfolio"],
   ["/about/", "About", "about"],
   ["/resume/", "Resume", "resume"],
-  ["/shop/", "Shop", "shop"],
   ["/entertainment/", "Leisure", "entertainment"],
   ["/contact/", "Contact", "contact"],
 ];
