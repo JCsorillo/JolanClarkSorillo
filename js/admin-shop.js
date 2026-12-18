@@ -1,4 +1,4 @@
-/* Admin shop module v1.1.0 */
+/* Admin shop module v1.2.0 — inventory dashboard summary */
 (() => {
   const $ = id => document.getElementById(id);
   let items = [], refreshShop = null;
@@ -39,6 +39,27 @@
     };
     async function load() {
       const data = await rpc({ action: "shop-list" }); items = data.items || [];
+      const liveCount = items.filter(p => !!p.published).length;
+      const draftCount = items.length - liveCount;
+      const categoryCount = new Set(items.map(p => String(p.category || "").trim().toLowerCase()).filter(Boolean)).size;
+      const affiliateCount = items.filter(p => !!p.is_affiliate).length;
+      const overview = $("adm-shop-overview");
+      if (overview) {
+        const values = [items.length, liveCount, draftCount, categoryCount];
+        const labels = ["Total products", "Published", "Drafts", "Categories"];
+        overview.replaceChildren();
+        values.forEach((value, i) => {
+          const tile = node("div", "adm-shop-kpi");
+          tile.append(node("b", "", String(value)), node("span", "", labels[i]));
+          overview.append(tile);
+        });
+      }
+      const summary = $("adm-shop-summary");
+      if (summary) {
+        summary.replaceChildren();
+        const strong = node("strong", "", String(affiliateCount) + " affiliate listings");
+        summary.append(strong, document.createTextNode(" · " + (items.length ? "Inventory is up to date." : "Add a product to start building your shop.") + " Product questions appear inside each listing below."));
+      }
       const root = $("adm-shop-items"); root.replaceChildren();
       if (!items.length) { root.append(node("p", "adm-empty", "No products yet. Add your first affiliate recommendation.")); return; }
       for (const p of items) {
