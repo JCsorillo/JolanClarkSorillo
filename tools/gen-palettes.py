@@ -208,6 +208,16 @@ out.append("""
   .inner-card-link { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; }
 }
 """)
+out.append("""
+/* Hairlines at 6-8% of the text color; fewer, quieter dividers. Wrapping: balanced headings, no orphans in text. */
+html, html[data-theme="light"], html[data-theme="dark"] {
+  --color-border: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-text) 15%, transparent);
+  --home-line: color-mix(in srgb, var(--color-text) 9%, transparent);
+}
+h1, h2, h3, h4, .faq-summary, summary { text-wrap: balance; }
+p, li, dd, blockquote, figcaption, .faq-answer { text-wrap: pretty; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
