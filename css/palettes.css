@@ -1353,3 +1353,74 @@ html body::before, html body::after { background-image: none !important; display
     }
   }
 }
+
+
+/* v1.5.3 — Portfolio intro is editorial page content, not a gray container/card. */
+@media screen {
+  html body[data-page="portfolio"] main#main-content > .portfolio-page-intro,
+  html body[data-page="portfolio"] main#main-content > .portfolio-page-intro.reveal,
+  html body[data-page="portfolio"] main#main-content > .portfolio-page-intro.page-intro {
+    display:block !important;
+    width:min(calc(100% - 2rem),76rem) !important;
+    max-width:76rem !important;
+    margin-inline:auto !important;
+    padding:clamp(1rem,3vw,2rem) 0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    outline:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  html body[data-page="portfolio"] .portfolio-intro-layout,
+  html body[data-page="portfolio"] .portfolio-intro-copy,
+  html body[data-page="portfolio"] .portfolio-intro-note {
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  html body[data-page="portfolio"] .portfolio-intro-note {
+    padding:1.25rem 0 0 !important;
+  }
+  html body[data-page="portfolio"] .portfolio-stat-strip {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:0 !important;
+    margin-top:2rem !important;
+    border-block:1px solid var(--color-border) !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  html body[data-page="portfolio"] .portfolio-stat {
+    min-width:0 !important;
+    padding:1.15rem 1rem !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  html body[data-page="portfolio"] .portfolio-stat:nth-child(odd) {
+    border-right:1px solid var(--color-border) !important;
+  }
+  html body[data-page="portfolio"] .portfolio-stat:nth-child(n+3) {
+    border-top:1px solid var(--color-border) !important;
+  }
+  html body[data-page="portfolio"] .portfolio-stat strong,
+  html body[data-page="portfolio"] .portfolio-stat span {
+    background:transparent !important;
+  }
+  @media(max-width:560px) {
+    html body[data-page="portfolio"] main#main-content > .portfolio-page-intro {
+      width:calc(100% - 2rem) !important;
+      padding-block:1rem 1.5rem !important;
+    }
+    html body[data-page="portfolio"] .portfolio-stat {
+      padding:.95rem .7rem !important;
+    }
+  }
+}
