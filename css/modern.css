@@ -326,8 +326,12 @@
       text-decoration: none;
     }
     .mx-dock a.is-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04141a !important;
+      background: var(--accent) !important;
+      color: var(--accent-ink, #ffffff) !important;
+      border: 1px solid var(--accent) !important;
+      font-weight: 800;
+      text-shadow: none !important;
+      -webkit-text-fill-color: var(--accent-ink, #ffffff) !important;
     }
     /* back-to-top rests in the bottom-right corner and glides up above the dock only while the dock is showing */
     body.has-dock .floating-navigation { z-index: 130; transition: bottom 420ms var(--mx-ease); }
