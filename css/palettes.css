@@ -1266,3 +1266,90 @@ html body::before, html body::after { background-image: none !important; display
     border-color:var(--accent) !important;
   }
 }
+
+
+/* v1.5.2 — High-contrast workstation panel on the homepage (light and dark themes).
+   This section previously mixed the page background token into text and card
+   colors, which could collapse to near-black-on-black after palette changes. */
+@media screen {
+  html body.page-home #workstation-specs .home-gear-panel {
+    background:#f2f2f2 !important;
+    color:#171717 !important;
+    -webkit-text-fill-color:#171717;
+  }
+  html body.page-home #workstation-specs .home-gear-panel :is(h2,h3,strong) {
+    color:#171717 !important;
+    -webkit-text-fill-color:#171717 !important;
+  }
+  html body.page-home #workstation-specs .home-gear-panel :is(.eyebrow,.section-heading p:last-child,.home-gear-card p) {
+    color:#555555 !important;
+    -webkit-text-fill-color:#555555 !important;
+    opacity:1 !important;
+  }
+  html body.page-home #workstation-specs .home-gear-card {
+    background:#ffffff !important;
+    border:1px solid rgba(0,0,0,.10) !important;
+    color:#171717 !important;
+  }
+  html body.page-home #workstation-specs .home-gear-card :is(h3,strong) {
+    color:#171717 !important;
+    -webkit-text-fill-color:#171717 !important;
+  }
+  html body.page-home #workstation-specs .home-gear-card p {
+    color:#555555 !important;
+    -webkit-text-fill-color:#555555 !important;
+  }
+  html body.page-home #workstation-specs .home-gear-panel > .section-heading .tag {
+    background:rgba(225,34,15,.09) !important;
+    border:1px solid rgba(225,34,15,.42) !important;
+    color:#a51b0d !important;
+    -webkit-text-fill-color:#a51b0d !important;
+  }
+
+  html[data-theme="dark"] body.page-home #workstation-specs .home-gear-panel {
+    background:#171717 !important;
+    color:#f5f5f5 !important;
+    -webkit-text-fill-color:#f5f5f5 !important;
+  }
+  html[data-theme="dark"] body.page-home #workstation-specs .home-gear-panel :is(h2,h3,strong) {
+    color:#f5f5f5 !important;
+    -webkit-text-fill-color:#f5f5f5 !important;
+  }
+  html[data-theme="dark"] body.page-home #workstation-specs .home-gear-panel :is(.eyebrow,.section-heading p:last-child,.home-gear-card p) {
+    color:#c4c4c4 !important;
+    -webkit-text-fill-color:#c4c4c4 !important;
+  }
+  html[data-theme="dark"] body.page-home #workstation-specs .home-gear-card {
+    background:#222222 !important;
+    border:1px solid rgba(255,255,255,.11) !important;
+    color:#f5f5f5 !important;
+  }
+  html[data-theme="dark"] body.page-home #workstation-specs .home-gear-card :is(h3,strong) {
+    color:#f5f5f5 !important;
+    -webkit-text-fill-color:#f5f5f5 !important;
+  }
+  html[data-theme="dark"] body.page-home #workstation-specs .home-gear-card p {
+    color:#c4c4c4 !important;
+    -webkit-text-fill-color:#c4c4c4 !important;
+  }
+  html[data-theme="dark"] body.page-home #workstation-specs .home-gear-panel > .section-heading .tag {
+    background:rgba(255,89,73,.12) !important;
+    border:1px solid rgba(255,89,73,.55) !important;
+    color:#ff796d !important;
+    -webkit-text-fill-color:#ff796d !important;
+  }
+  @media(max-width:760px) {
+    html body.page-home #workstation-specs .home-gear-grid {
+      grid-template-columns:minmax(0,1fr) !important;
+      gap:.85rem !important;
+    }
+    html body.page-home #workstation-specs .home-gear-card {
+      padding:1.1rem !important;
+      min-width:0 !important;
+    }
+    html body.page-home #workstation-specs .home-gear-card p {
+      overflow-wrap:anywhere;
+      line-height:1.65;
+    }
+  }
+}
