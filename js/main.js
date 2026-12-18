@@ -364,7 +364,13 @@ function initShell() {
     siteHeader.classList.toggle("menu-open", isOpen);
   };
   const menuIcon = menuToggle?.querySelector('[data-ua-icon="menu"]');
-  if (menuIcon) mountUseAnimation(menuIcon, "menu").then((animation) => { menuAnimation = animation; });
+  if (menuIcon) mountUseAnimation(menuIcon, "menu").then((animation) => {
+    menuAnimation = animation;
+    if (animation && menuToggle?.getAttribute("aria-expanded") === "true") {
+      animation.setDirection(1);
+      animation.play();
+    }
+  });
   document.querySelectorAll(".home-text-link").forEach((link) => {
     if (link.querySelector('[data-ua-icon="arrow-right"]')) return;
     const icon = document.createElement("span");
