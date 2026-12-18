@@ -8,8 +8,8 @@ const pages = [
   ["/", "Home", "home"],
   ["/portfolio/", "Portfolio", "portfolio"],
   ["/about/", "About", "about"],
-  ["/resume/", "Resume", "resume"],
   ["/entertainment/", "Leisure", "entertainment"],
+  ["/resume/", "Resume", "resume"],
   ["/contact/", "Contact", "contact"],
 ];
 
