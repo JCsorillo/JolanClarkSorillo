@@ -97,21 +97,6 @@
   color: #ffffff;
 }
 
-.live-green-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4aae58;
-  box-shadow: 0 0 10px #4aae58;
-  animation: live-dot-pulse 2s infinite;
-}
-
-@keyframes live-dot-pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 174, 88, 0.7); }
-  70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(74, 174, 88, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 174, 88, 0); }
-}
-
 .clock-greeting-banner {
   font-size: clamp(0.95rem, 2vw, 1.25rem);
   color: rgba(255, 255, 255, 0.85);
@@ -1399,8 +1384,6 @@ body.page-inner .game-panel {
 .clock-panel-topline{display:flex;width:100%;justify-content:space-between;align-items:center;gap:1rem}
 .clock-location-wrap{display:flex;align-items:center;gap:.65rem;min-width:0}
 .clock-location{margin:0!important;color:rgba(255,255,255,.68)!important;font-size:.72rem!important;font-weight:750;letter-spacing:.13em;line-height:1.5;text-align:left}
-.clock-live-indicator{width:.55rem;height:.55rem;flex:0 0 auto;border-radius:50%;background:#62dfa0;box-shadow:0 0 0 4px rgba(98,223,160,.12),0 0 16px rgba(98,223,160,.55);animation:clock-live-pulse 2.2s ease-in-out infinite}
-@keyframes clock-live-pulse{50%{box-shadow:0 0 0 7px rgba(98,223,160,.04),0 0 22px rgba(98,223,160,.72)}}
 .clock-format-toggle{min-height:2.35rem;padding:.45rem .8rem;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .clock-format-toggle:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);transform:translateY(-1px)}
 .clock-format-toggle:focus-visible{outline:3px solid #91b7ff;outline-offset:3px}
@@ -1426,7 +1409,7 @@ body.page-inner .game-panel {
  .giant-clock-digits{font-size:clamp(3.1rem,15vw,5rem)!important}
  .giant-clock-sub{min-width:2.9rem}
 }
-@media(prefers-reduced-motion:reduce){.clock-live-indicator,.clock-colon{animation:none!important}.clock-format-toggle{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.clock-colon{animation:none!important}.clock-format-toggle{transition:none!important}}
 
 
 /* Monthly calendar beneath the digital clock. */
