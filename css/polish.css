@@ -638,3 +638,65 @@ html[data-accent] .video-tabs button[aria-pressed="true"],
 html[data-accent] .beyond-games .game-filter.is-active {
   background-image: var(--mix);
 }
+
+
+/* Border-light editorial refinement v1.7.0
+   Apply the supplied UI guidance: spacing before rules, subtle separators,
+   horizontal-only table rules, and borders reserved for meaningful states. */
+:root {
+  --polish-line: color-mix(in srgb, var(--color-text, #111827) 7%, transparent);
+  --visual-glass-border: color-mix(in srgb, var(--color-text, #111827) 7%, transparent);
+}
+
+:where(.card, .glass-card, .project-card, .skill-card, .timeline-entry, .job-entry,
+       .contact-card, .contact-form-panel, .resume-section, .inner-feature-card,
+       .inner-study-card, .interest-card, .faq-item, .store-card, .product-card,
+       .collection-card, .home-gear-card, .home-gear-panel, .mx-tile, .case-card,
+       .page-intro-tile) {
+  border-color: transparent;
+  box-shadow: 0 18px 48px -38px color-mix(in srgb, var(--color-text, #111827) 22%, transparent);
+}
+
+:where(.site-header, .nav-shell, .site-footer) {
+  border-color: color-mix(in srgb, var(--color-text, #111827) 7%, transparent);
+}
+
+:where(.section, .section-heading, .page-main > section, .page-inner > section) {
+  border-color: transparent;
+}
+
+/* Tables: use row separators, never a boxed cell grid. */
+:where(table, .table, .data-table) {
+  border-collapse: collapse;
+  border: 0;
+}
+:where(table th, table td, .table th, .table td, .data-table th, .data-table td) {
+  border-inline: 0 !important;
+  border-block: 0;
+}
+:where(table thead tr, .table thead tr, .data-table thead tr) {
+  border-bottom: 1px solid var(--polish-line);
+}
+:where(table tbody tr + tr, .table tbody tr + tr, .data-table tbody tr + tr) {
+  border-top: 1px solid var(--polish-line);
+}
+
+/* Keep borders where they communicate interaction, selection, or validation. */
+:where(input, select, textarea, button, .button, [role="tab"], [aria-pressed="true"],
+       [aria-selected="true"], .is-active, .is-selected, .is-invalid):focus-visible,
+:where(input, select, textarea, [aria-invalid="true"], .is-invalid) {
+  border-color: color-mix(in srgb, var(--accent, var(--color-focus, #2563eb)) 55%, transparent);
+}
+:where(.button, .button-secondary, .filter-button, .platform-chip):hover,
+:where([aria-pressed="true"], [aria-selected="true"], .is-active, .is-selected) {
+  border-color: color-mix(in srgb, var(--accent, var(--color-focus, #2563eb)) 48%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.card, .glass-card, .project-card, .skill-card, .timeline-entry, .job-entry,
+         .contact-card, .resume-section, .inner-feature-card, .inner-study-card,
+         .interest-card, .faq-item, .store-card, .product-card, .collection-card,
+         .home-gear-card, .home-gear-panel, .mx-tile, .case-card) {
+    transition: none !important;
+  }
+}
