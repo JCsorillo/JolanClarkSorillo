@@ -740,3 +740,62 @@ html body::before, html body::after { background-image: none !important; display
     }
   }
 }
+
+
+/* v1.3.1 — Contrast and mobile dock repair.
+   Some older inline component styles bypassed the monochrome theme tokens. */
+@media screen {
+  html[data-accent][data-theme="dark"] body[data-page] main :where(
+    .home-gear-panel,.home-gear-card,.resume-section,.resume-header,
+    .contact-form-panel,.contact-card,.review-card,.review-form,
+    .faq-item,.faq-answer,.project-card,.skill-card,.timeline-entry,
+    .job-entry,.interest-card,.playlist-card,.case-card
+  ) :where(h1,h2,h3,h4,p,li,dd,dt,strong,small,span,label,figcaption) {
+    color: var(--color-text, #f5f5f5);
+  }
+  html[data-accent][data-theme="dark"] body[data-page] main :where(
+    .home-gear-panel,.home-gear-card,.resume-section,.resume-header,
+    .contact-form-panel,.contact-card,.review-card,.review-form,
+    .faq-item,.faq-answer,.project-card,.skill-card,.timeline-entry,
+    .job-entry,.interest-card,.playlist-card,.case-card
+  ) :where(p,li,dd,small,figcaption,.muted,.description) {
+    color: var(--color-muted, #b8b8b8);
+  }
+  html[data-accent][data-theme="dark"] #workstation-specs .tag {
+    background: #242424 !important;
+    border: 1px solid #777 !important;
+    color: #fff !important;
+  }
+  html[data-accent][data-theme="light"] #workstation-specs .tag {
+    background: #f1f1f1 !important;
+    border: 1px solid #999 !important;
+    color: #111 !important;
+  }
+  html[data-accent] .mx-dock {
+    background: color-mix(in srgb, var(--color-raised) 94%, transparent) !important;
+    border: 1px solid var(--color-border-strong) !important;
+    color: var(--color-text) !important;
+    box-shadow: 0 8px 28px rgb(0 0 0 / .24) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    backdrop-filter: blur(18px) !important;
+  }
+  html[data-accent] .mx-dock a,
+  html[data-accent] .mx-dock a:not(.is-primary) {
+    background: transparent !important;
+    color: var(--color-text) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-accent] .mx-dock a.is-primary {
+    background: var(--color-text) !important;
+    color: var(--color-bg) !important;
+    border: 1px solid var(--color-text) !important;
+    box-shadow: none !important;
+  }
+  html[data-accent] body.has-dock {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-accent] .mx-dock {
+    bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
