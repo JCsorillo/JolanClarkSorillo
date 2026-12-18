@@ -5520,3 +5520,36 @@ html body.page-home .home-hero-portrait img {
     scroll-behavior: auto !important;
   }
 }
+
+/* v1.2.0 — restrained visual finish based on the uploaded design reference.
+   Improve hierarchy, reading rhythm and surface restraint without removing features. */
+html body :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+html body :where(p, li) {
+  line-height: 1.68;
+}
+html body :where(.section-heading h2, .section-title, .page-title) {
+  letter-spacing: -0.035em;
+}
+html body :where(.section-heading, .section-intro) {
+  margin-block-end: clamp(1.35rem, 2.8vw, 2.25rem);
+}
+html body :where(.card, .glass-card, .project-card, .feature-card, .review-card, .skill-card, .interest-card, .playlist-card, .home-gear-card, .contact-card, .resume-section) {
+  border-color: color-mix(in srgb, var(--color-border, currentColor) 76%, transparent);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--color-shadow, #00000012) 72%, transparent);
+}
+html body :where(.card, .glass-card, .project-card, .feature-card, .review-card, .skill-card, .interest-card, .playlist-card, .home-gear-card, .contact-card, .resume-section)::before {
+  opacity: .45;
+}
+html body :where(.card, .glass-card, .project-card, .feature-card, .review-card, .skill-card, .interest-card, .playlist-card, .home-gear-card, .contact-card, .resume-section) :where(p, li) {
+  max-width: 68ch;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html body :where(.card, .glass-card, .project-card, .feature-card, .review-card, .skill-card, .interest-card, .playlist-card, .home-gear-card, .contact-card, .resume-section) {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+}
+@media (max-width: 650px) {
+  html body :where(p, li) { line-height: 1.62; }
+}
