@@ -1,6 +1,12 @@
 ## [1.4.4] - 2026-12-19
 
 ### Changed
+- Removed the large animated tools-and-skills marquee from the homepage. Its repeated skill labels are already covered by the capability, experience, and project sections; removing the strip gives the page a calmer flow and avoids the oversized moving pill band shown in the mobile screenshot.
+- Refreshed the shared stylesheet cache version on public and admin routes so the removal is picked up by browsers.
+
+## [1.4.4] - 2026-12-19
+
+### Changed
 - Removed the oversized, continuously moving tools-and-skills marquee from the homepage flow. The same capabilities remain available in the Professional Capabilities strip and dedicated skills cards, where visitors can read them at their own pace.
 
 ### Validation
