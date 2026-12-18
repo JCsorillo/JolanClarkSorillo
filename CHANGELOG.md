@@ -1,3 +1,14 @@
+## [1.3.1] - 2026-12-19
+
+### Fixed
+- Restored readable light text on dark surfaces for legacy homepage workstation cards and shared content components.
+- Replaced the workstation verification badge's green styling with a neutral monochrome treatment.
+- Corrected the mobile quick-action dock's foreground/background contrast and added safe-area-aware bottom spacing so it does not cover page content.
+- Bumped the monochrome stylesheet cache version across the main public pages.
+
+### Validation
+- Source-level checks completed for the shared theme overrides, affected page cache references, and mobile dock selectors. Live device/browser verification remains outstanding.
+
 ## [1.3.0] - 2026-12-18
 
 ### Changed
