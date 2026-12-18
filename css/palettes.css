@@ -608,3 +608,135 @@ html body::before, html body::after { background-image: none !important; display
   }
 }
 
+
+
+/* v1.3.0 — Monochrome editorial system.
+   Keep the theme toggle, but remove all accent hue from the site surfaces.
+   Visual hierarchy follows the supplied reference: background darkest,
+   content cards one step lighter, dialogs/popovers the lightest surface. */
+@media screen {
+  html[data-accent] {
+    --accent: #171717 !important;
+    --accent-2: #333333 !important;
+    --accent-3: #555555 !important;
+    --accent-ink: #ffffff !important;
+    --accent-soft: rgba(0, 0, 0, .07) !important;
+    --glow: transparent !important;
+    --mix: linear-gradient(#171717, #171717) !important;
+    --mix-soft: linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,.06)) !important;
+    --color-link: var(--color-text) !important;
+    --color-accent: var(--accent) !important;
+    --color-focus: #777777 !important;
+  }
+  html[data-accent][data-theme="light"] {
+    --home-bg: #ffffff !important;
+    --home-text: #111111 !important;
+    --home-muted: #666666 !important;
+    --home-line: rgba(0,0,0,.09) !important;
+    --home-card: #f1f1f1 !important;
+    --color-bg: #ffffff !important;
+    --color-surface: #f7f7f7 !important;
+    --color-raised: #eeeeee !important;
+    --color-surface-fallback: #f7f7f7 !important;
+    --color-border: rgba(0,0,0,.075) !important;
+    --color-border-strong: rgba(0,0,0,.13) !important;
+    --color-card-top: rgba(255,255,255,.5) !important;
+    --color-text: #111111 !important;
+    --color-muted: #666666 !important;
+    --color-nav: rgba(255,255,255,.94) !important;
+    --color-nav-scrolled: rgba(255,255,255,.98) !important;
+    --color-footer: #f2f2f2 !important;
+    --shadow-rgb: 0 0 0 !important;
+    --color-shadow: rgb(0 0 0 / .07) !important;
+    --shadow-card: 0 2px 10px rgb(0 0 0 / .045) !important;
+    --shadow-modal: 0 18px 60px rgb(0 0 0 / .16) !important;
+    color-scheme: light;
+  }
+  html[data-accent][data-theme="dark"] {
+    --home-bg: #090909 !important;
+    --home-text: #f5f5f5 !important;
+    --home-muted: #aaaaaa !important;
+    --home-line: rgba(255,255,255,.09) !important;
+    --home-card: #1a1a1a !important;
+    --color-bg: #090909 !important;
+    --color-surface: #151515 !important;
+    --color-raised: #202020 !important;
+    --color-surface-fallback: #151515 !important;
+    --color-border: rgba(255,255,255,.075) !important;
+    --color-border-strong: rgba(255,255,255,.13) !important;
+    --color-card-top: rgba(255,255,255,.035) !important;
+    --color-text: #f5f5f5 !important;
+    --color-muted: #aaaaaa !important;
+    --color-nav: rgba(12,12,12,.94) !important;
+    --color-nav-scrolled: rgba(12,12,12,.98) !important;
+    --color-footer: #111111 !important;
+    --shadow-rgb: 0 0 0 !important;
+    --color-shadow: rgb(0 0 0 / .3) !important;
+    --shadow-card: 0 2px 12px rgb(0 0 0 / .24) !important;
+    --shadow-modal: 0 20px 70px rgb(0 0 0 / .55) !important;
+    color-scheme: dark;
+  }
+
+  /* Remove colored ambient washes, glow effects, and gradient separators. */
+  html[data-accent] body { background-image: none !important; }
+  html[data-accent] .aurora-background { display: none !important; }
+  html[data-accent] main .section + .section::before,
+  html[data-accent] main .home-hero + .section::before {
+    background: var(--color-border-strong) !important;
+    opacity: .55 !important;
+  }
+  html[data-accent] .eyebrow::before,
+  html[data-accent] .how-pin-bar i {
+    background: currentColor !important;
+  }
+  html[data-accent] :where(.glass-card,.card,.skill-card,.inner-card-index,.inner-feature-card,
+    .inner-study-card,.inner-stat-card,.interest-card,.home-gear-card,.home-gear-panel,
+    .about-photo-card,.timeline-entry,.job-entry,.faq-item,.page-intro-tile,.contact-form-panel,
+    .playlist-card,.store-card,.product-card,.collection-card,.cctv-card,.mobility-entry,
+    .portfolio-image-card,.hero-tile,.how-ai-step,.review-card,.case-card,.video-card) {
+    background: var(--color-surface) !important;
+    border: 1px solid var(--color-border) !important;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .045) !important;
+  }
+  html[data-accent][data-theme="dark"] :where(.glass-card,.card,.skill-card,.inner-card-index,
+    .inner-feature-card,.inner-study-card,.inner-stat-card,.interest-card,.home-gear-card,
+    .home-gear-panel,.about-photo-card,.timeline-entry,.job-entry,.faq-item,.page-intro-tile,
+    .contact-form-panel,.playlist-card,.store-card,.product-card,.collection-card,.cctv-card,
+    .mobility-entry,.portfolio-image-card,.hero-tile,.how-ai-step,.review-card,.case-card,.video-card) {
+    background: #191919 !important;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .28) !important;
+  }
+  html[data-accent] :where(dialog,[role="dialog"],[role="menu"],[role="listbox],
+    .popover,.popup,.modal,.dropdown-menu,.nav-menu,.jc-toast) {
+    background-color: var(--color-raised) !important;
+    border-color: var(--color-border-strong) !important;
+    box-shadow: var(--shadow-modal) !important;
+  }
+  html[data-accent] :where(button,.button,.btn,[role="button"]).primary,
+  html[data-accent] :where(.button-primary,.btn-primary) {
+    background: var(--color-text) !important;
+    color: var(--color-bg) !important;
+    border-color: var(--color-text) !important;
+    box-shadow: none !important;
+  }
+  html[data-accent] :where(a,button):focus-visible,
+  html[data-accent] :where(input,select,textarea):focus-visible {
+    outline-color: #888888 !important;
+    box-shadow: none;
+  }
+  @media (hover:hover) {
+    html[data-accent] :where(.glass-card,.card,.skill-card,.inner-card-index,.inner-feature-card,
+      .inner-study-card,.interest-card,.home-gear-card,.store-card,.product-card,.collection-card,
+      .review-card,.case-card,.video-card):hover {
+      transform: translateY(-2px);
+      translate: none;
+      border-color: var(--color-border-strong) !important;
+      box-shadow: 0 5px 16px rgb(0 0 0 / .08) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-accent] *, html[data-accent] *::before, html[data-accent] *::after {
+      scroll-behavior: auto !important;
+    }
+  }
+}
