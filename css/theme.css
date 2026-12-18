@@ -753,3 +753,8 @@
     .home-text-link .ua-icon { transition:none; }
   }
 }
+
+@media screen {
+  .ua-icon svg path[stroke^="rgb"] { stroke:currentColor !important; }
+  .ua-icon svg path[fill="rgb(0,0,0)"] { fill:currentColor !important; }
+}
