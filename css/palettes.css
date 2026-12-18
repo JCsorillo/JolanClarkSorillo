@@ -1213,3 +1213,22 @@ html body::before, html body::after { background-image: none !important; display
     box-shadow:none !important;
   }
 }
+
+
+/* v1.4.4 — Remove the oversized animated tools marquee from the homepage.
+   The same skills are already presented in the page's capability and experience
+   sections; this strip adds visual noise and repeats the same information. */
+@media screen {
+  body.page-home .mx-marquee,
+  body[data-page="home"] main .mx-marquee {
+    display:none !important;
+    visibility:hidden !important;
+    height:0 !important;
+    min-height:0 !important;
+    max-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    overflow:hidden !important;
+  }
+}
