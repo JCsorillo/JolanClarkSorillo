@@ -1,3 +1,21 @@
+## [1.4.1] - 2026-12-19
+
+### Fixed
+- Corrected the accent-token cascade: the new warm-gold and muted-teal colors now override the earlier monochrome `!important` token values instead of silently losing to them.
+- Restored readable text and neutral verification styling in the homepage workstation panel in dark mode, including inline-styled copy.
+- Increased contrast on the mobile Resume / Message me action dock and made its primary action visibly accented.
+- Forced homepage service labels to render as plain text without rectangular backgrounds, borders or chip surfaces.
+- Restored visible, warm-gold animated marquee stars in dark mode.
+- Removed decorative nested card borders and boxed backgrounds from portfolio case-study content.
+- Added a soft gold/teal pool of light behind the interactive lamp.
+- Fixed the dark-on-dark Shop Manager mobile navigation label.
+
+### Added
+- Expanded Shop Management with live inventory metrics, product search, and Published / Draft filters. Counts use the existing product API response; no sales or revenue data is invented.
+
+### Validation
+- Verified corrected CSS tokens and override selectors, balanced stylesheet braces, Shop Manager markup on both admin routes, product filter wiring, and refreshed asset cache references. GitHub Pages deployment status is checked separately; rendered physical-device QA remains outstanding.
+
 ## [1.4.0] - 2026-12-19
 
 ### Added
