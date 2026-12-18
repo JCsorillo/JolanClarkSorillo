@@ -39,7 +39,7 @@ function renderHeader() {
         <div class="nav-actions">
           <button class="theme-toggle" type="button" aria-label="Switch to ${currentTheme === "dark" ? "light" : "dark"} theme" aria-pressed="${currentTheme === "dark"}">${themeIcon(currentTheme)}</button>
           <button class="menu-toggle" type="button" aria-label="Open page navigation" aria-expanded="false" aria-controls="primary-navigation">
-            <svg class="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+            <span class="ua-icon" data-ua-icon="menu" aria-hidden="true"><svg class="ua-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>
           </button>
         </div>
       </div>
@@ -279,6 +279,46 @@ function organizeClosingSections() {
   [faq, contact, reviews].filter(Boolean).forEach((section) => main.append(section));
 }
 
+const USE_ANIMATIONS_BASE = "https://useanimations.com/icons/";
+let useAnimationsPlayerPromise;
+function loadUseAnimationsPlayer() {
+  if (window.lottie?.loadAnimation) return Promise.resolve(window.lottie);
+  if (useAnimationsPlayerPromise) return useAnimationsPlayerPromise;
+  useAnimationsPlayerPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js";
+    script.async = true;
+    script.onload = () => window.lottie?.loadAnimation ? resolve(window.lottie) : reject(new Error("Lottie player did not initialize"));
+    script.onerror = () => reject(new Error("Lottie player could not be loaded"));
+    document.head.append(script);
+  });
+  return useAnimationsPlayerPromise;
+}
+
+function mountUseAnimation(element, iconName, interaction = "click-toggle") {
+  if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve(null);
+  return loadUseAnimationsPlayer().then((player) => {
+    const animation = player.loadAnimation({
+      container: element,
+      renderer: "svg",
+      loop: false,
+      autoplay: false,
+      path: `${USE_ANIMATIONS_BASE}${iconName}.json`,
+      rendererSettings: { preserveAspectRatio: "xMidYMid meet", progressiveLoad: true },
+    });
+    element.classList.add("is-loaded");
+    if (interaction === "hover-replay") {
+      const replay = () => animation.goToAndPlay(0, true);
+      element.addEventListener("pointerenter", replay, { passive: true });
+      element.addEventListener("focus", replay);
+    }
+    return animation;
+  }).catch((error) => {
+    console.warn(`Animated icon "${iconName}" unavailable; keeping its static fallback.`, error);
+    return null;
+  });
+}
+
 function initShell() {
   const header = document.querySelector("#site-header");
   const footer = document.querySelector("#site-footer");
@@ -309,13 +349,30 @@ function initShell() {
 
   const menuToggle = siteHeader?.querySelector(".menu-toggle");
   const menu = siteHeader?.querySelector(".nav-menu");
+  let menuAnimation = null;
   const setMenuOpen = (isOpen) => {
     if (!menuToggle || !menu) return;
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+    if (menuAnimation) {
+      menuAnimation.setDirection(isOpen ? 1 : -1);
+      menuAnimation.play();
+    }
     menuToggle.setAttribute("aria-label", isOpen ? "Close page navigation" : "Open page navigation");
     menu.inert = !isOpen;
     siteHeader.classList.toggle("menu-open", isOpen);
   };
+  const menuIcon = menuToggle?.querySelector('[data-ua-icon="menu"]');
+  if (menuIcon) mountUseAnimation(menuIcon, "menu").then((animation) => { menuAnimation = animation; });
+  document.querySelectorAll(".home-text-link").forEach((link) => {
+    if (link.querySelector('[data-ua-icon="arrow-right"]')) return;
+    const icon = document.createElement("span");
+    icon.className = "ua-icon";
+    icon.dataset.uaIcon = "arrow-right";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "→";
+    link.append(icon);
+    mountUseAnimation(icon, "arrow-right", "hover-replay");
+  });
   menuToggle?.addEventListener("click", () => {
     setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
   });
