@@ -1,3 +1,11 @@
+## [1.2.2] - 2026-12-18
+
+### Changed
+- Hid the unfinished Shop page from the shared hamburger navigation; the page and its underlying content remain intact.
+
+### Validation
+- Confirmed the shared page-navigation list no longer includes Shop. Footer links and the Shop page itself are unchanged.
+
 ## [1.2.1] - 2026-12-18
 
 ### Changed
