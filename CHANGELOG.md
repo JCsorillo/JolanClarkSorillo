@@ -1,3 +1,12 @@
+## [1.5.3] - 2026-12-19
+
+### Fixed
+- Removed the accidental `page-home` class from both Portfolio routes; it was applying homepage-only layout and surface styling to the Portfolio body.
+- Removed the gray intro tile treatment so the Portfolio introduction sits directly on the page background.
+- Flattened the four portfolio highlight blocks into a clean two-column editorial strip with subtle separators rather than individual gray boxes.
+- Corrected the mismatched closing tag for the intro aside.
+- Refreshed the Portfolio palette stylesheet cache versions.
+
 ## [1.5.2] - 2026-12-19
 
 ### Fixed
