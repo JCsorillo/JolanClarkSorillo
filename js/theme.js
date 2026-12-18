@@ -18,14 +18,30 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 <ellipse class="lamp-direct-shadow" cx="105" cy="220" rx="48" ry="8"/><path class="lamp-direct-base" d="M61 215 Q105 202 149 215 Q105 229 61 215Z"/>
 <path class="lamp-direct-arm" d="M105 207 L82 132 L119 82"/><circle class="lamp-direct-joint" cx="82" cy="132" r="6"/>
 <path class="lamp-direct-shade" d="M83 49 Q119 28 155 49 L170 81 Q119 98 68 81Z"/><path class="lamp-direct-shade-edge" d="M68 81 Q119 98 170 81"/>
-<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Tap to change website color"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
+<g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Pull to turn the lights off"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
 </svg>
 </div>
 <div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Ocean Studio</span><span class="lamp-direct-index" data-lamp-index>01 / 07</span></div>
+<button type="button" class="lamp-direct-color" data-lamp-color>Change color</button>
 <p class="lamp-direct-hint" data-lamp-hint>Pull the cord to switch the site's color mix.</p>
 </section>`;
+function placeHomeSlot(){
+ const slot=document.querySelector("[data-home-lamp-slot]");if(!slot||document.body.dataset.page!=="home")return;
+ const narrow=window.matchMedia("(max-width: 899px)");
+ if(!slot._home)slot._home={parent:slot.parentElement,next:slot.nextElementSibling};
+ const apply=()=>{
+  let sec=document.getElementById("lamp-section");
+  if(narrow.matches){
+   const faq=document.getElementById("faq-section");
+   if(!sec){sec=document.createElement("section");sec.id="lamp-section";sec.className="container section lamp-mobile-section";sec.setAttribute("aria-label","Lights and color");(faq?faq.before(sec):document.querySelector("main").append(sec))}
+   sec.append(slot);
+  }else if(slot._home.parent&&slot.parentElement!==slot._home.parent){slot._home.parent.insertBefore(slot,slot._home.next&&slot._home.next.parentElement===slot._home.parent?slot._home.next:null);sec&&sec.remove()}
+ };
+ apply();narrow.addEventListener?.("change",apply);
+}
 function mount(){
  if(!document.body||document.querySelector("[data-lamp-widget]"))return;
+ placeHomeSlot();
  const homeSlot=document.body.dataset.page==="home"?document.querySelector("[data-home-lamp-slot]"):null;
  const shopSlot=document.body.dataset.page==="shop"?document.querySelector("[data-shop-lamp-slot]"):null;
  const leisureSlot=document.body.dataset.page==="entertainment"?document.querySelector("[data-leisure-lamp-slot]"):null;
@@ -40,7 +56,10 @@ function mount(){
  else target.insertAdjacentHTML(admin||homeSlot||shopSlot||leisureSlot||pageSlot?"beforeend":"afterbegin",markup);
  const widget=target.querySelector("[data-lamp-widget]");
  if(admin&&!mobileAdmin)widget.classList.add("lamp-admin-display");
- const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
+ const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]"),colorBtn=widget.querySelector("[data-lamp-color]");
+ const lightsOn=()=>!window.__jcsLights||window.__jcsLights.isOn();
+ const act=()=>{if(admin||!window.__jcsLights)advance();else window.__jcsLights.toggle()};
+ function hintText(){if(admin)return mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";if(!lightsOn())return mobile.matches?"Lights are off. A reading light follows your scroll; drag to aim it. Tap the cord or the button to switch back on.":"Lights are off. Your mouse is the flashlight. Pull the cord or press Esc to switch back on.";return mobile.matches?"Tap the lamp's pull cord to turn the lights off.":"Pull the cord to turn the lights off. Your mouse becomes a flashlight."}
  let startY=null,delta=0,dragged=false,suppressClick=false;
  function apply(id,persist=true){
   selected=id;const accent=id==="auto"?AUTO:id;document.documentElement.dataset.accent=accent;
@@ -48,17 +67,19 @@ function mount(){
   name.textContent=id==="auto"?"Default: "+nameOf(AUTO):nameOf(id);
   index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
   widget.style.setProperty("--lamp-color",colorOf(accent));
-  hint.textContent=mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";
+  hint.textContent=hintText();
   if(!motion.matches){widget.classList.remove("lamp-direct-flash");void widget.offsetWidth;widget.classList.add("lamp-direct-flash")}
  }
  function advance(){const n=(PALETTES.findIndex(([id])=>id===selected)+1)%PALETTES.length;apply(PALETTES[n][0])}
  function reset(){widget.classList.remove("is-pulling");cord.style.transform=""}
  cord.addEventListener("pointerdown",e=>{if(mobile.matches)return;startY=e.clientY;delta=0;dragged=false;cord.setPointerCapture?.(e.pointerId);widget.classList.add("is-pulling","is-dragging");e.preventDefault()});
  cord.addEventListener("pointermove",e=>{if(startY===null)return;delta=Math.max(0,Math.min(90,e.clientY-startY));if(delta>8)dragged=true;cord.style.transform=`translateY(${delta}px)`});
- cord.addEventListener("pointerup",()=>{if(startY===null)return;const pulled=delta>12;startY=null;if(pulled){advance();widget.classList.add("lamp-direct-pulled") }suppressClick=dragged;reset();window.setTimeout(()=>{suppressClick=false;widget.classList.remove("lamp-direct-pulled")},450)});
+ cord.addEventListener("pointerup",()=>{if(startY===null)return;const pulled=delta>12;startY=null;if(pulled){act();widget.classList.add("lamp-direct-pulled") }suppressClick=dragged;reset();window.setTimeout(()=>{suppressClick=false;widget.classList.remove("lamp-direct-pulled")},450)});
  cord.addEventListener("pointercancel",()=>{startY=null;reset()});
- cord.addEventListener("click",()=>{if(suppressClick)return;advance();widget.classList.add("lamp-direct-pulled");window.setTimeout(()=>widget.classList.remove("lamp-direct-pulled"),420)});
- cord.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();advance()}});
+ cord.addEventListener("click",()=>{if(suppressClick)return;act();widget.classList.add("lamp-direct-pulled");window.setTimeout(()=>widget.classList.remove("lamp-direct-pulled"),420)});
+ cord.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}});
+ if(colorBtn){if(!admin)colorBtn.hidden=false;else colorBtn.hidden=true;colorBtn.addEventListener("click",advance)}
+ window.addEventListener("jcs:lights",()=>{hint.textContent=hintText();cord.setAttribute("aria-label",lightsOn()?"Pull to turn the lights off":"Pull to turn the lights on")});
  apply(selected,false);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
