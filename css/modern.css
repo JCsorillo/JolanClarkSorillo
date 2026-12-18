@@ -1627,3 +1627,21 @@ html body .site-footer .footer-legal-links button.cookie-preferences-button:focu
   box-shadow: none !important;
   color: var(--accent, currentColor) !important;
 }
+
+
+/* v4.17.0 — Remove the duplicated moving tools/skills ticker from the homepage.
+   The same capabilities are already covered in the Skills cards and resume;
+   the animated strip adds visual noise and clips its edge labels on mobile. */
+@media screen {
+  body.page-home .mx-marquee,
+  body[data-page="home"] .mx-marquee {
+    display: none !important;
+    block-size: 0 !important;
+    min-block-size: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+  }
+}
