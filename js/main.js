@@ -286,7 +286,7 @@ function loadUseAnimationsPlayer() {
   if (useAnimationsPlayerPromise) return useAnimationsPlayerPromise;
   useAnimationsPlayerPromise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js";
+    script.src = "https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie_light.min.js";
     script.async = true;
     script.onload = () => window.lottie?.loadAnimation ? resolve(window.lottie) : reject(new Error("Lottie player did not initialize"));
     script.onerror = () => reject(new Error("Lottie player could not be loaded"));
@@ -306,7 +306,8 @@ function mountUseAnimation(element, iconName, interaction = "click-toggle") {
       path: `${USE_ANIMATIONS_BASE}${iconName}.json`,
       rendererSettings: { preserveAspectRatio: "xMidYMid meet", progressiveLoad: true },
     });
-    element.classList.add("is-loaded");
+    animation.addEventListener("DOMLoaded", () => element.classList.add("is-loaded"));
+    animation.addEventListener("data_failed", () => element.classList.remove("is-loaded"));
     if (interaction === "hover-replay") {
       const replay = () => animation.goToAndPlay(0, true);
       element.addEventListener("pointerenter", replay, { passive: true });
@@ -314,6 +315,7 @@ function mountUseAnimation(element, iconName, interaction = "click-toggle") {
     }
     return animation;
   }).catch((error) => {
+    element.classList.remove("is-loaded");
     console.warn(`Animated icon "${iconName}" unavailable; keeping its static fallback.`, error);
     return null;
   });
