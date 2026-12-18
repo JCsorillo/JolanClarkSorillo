@@ -1,3 +1,14 @@
+## [1.3.0] - 2026-12-18
+
+### Changed
+- Restored a site-wide black-and-white visual system for both light and dark themes, regardless of previously saved accent selections.
+- Rebalanced visual depth: page backgrounds are the darkest layer, content cards are subtly lighter, and dialogs/popovers use the lightest raised surface.
+- Removed colored ambient washes and accent glows from shared surfaces; softened card borders, shadows, hover lift, and section dividers.
+- Refreshed the palette stylesheet cache on the main site routes.
+
+### Validation
+- Source-level checks confirm monochrome theme tokens and refreshed stylesheet references. Live browser/device rendering still requires deployment verification.
+
 ## [1.2.2] - 2026-12-18
 
 ### Changed
