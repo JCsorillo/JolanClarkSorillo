@@ -1,3 +1,24 @@
+## [1.5.0] - 2026-12-19
+
+### Added
+- Added an **Editorial Red** palette inspired by MaxiBestOf's restrained grayscale-and-red visual language: clean white/black canvases, neutral surfaces and a sparingly used `#E1220F` accent (softened to `#FF5949` in dark mode). Existing saved palette selections remain respected; the new palette is the default for visitors using Auto.
+- Integrated useAnimations' MIT-licensed Lottie menu toggle and hover-replay arrow icons into the shared header and homepage text links. Static SVG/text fallbacks remain if the player or animation asset cannot load.
+
+### Changed
+- Added subtle red emphasis to primary actions, active navigation and key editorial labels only when the Editorial palette is selected.
+- Updated shared theme, palette and script cache versions across public, admin, shop and game routes.
+
+### Accessibility and performance
+- Animated icons are skipped when `prefers-reduced-motion: reduce` is enabled.
+- Lottie player is loaded on demand, and animation failures preserve the static fallback.
+- No heavy scroll or WebGL effects were added; existing content and interactions remain intact.
+
+### References reviewed
+- useAnimations interaction patterns and MIT license; Details.so editorial and interaction inspiration; Smooothy drag/momentum slider principles; Annnimate reduced-motion and GPU-friendly motion guidance; Osmo hover and transition patterns; MaxiBestOf grayscale plus warm red palette.
+
+### Validation
+- Verified palette registration and default, theme token definitions for light/dark modes, useAnimations integration points, static fallbacks, and refreshed cache references. Browser/device visual QA and live deployment completion remain to be checked.
+
 ## [1.4.4] - 2026-12-19
 
 ### Changed
