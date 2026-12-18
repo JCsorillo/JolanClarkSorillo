@@ -1,3 +1,8 @@
+## [1.5.4] - 2026-12-19
+
+### Fixed
+- Bumped the homepage palette stylesheet cache key so mobile browsers actually load the workstation panel's existing explicit light/dark high-contrast rules. The stale cache key was keeping the previous near-black text styling visible on the dark hardware panel.
+
 ## [1.5.3] - 2026-12-19
 
 ### Fixed
