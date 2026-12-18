@@ -218,6 +218,20 @@ html, html[data-theme="light"], html[data-theme="dark"] {
 h1, h2, h3, h4, .faq-summary, summary { text-wrap: balance; }
 p, li, dd, blockquote, figcaption, .faq-answer { text-wrap: pretty; }
 """)
+out.append("""
+/* Flat page background: no glow, rings, dots or grid behind the content. */
+.mx-bg, .aurora-background, .home-bg-grid, .page-glow { display: none !important; }
+html body, html body[data-page] { background-image: none !important; background-color: var(--color-bg) !important; }
+html body::before, html body::after { background-image: none !important; display: none !important; }
+""")
+out.append("""
+/* Background, not border: filled cards lose their outline, glow and gradient sheen. */
+@media screen {
+  html body .glass-card, html body [class*="-card"]:not(.contact-stack-card):not(.about-photo-card):not(.dream-card):not(.cctv-card):not(.gmail-compose) {
+    border-color: transparent !important; box-shadow: none !important; background-image: none !important;
+  }
+}
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
