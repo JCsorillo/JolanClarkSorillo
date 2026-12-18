@@ -799,3 +799,141 @@ html body::before, html body::after { background-image: none !important; display
     bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+
+/* v1.4.0 — restrained color accents, dark-mode particles, lamp light and cleaner portfolio. */
+@media screen {
+  html[data-accent][data-theme="light"] {
+    --accent: #a97825 !important;
+    --accent-2: #3f8f8b !important;
+    --accent-3: #c18d37 !important;
+    --accent-ink: #ffffff !important;
+    --accent-soft: rgba(169,120,37,.12) !important;
+    --color-focus: #a97825 !important;
+  }
+  html[data-accent][data-theme="dark"] {
+    --accent: #e7bd68 !important;
+    --accent-2: #77c4bd !important;
+    --accent-3: #e7bd68 !important;
+    --accent-ink: #17130b !important;
+    --accent-soft: rgba(231,189,104,.14) !important;
+    --color-focus: #e7bd68 !important;
+  }
+
+  /* Hero services read as editorial text, not selected/highlighted blocks. */
+  html[data-accent] .page-home .hero-chips,
+  html[data-accent] .page-home .hero-chips li {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html[data-accent] .page-home .hero-chips { gap: .45rem 1.15rem !important; }
+  html[data-accent] .page-home .hero-chips li {
+    display: inline-flex !important;
+    padding: 0 !important;
+    color: var(--color-muted) !important;
+    font-weight: 600;
+  }
+  html[data-accent] .page-home .hero-chips li::before {
+    display: inline-block !important;
+    width: .38rem; height: .38rem;
+    border-radius: 50%;
+    background: var(--accent-2) !important;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent-2) 48%, transparent) !important;
+    animation: none !important;
+  }
+
+  /* Floating Message me dock: brighter translucent surface and clear CTA. */
+  html[data-accent] .mx-dock {
+    background: color-mix(in srgb, var(--color-raised) 88%, var(--accent) 12%) !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--color-border-strong)) !important;
+    color: var(--color-text) !important;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .38), 0 0 24px color-mix(in srgb, var(--accent) 10%, transparent) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+    backdrop-filter: blur(22px) saturate(145%) !important;
+  }
+  html[data-accent] .mx-dock a.is-primary {
+    background: var(--accent) !important;
+    color: var(--accent-ink) !important;
+    border-color: var(--accent) !important;
+    font-weight: 750;
+  }
+  html[data-accent] .mx-dock a:not(.is-primary) { color: var(--color-text) !important; }
+
+  /* Portfolio case studies: retain whitespace and hierarchy, lose nested boxes. */
+  body[data-page="portfolio"] main :where(.case-card,.inner-project-feature,.project-carousel-info,.project-directory-fallback-card) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body[data-page="portfolio"] main .case-card {
+    padding: clamp(1.15rem, 2.6vw, 1.8rem) 0 !important;
+    border-top: 1px solid var(--color-border-strong) !important;
+  }
+  body[data-page="portfolio"] main .case-card:last-child { border-bottom: 1px solid var(--color-border-strong) !important; }
+  body[data-page="portfolio"] main .project-carousel-info {
+    padding-inline: 0 !important;
+    border-top: 1px solid var(--color-border) !important;
+  }
+  body[data-page="portfolio"] main .project-directory-fallback-card {
+    border-top: 1px solid var(--color-border) !important;
+    padding: .9rem 0 !important;
+  }
+
+  /* Lamp: a soft pool of light behind the shade, with no enclosing card. */
+  .lamp-direct-scene::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 76%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--lamp-color, var(--accent)) 27%, transparent) 0%, color-mix(in srgb, var(--lamp-color, var(--accent)) 12%, transparent) 38%, transparent 72%);
+    filter: blur(20px);
+    opacity: .82;
+  }
+  .lamp-direct-beam {
+    inset: 0% 4% !important;
+    background: radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--lamp-color, var(--accent)) 30%, transparent), transparent 72%) !important;
+    filter: blur(16px) !important;
+    opacity: .9;
+  }
+  .lamp-direct-art { filter: drop-shadow(0 0 13px color-mix(in srgb, var(--lamp-color, var(--accent)) 34%, transparent)) !important; }
+
+  /* Admin console adopts the same accent system and stays legible on narrow screens. */
+  html[data-accent] body:has(.adm-shop-section) {
+    --accent: #d8aa55;
+    --accent2: #65b8b1;
+  }
+  .adm-shop-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: .7rem;
+    margin: .9rem 0 1.2rem;
+  }
+  .adm-shop-kpi {
+    min-width: 0;
+    padding: .95rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--panel2) 82%, var(--accent) 18%);
+  }
+  .adm-shop-kpi b { display:block; font-size:clamp(1.35rem,3vw,1.9rem); line-height:1.1; letter-spacing:-.04em; }
+  .adm-shop-kpi span { display:block; margin-top:.35rem; color:var(--muted); font-size:.78rem; }
+  .adm-shop-summary {
+    display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .8rem;
+    margin:.25rem 0 1rem; color:var(--muted); font-size:.82rem;
+  }
+  .adm-shop-summary strong { color:var(--text); }
+  @media(max-width:620px) {
+    .adm-shop-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+}
