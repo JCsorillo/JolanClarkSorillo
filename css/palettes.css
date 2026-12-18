@@ -628,7 +628,7 @@ html body::before, html body::after { background-image: none !important; display
     --color-accent: var(--accent) !important;
     --color-focus: #777777 !important;
   }
-  html[data-accent][data-theme="light"] {
+  html[data-accent]:not([data-accent="editorial"])[data-theme="light"] {
     --home-bg: #ffffff !important;
     --home-text: #111111 !important;
     --home-muted: #666666 !important;
@@ -652,7 +652,7 @@ html body::before, html body::after { background-image: none !important; display
     --shadow-modal: 0 18px 60px rgb(0 0 0 / .16) !important;
     color-scheme: light;
   }
-  html[data-accent][data-theme="dark"] {
+  html[data-accent]:not([data-accent="editorial"])[data-theme="dark"] {
     --home-bg: #090909 !important;
     --home-text: #f5f5f5 !important;
     --home-muted: #aaaaaa !important;
@@ -803,7 +803,7 @@ html body::before, html body::after { background-image: none !important; display
 
 /* v1.4.0 — restrained color accents, dark-mode particles, lamp light and cleaner portfolio. */
 @media screen {
-  html[data-accent][data-theme="light"] {
+  html[data-accent]:not([data-accent="editorial"])[data-theme="light"] {
     --accent: #a97825 !important;
     --accent-2: #3f8f8b !important;
     --accent-3: #c18d37 !important;
@@ -811,7 +811,7 @@ html body::before, html body::after { background-image: none !important; display
     --accent-soft: rgba(169,120,37,.12) !important;
     --color-focus: #a97825 !important;
   }
-  html[data-accent][data-theme="dark"] {
+  html[data-accent]:not([data-accent="editorial"])[data-theme="dark"] {
     --accent: #e7bd68 !important;
     --accent-2: #77c4bd !important;
     --accent-3: #e7bd68 !important;
@@ -943,7 +943,7 @@ html body::before, html body::after { background-image: none !important; display
    v1.3.0 marks the monochrome tokens !important, so this intentional color layer
    must also be important to win over those base declarations. */
 @media screen {
-  html[data-accent][data-theme="light"] {
+  html[data-accent]:not([data-accent="editorial"])[data-theme="light"] {
     --accent: #987020 !important;
     --accent-2: #347c76 !important;
     --accent-3: #b78335 !important;
@@ -956,7 +956,7 @@ html body::before, html body::after { background-image: none !important; display
     --color-accent: #987020 !important;
     --color-focus: #987020 !important;
   }
-  html[data-accent][data-theme="dark"] {
+  html[data-accent]:not([data-accent="editorial"])[data-theme="dark"] {
     --accent: #edc36f !important;
     --accent-2: #77c4bd !important;
     --accent-3: #e4b45b !important;
