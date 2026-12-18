@@ -4938,21 +4938,13 @@ html:has(body.page-home) {
 .page-home .home-availability,
 .page-home .home-local-time {
   display: inline-flex;
-  min-height: 2rem;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid var(--home-line);
-  border-radius: var(--radius-pill);
-  background: var(--home-card);
-}
-
-.page-home .availability-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: #24ad78;
-  box-shadow: 0 0 0 0.22rem color-mix(in srgb, #24ad78 16%, transparent);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .page-home .project-explorer {
