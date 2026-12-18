@@ -1,3 +1,16 @@
+## [1.2.1] - 2026-12-18
+
+### Changed
+- Removed decorative pulsing green status indicators from the homepage and live clock; availability and location information remain as plain text.
+- Flattened the homepage availability label to remove the glowing status-badge treatment.
+- Updated affected stylesheet cache versions.
+
+### Design alignment
+- Preserved the clock controls and page content while removing decorative glow and unnecessary pill treatment in line with the supplied videos.
+
+### Validation
+- Source-level checks only; live browser rendering and production deployment still require verification.
+
 ## [1.2.0] - 2026-12-18
 
 ### Improved
