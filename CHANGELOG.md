@@ -1,6 +1,15 @@
 ## [1.4.4] - 2026-12-19
 
 ### Changed
+- Removed the animated tools-and-skills ticker from the homepage. The same skills remain represented in the dedicated Skills cards and Resume, avoiding duplicated content and clipped, distracting motion on mobile.
+- Refreshed the homepage modern stylesheet cache version to `5.8.4`.
+
+### Validation
+- Verified the homepage requests the new stylesheet version and the stylesheet hides the ticker without removing the underlying skills content.
+
+## [1.4.4] - 2026-12-19
+
+### Changed
 - Removed the large animated tools-and-skills marquee from the homepage. Its repeated skill labels are already covered by the capability, experience, and project sections; removing the strip gives the page a calmer flow and avoids the oversized moving pill band shown in the mobile screenshot.
 - Refreshed the shared stylesheet cache version on public and admin routes so the removal is picked up by browsers.
 
