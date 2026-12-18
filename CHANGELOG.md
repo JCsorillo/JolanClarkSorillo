@@ -1,3 +1,10 @@
+## [1.5.2] - 2026-12-19
+
+### Fixed
+- Fixed the homepage remote-workstation section's dark-on-dark text. The panel, specification cards, headings, descriptions, and verification label now use explicit high-contrast colors in both light and dark modes.
+- Removed the green verification treatment from this section in favor of the restrained editorial red accent.
+- On narrow screens, workstation specification cards now use a single readable column with improved text wrapping and line height.
+
 ## [1.5.1] - 2026-12-19
 
 ### Fixed
