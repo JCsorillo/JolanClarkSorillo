@@ -556,3 +556,21 @@ html body.page-home .page-main > #lamp-section{order:9}
 .lamp-mobile-section .home-hero-lamp-slot{width:min(100%,16rem)!important;margin-inline:auto;justify-self:center;aspect-ratio:auto!important}
 @media print{.lights-overlay,.lights-switch{display:none!important}}
 
+
+/* Resume: name sits clear of the floating header; every card uses the same surface; plain hint text. */
+@media screen {
+  body[data-page="resume"] main.resume-page { padding-top: 6.25rem !important; }
+  html body[data-page="resume"] main #resume-print > section.resume-section {
+    background-color: var(--home-card, var(--color-raised)) !important;
+    background-image: linear-gradient(145deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 65%) !important;
+    border: 1px solid var(--home-line, var(--color-border)) !important;
+    box-shadow: none !important;
+  }
+  html body[data-page="resume"] main #resume-print > section.resume-section::before,
+  html body[data-page="resume"] main #resume-print > section.resume-section::after { background-image: none !important; box-shadow: none !important; }
+  html body[data-page="resume"] main #resume-print .print-note {
+    border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    padding: 0 !important; color: var(--color-muted) !important; font-size: .85rem !important;
+  }
+}
+
