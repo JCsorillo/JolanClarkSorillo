@@ -1,3 +1,14 @@
+## [1.4.2] - 2026-12-19
+
+### Fixed
+- Removed the outer framed panel from the Portfolio intro and flattened its note and highlight strip to match the border-light editorial layout.
+- Corrected invalid Portfolio intro markup by closing the semantic `aside` element correctly.
+- Changed the homepage location marker to the active warm accent without a glow.
+- Refreshed the shared stylesheet cache version across public and admin routes.
+
+### Validation
+- Verified the Portfolio `aside` has a matching closing tag and refreshed asset references are present on all canonical public routes and both admin entry points. Live device/browser visual QA remains outstanding.
+
 ## [1.4.1] - 2026-12-19
 
 ### Fixed
