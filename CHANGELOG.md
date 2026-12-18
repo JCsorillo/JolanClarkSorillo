@@ -1,3 +1,20 @@
+## [1.4.0] - 2026-12-19
+
+### Added
+- Introduced a restrained warm-gold and teal accent palette while retaining the black-and-white visual foundation.
+- Added a Shop Management inventory dashboard with live, draft, total-product, category, and affiliate-listing counts. Metrics are derived from the existing shop-list response; no sales or revenue figures are fabricated.
+- Added a soft, theme-aware pool of light behind the interactive desk lamp.
+
+### Fixed
+- Improved the floating mobile Message me action dock contrast and accent treatment.
+- Removed solid rectangular chip backgrounds from the homepage service labels.
+- Restored visible colored particle/star accents in dark mode through theme-aware accent tokens.
+- Reduced decorative borders and boxed surfaces across the portfolio case-study content.
+- Refreshed theme and shop-dashboard asset cache versions on public and admin routes.
+
+### Validation
+- Verified source references, shop metric rendering hooks, CSS brace balance, and cache-version updates across the affected pages. Live browser/device verification remains outstanding.
+
 ## [1.3.1] - 2026-12-19
 
 ### Fixed
