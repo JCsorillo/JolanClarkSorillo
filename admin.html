@@ -50,6 +50,14 @@
     <section id="adm-sec-shop" class="card adm-shop-section" aria-label="Shop manager">
       <div class="card-head"><div><p class="eyebrow">Store management</p><h2>Affiliate products</h2></div><button type="button" id="adm-shop-new" class="primary adm-new-product">＋ Add product</button></div>
       <div id="adm-shop-overview" class="adm-shop-overview" aria-label="Shop inventory summary"><div class="adm-shop-kpi"><b>—</b><span>Total products</span></div><div class="adm-shop-kpi"><b>—</b><span>Published</span></div><div class="adm-shop-kpi"><b>—</b><span>Drafts</span></div><div class="adm-shop-kpi"><b>—</b><span>Categories</span></div></div><p id="adm-shop-summary" class="adm-shop-summary" aria-live="polite">Loading shop inventory…</p>
+      <div class="adm-shop-controls" role="search" aria-label="Find and filter products">
+        <input id="adm-shop-search" type="search" autocomplete="off" placeholder="Search products or categories…" aria-label="Search shop products">
+        <select id="adm-shop-status-filter" aria-label="Filter products by status">
+          <option value="all">All products</option>
+          <option value="published">Published</option>
+          <option value="draft">Drafts only</option>
+        </select>
+      </div>
       <form id="adm-product-form" class="adm-product-form" hidden><input type="hidden" id="adm-product-id"><div class="adm-form-grid">
         <label>Product title<input id="adm-product-title" maxlength="90" required placeholder="Product name"></label>
         <label>Category<select id="adm-product-category" required>
