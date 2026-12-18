@@ -1,4 +1,4 @@
-/* Admin shop module v1.2.0 — inventory dashboard summary */
+/* Admin shop module v1.3.0 — inventory dashboard, search and status filters */
 (() => {
   const $ = id => document.getElementById(id);
   let items = [], refreshShop = null;
@@ -9,6 +9,35 @@
   const imageUrl = path => path ? "https://gngthfsnqsjynribsbsv.supabase.co/storage/v1/object/public/shop/" + path : "";
   const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const ask = (confirmAction, title, text, label) => confirmAction(title, text, label);
+  const applyShopFilters = (items) => {
+    const root = $("adm-shop-items");
+    if (!root) return;
+    const term = ($("adm-shop-search")?.value || "").trim().toLocaleLowerCase();
+    const status = $("adm-shop-status-filter")?.value || "all";
+    let shown = 0;
+    root.querySelectorAll(".adm-shop-item").forEach(card => {
+      const matchesText = !term || (card.dataset.search || "").includes(term);
+      const matchesStatus = status === "all" || card.dataset.status === status;
+      card.hidden = !(matchesText && matchesStatus);
+      if (!card.hidden) shown += 1;
+    });
+    let empty = root.querySelector(".adm-shop-filter-empty");
+    if (items.length && shown === 0) {
+      if (!empty) { empty = node("p", "adm-shop-filter-empty"); root.append(empty); }
+      empty.textContent = term ? "No products match your search and selected status." : "No products match this status filter.";
+      empty.hidden = false;
+    } else if (empty) empty.remove();
+
+    const summary = $("adm-shop-summary");
+    if (summary) {
+      const affiliates = items.filter(p => !!p.is_affiliate).length;
+      summary.replaceChildren();
+      summary.append(
+        node("strong", "", shown + " of " + items.length + " products"),
+        document.createTextNode(" shown · " + affiliates + " affiliate listings · Product questions are listed inside each product.")
+      );
+    }
+  };
   async function init(rpc, confirmAction, say, when) {
     const form = $("adm-product-form");
     if (!form) return;
@@ -37,6 +66,8 @@
       if (p.image_path) { const img = node("img"); img.src = imageUrl(p.image_path); img.alt = p.title + " product photo"; preview.append(img, node("span", "", "Current product photo")); preview.hidden = false; }
       form.scrollIntoView({ behavior: "smooth", block: "start" });
     };
+    $("adm-shop-search")?.addEventListener("input", () => applyShopFilters(items));
+    $("adm-shop-status-filter")?.addEventListener("change", () => applyShopFilters(items));
     async function load() {
       const data = await rpc({ action: "shop-list" }); items = data.items || [];
       const liveCount = items.filter(p => !!p.published).length;
@@ -64,6 +95,8 @@
       if (!items.length) { root.append(node("p", "adm-empty", "No products yet. Add your first affiliate recommendation.")); return; }
       for (const p of items) {
         const card = node("article", "adm-shop-item");
+        card.dataset.search = [p.title, p.category, p.description].filter(Boolean).join(" ").toLocaleLowerCase();
+        card.dataset.status = p.published ? "published" : "draft";
         const image = node("img", "adm-shop-thumb"); image.alt = p.title + " product photo"; image.loading = "lazy"; image.src = imageUrl(p.image_path); if (!p.image_path) image.hidden = true;
         const details = node("div", "adm-shop-details"), heading = node("div", "adm-shop-title");
         heading.append(node("strong", "", p.title), node("span", "adm-status " + (p.published ? "live" : "pend"), p.published ? "Published" : "Draft"));
@@ -85,6 +118,7 @@
           });
         }).catch(e => { list.textContent = e.message; });
       }
+      applyShopFilters(items);
     }
     refreshShop = load;
     categorySelect().addEventListener("change", () => {
