@@ -1177,3 +1177,39 @@ html body::before, html body::after { background-image: none !important; display
     .adm-shop-controls { grid-template-columns:minmax(0,1fr); }
   }
 }
+
+
+/* v1.4.2 — Flatten the actual Portfolio intro panel and align its semantic markup. */
+@media screen {
+  body[data-page="portfolio"] main .portfolio-page-intro {
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    padding-inline:0 !important;
+  }
+  body[data-page="portfolio"] main .portfolio-intro-note {
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    padding-inline:0 !important;
+  }
+  body[data-page="portfolio"] main .portfolio-stat-strip {
+    border-block:1px solid var(--color-border) !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  body[data-page="portfolio"] main .portfolio-stat {
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  html[data-accent] body.page-home .home-hero-meta span:first-child i {
+    background:var(--accent) !important;
+    box-shadow:none !important;
+  }
+}
