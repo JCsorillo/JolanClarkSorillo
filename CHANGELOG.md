@@ -1,3 +1,11 @@
+## [1.4.4] - 2026-12-19
+
+### Changed
+- Removed the oversized, continuously moving tools-and-skills marquee from the homepage flow. The same capabilities remain available in the Professional Capabilities strip and dedicated skills cards, where visitors can read them at their own pace.
+
+### Validation
+- Confirmed the homepage no longer contains the tools marquee and retains the professional capability and skill sections.
+
 ## [1.4.3] - 2026-12-19
 
 ### Fixed
