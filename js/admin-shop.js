@@ -76,14 +76,40 @@
       const affiliateCount = items.filter(p => !!p.is_affiliate).length;
       const overview = $("adm-shop-overview");
       if (overview) {
-        const values = [items.length, liveCount, draftCount, categoryCount];
-        const labels = ["Total products", "Published", "Drafts", "Categories"];
+        const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
+        const liveItems = items.filter(p => !!p.published);
+        const listed = liveItems.reduce((t, p) => t + (Number(p.price_php) || 0), 0);
+        const discounts = items.map(p => { const o = Number(p.price_note), n = Number(p.price_php); return Number.isFinite(o) && o > n && n > 0 ? (1 - n / o) * 100 : null; }).filter(v => v != null);
+        const avgDiscount = discounts.length ? Math.round(discounts.reduce((a, b) => a + b, 0) / discounts.length) : 0;
+        const tiles = [
+          [String(items.length), "Total products", ""], [String(liveCount), "Published", "good"], [String(draftCount), "Drafts", draftCount ? "warn" : ""],
+          [String(categoryCount), "Categories", ""], [peso(listed), "Listed value", ""], [avgDiscount + "%", "Average discount", ""]
+        ];
         overview.replaceChildren();
-        values.forEach((value, i) => {
-          const tile = node("div", "adm-shop-kpi");
-          tile.append(node("b", "", String(value)), node("span", "", labels[i]));
+        tiles.forEach(([value, label, tone]) => {
+          const tile = node("div", "adm-shop-kpi" + (tone ? " " + tone : ""));
+          tile.append(node("b", "", value), node("span", "", label));
           overview.append(tile);
         });
+        let insights = $("adm-shop-insights");
+        if (!insights) { insights = node("div", "adm-shop-insights"); insights.id = "adm-shop-insights"; overview.after(insights); }
+        insights.replaceChildren();
+        const byCat = {};
+        items.forEach(p => { const c = String(p.category || "Uncategorized").trim() || "Uncategorized"; byCat[c] = (byCat[c] || 0) + 1; });
+        const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const max = cats.length ? cats[0][1] : 1;
+        const chart = node("div", "adm-insight"); chart.append(node("h3", "", "Products by category"));
+        if (!cats.length) chart.append(node("p", "adm-meta", "Nothing to chart yet."));
+        cats.forEach(([name, count]) => {
+          const row = node("div", "adm-bar-row"); const bar = node("i"); bar.style.setProperty("--w", Math.max(6, Math.round(count / max * 100)) + "%");
+          const track = node("span", "adm-bar"); track.append(bar);
+          row.append(node("em", "", name), track, node("b", "", String(count))); chart.append(row);
+        });
+        const todo = items.flatMap(p => { const t = []; if (!p.published) t.push(["Draft", p.title, "Publish when ready"]); if (!p.image_path) t.push(["No photo", p.title, "Add a product photo"]); if (p.price_php == null) t.push(["No price", p.title, "Set a sale price"]); if (!p.link_url) t.push(["No link", p.title, "Add the store link"]); return t; }).slice(0, 5);
+        const attention = node("div", "adm-insight"); attention.append(node("h3", "", "Needs attention"));
+        if (!todo.length) attention.append(node("p", "adm-meta", items.length ? "All good. Every product has a photo, price and link." : "Add your first product to see tips here."));
+        todo.forEach(([tag, title, hint]) => { const row = node("div", "adm-todo-row"); row.append(node("span", "adm-status pend", tag), node("strong", "", title), node("em", "", hint)); attention.append(row); });
+        insights.append(chart, attention);
       }
       const summary = $("adm-shop-summary");
       if (summary) {

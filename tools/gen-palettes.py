@@ -232,6 +232,58 @@ out.append("""
   }
 }
 """)
+out.append("""
+/* v6.10 — Color back in: teal accent plus a warm highlight; legible floating bars; lamp glow; plain tags. */
+html { --warm: #f4b740; }
+html[data-theme="light"] { --warm: #b45309; }
+@media screen {
+  /* primary actions in the accent color */
+  html body .button:not(.button-secondary):not(.lights-switch), html body .primary { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink, #04222a) !important; }
+  html[data-theme="light"] body .button:not(.button-secondary), html[data-theme="light"] body .primary { color: #fff !important; }
+  /* a short accent bar under section titles */
+  .section-heading h2::after { content: ""; display: block; width: 2.4rem; height: 3px; margin-top: .65rem; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--warm)); }
+  /* tinted card surfaces */
+  html[data-theme="dark"] body .glass-card, html[data-theme="dark"] body [class*="-card"]:not(.contact-stack-card):not(.about-photo-card):not(.dream-card):not(.cctv-card):not(.gmail-compose) { background-color: color-mix(in srgb, var(--accent) 7%, var(--color-raised, #11181f)) !important; }
+  html[data-theme="light"] body .glass-card, html[data-theme="light"] body [class*="-card"]:not(.contact-stack-card):not(.about-photo-card):not(.dream-card):not(.cctv-card):not(.gmail-compose) { background-color: color-mix(in srgb, var(--accent) 8%, #ffffff) !important; box-shadow: 0 1px 2px rgb(var(--shadow-rgb, 15 35 55) / .08) !important; }
+  /* hero chips: plain text with a small warm dot, no boxes */
+  html body .hero-chips { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; padding: 0; margin: 1rem 0; list-style: none; }
+  html body .hero-chips li { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; border-radius: 0 !important; color: var(--color-muted) !important; font-size: .9rem; display: inline-flex; align-items: center; gap: .45rem; }
+  html body .hero-chips li::before { content: "" !important; width: .42rem; height: .42rem; border-radius: 50%; background: var(--warm) !important; animation: none !important; box-shadow: none !important; position: static !important; flex: none; }
+  /* moving marquee stars stay visible in both themes */
+  .mx-marquee-row span::before, .anime-tag::before { color: var(--warm) !important; text-shadow: none !important; }
+  /* floating header pill and cookie banner: lighter surface so text reads */
+  html body .site-header .nav-shell, html body .site-header.is-condensed .nav-shell { background: color-mix(in srgb, var(--color-bg) 80%, var(--color-text) 11%) !important; -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); border: 1px solid var(--color-border) !important; color: var(--color-text) !important; }
+  html body .cookie-consent-banner { background: color-mix(in srgb, var(--color-bg) 78%, var(--color-text) 14%) !important; border: 1px solid var(--color-border-strong) !important; color: var(--color-text) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  html body .cookie-consent-banner p, html body .cookie-consent-banner span { color: var(--color-text) !important; opacity: .92 !important; }
+  /* portfolio: no visible boxes or tag pills */
+  html body[data-page="portfolio"] .tag, html body[data-page="portfolio"] .project-preview-chip { background: none !important; border: 0 !important; padding: 0 .9rem 0 0 !important; color: var(--color-muted) !important; box-shadow: none !important; }
+  html body[data-page="portfolio"] .glass-card, html body[data-page="portfolio"] .product-detail, html body[data-page="portfolio"] .inner-project-feature, html body[data-page="portfolio"] .portfolio-stat-strip, html body[data-page="portfolio"] .case-note, html body[data-page="portfolio"] .bfar-capstone-card { border: 0 !important; box-shadow: none !important; }
+  html body[data-page="portfolio"] main > section, html body[data-page="portfolio"] .container { border-left: 0 !important; border-right: 0 !important; }
+  /* lamp glow: warm light spilling around the lamp when the lights are on */
+  .lamp-direct-beam { inset: -28% -22% !important; background: radial-gradient(ellipse at 50% 40%, rgb(255 214 120 / .62) 0, rgb(255 190 90 / .3) 26%, rgb(255 170 70 / .1) 48%, transparent 68%) !important; filter: blur(16px) !important; opacity: 1; animation: lamp-breathe 5.5s ease-in-out infinite; }
+  html[data-theme="light"] .lamp-direct-beam { background: radial-gradient(ellipse at 50% 40%, rgb(255 196 90 / .5) 0, rgb(255 180 70 / .22) 30%, transparent 66%) !important; }
+  .lamp-direct-art { filter: drop-shadow(0 0 16px rgb(255 205 110 / .6)) !important; }
+  html[data-lights="off"] .lamp-direct-beam { opacity: 0; animation: none; }
+  @keyframes lamp-breathe { 50% { opacity: .78; } }
+  @media (prefers-reduced-motion: reduce) { .lamp-direct-beam { animation: none; } }
+}
+""")
+out.append("""
+/* v6.11 Unslop: no glowing dots, no status pills, no glow buttons, no decorative arrows */
+.home-hero-meta i,
+.contact-availability::before,
+.vc-dot,
+.lamp-direct-dot,
+.mobility-entry-mark,
+.page-home .cctv-recording i { display: none !important; animation: none !important; box-shadow: none !important; }
+.tag[style], .hero-chips span[style] { background: none !important; border: 0 !important; padding-left: 0 !important; padding-right: 0 !important; color: var(--color-muted, var(--color-text)) !important; font-weight: 500 !important; }
+.button, .primary, .cookie-consent-banner button, .cookie-consent-banner .button { box-shadow: none !important; text-shadow: none !important; }
+.button:hover, .primary:hover { box-shadow: none !important; filter: brightness(1.06); }
+.button:focus-visible, .primary:focus-visible, .cookie-consent-banner button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.button::after, .primary::after, .btn-arrow, .button .arrow { content: none !important; display: none !important; }
+/* dark mode elevation: higher surfaces are lighter */
+html[data-theme="dark"] .cookie-consent-banner, html[data-theme="dark"] .site-header .nav-shell { background: color-mix(in srgb, var(--color-bg) 78%, #fff 14%); }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
