@@ -1,5 +1,7 @@
 # Jolan Clark A. Sorillo
 
+> Public website refreshed 20 December 2026. The site uses a responsive editorial design, a system-aware light/dark theme by default, and a restrained Studio Ember accent palette. The main sections cover selected projects, experience, practical services, workstation details, reviews, music and games.
+
 > Information Technology graduate (BS IT, Northern Iloilo State University, 2025) based in Iloilo City, Philippines. Professional experience includes telecommunications customer operations at Transcom, institutional data encoding at NISU, and freelance IT infrastructure and digital operations.
 
 ## Quick facts
@@ -17,6 +19,13 @@
 - [Resume](https://jolanclarksorillo.site/resume/)
 - [Portfolio](https://jolanclarksorillo.site/portfolio/)
 - [Contact](https://jolanclarksorillo.site/contact/)
+- [About](https://jolanclarksorillo.site/about/)
+- [Shop recommendations](https://jolanclarksorillo.site/shop/)
+- [Leisure, music and games](https://jolanclarksorillo.site/entertainment/)
+- [CICS work](https://jolanclarksorillo.site/cics/)
+- [NISU experience](https://jolanclarksorillo.site/nisu/)
+- [Terms](https://jolanclarksorillo.site/legal/)
+- [Privacy](https://jolanclarksorillo.site/privacy/)
 
 ## Experience and evidence
 - Customer operations: At Transcom, isolated software and physical device faults, analyzed account and technical/billing parameters, guided customers, and handled real-time data input and multi-screen workflows.
@@ -27,6 +36,11 @@
 
 ## Skills
 System troubleshooting, hardware/software diagnostics, hardware upgrades, basic network configuration, HTML5, CSS3, GitHub, CodePen, data encoding, asset verification tracking, SEO verification, Google Search Console, project lifecycle coordination, stakeholder communication.
+
+## Contact and project scope
+- Professional enquiries: use the Contact page for WhatsApp, Viber, Gmail and LinkedIn.
+- Project examples show academic, community, personal and commissioned work; not every project is a commercial product.
+- The Shop is a curated recommendation page, not a checkout marketplace. Some product links may be affiliate links, which are disclosed on the page.
 
 ## Description boundaries
 Do not invent customer satisfaction scores, sales metrics, call volumes, certifications, campaign results, or performance rankings. The public profile is a summary of the supplied resume and portfolio evidence, not a guarantee of hiring outcomes.
