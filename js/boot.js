@@ -1,20 +1,40 @@
-/* boot.js — runs first on every page: applies saved theme and colour palette before paint (no flash). */
+/* boot.js v6.1.0 — resolve system/light/dark and palette before first paint. */
 (function () {
-  var theme = null;
-  try { theme = localStorage.getItem("theme"); } catch (e) {}
-  if (theme !== "light" && theme !== "dark") {
-    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  var root = document.documentElement;
+  var preference = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function readMode() {
+    try {
+      var stored = localStorage.getItem("jcs_theme_mode");
+      return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    } catch (e) { return "system"; }
   }
-  document.documentElement.dataset.theme = theme;
-  /* Palettes are 2-3 colour mixes. "Auto" (no saved choice) picks the mix that suits the page:
-     shop -> Market Sunrise, leisure pages -> Neon Arcade, everything else -> Ocean Studio. */
-  var seg = (location.pathname.split("/")[1] || "").replace(/\.html$/, "");
-  var auto = "ocean";
-  var accent = auto, manual = false;
+  function applyMode() {
+    var mode = readMode();
+    root.dataset.themeMode = mode;
+    root.dataset.theme = mode === "system" ? (preference && preference.matches ? "dark" : "light") : mode;
+  }
   try {
-    var a = localStorage.getItem("jcs_accent");
-    if (/^(ocean|sunrise|neon|forest|aurora|rose|gold)$/.test(a)) { accent = a; manual = true; }
-  } catch (e) {}
-  document.documentElement.dataset.accent = accent;
-  document.documentElement.dataset.palette = manual ? "manual" : "auto";
+    var savedAccent = localStorage.getItem("jcs_accent");
+    var validAccent = /^(studio|ocean|sunrise|neon|forest|aurora|rose|gold)$/.test(savedAccent || "");
+    root.dataset.accent = validAccent ? savedAccent : "studio";
+    root.dataset.palette = validAccent ? "manual" : "auto";
+  } catch (e) {
+    root.dataset.accent = "studio";
+    root.dataset.palette = "auto";
+  }
+  applyMode();
+  if (preference) {
+    var onPreferenceChange = function () { if (readMode() === "system") applyMode(); };
+    if (preference.addEventListener) preference.addEventListener("change", onPreferenceChange);
+    else if (preference.addListener) preference.addListener(onPreferenceChange);
+  }
+  window.addEventListener("storage", function (event) {
+    if (event.key === "jcs_theme_mode" || event.key === "jcs_accent") {
+      if (event.key === "jcs_accent") {
+        root.dataset.accent = /^(studio|ocean|sunrise|neon|forest|aurora|rose|gold)$/.test(event.newValue || "") ? event.newValue : "studio";
+        root.dataset.palette = event.newValue ? "manual" : "auto";
+      }
+      applyMode();
+    }
+  });
 })();
