@@ -17,7 +17,7 @@
   --studio-ink: #191d20;
   --studio-muted: #60696d;
   --studio-line: rgb(25 31 34 / .10);
-  --studio-accent: #d74735;
+  --studio-accent: #E1220F;
   --studio-accent-soft: rgb(215 71 53 / .10);
   --studio-glass: rgb(255 255 255 / .78);
 }
@@ -62,7 +62,7 @@ html[data-theme="dark"] {
   --studio-ink: #f1f2ef;
   --studio-muted: #b0b8b8;
   --studio-line: rgb(239 243 240 / .10);
-  --studio-accent: #ff725f;
+  --studio-accent: #ff5949;
   --studio-accent-soft: rgb(255 114 95 / .13);
   --studio-glass: rgb(25 30 33 / .82);
   --color-bg: var(--studio-bg);
