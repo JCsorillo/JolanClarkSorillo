@@ -1274,7 +1274,7 @@ const runModule = () => {
     console.error("Could not load interactive page enhancements.", error);
   });
   import("./lights.js?v=1.0.0").catch(() => {});
-  import("./theme.js?v=7.9.0").catch((error) => {
+  import("./theme.js?v=7.9.1").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };
