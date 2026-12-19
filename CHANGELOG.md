@@ -1,3 +1,18 @@
+## [1.6.1] - 2026-12-20
+
+### Fixed
+- Rebuilt the shared contact-method deck as a readable, non-overlapping responsive list/accordion. Contact methods now use neutral theme surfaces rather than saturated brand-color slabs, and inactive card content no longer creates stacked overlap.
+- Corrected dark-mode Gmail/contact copy contrast, including the WhatsApp typing caption and action link foreground.
+- Removed the green availability badge treatment from the shared contact close in favor of neutral metadata.
+- Increased top spacing on inner-page content to prevent the fixed navigation capsule from covering page introductions.
+- Changed the default Studio accent from ember/terracotta to a clearer signal red; the system light/dark preference remains intact.
+- Refreshed the homepage and contact route stylesheet/script cache keys.
+
+### Validation
+- Verified the contact card DOM remains accessible and interactive, with existing destinations and contact details preserved.
+- Verified the stylesheet overrides remove absolute card stacking and force theme-aware foreground/background colors.
+- Source-level validation completed; physical-device visual QA remains pending.
+
 ## [1.6.0] - 2026-12-20
 
 ### Added
