@@ -1,3 +1,29 @@
+## [1.6.0] - 2026-12-20
+
+### Added
+- Added a shared Studio design layer across every public route, the portfolio aliases, project showcase, game pages, shop and private admin pages.
+- Introduced a restrained editorial visual system with warm neutral light mode, deep charcoal dark mode, a focused red accent, purposeful Bento layouts, selective glass surfaces and softer depth.
+- Added a consistent responsive type scale, spacing rhythm, interaction states, accessible focus treatment and reduced-motion handling.
+- Added an explicit light/dark color-scheme declaration to the site pages.
+
+### Changed
+- System appearance is now the first-run default for existing and new visitors; visitors can still choose Light or Dark manually from the theme control.
+- Refined the homepage's client-facing messaging and social preview copy without removing the music, games, reviews, project content or personal sections.
+- Reworked common public-page, legal-page and admin surfaces to rely on hierarchy and spacing instead of decorative borders and repeated panels.
+- Clarified the privacy policy's local-storage consent behavior and refreshed the terms contact guidance.
+- Expanded the XML sitemap to include Leisure, Games and the BFAR Estancia capstone page.
+
+### Design principles
+- Prioritize readable content, clear calls to action and proof of work over visual effects.
+- Use Bento grouping only for related information; keep long-form reading surfaces calm and uncluttered.
+- Reserve glass and soft elevation for navigation, overlays and a few high-value surfaces.
+- Preserve visible boundaries on inputs and controls, keyboard focus, responsive layouts and reduced-motion preferences.
+
+### Validation
+- Verified that the new shared stylesheet is linked from all live HTML routes and that the system-theme bootstrap cache is refreshed.
+- Updated the public policy pages, homepage social metadata and sitemap.
+- Automated browser/device QA, live visual review and final deployment checks remain pending; this release is not being represented as a completed 10/10 audit until those checks pass.
+
 ## [1.5.4] - 2026-12-19
 
 ### Fixed
