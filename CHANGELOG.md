@@ -4,6 +4,7 @@
 - Added a shared Studio design layer across every public route, the portfolio aliases, project showcase, game pages, shop and private admin pages.
 - Introduced a restrained editorial visual system with warm neutral light mode, deep charcoal dark mode, a focused red accent, purposeful Bento layouts, selective glass surfaces and softer depth.
 - Added a consistent responsive type scale, spacing rhythm, interaction states, accessible focus treatment and reduced-motion handling.
+- Added the Studio stylesheet to the PWA core cache and rotated the service-worker cache so installed copies can retrieve the new design offline.
 - Added an explicit light/dark color-scheme declaration to the site pages.
 
 ### Changed
