@@ -91,7 +91,7 @@ function renderFooter() {
           <nav class="footer-legal-links" aria-label="Legal links">
             <a href="/privacy/">Privacy Policy</a>
             <a href="/legal/">Terms &amp; Disclaimer</a>
-            <button class="cookie-preferences-button" type="button" data-open-cookie-preferences>Cookie preferences</button>
+            <button class="cookie-preferences-button" type="button" data-open-cookie-preferences>Media preferences</button>
           </nav>
         </div>
 
@@ -1130,7 +1130,9 @@ function initFloatingDock() {
 // v2.2.0
 function initConsent(forceOpen = false) {
   const facades = document.querySelectorAll("[data-spotify-facade]");
-  if (!facades.length) return;
+  const hasSpotifyPlayers = facades.length > 0;
+  // First-run consent appears where Spotify is offered; footer preferences work on every page.
+  if (!hasSpotifyPlayers && !forceOpen) return;
 
   const readConsent = () => {
     try {
@@ -1149,16 +1151,16 @@ function initConsent(forceOpen = false) {
         <aside class="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
           <div class="cookie-consent-copy">
             <span class="cookie-consent-eyebrow">YOUR PRIVACY</span>
-            <strong id="cookie-consent-title">Your cookie preferences</strong>
-            <p id="cookie-consent-description">Essential storage keeps this site working. Allow media cookies to load Spotify playlists. You can change this anytime.</p>
+            <strong id="cookie-consent-title">Spotify media preferences</strong>
+            <p id="cookie-consent-description">Spotify playlists stay blocked until you allow them. Your choice is saved in this browser and can be changed any time.</p>
           </div>
           <div class="cookie-consent-actions">
-            <button type="button" class="button button-secondary" data-cookie-choice="essential">Essential only</button>
-            <button type="button" class="button" data-cookie-choice="all">Accept cookies</button>
+            <button type="button" class="button button-secondary" data-cookie-choice="essential">Keep Spotify blocked</button>
+            <button type="button" class="button" data-cookie-choice="all">Allow Spotify players</button>
           </div>
         </aside>`);
       requestAnimationFrame(() => {
-        document.querySelector(".cookie-consent-banner [data-cookie-choice='all']")?.focus({ preventScroll: true });
+        document.querySelector(".cookie-consent-banner [data-cookie-choice='essential']")?.focus({ preventScroll: true });
       });
     }
   }
@@ -1176,7 +1178,7 @@ function handleCookieConsentClick(event) {
       document.querySelectorAll("[data-spotify-facade] iframe").forEach((frame) => {
         const facade = frame.parentElement;
         frame.remove();
-        facade.textContent = "Spotify players appear automatically after you accept media cookies.";
+        facade.textContent = "Spotify players are blocked. Open Media preferences to allow them.";
       });
     }
     return;
