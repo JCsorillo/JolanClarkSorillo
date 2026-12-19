@@ -1331,3 +1331,17 @@ body.page-home .home-hero-summary{max-width:58ch;color:var(--color-muted);font-s
 .site-footer a{color:var(--color-muted)}
 @media(max-width:760px){html{scroll-padding-top:5.5rem}body{overflow-x:clip}.page-main{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}body.page-home .home-hero{min-height:auto;padding-top:clamp(4.5rem,15vw,6.5rem)}body.page-home .home-hero h1{max-width:13ch;font-size:clamp(2.45rem,10.5vw,4rem);line-height:1.02}.section-heading{align-items:flex-start;flex-direction:column}.site-footer{padding-bottom:env(safe-area-inset-bottom)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Contrast repair: the mobile Resume / Message me dock uses a neutral high-contrast action,
+   not palette-specific ink that can collapse to near-black in dark mode. */
+@media(max-width:760px){
+  .mx-dock a.is-primary{
+    background:var(--color-text)!important;
+    border-color:var(--color-text)!important;
+    color:var(--color-bg)!important;
+    -webkit-text-fill-color:var(--color-bg)!important;
+    text-shadow:none!important;
+  }
+  .mx-dock a:not(.is-primary){color:var(--color-text)!important;-webkit-text-fill-color:var(--color-text)!important}
+}
