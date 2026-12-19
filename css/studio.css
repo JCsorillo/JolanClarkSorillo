@@ -1,4 +1,4 @@
-/* Jolan Studio system — v1.0.1
+/* Jolan Studio system — v1.0.2
    A restrained editorial system: strong type, generous space, purposeful Bento groupings,
    glass only where depth helps, and no decorative gradients or border clutter. */
 
@@ -485,4 +485,126 @@ html body .cookie-consent-banner {
 }
 @media (forced-colors: active) {
   html body :where(a,button,input,select,textarea):focus-visible { outline: 2px solid Highlight; }
+}
+
+
+/* v1.0.2 — contact stack and mobile header correction.
+   Keep brand colors out of the layout; make every contact method readable. */
+html body.page-inner .page-main {
+  padding-top: clamp(5.5rem, 8vw, 7rem);
+}
+html body .site-header {
+  background: var(--color-bg) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: 0 10px 28px rgb(0 0 0 / .16) !important;
+}
+html body .contact-stack-mount {
+  width: min(100%, 34rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+html body .contact-stack {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  width: 100%;
+  height: auto !important;
+}
+html body .contact-stack-card,
+html body .contact-stack-card.is-linkedin,
+html body .contact-stack-card.is-viber,
+html body .contact-stack-card.is-whatsapp,
+html body .contact-stack-card.is-gmail {
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-height: 4.25rem;
+  overflow: clip;
+  transform: none !important;
+  z-index: auto !important;
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: 1rem !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+html body .contact-stack-card.is-front {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--color-border-strong)) !important;
+  background: var(--color-raised) !important;
+}
+html body .contact-stack-card-header {
+  position: relative !important;
+  inset: auto !important;
+  display: flex;
+  width: 100%;
+  min-height: 4.25rem;
+  height: auto;
+  padding: 1rem 1.15rem;
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+}
+html body .contact-stack-card-header[hidden] { display: none !important; }
+html body .contact-stack-card:not(.is-front) .contact-stack-card-content { display: none !important; }
+html body .contact-stack-card.is-front .contact-stack-card-content {
+  display: flex;
+  height: auto;
+  min-height: 8rem;
+  padding: .2rem 1.15rem 1.15rem;
+  color: var(--color-text) !important;
+}
+html body .contact-stack-card-brand {
+  margin-bottom: .9rem;
+  color: var(--color-text) !important;
+}
+html body .contact-stack-card-brand .icon,
+html body .contact-stack-card-header .icon { color: currentColor; }
+html body .contact-stack-card-detail,
+html body .contact-stack-card-detail p { color: var(--color-muted) !important; }
+html body .contact-stack-card-detail .contact-card-number,
+html body .contact-stack-card-detail strong { color: var(--color-text) !important; }
+html body .contact-stack-card-action {
+  display: inline-flex;
+  min-height: 2.7rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: .8rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--accent) !important;
+  border-radius: .75rem;
+  background: var(--accent) !important;
+  color: var(--accent-ink, #fff) !important;
+  -webkit-text-fill-color: var(--accent-ink, #fff) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+html body .contact-stack-card-action:focus-visible,
+html body .contact-stack-card-header:focus-visible {
+  outline: 3px solid var(--color-focus, var(--accent));
+  outline-offset: 3px;
+}
+html body .contact-stack-card.is-gmail .contact-stack-card-header { color: var(--color-text) !important; }
+html body .contact-typing-copy { color: var(--color-muted) !important; }
+html body .contact-typing { background: var(--color-raised) !important; }
+html body .contact-typing i { background: var(--color-muted) !important; }
+html body .contact-availability {
+  border-color: var(--color-border-strong) !important;
+  color: var(--color-muted) !important;
+  background: transparent !important;
+}
+html body .contact-availability::before { display: none !important; }
+html body #jcl-topbar {
+  height: 2px;
+  background: var(--accent);
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  html body.page-inner .page-main { padding-top: 5.75rem; }
+  html body .contact-stack-mount { width: 100%; }
+  html body .contact-stack { gap: .55rem; }
+  html body .contact-stack-card { border-radius: .9rem !important; }
+  html body .contact-stack-card.is-front .contact-stack-card-content { min-height: 7rem; }
 }
