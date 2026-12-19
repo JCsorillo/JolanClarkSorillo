@@ -128,8 +128,8 @@
 
         <section id="what-i-collect" class="document-section">
           <h2>2. What I collect</h2>
-          <p>The site has no accounts, no advertising, no analytics scripts and no tracking pixels. Two small features do store data, described below.</p>
-          <p><strong>Visitor counter.</strong> The footer shows how many visitors and page views the site has had. To count each browser once, your browser keeps a random ID (not linked to your name or identity) and the site sends that ID to my database on Supabase. I store only the random ID and the time it was last counted. You can reset it with the cookie preferences button.</p>
+          <p>This site has no visitor accounts, advertising network, behavioural ad pixels or Google Analytics installation. It does use a limited first-party visitor counter, moderated reviews and optional third-party media embeds. The sections below explain what each feature stores and when an outside service is contacted.</p>
+          <p><strong>Visitor counter.</strong> The footer can show aggregated visitor totals. The browser generates a random identifier and sends it to the site’s Supabase function so repeat visits can be counted without asking for your name. The database stores that identifier and visit timestamps, not a profile tied to your real-world identity. You can clear the browser identifier using the privacy controls; a later visit will create a new one.</p>
           <p><strong>Reviews.</strong> If you submit a review, I store the name you type, your rating, your message and the same random ID (used only to limit spam). Reviews are hidden until I approve them. Please do not include contact details or anything private. Your browser also keeps a copy of your last review so you can see it while it waits for approval. To request review removal, contact me through any option on the Contact page and include enough detail to identify the review.</p>
 <p>The site is hosted on GitHub Pages. Like any web host, GitHub may process technical data such as your IP address and browser details when you load a page. I do not receive or control that data; it is covered by GitHub&rsquo;s own privacy statement.</p>
           <p>I publish ways to reach me (WhatsApp, Viber, Gmail and LinkedIn) on the Contact page so employers and clients can message me directly. Anything public on a website can be collected by automated tools, so expect an occasional unwanted message. The downloadable resume PDF was removed, and the HTML resume pages do not list my phone number or email address.</p>
@@ -142,22 +142,24 @@
 
         <section id="cookies" class="document-section">
           <h2>4. Cookies &amp; browser storage</h2>
-          <p>This site does not set its own cookies. It saves a few small settings in your browser&rsquo;s local storage so the site remembers you. They never leave your device:</p>
+          <p>The site does not set first-party HTTP cookies for its own preferences. It uses browser local storage for local settings and features. The theme and palette values normally stay on your device:</p>
           <ul>
-            <li><code>theme</code> &mdash; light or dark mode</li>
-            <li><code>jcs_accent</code> &mdash; the color palette you picked in the footer</li>
+            <li><code>jcs_theme_mode</code> &mdash; System, Light or Dark appearance preference</li>
+            <li><code>jcs_accent</code> &mdash; the color palette selected with the lamp control</li>
             <li><code>jcs_cookie_consent</code> &mdash; your choice on the cookie banner</li>
-            <li><code>jcs_install_prompt</code> &mdash; remembers that you have already been asked about installing the site as an app</li>
+            <li><code>jcs_install_prompt</code> &mdash; remembers whether the site has already offered an app-install prompt</li>
             <li><code>jcs_best_bughop</code>, <code>jcs_best_math</code> &mdash; your best scores in the built-in games</li>
+            <li><code>jcs_local_music_player_v1</code> &mdash; local music-player preferences</li>
           </ul>
           <p>If you install the site as an app or it works offline, your browser also keeps a cached copy of pages, styles and scripts so they can open without a connection. Music and video files are not cached. Clear this any time in your browser settings or use the buttons in section 8.</p>
-          <p>Spotify players load only if you choose &ldquo;Accept all&rdquo; on the cookie banner. Spotify may then set its own cookies. If you choose &ldquo;Essential only&rdquo;, no Spotify content loads.</p>
+          <p>Spotify embeds load only after you choose &ldquo;Accept cookies&rdquo; in the media-consent prompt. Spotify may then receive connection data and set its own cookies under its privacy policy. If you choose &ldquo;Essential only&rdquo;, Spotify embeds remain unloaded. You can change this choice through Cookie preferences in the site footer.</p>
         </section>
 
         <section id="third-parties" class="document-section">
           <h2>5. Third parties</h2>
-          <p>Some links take you to other services, including WhatsApp, Viber, Gmail, LinkedIn, GitHub and GitHub Pages demos (<code>jcsorillo.github.io</code>), Facebook, Instagram and Spotify. When you follow one, that service processes your activity under its own privacy terms and I do not control it. Once you follow a link, that service&rsquo;s own privacy policy applies and I do not control it. Fonts and icons on this site are served from this site itself, not from Google.</p>
-          <p>Supabase hosts the database for the visitor counter and reviews (data stored in the Asia-Pacific region). The site connects to it directly from your browser only on pages that show the counter or reviews.</p>
+          <p>This site links to WhatsApp, Viber, Gmail, LinkedIn, GitHub, GitHub Pages demos (<code>jcsorillo.github.io</code>), Facebook, Instagram and Spotify. When you follow a link or load an approved embed, the relevant provider may receive technical information such as your IP address, browser details and the page or media requested. Those services operate under their own privacy terms. Core fonts and interface icons are served locally.</p>
+          <p>Supabase hosts the visitor-counter, review and Shop discussion data in its Tokyo region (ap-northeast-1). The browser contacts the site’s Supabase Edge Function for these features. Reviews are moderated before public display; Shop questions are protected by rate limits and older discussions are only shown for a limited period.</p>
+          <p>The navigation’s small animated icons use the Lottie player from jsDelivr and animation data from useAnimations.com. These resources are loaded for interface controls; a static fallback remains available if animation data cannot be fetched.</p>
           <p>YouTube (Google) provides the old video edits on the portfolio page. The small preview pictures load from YouTube&rsquo;s image servers when the section is on screen. A video itself only loads, from the privacy-enhanced youtube-nocookie.com address, after you press play.</p>
         </section>
 
@@ -184,7 +186,7 @@
         <section id="policy-updates" class="document-section">
           <h2>9. Updates &amp; contact</h2>
           <p>I will update this page when the site&rsquo;s features change, for example if analytics or a counter is ever added. The date below always shows the latest version.</p>
-          <p><strong>Last updated:</strong> December 10, 2026</p>
+          <p><strong>Last updated:</strong> December 20, 2026</p>
           <p>Questions: use any of the contact options on the Contact page.</p>
         </section>
       </article>
