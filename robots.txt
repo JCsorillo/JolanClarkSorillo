@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /media/music/
+Disallow: /admin/
+Disallow: /admin.html
 
 # AI search and assistant crawlers (explicitly allowed)
 User-agent: GPTBot
