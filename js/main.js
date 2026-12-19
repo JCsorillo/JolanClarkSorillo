@@ -24,11 +24,11 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "'": "&#39;",
 }[char]));
 
-const themeIcon = (theme) => iconSvg(theme === "dark" ? "sun" : "moon");
+const themeIcon = (mode) => iconSvg(mode === "dark" ? "sun" : mode === "light" ? "moon" : "sparkles");
 const homeAnchor = (id) => `${document.body?.dataset.page === "home" ? "" : "/"}#${id}`;
 
 function renderHeader() {
-  const currentTheme = document.documentElement.dataset.theme;
+  const currentThemeMode = document.documentElement.dataset.themeMode || "system";
   const pageLinks = pages.map(([href, label, page]) =>
     `<a href="${href}"${document.body?.dataset.page === page ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("");
@@ -37,7 +37,7 @@ function renderHeader() {
       <div class="nav-shell">
         <a class="brand" href="/#home" aria-label="Jolan Clark A. Sorillo home"><span>Jolan</span></a>
         <div class="nav-actions">
-          <button class="theme-toggle" type="button" aria-label="Switch to ${currentTheme === "dark" ? "light" : "dark"} theme" aria-pressed="${currentTheme === "dark"}">${themeIcon(currentTheme)}</button>
+          <button class="theme-toggle" type="button" aria-label="Color theme: ${currentThemeMode}. Activate to change mode." title="Color theme: ${currentThemeMode}" aria-pressed="${currentThemeMode !== "system"}">${themeIcon(currentThemeMode)}</button>
           <button class="menu-toggle" type="button" aria-label="Open page navigation" aria-expanded="false" aria-controls="primary-navigation">
             <span class="ua-icon" data-ua-icon="menu" aria-hidden="true"><svg class="ua-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>
           </button>
@@ -333,18 +333,39 @@ function initShell() {
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = getComputedStyle(document.body).getPropertyValue("--color-bg").trim();
   };
-  const applyTheme = (theme) => {
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("theme", theme); } catch {}
+  const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
+  const readThemeMode = () => {
+    try {
+      const value = localStorage.getItem("jcs_theme_mode");
+      return value === "light" || value === "dark" || value === "system" ? value : "system";
+    } catch { return "system"; }
+  };
+  let themeMode = readThemeMode();
+  const resolvedTheme = (mode) => mode === "system" ? (themePreference.matches ? "dark" : "light") : mode;
+  const applyThemeMode = (mode, persist = true) => {
+    themeMode = mode;
+    const root = document.documentElement;
+    root.dataset.themeMode = mode;
+    root.dataset.theme = resolvedTheme(mode);
+    if (persist) {
+      try { localStorage.setItem("jcs_theme_mode", mode); } catch {}
+    }
     setThemeColor();
     document.querySelectorAll(".theme-toggle").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(theme === "dark"));
-      btn.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
-      btn.innerHTML = themeIcon(theme);
+      const label = mode === "system" ? "System (follows your device)" : mode === "dark" ? "Dark" : "Light";
+      btn.setAttribute("aria-pressed", String(mode !== "system"));
+      btn.setAttribute("aria-label", "Color theme: " + label + ". Activate to change mode.");
+      btn.setAttribute("title", "Color theme: " + label);
+      btn.innerHTML = themeIcon(mode);
     });
   };
   let themeTransitionRunning = false;
-  setThemeColor();
+  applyThemeMode(themeMode, false);
+  const onSystemThemeChange = () => {
+    if (themeMode === "system") applyThemeMode("system", false);
+  };
+  if (themePreference.addEventListener) themePreference.addEventListener("change", onSystemThemeChange);
+  else if (themePreference.addListener) themePreference.addListener(onSystemThemeChange);
   const updateHeader = () => siteHeader?.classList.toggle("is-condensed", window.scrollY > 24);
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
@@ -401,11 +422,12 @@ function initShell() {
   document.addEventListener("click", (event) => {
     const toggle = event.target.closest(".theme-toggle");
     if (!toggle) return;
-    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    const nextMode = themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system";
+    const nextTheme = resolvedTheme(nextMode);
     const root = document.documentElement;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (typeof document.startViewTransition !== "function" || prefersReducedMotion || themeTransitionRunning) {
-      applyTheme(nextTheme);
+      applyThemeMode(nextMode);
       return;
     }
 
@@ -428,10 +450,10 @@ function initShell() {
     };
     let transition;
     try {
-      transition = document.startViewTransition(() => applyTheme(nextTheme));
+      transition = document.startViewTransition(() => applyThemeMode(nextMode));
     } catch (error) {
       clearTransitionState();
-      applyTheme(nextTheme);
+      applyThemeMode(nextMode);
       console.warn("Theme view transition failed; applying the theme without animation.", error);
       return;
     }
@@ -1250,7 +1272,7 @@ const runModule = () => {
     console.error("Could not load interactive page enhancements.", error);
   });
   import("./lights.js?v=1.0.0").catch(() => {});
-  import("./theme.js?v=7.8.0").catch((error) => {
+  import("./theme.js?v=7.9.0").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };
