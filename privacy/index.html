@@ -146,14 +146,14 @@
           <ul>
             <li><code>jcs_theme_mode</code> &mdash; System, Light or Dark appearance preference</li>
             <li><code>jcs_accent</code> &mdash; the color palette selected with the lamp control</li>
-            <li><code>jcs_cookie_consent</code> &mdash; your choice on the cookie banner</li>
+            <li><code>jcs_cookie_consent</code> &mdash; whether Spotify players may load. This legacy-named value is stored in local storage; it is not a first-party HTTP cookie.</li>
             <li><code>jcs_install_prompt</code> &mdash; remembers whether the site has already offered an app-install prompt</li>
             <li><code>jcs_best_bughop</code>, <code>jcs_best_math</code> &mdash; your best scores in the built-in games</li>
             <li><code>jcs_local_music_player_v1</code> &mdash; local music-player preferences</li>
             <li><code>jcs_pending_review</code> &mdash; a temporary copy of your last review while it awaits moderation</li>
           </ul>
           <p>If you install the site as an app or it works offline, your browser also keeps a cached copy of pages, styles and scripts so they can open without a connection. Music and video files are not cached. Clear this any time in your browser settings or use the buttons in section 8.</p>
-          <p>Spotify embeds load only after you choose &ldquo;Accept cookies&rdquo; in the media-consent prompt. Spotify may then receive connection data and set its own cookies under its privacy policy. If you choose &ldquo;Essential only&rdquo;, Spotify embeds remain unloaded. You can change this choice through Cookie preferences in the site footer.</p>
+          <p>Spotify embeds load only after you choose &ldquo;Allow Spotify players&rdquo; in the media-preferences prompt. Spotify may then receive connection data and set its own cookies under its privacy policy. If you choose &ldquo;Keep Spotify blocked&rdquo;, the embeds remain unloaded. You can review this choice through Media preferences in the site footer. The preference is stored locally in your browser.</p>
         </section>
 
         <section id="third-parties" class="document-section">
@@ -178,7 +178,7 @@
           <h2>8. Your choices</h2>
           <p>You can reset what this site saved in your browser:</p>
           <p class="privacy-actions">
-            <button type="button" class="button button-secondary" data-reset-cookie-choice>Reset cookie choice</button>
+            <button type="button" class="button button-secondary" data-reset-cookie-choice>Reset Spotify preference</button>
             <button type="button" class="button button-secondary" data-clear-site-settings>Clear all saved settings</button>
           </p>
           <p role="status" aria-live="polite" data-privacy-status></p>
