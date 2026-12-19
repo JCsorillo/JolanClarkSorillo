@@ -4,6 +4,12 @@
   var preference = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function readMode() {
     try {
+      // Existing visitors start on the device preference after the Studio redesign.
+      // A manual choice remains available from the theme control afterwards.
+      if (localStorage.getItem("jcs_theme_system_migrated_v1") !== "1") {
+        localStorage.setItem("jcs_theme_mode", "system");
+        localStorage.setItem("jcs_theme_system_migrated_v1", "1");
+      }
       var stored = localStorage.getItem("jcs_theme_mode");
       return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
     } catch (e) { return "system"; }
