@@ -2,7 +2,7 @@
    Network-first for pages, styles, scripts and data so updates show up right away;
    the cache is only a fallback when the visitor is offline. Music and video are never cached. */
 const CACHE = "jcs-v6.13.0";
-const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js", "/js/loader.js", "/css/loader.css", "/css/palettes.css", "/css/theme.css", "/css/overhaul.css", "/css/studio.css", "/js/theme.js"];
+const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js", "/js/loader.js", "/css/loader.css", "/css/palettes.css", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.1", "/js/theme.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
