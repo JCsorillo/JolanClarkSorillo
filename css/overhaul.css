@@ -1345,3 +1345,9 @@ body.page-home .home-hero-summary{max-width:58ch;color:var(--color-muted);font-s
   }
   .mx-dock a:not(.is-primary){color:var(--color-text)!important;-webkit-text-fill-color:var(--color-text)!important}
 }
+
+
+/* Detail pass: quiet the ambient effects and let the content carry the page. */
+:root{--color-border:color-mix(in srgb,var(--color-text) 8%,transparent);--color-border-strong:color-mix(in srgb,var(--color-text) 15%,transparent)}
+.aurora-background{opacity:.12}
+.cursor-glow,.mx-cursor{display:none!important}
