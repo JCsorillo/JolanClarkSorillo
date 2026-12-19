@@ -758,3 +758,36 @@
   .ua-icon svg path[stroke^="rgb"] { stroke:currentColor !important; }
   .ua-icon svg path[fill="rgb(0,0,0)"] { fill:currentColor !important; }
 }
+
+
+/* Studio Ember — coral, mineral teal and calm neutral surfaces. */
+@media screen {
+  html[data-accent="studio"] {
+    --accent:#d94f3d; --accent-2:#287c75; --accent-3:#c88b52;
+    --accent-ink:#fff; --accent-soft:rgba(217,79,61,.10); --glow:rgba(217,79,61,.25);
+    --home-bg:#f4f5f3; --home-text:#172126; --home-muted:#58666d; --home-line:rgba(23,33,38,.12); --home-card:#fff;
+    --inner-bg:#f4f5f3; --inner-text:#172126; --inner-muted:#58666d; --inner-line:rgba(23,33,38,.12); --inner-card:#fff;
+    --color-bg:#f4f5f3; --color-surface:#fff; --color-raised:#eef1ef; --color-surface-fallback:#fff;
+    --color-border:rgba(23,33,38,.10); --color-border-strong:rgba(23,33,38,.18);
+    --color-text:#172126; --color-muted:#58666d; --color-nav:rgba(250,251,250,.92);
+    --color-nav-scrolled:rgba(250,251,250,.98); --color-footer:#ecefed;
+    --color-link:#a83428; --color-accent:#d94f3d; --color-focus:#b93b2f;
+    --color-button-bg:#d94f3d; --color-accent-contrast:#fff;
+    --mix:linear-gradient(135deg,#d94f3d,#287c75); --mix-soft:linear-gradient(135deg,rgba(217,79,61,.10),rgba(40,124,117,.07));
+    color-scheme:light;
+  }
+  html[data-accent="studio"][data-theme="dark"] {
+    --accent:#ff7968; --accent-2:#78c6ba; --accent-3:#e2b078;
+    --accent-ink:#fff; --accent-soft:rgba(255,121,104,.14); --glow:rgba(255,121,104,.28);
+    --home-bg:#0d1215; --home-text:#f2f5f3; --home-muted:#aab6b8; --home-line:rgba(239,246,243,.13); --home-card:#151d21;
+    --inner-bg:#0d1215; --inner-text:#f2f5f3; --inner-muted:#aab6b8; --inner-line:rgba(239,246,243,.13); --inner-card:#151d21;
+    --color-bg:#0d1215; --color-surface:#151d21; --color-raised:#1d272c; --color-surface-fallback:#151d21;
+    --color-border:rgba(239,246,243,.10); --color-border-strong:rgba(239,246,243,.17);
+    --color-text:#f2f5f3; --color-muted:#aab6b8; --color-nav:rgba(13,18,21,.90);
+    --color-nav-scrolled:rgba(13,18,21,.97); --color-footer:#121a1e;
+    --color-link:#ff9a8d; --color-accent:#ff7968; --color-focus:#ff9a8d;
+    --color-button-bg:#d94f3d; --color-accent-contrast:#fff;
+    --mix:linear-gradient(135deg,#ff7968,#78c6ba); --mix-soft:linear-gradient(135deg,rgba(255,121,104,.15),rgba(120,198,186,.08));
+    color-scheme:dark;
+  }
+}
