@@ -6,8 +6,7 @@
   const ENDPOINT = URL + "/functions/v1/admin-console";
   const H = { "Content-Type": "application/json", apikey: KEY };
   const $ = (id) => document.getElementById(id);
-  let session = "";
-  try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch { /* ignore */ }
+  let session = ""; /* Theme preference is resolved consistently by boot.js. */
 
   const rpc = async (body) => {
     const headers = { ...H };
