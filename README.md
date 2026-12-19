@@ -1,14 +1,23 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 5.3.0
+**Current version:** 6.12.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
 **Typical response time:** ~24 hours
 
-A personal professional portfolio hosted on GitHub Pages, showcasing IT support, customer operations, AI-assisted web and app projects, practical SEO work, and selected recommendations. The site uses plain HTML, CSS, and vanilla JavaScript with no framework or build step.
+A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### Current design and quality baseline — v6.12.0
+
+- Shared Studio UI layer in `css/overhaul.css`: editorial typography, restrained Bento groupings, neutral surfaces, accessible controls, consistent responsive spacing, page-specific layouts and a reduced-motion fallback.
+- Studio Ember accent palette: coral and mineral teal over neutral light/dark surfaces. First-time visits follow the device appearance preference; visitors can explicitly choose System, Light or Dark.
+- A small navigation progress rail supports internal page changes without blocking initial rendering.
+- Admin entry points remain separate and are excluded from the sitemap and crawler indexing. Supabase remains the source of truth for reviews, visitor metrics, Shop inventory and moderation; no database schema change is part of this design release.
+- Existing music, games, project previews, review submission/moderation and Shop editing are retained.
+
 
 - **v5.3.0** — Expanded the private admin console with explicit Yes/No confirmation for review hide/delete, manual Top 1–5 review ranking, a direct Main site shortcut, and a secure affiliate product manager with photo uploads, product editing/publishing/deletion, and question moderation. Activated the public Shop catalog with linked product images/cards and product Q&A. Product questions are limited to five per 10 minutes per hashed client fingerprint, visible for 30 days, and pruned automatically when new questions arrive. Added database RLS-protected comment/rate-limit tables and admin-only service-role access.
 
