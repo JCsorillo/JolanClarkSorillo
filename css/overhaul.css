@@ -1156,3 +1156,135 @@ html body :where(.adm-confirm, dialog) {
     border-color: #bbb !important;
   }
 }
+
+
+/* v1.0.1 — specificity pass: make the shared design layer reliably win over legacy page CSS. */
+html body .button,
+html body button.primary,
+html body a.home-text-link.is-primary {
+  min-height:2.9rem;
+  border:1px solid var(--accent) !important;
+  border-radius:.82rem !important;
+  background:var(--accent) !important;
+  color:var(--accent-ink,#fff) !important;
+  font-weight:700;
+  box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 72%,#000) !important;
+  -webkit-text-fill-color:var(--accent-ink,#fff) !important;
+}
+html body .button:hover,
+html body button.primary:hover,
+html body a.home-text-link.is-primary:hover,
+html body .button:focus-visible,
+html body button.primary:focus-visible,
+html body a.home-text-link.is-primary:focus-visible {
+  border-color:var(--accent) !important;
+  background:var(--accent) !important;
+  color:var(--accent-ink,#fff) !important;
+  box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 72%,#000),0 10px 24px color-mix(in srgb,var(--accent) 16%,transparent) !important;
+  -webkit-text-fill-color:var(--accent-ink,#fff) !important;
+}
+html body .button.button-secondary,
+html body a.home-text-link.is-muted,
+html body .button.ghost {
+  border:1px solid var(--color-border-strong) !important;
+  border-radius:.82rem !important;
+  background:var(--color-surface) !important;
+  color:var(--color-text) !important;
+  box-shadow:none !important;
+  -webkit-text-fill-color:var(--color-text) !important;
+}
+html body .button.button-secondary:hover,
+html body a.home-text-link.is-muted:hover,
+html body .button.ghost:hover {
+  border-color:var(--accent) !important;
+  background:color-mix(in srgb,var(--accent) 7%,var(--color-surface)) !important;
+  color:var(--color-text) !important;
+  box-shadow:none !important;
+}
+
+/* Card selectors are explicit so older .glass-card declarations cannot restore heavy frames. */
+html body .glass-card,
+html body .card,
+html body .skill-card,
+html body .timeline-entry,
+html body .faq-item,
+html body .project-card,
+html body .case-card,
+html body .contact-card,
+html body .review-card,
+html body .home-gear-card,
+html body .home-gear-panel,
+html body .mx-tile,
+html body .shop-product-card,
+html body .product-card,
+html body .collection-card,
+html body .store-card,
+html body .inner-feature-card,
+html body .inner-study-card,
+html body .page-intro-tile {
+  border-color:var(--color-border) !important;
+  border-radius:var(--site-radius-md) !important;
+  background:var(--color-surface) !important;
+  box-shadow:var(--site-card-shadow) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html[data-theme="dark"] body .glass-card,
+html[data-theme="dark"] body .card,
+html[data-theme="dark"] body .skill-card,
+html[data-theme="dark"] body .timeline-entry,
+html[data-theme="dark"] body .faq-item,
+html[data-theme="dark"] body .project-card,
+html[data-theme="dark"] body .case-card,
+html[data-theme="dark"] body .contact-card,
+html[data-theme="dark"] body .review-card,
+html[data-theme="dark"] body .home-gear-card,
+html[data-theme="dark"] body .home-gear-panel,
+html[data-theme="dark"] body .mx-tile,
+html[data-theme="dark"] body .shop-product-card,
+html[data-theme="dark"] body .product-card,
+html[data-theme="dark"] body .collection-card,
+html[data-theme="dark"] body .store-card,
+html[data-theme="dark"] body .inner-feature-card,
+html[data-theme="dark"] body .inner-study-card,
+html[data-theme="dark"] body .page-intro-tile {
+  box-shadow:0 14px 34px rgb(0 0 0 / .18) !important;
+}
+html body .glass-card::before,
+html body .card::before,
+html body .skill-card::before,
+html body .timeline-entry::before,
+html body .faq-item::before,
+html body .project-card::before,
+html body .case-card::before,
+html body .contact-card::before,
+html body .review-card::before,
+html body .home-gear-card::before,
+html body .home-gear-panel::before,
+html body .mx-tile::before,
+html body .shop-product-card::before,
+html body .product-card::before,
+html body .collection-card::before,
+html body .store-card::before,
+html body .inner-feature-card::before,
+html body .inner-study-card::before,
+html body .page-intro-tile::before {
+  display:none !important;
+}
+html body[data-page] input,
+html body[data-page] select,
+html body[data-page] textarea {
+  border:1px solid var(--color-border-strong);
+  border-radius:.7rem;
+  background:var(--color-surface);
+  color:var(--color-text);
+}
+html body[data-page] a:focus-visible,
+html body[data-page] button:focus-visible,
+html body[data-page] input:focus-visible,
+html body[data-page] select:focus-visible,
+html body[data-page] textarea:focus-visible,
+html body[data-page] summary:focus-visible {
+  outline:3px solid var(--color-focus,var(--accent));
+  outline-offset:3px;
+}
