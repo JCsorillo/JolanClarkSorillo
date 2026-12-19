@@ -1,3 +1,17 @@
+## [1.6.2] - 2026-12-20
+
+### Fixed
+- Restored the original interactive, overlapping contact-card deck and its tap-to-cycle behavior on mobile and desktop.
+- Restored each contact method's recognizable brand color treatment: WhatsApp green, Gmail's neutral compose surface with its four-color signature, Viber purple, and LinkedIn blue.
+- Removed only the later stylesheet overrides that converted the deck into a vertical accordion; retained the fixed-header spacing correction and theme-aware global styling.
+- Kept the original contact-card markup, destinations, and interaction logic unchanged.
+- Updated contact stylesheet and service-worker cache versions so the corrected deck is fetched by returning visitors.
+
+### Validation
+- Confirmed the contact renderer still rotates the selected card to the front and preserves keyboard-operable card headers.
+- Confirmed the original absolute-positioned deck, per-brand surfaces, fixed card sizing, and mobile stack offsets are no longer overridden by the Studio layer.
+- Source-level validation completed; visual verification on the user's physical device remains pending.
+
 ## [1.6.1] - 2026-12-20
 
 ### Fixed
