@@ -1,0 +1,38 @@
+name: Sync product share pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-product-share-pages
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out storefront
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate product-specific metadata pages
+        run: node scripts/sync-shop-product-pages.mjs
+
+      - name: Publish changed product pages
+        run: |
+          if [ -n "$(git status --porcelain -- shop/p)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add shop/p
+            git commit -m "chore(shop): sync product share pages"
+            git push
+          else
+            echo "Product share pages are already up to date."
+          fi
