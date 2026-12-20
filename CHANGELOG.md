@@ -1,15 +1,16 @@
 ## [1.6.5] - 2026-12-20
 
 ### Fixed
-- Removed the Auto/System state from the appearance button cycle. New and returning visitors follow their operating-system preference by default; the moon/sun control now only switches directly between Light and Dark when pressed.
-- The icon and accessible label now describe the opposite mode the visitor can switch to.
-- Restored full-bleed solid brand fills on the homepage "Have a problem to solve?" contact deck: WhatsApp green, Viber purple, LinkedIn blue and Gmail red, with high-contrast text and visible action pills.
-- Kept the overlapping flip-card order, tap-to-cycle behavior and responsive stack height.
+- Removed the third System/Auto stop from the theme button. The site follows the device appearance by default; the single sun/moon control now switches directly between Light and Dark only when clicked. It never cycles back to a separate System button.
+- Updated the header and floating theme controls to show the action they perform (switch to light or dark), while retaining the system preference until the visitor manually changes it.
+- Restored full solid brand-color fills on the homepage "Have a problem to solve?" contact deck: WhatsApp green, Gmail red, Viber purple and LinkedIn blue, with readable white typography and clear action buttons.
+- Preserved the overlapping, tap-to-cycle card order and the original contact destinations.
 
 ### Validation
-- Verified system-following remains the default in the bootstrap and system preference listener.
-- Verified a theme-button click writes only Light or Dark and never cycles back to a System button state.
-- Verified each contact-card brand has a full-card background and contrasting foreground.
+- Verified the theme control no longer includes a System/Auto button state and manual clicks toggle only Light/Dark.
+- Verified each contact card has a solid brand background, white foreground, and the layered card transforms remain intact.
+- Updated homepage/contact asset references and service-worker cache version.
+- GitHub Pages deployment validation pending.
 ## [1.6.4] - 2026-12-20
 
 ### Fixed

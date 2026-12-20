@@ -1,4 +1,4 @@
-/* Jolan Studio system — v1.0.5
+/* Jolan Studio system — v1.0.4
    A restrained editorial system: strong type, generous space, purposeful Bento groupings,
    glass only where depth helps, and no decorative gradients or border clutter. */
 
@@ -505,7 +505,7 @@ html body #jcl-topbar {
 }
 
 
-/* v1.0.4 — contact deck: preserve the overlapping switchable cards and brand-color outlines. */
+/* v1.0.5 — full-color brand cards, original layered contact deck. */
 html body .contact-stack-mount { width: min(100%, 32rem); min-width: 0; margin-inline: auto; overflow: visible !important; }
 html body .contact-stack {
   position: relative !important; display: block !important; width: 100% !important;
@@ -515,78 +515,62 @@ html body .contact-stack-card {
   position: absolute !important; inset: 0 0 auto !important; display: block !important;
   width: 100% !important; height: 256px !important; min-height: 0 !important; overflow: hidden !important;
   transform: translateY(var(--stack-y, 0)) !important;
-  transition: transform 500ms cubic-bezier(.2,.7,.2,1) !important;
-  border: 1.5px solid var(--color-border-strong) !important; border-radius: 1.6rem !important;
-  background: var(--contact-card-bg, var(--color-surface)) !important;
-  color: var(--contact-card-ink, var(--color-text)) !important;
-  -webkit-text-fill-color: var(--contact-card-ink, var(--color-text)) !important;
-  box-shadow: 0 1rem 2.2rem rgb(0 0 0 / .18) !important;
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms ease !important;
+  border: 0 !important; border-radius: 1.6rem !important;
+  background: #075E54 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 1.1rem 2.5rem rgb(0 0 0 / .24) !important;
 }
-html body .contact-stack-card.is-whatsapp { --contact-card-bg:#25D366; --contact-card-ink:#062B16; border-color:#25D366 !important; }
-html body .contact-stack-card.is-viber { --contact-card-bg:#7360F2; --contact-card-ink:#FFFFFF; border-color:#7360F2 !important; }
-html body .contact-stack-card.is-linkedin { --contact-card-bg:#0A66C2; --contact-card-ink:#FFFFFF; border-color:#0A66C2 !important; }
-html body .contact-stack-card.is-gmail { --contact-card-bg:#EA4335; --contact-card-ink:#FFFFFF; border-color:#EA4335 !important; }
+html body .contact-stack-card.is-whatsapp { background: #075E54 !important; }
+html body .contact-stack-card.is-gmail { background: #D93025 !important; }
+html body .contact-stack-card.is-viber { background: #665CAC !important; }
+html body .contact-stack-card.is-linkedin { background: #0A66C2 !important; }
 html body .contact-stack-card-header {
   position: absolute !important; inset: 0 0 auto !important; z-index: 2 !important;
   display: flex !important; width: 100% !important; height: 56px !important; min-height: 56px !important;
   align-items: center !important; gap: .7rem !important; padding: 0 1.2rem !important;
   border: 0 !important; background: transparent !important;
-  color: var(--color-text) !important; -webkit-text-fill-color: var(--color-text) !important;
+  color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
 }
 html body .contact-stack-card-header[hidden] { display: none !important; }
 html body .contact-stack-card-content {
   display: flex !important; height: 100% !important; min-height: 0 !important;
   flex-direction: column !important; align-items: flex-start !important;
-  padding: 1.2rem 1.3rem !important; color: var(--color-text) !important;
+  padding: 1.2rem 1.3rem !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
 }
 html body .contact-stack-card:not(.is-front) .contact-stack-card-content { visibility: hidden !important; }
 html body .contact-stack-card.is-front .contact-stack-card-content { visibility: visible !important; }
-html body #contact-section .contact-stack-card.is-gmail .contact-stack-card-header,
-html body #contact-section .contact-stack-card.is-gmail .contact-stack-card-brand {
-  color: var(--color-text) !important; -webkit-text-fill-color: var(--color-text) !important;
-}
-html body .contact-stack-card-brand { color: var(--color-text) !important; }
+html body .contact-stack-card-brand,
 html body .contact-stack-card-detail,
 html body .contact-stack-card-detail p,
-html body .contact-typing-copy { color: var(--color-muted) !important; }
+html body .contact-stack-card-detail strong,
+html body .contact-stack-card-detail span,
+html body .contact-typing-copy,
 html body .contact-stack-card-detail .contact-card-number,
-html body .contact-stack-card-detail .contact-card-person { color: var(--color-text) !important; }
-html body .gmail-compose {
-  width: 100%; padding: .65rem .8rem !important; border: 1px solid var(--color-border-strong) !important;
-  border-radius: .9rem !important; background: #FFFFFF !important; color: #343434 !important;
+html body .contact-stack-card-detail .contact-card-person {
+  color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
 }
-html body .gmail-compose p { color: #6B6B6B !important; }
-html body .contact-typing { background: #FFFFFF !important; }
-html body .contact-typing i { background: #92929A !important; }
+html body .contact-stack-card-detail p { opacity: .92; }
+html body .contact-stack-card .gmail-compose {
+  width: 100%; padding: .65rem .8rem !important; border: 1px solid rgb(255 255 255 / .45) !important;
+  border-radius: .9rem !important; background: #FFFFFF !important; color: #343434 !important;
+  -webkit-text-fill-color: #343434 !important;
+}
+html body .contact-stack-card .gmail-compose p { color: #6B6B6B !important; -webkit-text-fill-color: #6B6B6B !important; }
+html body .contact-stack-card .contact-typing { background: rgb(255 255 255 / .18) !important; }
+html body .contact-stack-card .contact-typing i { background: #FFFFFF !important; }
 html body .contact-stack-card-action {
   display: inline-flex !important; min-height: 2.7rem !important; align-items: center !important;
   justify-content: center !important; align-self: flex-end !important; margin-top: .6rem !important;
-  padding: .55rem 1rem !important; border: 0 !important; border-radius: .7rem !important;
-  background: transparent !important; color: var(--color-text) !important;
-  -webkit-text-fill-color: var(--color-text) !important; font-weight: 700 !important; text-decoration: none !important;
+  padding: .55rem 1rem !important; border: 1px solid rgb(255 255 255 / .72) !important;
+  border-radius: .7rem !important; background: rgb(255 255 255 / .12) !important;
+  color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important; text-decoration: none !important;
 }
+html body .contact-stack-card-action:hover { background: rgb(255 255 255 / .24) !important; }
 html body .contact-stack-card-action:focus-visible,
-html body .contact-stack-card-header:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+html body .contact-stack-card-header:focus-visible { outline: 3px solid #FFFFFF !important; outline-offset: -5px; }
 @media (max-width: 640px) {
   html body .contact-stack-card { height: 246px !important; border-radius: 1.45rem !important; }
   html body .contact-stack { height: var(--stack-height, 414px) !important; }
 }
 @media (prefers-reduced-motion: reduce) { html body .contact-stack-card { transition: none !important; } }
-
-/* Brand-color contact cards: keep every card a full, solid block in the deck. */
-html body .contact-stack-card .contact-stack-card-header,
-html body .contact-stack-card .contact-stack-card-content,
-html body .contact-stack-card .contact-stack-card-brand,
-html body .contact-stack-card .contact-stack-card-detail,
-html body .contact-stack-card .contact-stack-card-detail p,
-html body .contact-stack-card .contact-stack-card-action {
-  color: var(--contact-card-ink, var(--color-text)) !important;
-  -webkit-text-fill-color: var(--contact-card-ink, var(--color-text)) !important;
-}
-html body .contact-stack-card .contact-stack-card-detail { opacity: .92; }
-html body .contact-stack-card .contact-stack-card-action {
-  align-self: flex-start !important; margin-top: auto !important;
-  padding: .55rem 1rem !important; border: 1px solid currentColor !important;
-  background: rgb(0 0 0 / .10) !important; border-radius: 999px !important;
-}
-html body .contact-stack-card.is-gmail .gmail-compose { background:#FFFFFF !important; color:#343434 !important; }

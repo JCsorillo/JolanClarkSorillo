@@ -24,15 +24,13 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "'": "&#39;",
 }[char]));
 
-const themeIcon = (mode) => iconSvg(
-  (mode === "dark" || (mode === "system" && document.documentElement.dataset.theme === "dark")) ? "sun" : "moon"
-);
+const themeIcon = (currentTheme) => iconSvg(currentTheme === "dark" ? "sun" : "moon");
 const homeAnchor = (id) => `${document.body?.dataset.page === "home" ? "" : "/"}#${id}`;
 
 function renderHeader() {
   const currentThemeMode = document.documentElement.dataset.themeMode || "system";
-  const currentResolvedTheme = document.documentElement.dataset.theme || "light";
-  const currentThemeLabel = currentResolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  const currentTheme = document.documentElement.dataset.theme || "light";
+  const currentThemeLabel = currentTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
   const pageLinks = pages.map(([href, label, page]) =>
     `<a href="${href}"${document.body?.dataset.page === page ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("");
@@ -41,7 +39,7 @@ function renderHeader() {
       <div class="nav-shell">
         <a class="brand" href="/#home" aria-label="Jolan Clark A. Sorillo home"><span>Jolan</span></a>
         <div class="nav-actions">
-          <button class="theme-toggle" type="button" aria-label="${currentThemeLabel}" title="${currentThemeLabel}" aria-pressed="${currentThemeMode !== "system"}">${themeIcon(currentThemeMode)}</button>
+          <button class="theme-toggle" type="button" aria-label="${currentThemeLabel}" title="${currentThemeLabel}" aria-pressed="${currentThemeMode !== "system"}">${themeIcon(currentTheme)}</button>
           <button class="menu-toggle" type="button" aria-label="Open page navigation" aria-expanded="false" aria-controls="primary-navigation">
             <span class="ua-icon" data-ua-icon="menu" aria-hidden="true"><svg class="ua-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>
           </button>
@@ -356,11 +354,12 @@ function initShell() {
     }
     setThemeColor();
     document.querySelectorAll(".theme-toggle").forEach((btn) => {
-      const label = resolvedTheme(mode) === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      const activeTheme = root.dataset.theme;
+      const label = activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
       btn.setAttribute("aria-pressed", String(mode !== "system"));
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
-      btn.innerHTML = themeIcon(mode);
+      btn.innerHTML = themeIcon(activeTheme);
     });
   };
   let themeTransitionRunning = false;
@@ -1113,11 +1112,13 @@ function initAnimatedCounters() {
 
 function initFloatingDock() {
   if (document.querySelector(".floating-dock")) return;
-  const currentTheme = document.documentElement.dataset.themeMode || "system";
+  const currentThemeMode = document.documentElement.dataset.themeMode || "system";
+  const currentTheme = document.documentElement.dataset.theme || "light";
+  const themeLabel = currentTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
   const dockHtml = `
     <aside class="floating-dock" aria-label="Theme toggle and live clock">
-      <button class="theme-toggle dock-dot-btn" type="button" aria-pressed="${currentTheme !== "system"}" aria-label="${document.documentElement.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}" title="${document.documentElement.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}">
+      <button class="theme-toggle dock-dot-btn" type="button" aria-pressed="${currentThemeMode !== "system"}" aria-label="${themeLabel}" title="${themeLabel}">
         ${themeIcon(currentTheme)}
       </button>
       <div class="dock-clock-pill-vertical">
