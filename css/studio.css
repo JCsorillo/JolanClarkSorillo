@@ -1,4 +1,4 @@
-/* Jolan Studio system — v1.0.4
+/* Jolan Studio system — v1.0.6
    A restrained editorial system: strong type, generous space, purposeful Bento groupings,
    glass only where depth helps, and no decorative gradients or border clutter. */
 
@@ -574,3 +574,35 @@ html body .contact-stack-card-header:focus-visible { outline: 3px solid #FFFFFF 
   html body .contact-stack { height: var(--stack-height, 414px) !important; }
 }
 @media (prefers-reduced-motion: reduce) { html body .contact-stack-card { transition: none !important; } }
+
+
+/* v1.0.6 — hard guarantee full-face contact card fills on every theme and cache path. */
+html body #contact-section .contact-stack-card,
+html body .home-contact .contact-stack-card {
+  display: block !important;
+  background-image: none !important;
+  background-color: #075E54 !important;
+  background-clip: border-box !important;
+  isolation: isolate;
+}
+html body #contact-section .contact-stack-card.is-whatsapp,
+html body .home-contact .contact-stack-card.is-whatsapp { background-color: #075E54 !important; }
+html body #contact-section .contact-stack-card.is-gmail,
+html body .home-contact .contact-stack-card.is-gmail { background-color: #D93025 !important; }
+html body #contact-section .contact-stack-card.is-viber,
+html body .home-contact .contact-stack-card.is-viber { background-color: #665CAC !important; }
+html body #contact-section .contact-stack-card.is-linkedin,
+html body .home-contact .contact-stack-card.is-linkedin { background-color: #0A66C2 !important; }
+html body #contact-section .contact-stack-card::before,
+html body #contact-section .contact-stack-card::after,
+html body .home-contact .contact-stack-card::before,
+html body .home-contact .contact-stack-card::after { display: none !important; content: none !important; }
+html body #contact-section .contact-stack-card-content,
+html body .home-contact .contact-stack-card-content {
+  width: 100% !important; min-width: 0 !important; background: transparent !important;
+  background-color: transparent !important; background-image: none !important;
+}
+html body #contact-section .contact-stack-card-header,
+html body .home-contact .contact-stack-card-header {
+  background: transparent !important; background-color: transparent !important;
+}
