@@ -2,6 +2,11 @@ name: Sync product share pages
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-shop-product-pages.mjs"
+      - ".github/workflows/sync-shop-product-pages.yml"
   schedule:
     - cron: "*/10 * * * *"
 
