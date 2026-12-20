@@ -98,7 +98,7 @@
       if (p) doShare(p.title, p.title + " — a pick from Jolan's shop:", SITE + "/shop/#item-" + (p.slug || p.id));
       return;
     }
-    if (e.target.closest("[data-shop-share-page]")) doShare("Jolan's shop", "Gear, tools and software picks from Jolan:", SITE + "/shop/");
+    if (e.target.closest("[data-shop-share-page]")) doShare("Jolan’s Shop", "Gear, tools and software picks from Jolan:", SITE + "/shop/");
   });
   const focusItem = () => {
     const id = decodeURIComponent(location.hash.slice(1));
