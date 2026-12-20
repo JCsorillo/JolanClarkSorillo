@@ -1,4 +1,4 @@
-/* Jolan Studio system — v1.0.2
+/* Jolan Studio system — v1.0.4
    A restrained editorial system: strong type, generous space, purposeful Bento groupings,
    glass only where depth helps, and no decorative gradients or border clutter. */
 
@@ -11,15 +11,15 @@
   --studio-ease: cubic-bezier(.2,.7,.2,1);
   --studio-shadow: 0 18px 48px rgb(15 20 24 / .075);
   --studio-shadow-hover: 0 24px 58px rgb(15 20 24 / .12);
-  --studio-bg: #f5f4f0;
-  --studio-surface: #fff;
-  --studio-raised: #ecebe6;
-  --studio-ink: #191d20;
-  --studio-muted: #60696d;
-  --studio-line: rgb(25 31 34 / .10);
-  --studio-accent: #E1220F;
-  --studio-accent-soft: rgb(215 71 53 / .10);
-  --studio-glass: rgb(255 255 255 / .78);
+  --studio-bg: #F8F7F3;
+  --studio-surface: #FFFFFF;
+  --studio-raised: #EFEEE8;
+  --studio-ink: #17191C;
+  --studio-muted: #62666A;
+  --studio-line: rgb(23 25 28 / .11);
+  --studio-accent: #8A681B;
+  --studio-accent-soft: rgb(138 104 27 / .12);
+  --studio-glass: rgb(255 255 255 / .84);
 }
 html[data-theme="light"] {
   color-scheme: light;
@@ -56,15 +56,15 @@ html[data-theme="light"] {
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --studio-bg: #101315;
-  --studio-surface: #191e21;
-  --studio-raised: #22292d;
-  --studio-ink: #f1f2ef;
-  --studio-muted: #b0b8b8;
-  --studio-line: rgb(239 243 240 / .10);
-  --studio-accent: #ff5949;
-  --studio-accent-soft: rgb(255 114 95 / .13);
-  --studio-glass: rgb(25 30 33 / .82);
+  --studio-bg: #101114;
+  --studio-surface: #191B20;
+  --studio-raised: #23262D;
+  --studio-ink: #F3F1EB;
+  --studio-muted: #B7B4AA;
+  --studio-line: rgb(243 241 235 / .12);
+  --studio-accent: #D4AF37;
+  --studio-accent-soft: rgb(212 175 55 / .16);
+  --studio-glass: rgb(25 27 32 / .86);
   --color-bg: var(--studio-bg);
   --color-surface: var(--studio-surface);
   --color-raised: var(--studio-raised);
@@ -503,3 +503,70 @@ html body #jcl-topbar {
   background: var(--accent);
   box-shadow: none;
 }
+
+
+/* v1.0.4 — contact deck: preserve the overlapping switchable cards and brand-color outlines. */
+html body .contact-stack-mount { width: min(100%, 32rem); min-width: 0; margin-inline: auto; overflow: visible !important; }
+html body .contact-stack {
+  position: relative !important; display: block !important; width: 100% !important;
+  height: var(--stack-height, 424px) !important; overflow: visible !important;
+}
+html body .contact-stack-card {
+  position: absolute !important; inset: 0 0 auto !important; display: block !important;
+  width: 100% !important; height: 256px !important; min-height: 0 !important; overflow: hidden !important;
+  transform: translateY(var(--stack-y, 0)) !important;
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1) !important;
+  border: 1.5px solid var(--color-border-strong) !important; border-radius: 1.6rem !important;
+  background: var(--color-surface) !important; color: var(--color-text) !important;
+  box-shadow: 0 1rem 2.2rem rgb(0 0 0 / .14) !important;
+}
+html body .contact-stack-card.is-whatsapp { border-color: #25D366 !important; }
+html body .contact-stack-card.is-viber { border-color: #7360F2 !important; }
+html body .contact-stack-card.is-linkedin { border-color: #0A66C2 !important; }
+html body .contact-stack-card.is-gmail { border-color: #D7D7D7 !important; }
+html body .contact-stack-card-header {
+  position: absolute !important; inset: 0 0 auto !important; z-index: 2 !important;
+  display: flex !important; width: 100% !important; height: 56px !important; min-height: 56px !important;
+  align-items: center !important; gap: .7rem !important; padding: 0 1.2rem !important;
+  border: 0 !important; background: transparent !important;
+  color: var(--color-text) !important; -webkit-text-fill-color: var(--color-text) !important;
+}
+html body .contact-stack-card-header[hidden] { display: none !important; }
+html body .contact-stack-card-content {
+  display: flex !important; height: 100% !important; min-height: 0 !important;
+  flex-direction: column !important; align-items: flex-start !important;
+  padding: 1.2rem 1.3rem !important; color: var(--color-text) !important;
+}
+html body .contact-stack-card:not(.is-front) .contact-stack-card-content { visibility: hidden !important; }
+html body .contact-stack-card.is-front .contact-stack-card-content { visibility: visible !important; }
+html body #contact-section .contact-stack-card.is-gmail .contact-stack-card-header,
+html body #contact-section .contact-stack-card.is-gmail .contact-stack-card-brand {
+  color: var(--color-text) !important; -webkit-text-fill-color: var(--color-text) !important;
+}
+html body .contact-stack-card-brand { color: var(--color-text) !important; }
+html body .contact-stack-card-detail,
+html body .contact-stack-card-detail p,
+html body .contact-typing-copy { color: var(--color-muted) !important; }
+html body .contact-stack-card-detail .contact-card-number,
+html body .contact-stack-card-detail .contact-card-person { color: var(--color-text) !important; }
+html body .gmail-compose {
+  width: 100%; padding: .65rem .8rem !important; border: 1px solid var(--color-border-strong) !important;
+  border-radius: .9rem !important; background: #FFFFFF !important; color: #343434 !important;
+}
+html body .gmail-compose p { color: #6B6B6B !important; }
+html body .contact-typing { background: #FFFFFF !important; }
+html body .contact-typing i { background: #92929A !important; }
+html body .contact-stack-card-action {
+  display: inline-flex !important; min-height: 2.7rem !important; align-items: center !important;
+  justify-content: center !important; align-self: flex-end !important; margin-top: .6rem !important;
+  padding: .55rem 1rem !important; border: 0 !important; border-radius: .7rem !important;
+  background: transparent !important; color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important; font-weight: 700 !important; text-decoration: none !important;
+}
+html body .contact-stack-card-action:focus-visible,
+html body .contact-stack-card-header:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 640px) {
+  html body .contact-stack-card { height: 246px !important; border-radius: 1.45rem !important; }
+  html body .contact-stack { height: var(--stack-height, 414px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { html body .contact-stack-card { transition: none !important; } }

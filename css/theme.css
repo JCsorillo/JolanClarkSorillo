@@ -760,34 +760,34 @@
 }
 
 
-/* Studio Ember — coral, mineral teal and calm neutral surfaces. */
+/* Black & Gold Elegance — near-black, ivory, navy and quiet metallic gold. */
 @media screen {
   html[data-accent="studio"] {
-    --accent:#d94f3d; --accent-2:#287c75; --accent-3:#c88b52;
-    --accent-ink:#fff; --accent-soft:rgba(217,79,61,.10); --glow:rgba(217,79,61,.25);
-    --home-bg:#f4f5f3; --home-text:#172126; --home-muted:#58666d; --home-line:rgba(23,33,38,.12); --home-card:#fff;
-    --inner-bg:#f4f5f3; --inner-text:#172126; --inner-muted:#58666d; --inner-line:rgba(23,33,38,.12); --inner-card:#fff;
-    --color-bg:#f4f5f3; --color-surface:#fff; --color-raised:#eef1ef; --color-surface-fallback:#fff;
-    --color-border:rgba(23,33,38,.10); --color-border-strong:rgba(23,33,38,.18);
-    --color-text:#172126; --color-muted:#58666d; --color-nav:rgba(250,251,250,.92);
-    --color-nav-scrolled:rgba(250,251,250,.98); --color-footer:#ecefed;
-    --color-link:#a83428; --color-accent:#d94f3d; --color-focus:#b93b2f;
-    --color-button-bg:#d94f3d; --color-accent-contrast:#fff;
-    --mix:linear-gradient(135deg,#d94f3d,#287c75); --mix-soft:linear-gradient(135deg,rgba(217,79,61,.10),rgba(40,124,117,.07));
+    --accent:#8A681B; --accent-2:#14213D; --accent-3:#C9A227;
+    --accent-ink:#FFFFFF; --accent-soft:rgba(138,104,27,.12); --glow:rgba(201,162,39,.18);
+    --home-bg:#F8F7F3; --home-text:#17191C; --home-muted:#62666A; --home-line:rgba(23,25,28,.11); --home-card:#FFFFFF;
+    --inner-bg:#F8F7F3; --inner-text:#17191C; --inner-muted:#62666A; --inner-line:rgba(23,25,28,.11); --inner-card:#FFFFFF;
+    --color-bg:#F8F7F3; --color-surface:#FFFFFF; --color-raised:#EFEEE8; --color-surface-fallback:#FFFFFF;
+    --color-border:rgba(23,25,28,.10); --color-border-strong:rgba(23,25,28,.18);
+    --color-text:#17191C; --color-muted:#62666A; --color-nav:rgba(248,247,243,.92);
+    --color-nav-scrolled:rgba(248,247,243,.98); --color-footer:#EEEDE7;
+    --color-link:#775813; --color-accent:#8A681B; --color-focus:#8A681B;
+    --color-button-bg:#8A681B; --color-accent-contrast:#FFFFFF;
+    --mix:linear-gradient(135deg,#8A681B,#72510F); --mix-soft:linear-gradient(135deg,rgba(138,104,27,.12),rgba(20,33,61,.035));
     color-scheme:light;
   }
   html[data-accent="studio"][data-theme="dark"] {
-    --accent:#ff7968; --accent-2:#78c6ba; --accent-3:#e2b078;
-    --accent-ink:#fff; --accent-soft:rgba(255,121,104,.14); --glow:rgba(255,121,104,.28);
-    --home-bg:#0d1215; --home-text:#f2f5f3; --home-muted:#aab6b8; --home-line:rgba(239,246,243,.13); --home-card:#151d21;
-    --inner-bg:#0d1215; --inner-text:#f2f5f3; --inner-muted:#aab6b8; --inner-line:rgba(239,246,243,.13); --inner-card:#151d21;
-    --color-bg:#0d1215; --color-surface:#151d21; --color-raised:#1d272c; --color-surface-fallback:#151d21;
-    --color-border:rgba(239,246,243,.10); --color-border-strong:rgba(239,246,243,.17);
-    --color-text:#f2f5f3; --color-muted:#aab6b8; --color-nav:rgba(13,18,21,.90);
-    --color-nav-scrolled:rgba(13,18,21,.97); --color-footer:#121a1e;
-    --color-link:#ff9a8d; --color-accent:#ff7968; --color-focus:#ff9a8d;
-    --color-button-bg:#d94f3d; --color-accent-contrast:#fff;
-    --mix:linear-gradient(135deg,#ff7968,#78c6ba); --mix-soft:linear-gradient(135deg,rgba(255,121,104,.15),rgba(120,198,186,.08));
+    --accent:#D4AF37; --accent-2:#A88935; --accent-3:#E8D9A8;
+    --accent-ink:#111111; --accent-soft:rgba(212,175,55,.16); --glow:rgba(212,175,55,.22);
+    --home-bg:#101114; --home-text:#F3F1EB; --home-muted:#B7B4AA; --home-line:rgba(243,241,235,.12); --home-card:#191B20;
+    --inner-bg:#101114; --inner-text:#F3F1EB; --inner-muted:#B7B4AA; --inner-line:rgba(243,241,235,.12); --inner-card:#191B20;
+    --color-bg:#101114; --color-surface:#191B20; --color-raised:#23262D; --color-surface-fallback:#191B20;
+    --color-border:rgba(243,241,235,.11); --color-border-strong:rgba(243,241,235,.19);
+    --color-text:#F3F1EB; --color-muted:#B7B4AA; --color-nav:rgba(16,17,20,.92);
+    --color-nav-scrolled:rgba(16,17,20,.98); --color-footer:#15171B;
+    --color-link:#E8D9A8; --color-accent:#D4AF37; --color-focus:#E8D9A8;
+    --color-button-bg:#D4AF37; --color-accent-contrast:#111111;
+    --mix:linear-gradient(135deg,#D4AF37,#A88935); --mix-soft:linear-gradient(135deg,rgba(212,175,55,.16),rgba(20,33,61,.08));
     color-scheme:dark;
   }
 }

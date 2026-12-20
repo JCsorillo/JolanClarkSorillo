@@ -1,7 +1,7 @@
-/* theme.js v4.5.1 — homepage hero lamp; tap on mobile, pull on desktop. */
+/* theme.js v4.5.2 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
-const PALETTES=[["studio", "Signal Red", "#E1220F"], ["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Default (Signal Red)","#a1a1aa"]]
+const PALETTES=[["studio", "Black & Gold Elegance", "#8A681B"], ["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Default (Signal Red)","#a1a1aa"]]
 const KEY="jcs_accent",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
 const AUTO="studio";

@@ -1,8 +1,8 @@
-/* sw.js v5.3.1 — lets the site install as an app and open offline.
+/* sw.js v5.3.2 — lets the site install as an app and open offline.
    Network-first for pages, styles, scripts and data so updates show up right away;
    the cache is only a fallback when the visitor is offline. Music and video are never cached. */
-const CACHE = "jcs-v6.15.0";
-const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js", "/js/loader.js", "/css/loader.css", "/css/palettes.css", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.3", "/js/theme.js?v=7.9.1"];
+const CACHE = "jcs-v6.16.0";
+const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js", "/js/main.js", "/js/loader.js", "/css/loader.css", "/css/palettes.css", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.4", "/js/theme.js?v=7.9.2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
@@ -21,8 +21,11 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (/\.(mp3|mp4|webm|m4a|wav)$/i.test(url.pathname) || req.headers.has("range")) return;
 
+  // Force fresh CSS/JS from the network after a release even when an older
+  // versioned URL is still present in a cached HTML document.
+  const fetchRequest = /\.(css|js)$/i.test(url.pathname) ? new Request(req, { cache: "reload" }) : req;
   event.respondWith(
-    fetch(req)
+    fetch(fetchRequest)
       .then((res) => {
         if (res && res.ok && res.type === "basic") {
           const copy = res.clone();

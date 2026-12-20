@@ -1,4 +1,4 @@
-/* boot.js v6.1.0 — resolve system/light/dark and palette before first paint. */
+/* boot.js v6.1.1 — resolve system/light/dark and palette before first paint. */
 (function () {
   var root = document.documentElement;
   var preference = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -6,9 +6,11 @@
     try {
       // Existing visitors start on the device preference after the Studio redesign.
       // A manual choice remains available from the theme control afterwards.
-      if (localStorage.getItem("jcs_theme_system_migrated_v1") !== "1") {
+      if (localStorage.getItem("jcs_studio_preferences_v2") !== "1") {
+        // New default: device appearance + the Black & Gold Elegance palette.
         localStorage.setItem("jcs_theme_mode", "system");
-        localStorage.setItem("jcs_theme_system_migrated_v1", "1");
+        localStorage.removeItem("jcs_accent");
+        localStorage.setItem("jcs_studio_preferences_v2", "1");
       }
       var stored = localStorage.getItem("jcs_theme_mode");
       return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";

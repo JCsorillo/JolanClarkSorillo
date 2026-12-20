@@ -610,8 +610,8 @@ html body::before, html body::after { background-image: none !important; display
 
 
 /* v6.10 — Color back in: teal accent plus a warm highlight; legible floating bars; lamp glow; plain tags. */
-html { --warm: #f4b740; }
-html[data-theme="light"] { --warm: #b45309; }
+html { --warm: #C9A227; }
+html[data-theme="light"] { --warm: #8A681B; }
 @media screen {
   /* primary actions in the accent color */
   html body .button:not(.button-secondary):not(.lights-switch), html body .primary { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink, #04222a) !important; }

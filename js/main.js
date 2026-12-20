@@ -24,11 +24,14 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "'": "&#39;",
 }[char]));
 
-const themeIcon = (mode) => iconSvg(mode === "dark" ? "sun" : mode === "light" ? "moon" : "sparkles");
+const themeIcon = (mode) => mode === "system"
+  ? '<svg class="icon icon-20 icon-device-mode" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  : iconSvg(mode === "dark" ? "sun" : "moon");
 const homeAnchor = (id) => `${document.body?.dataset.page === "home" ? "" : "/"}#${id}`;
 
 function renderHeader() {
   const currentThemeMode = document.documentElement.dataset.themeMode || "system";
+  const currentThemeLabel = currentThemeMode === "system" ? "Auto — follows your device" : currentThemeMode === "dark" ? "Dark" : "Light";
   const pageLinks = pages.map(([href, label, page]) =>
     `<a href="${href}"${document.body?.dataset.page === page ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("");
@@ -37,7 +40,7 @@ function renderHeader() {
       <div class="nav-shell">
         <a class="brand" href="/#home" aria-label="Jolan Clark A. Sorillo home"><span>Jolan</span></a>
         <div class="nav-actions">
-          <button class="theme-toggle" type="button" aria-label="Color theme: ${currentThemeMode}. Activate to change mode." title="Color theme: ${currentThemeMode}" aria-pressed="${currentThemeMode !== "system"}">${themeIcon(currentThemeMode)}</button>
+          <button class="theme-toggle" type="button" aria-label="Appearance: ${currentThemeLabel}. Activate to change mode." title="Appearance: ${currentThemeLabel}" aria-pressed="${currentThemeMode !== "system"}">${themeIcon(currentThemeMode)}</button>
           <button class="menu-toggle" type="button" aria-label="Open page navigation" aria-expanded="false" aria-controls="primary-navigation">
             <span class="ua-icon" data-ua-icon="menu" aria-hidden="true"><svg class="ua-fallback" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>
           </button>
@@ -352,10 +355,10 @@ function initShell() {
     }
     setThemeColor();
     document.querySelectorAll(".theme-toggle").forEach((btn) => {
-      const label = mode === "system" ? "System (follows your device)" : mode === "dark" ? "Dark" : "Light";
+      const label = mode === "system" ? "Auto — follows your device" : mode === "dark" ? "Dark" : "Light";
       btn.setAttribute("aria-pressed", String(mode !== "system"));
-      btn.setAttribute("aria-label", "Color theme: " + label + ". Activate to change mode.");
-      btn.setAttribute("title", "Color theme: " + label);
+      btn.setAttribute("aria-label", "Appearance: " + label + ". Click to cycle Auto, Light and Dark.");
+      btn.setAttribute("title", "Appearance: " + label + " · click to change");
       btn.innerHTML = themeIcon(mode);
     });
   };
@@ -1109,11 +1112,11 @@ function initAnimatedCounters() {
 
 function initFloatingDock() {
   if (document.querySelector(".floating-dock")) return;
-  const currentTheme = document.documentElement.dataset.theme || "light";
+  const currentTheme = document.documentElement.dataset.themeMode || "system";
 
   const dockHtml = `
     <aside class="floating-dock" aria-label="Theme toggle and live clock">
-      <button class="theme-toggle dock-dot-btn" type="button" aria-pressed="${currentTheme === "dark"}" aria-label="Switch to ${currentTheme === "dark" ? "light" : "dark"} theme" title="Toggle dark/light mode">
+      <button class="theme-toggle dock-dot-btn" type="button" aria-pressed="${currentTheme === "dark"}" aria-label="Appearance: ${currentTheme === "system" ? "Auto — follows your device" : currentTheme}" title="Appearance: ${currentTheme === "system" ? "Auto — follows your device" : currentTheme}">
         ${themeIcon(currentTheme)}
       </button>
       <div class="dock-clock-pill-vertical">

@@ -1,3 +1,20 @@
+## [1.6.3] - 2026-12-20
+
+### Changed
+- Replaced the default warm red/orange theme with a restrained Black & Gold Elegance palette: ivory and charcoal surfaces, deep navy support color, and muted gold accents.
+- Kept gold as a highlight rather than a large-area fill; light-mode buttons use a darker gold for accessible contrast, while dark mode uses brighter gold with a dark foreground.
+- Replaced the ambiguous sparkle appearance icon with a device/monitor icon and clarified its Auto label: it follows the visitor's operating-system appearance setting.
+- Migrated existing saved theme preferences one time to Auto + the new default palette; visitors may still choose Light or Dark manually.
+- Restored the contact method deck as overlapping, tap-to-cycle cards with the original WhatsApp green, Viber purple, LinkedIn blue and Gmail multicolor signature details.
+- Added explicit stacking/positioning rules to the final shared style layer so unrelated page styles cannot flatten the deck into a vertical accordion.
+- Updated service-worker asset fetches to revalidate CSS and JavaScript rather than serving stale cached versions after a release.
+
+### Validation
+- Checked light/dark gold token contrast values, including accessible foreground choices for primary buttons.
+- Verified contact deck position, transforms, z-index order and tap-to-cycle JavaScript remain intact.
+- Verified theme bootstrap migrates existing devices to Auto mode and listens for system appearance changes.
+- Source-level validation completed; physical-device visual regression remains pending.
+
 ## [1.6.2] - 2026-12-20
 
 ### Fixed
