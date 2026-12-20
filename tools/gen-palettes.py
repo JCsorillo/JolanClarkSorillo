@@ -284,6 +284,40 @@ out.append("""
 /* dark mode elevation: higher surfaces are lighter */
 html[data-theme="dark"] .cookie-consent-banner, html[data-theme="dark"] .site-header .nav-shell { background: color-mix(in srgb, var(--color-bg) 78%, #fff 14%); }
 """)
+out.append("""
+/* v6.12 Shop has its own palette: navy + gold (Coolors "Black & Gold Elegance"), built to sell */
+html body[data-page="shop"] {
+  --shop-navy:#14213D; --shop-gold:#FCA311; --shop-gold-ink:#14213D; --shop-gray:#E5E5E5;
+  --accent:#FCA311; --color-accent:#FCA311; --color-button-bg:#FCA311; --color-focus:#FCA311;
+  --color-link:#B86E00; --warm:#FCA311;
+}
+html[data-theme="dark"] body[data-page="shop"] {
+  --color-bg:#0B1020; --color-surface:#14213D; --color-text:#E5E5E5; --color-link:#FCA311;
+  background:#0B1020;
+}
+html[data-theme="light"] body[data-page="shop"] {
+  --color-bg:#FFFFFF; --color-surface:#F3F4F7; --color-text:#14213D; background:#FFFFFF;
+}
+body[data-page="shop"] .button, body[data-page="shop"] .primary, body[data-page="shop"] a.button.primary,
+body[data-page="shop"] [class*="buy"], body[data-page="shop"] .shop-cta {
+  background:#FCA311 !important; color:#14213D !important; border-color:#FCA311 !important; font-weight:700;
+}
+body[data-page="shop"] .button:hover, body[data-page="shop"] .primary:hover { background:#FFB52E !important; }
+body[data-page="shop"] .section-heading h2::after, body[data-page="shop"] h1::after { background:#FCA311 !important; }
+body[data-page="shop"] [class*="card"] { background: color-mix(in srgb, var(--color-surface) 100%, transparent) !important; }
+html[data-theme="dark"] body[data-page="shop"] [class*="card"] { background:#14213D !important; }
+body[data-page="shop"] [class*="price"], body[data-page="shop"] [class*="sale"] { color:#FCA311; font-weight:800; }
+html[data-theme="light"] body[data-page="shop"] [class*="price"], html[data-theme="light"] body[data-page="shop"] [class*="sale"] { color:#B86E00; }
+body[data-page="shop"] [class*="discount"], body[data-page="shop"] [class*="badge"] { background:#FCA311 !important; color:#14213D !important; border:0 !important; border-radius:.4rem; padding:.15rem .5rem; font-weight:700; }
+""")
+out.append("""
+/* v6.12 no chunky offset shadows, no arrows injected into buttons */
+html body :where(.button, button.primary, .home-text-link.is-primary, .home-text-link):is(:hover,:active,:focus) { box-shadow: none !important; }
+html body :where(.button, button.primary, .home-text-link.is-primary, .home-text-link) { box-shadow: none !important; }
+.home-text-link .ua-icon, .button .ua-icon { display: none !important; }
+body[data-page="shop"] :where(.tag, .chip, [class*="chip"], [class*="pill"]) { border: 0 !important; background: color-mix(in srgb, var(--color-text) 8%, transparent) !important; }
+.resume-page a, #resume-print a { color: var(--color-link) !important; text-decoration-color: var(--accent); }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))

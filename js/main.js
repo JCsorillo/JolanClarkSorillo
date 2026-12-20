@@ -395,16 +395,6 @@ function initShell() {
       animation.play();
     }
   });
-  document.querySelectorAll(".home-text-link").forEach((link) => {
-    if (link.querySelector('[data-ua-icon="arrow-right"]')) return;
-    const icon = document.createElement("span");
-    icon.className = "ua-icon";
-    icon.dataset.uaIcon = "arrow-right";
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = "→";
-    link.append(icon);
-    mountUseAnimation(icon, "arrow-right", "hover-replay");
-  });
   menuToggle?.addEventListener("click", () => {
     setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
   });
@@ -1279,7 +1269,7 @@ const runModule = () => {
     console.error("Could not load interactive page enhancements.", error);
   });
   import("./lights.js?v=1.0.0").catch(() => {});
-  import("./theme.js?v=7.9.1").catch((error) => {
+  import("./theme.js?v=8.0.0").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };

@@ -4,7 +4,7 @@
 const PALETTES=[["studio", "Black & Gold Elegance", "#8A681B"], ["ocean", "Ocean Studio", "#0e9fbc"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Default (Signal Red)","#a1a1aa"]]
 const KEY="jcs_accent",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
-const AUTO="studio";
+const AUTO="ocean";
 const colorOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[2];
 const nameOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[1];
 const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:"auto"}catch{return"auto"}};
