@@ -1,3 +1,15 @@
+## [1.6.5] - 2026-12-20
+
+### Fixed
+- Removed the Auto/System state from the appearance button cycle. New and returning visitors follow their operating-system preference by default; the moon/sun control now only switches directly between Light and Dark when pressed.
+- The icon and accessible label now describe the opposite mode the visitor can switch to.
+- Restored full-bleed solid brand fills on the homepage "Have a problem to solve?" contact deck: WhatsApp green, Viber purple, LinkedIn blue and Gmail red, with high-contrast text and visible action pills.
+- Kept the overlapping flip-card order, tap-to-cycle behavior and responsive stack height.
+
+### Validation
+- Verified system-following remains the default in the bootstrap and system preference listener.
+- Verified a theme-button click writes only Light or Dark and never cycles back to a System button state.
+- Verified each contact-card brand has a full-card background and contrasting foreground.
 ## [1.6.4] - 2026-12-20
 
 ### Fixed
