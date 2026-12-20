@@ -721,3 +721,57 @@ html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stac
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+
+/* v1.0.9 — remove inherited dark panels from EVERY contact brand card.
+   Card content sits directly on its brand surface; Gmail keeps only its
+   intentional white compose preview. */
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card-content,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card-brand,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card-detail,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card-detail > p,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card-header {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card:not(.is-gmail) .contact-stack-card-brand,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card:not(.is-gmail) .contact-stack-card-detail,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card:not(.is-gmail) .contact-stack-card-detail > p {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-brand,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-detail,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-detail > p {
+  color: #202124 !important;
+  -webkit-text-fill-color: #202124 !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .gmail-compose {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: .65rem .8rem 1.05rem !important;
+  border: 1px solid #dadce0 !important;
+  border-radius: .85rem !important;
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #5f6368 !important;
+  -webkit-text-fill-color: #5f6368 !important;
+  box-shadow: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .gmail-compose p {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #5f6368 !important;
+  -webkit-text-fill-color: #5f6368 !important;
+  box-shadow: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .gmail-compose::after {
+  left: .8rem !important;
+  right: .8rem !important;
+  bottom: .35rem !important;
+  height: 3px !important;
+  background: linear-gradient(90deg,#EA4335 0%,#FBBC05 33%,#34A853 66%,#4285F4 100%) !important;
+}
