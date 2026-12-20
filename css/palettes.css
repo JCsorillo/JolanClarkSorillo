@@ -829,3 +829,28 @@ html[data-accent="ocean"] .eyebrow, html[data-accent="ocean"] [class*="kicker"] 
 
 body:not([data-page="about"]) .sidebar-avatar { display: none; }
 
+
+/* v9.2 one button format everywhere (shop keeps gold colors but same shape) */
+html[data-accent][data-accent][data-accent] body :where(a.button, button.button, .home-text-link:not(.is-muted):not(.button-text-underline), .game-card-play, .review-actions .button, .card-actions .button):not(.button-text-underline) {
+  min-height: 2.9rem !important; height: auto; padding: .7rem 1.4rem !important; border-radius: 999px !important; font-size: .92rem !important; font-weight: 600 !important; line-height: 1.2 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: .5rem; text-align: center; letter-spacing: 0; text-decoration: none;
+}
+html[data-accent][data-accent][data-accent] body :where(.button-secondary, .home-text-link.is-muted, .home-text-link.is-secondary, .button.ghost) { border-radius: 999px !important; min-height: 2.9rem !important; padding: .7rem 1.4rem !important; display: inline-flex !important; align-items: center; justify-content: center; border: 1px solid var(--color-border-strong) !important; background: transparent !important; color: var(--color-text) !important; font-weight: 600; font-size: .92rem; }
+html[data-accent][data-accent][data-accent] body :where(.button-secondary, .home-text-link.is-muted):hover { background: color-mix(in srgb, var(--color-text) 6%, transparent) !important; }
+.game-card-play { background: var(--color-text) !important; color: var(--color-bg) !important; border: 0 !important; width: 100%; }
+body :where(.button, .home-text-link) :where(svg, .ua-icon) { flex: 0 0 auto; }
+
+
+/* v9.2 tighter vertical rhythm */
+html body main > section.section:not(.how-ai), html body main > .container.section:not(.how-ai) { padding-block: clamp(2rem, 4vw, 3.5rem) !important; }
+html body main > .home-contact.section, html body main > section.home-contact { padding-top: clamp(2.5rem, 5vw, 4rem) !important; }
+html body.page-home .home-hero, html body .hero.hero-bento { min-height: 0 !important; padding-top: clamp(2.5rem, 6vw, 4.5rem) !important; padding-bottom: clamp(1.5rem, 3vw, 2.5rem) !important; }
+html body .section-heading { margin-bottom: clamp(1rem, 2vw, 1.6rem); }
+html body.page-home .mx-glance { padding-bottom: 0; }
+.arcade-jump { display: flex; margin: 0 0 1rem; }
+.arcade-jump .button-text-underline { border: 1px solid var(--color-border-strong) !important; border-radius: 999px !important; padding: .6rem 1.2rem !important; min-height: 2.6rem; text-decoration: none; background: transparent !important; color: var(--color-text) !important; }
+html[data-accent]:not([data-theme="dark"]) body .home-contact { background: transparent !important; }
+
+
+.page-home .home-hero-watermark { position: absolute !important; left: 0; right: 0; bottom: 0; max-height: 14rem; overflow: hidden; opacity: .05; pointer-events: none; z-index: 0; }
+
