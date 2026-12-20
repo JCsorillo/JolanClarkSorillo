@@ -1269,6 +1269,7 @@ const runModule = () => {
     console.error("Could not load interactive page enhancements.", error);
   });
   import("./lights.js?v=1.0.0").catch(() => {});
+  import("./flair.js?v=1.0.0").catch(() => {});
   import("./theme.js?v=8.0.0").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });

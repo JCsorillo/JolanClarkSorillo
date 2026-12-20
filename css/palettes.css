@@ -694,3 +694,23 @@ html body :where(.button, button.primary, .home-text-link.is-primary, .home-text
 body[data-page="shop"] :where(.tag, .chip, [class*="chip"], [class*="pill"]) { border: 0 !important; background: color-mix(in srgb, var(--color-text) 8%, transparent) !important; }
 .resume-page a, #resume-print a { color: var(--color-link) !important; text-decoration-color: var(--accent); }
 
+
+/* v8.1 flair: progress bar, staggered reveal, spotlight cards, hero dot grid, page transitions */
+@view-transition { navigation: auto; }
+.fx-progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--warm, var(--accent))); transform: scaleX(0); transform-origin: 0 50%; z-index: 9999; pointer-events: none; }
+html.fx-on .fx-item { opacity: 0; transform: translateY(22px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+html.fx-on .fx-item.fx-in { opacity: 1; transform: none; }
+.fx-spot { position: relative; }
+.fx-spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(260px circle at var(--fx-x, 50%) var(--fx-y, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+.fx-spot:hover::after { opacity: 1; }
+.fx-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent); }
+.home-hero { position: relative; }
+.home-hero > *:not(.fx-dots) { position: relative; z-index: 1; }
+.shop-loading { display: block; min-height: 11rem; border-radius: 1rem; color: transparent !important; overflow: hidden;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--color-text) 9%, transparent) 50%, transparent 70%) 0 0 / 220% 100%, color-mix(in srgb, var(--color-text) 6%, transparent);
+  animation: fx-shimmer 1.3s linear infinite; }
+@keyframes fx-shimmer { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .shop-loading { animation: none; } .fx-progress { display: none; } }
+
