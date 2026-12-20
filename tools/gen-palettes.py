@@ -4,7 +4,7 @@ import colorsys, json
 
 # id, name, best-for, c1, c2, c3, light page tint, dark page tint
 P = [
- ("ocean",   "Golden Fields",    "Portfolio",  "#d4a373", "#a3b18a", "#e9edc9", "#fefae0", "#1b1f14"),
+ ("ocean",   "Navy and Crimson", "Portfolio",  "#d62828", "#fcbf49", "#eae2b7", "#f6f1e0", "#071a28"),
  ("sunrise", "Market Sunrise",   "Shop",       "#f59e0b", "#f43f5e", "#8b5cf6", "#fdeeea", "#2a140f"),
  ("neon",    "Neon Arcade",      "Leisure",    "#8b5cf6", "#ec4899", "#22d3ee", "#f1e9ff", "#1a0f33"),
  ("forest",  "Forest Calm",      "Calm",       "#10b981", "#0ea5a4", "#eab308", "#e6f4e8", "#0a2119"),
@@ -234,8 +234,8 @@ out.append("""
 """)
 out.append("""
 /* v6.10 — Color back in: teal accent plus a warm highlight; legible floating bars; lamp glow; plain tags. */
-html { --warm: #a3b18a; }
-html[data-theme="light"] { --warm: #6b7f3f; }
+html { --warm: #fcbf49; }
+html[data-theme="light"] { --warm: #a86b00; }
 @media screen {
   /* primary actions in the accent color */
   html body .button:not(.button-secondary):not(.lights-switch), html body .primary { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink, #04222a) !important; }
@@ -387,6 +387,28 @@ body[data-page="shop"] .shop-section-kicker { justify-content:flex-start; text-a
 body[data-page="shop"] .shop-section-kicker h2, body[data-page="shop"] .shop-catalog-heading h2 { margin:0; text-align:left; }
 body[data-page="shop"] .shop-product-image { margin:0 !important; padding:0 !important; border-radius:0 !important; width:100%; }
 html[data-theme="light"] body[data-page="shop"] .shop-product { background:#FFFFFF !important; }
+""")
+out.append("""
+/* v8.4 dead space + alignment */
+@media (max-width: 899px) {
+  .page-home .home-hero-watermark { position: absolute !important; top: 4.5rem; left: 0; right: 0; opacity: .06; pointer-events: none; height: auto; }
+  .home-availability { display: none; }
+  .page-home .home-hero { min-height: 0 !important; padding-bottom: 1.5rem; }
+}
+.button, a.button, button.button, .home-text-link { display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; min-height: 2.75rem; }
+:where(.hero-actions, .home-hero-actions, .button-row, .cta-row, .contact-actions, .shop-hero-actions, .project-actions, .card-actions) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: stretch; }
+:where(.hero-actions, .home-hero-actions, .button-row, .cta-row, .shop-hero-actions) > :is(.button, a, button) { flex: 0 1 auto; }
+@media (max-width: 480px) { :where(.hero-actions, .home-hero-actions, .button-row, .cta-row, .shop-hero-actions) > :is(.button, a, button) { flex: 1 1 100%; } }
+:where(.bento-grid, .home-bento-grid, .project-grid, .showcase-grid, .shop-grid, .home-gear-grid) > * { min-width: 0; height: 100%; }
+main section.section:empty, main .section > :empty:not(img, canvas, svg, iframe, [data-shop-lamp-slot], [id]) { display: none; }
+""")
+out.append("""
+/* v8.4.1 inner pages follow the palette (inner.css pins them to neutral grey with a higher-specificity :has rule) */
+html[data-accent]:has(body:not(.page-home)) {
+  --inner-bg: var(--home-bg); --inner-text: var(--home-text); --inner-muted: var(--home-muted);
+  --inner-line: var(--home-line); --inner-card: var(--home-card);
+  --color-accent: var(--accent); --color-button-bg: var(--accent);
+}
 """)
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS

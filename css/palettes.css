@@ -2,67 +2,67 @@
    Dark modes are deep tinted colours (never pure black); light modes are bright tints (never pure white). */
 @media screen {
   html[data-accent="ocean"] {
-    --accent: #98632e;
-    --accent-2: #98632e;
-    --accent-3: #98632e;
+    --accent: #b42222;
+    --accent-2: #b42222;
+    --accent-3: #b42222;
     --accent-ink: #ffffff;
-    --accent-soft: rgba(152, 99, 46, 0.14);
-    --glow: rgba(152, 99, 46, 0.45);
-    --mix: linear-gradient(#98632e, #98632e);
-    --mix-soft: linear-gradient(rgba(152, 99, 46, 0.14), rgba(152, 99, 46, 0.14));
-    --home-bg: #fefae0;
-    --home-text: #25190e;
-    --home-muted: #655749;
-    --home-line: #e0dac3;
-    --home-card: #fbf4d8;
-    --color-bg: #fefae0;
-    --color-surface: rgba(255, 253, 241, 0.8);
-    --color-raised: rgba(249, 240, 211, 0.9);
-    --color-surface-fallback: #fffdf1;
-    --color-border: rgba(37, 25, 14, 0.12);
-    --color-border-strong: rgba(37, 25, 14, 0.22);
+    --accent-soft: rgba(180, 34, 34, 0.14);
+    --glow: rgba(180, 34, 34, 0.45);
+    --mix: linear-gradient(#b42222, #b42222);
+    --mix-soft: linear-gradient(rgba(180, 34, 34, 0.14), rgba(180, 34, 34, 0.14));
+    --home-bg: #f6f1e0;
+    --home-text: #250e0e;
+    --home-muted: #654949;
+    --home-line: #d9d1c3;
+    --home-card: #f4e3d3;
+    --color-bg: #f6f1e0;
+    --color-surface: rgba(251, 249, 241, 0.8);
+    --color-raised: rgba(242, 217, 202, 0.9);
+    --color-surface-fallback: #fbf9f1;
+    --color-border: rgba(37, 14, 14, 0.12);
+    --color-border-strong: rgba(37, 14, 14, 0.22);
     --color-card-top: rgba(255, 255, 255, 0.5);
-    --color-text: #25190e;
-    --color-muted: #655749;
-    --color-nav: rgba(254, 250, 224, 0.9);
-    --color-nav-scrolled: rgba(254, 250, 224, 0.97);
-    --color-footer: #faf1d5;
-    --shadow-rgb: 47 30 14;
-    --color-shadow: rgb(47 30 14 / 0.12);
-    --shadow-card: 0 2px 8px rgb(47 30 14 / 0.07), 0 18px 48px rgb(47 30 14 / 0.12);
-    --shadow-modal: 0 24px 80px rgb(47 30 14 / 0.22);
+    --color-text: #250e0e;
+    --color-muted: #654949;
+    --color-nav: rgba(246, 241, 224, 0.9);
+    --color-nav-scrolled: rgba(246, 241, 224, 0.97);
+    --color-footer: #f3ddce;
+    --shadow-rgb: 47 14 14;
+    --color-shadow: rgb(47 14 14 / 0.12);
+    --shadow-card: 0 2px 8px rgb(47 14 14 / 0.07), 0 18px 48px rgb(47 14 14 / 0.12);
+    --shadow-modal: 0 24px 80px rgb(47 14 14 / 0.22);
     color-scheme: light;
   }
   html[data-accent="ocean"][data-theme="dark"] {
-    --accent: #d4a373;
-    --accent-2: #d4a373;
-    --accent-3: #d4a373;
+    --accent: #e88282;
+    --accent-2: #e88282;
+    --accent-3: #e88282;
     --accent-ink: #0b0b0d;
-    --accent-soft: rgba(212, 163, 115, 0.14);
-    --glow: rgba(212, 163, 115, 0.45);
-    --mix: linear-gradient(#d4a373, #d4a373);
-    --mix-soft: linear-gradient(rgba(212, 163, 115, 0.14), rgba(212, 163, 115, 0.14));
-    --home-bg: #1b1f14;
-    --home-text: #f7f0e9;
-    --home-muted: #c6b7a9;
-    --home-line: #443c29;
-    --home-card: #2c2b1d;
-    --color-bg: #1b1f14;
-    --color-surface: rgba(44, 43, 29, 0.82);
-    --color-raised: rgba(55, 51, 34, 0.9);
-    --color-surface-fallback: #28281b;
-    --color-border: rgba(198, 183, 169, 0.16);
-    --color-border-strong: rgba(198, 183, 169, 0.28);
-    --color-card-top: rgba(198, 183, 169, 0.07);
-    --color-text: #f7f0e9;
-    --color-muted: #c6b7a9;
-    --color-nav: rgba(27, 31, 20, 0.86);
-    --color-nav-scrolled: rgba(27, 31, 20, 0.95);
-    --color-footer: #14170f;
-    --shadow-rgb: 12 8 3;
-    --color-shadow: rgb(12 8 3 / 0.34);
-    --shadow-card: 0 2px 8px rgb(12 8 3 / 0.2), 0 18px 48px rgb(12 8 3 / 0.34);
-    --shadow-modal: 0 24px 80px rgb(12 8 3 / 0.5);
+    --accent-soft: rgba(232, 130, 130, 0.14);
+    --glow: rgba(232, 130, 130, 0.45);
+    --mix: linear-gradient(#e88282, #e88282);
+    --mix-soft: linear-gradient(rgba(232, 130, 130, 0.14), rgba(232, 130, 130, 0.14));
+    --home-bg: #071a28;
+    --home-text: #f7e9e9;
+    --home-muted: #c6a9a9;
+    --home-line: #351d28;
+    --home-card: #1a1b28;
+    --color-bg: #071a28;
+    --color-surface: rgba(26, 27, 40, 0.82);
+    --color-raised: rgba(38, 28, 40, 0.9);
+    --color-surface-fallback: #151b28;
+    --color-border: rgba(198, 169, 169, 0.16);
+    --color-border-strong: rgba(198, 169, 169, 0.28);
+    --color-card-top: rgba(198, 169, 169, 0.07);
+    --color-text: #f7e9e9;
+    --color-muted: #c6a9a9;
+    --color-nav: rgba(7, 26, 40, 0.86);
+    --color-nav-scrolled: rgba(7, 26, 40, 0.95);
+    --color-footer: #05141e;
+    --shadow-rgb: 12 3 3;
+    --color-shadow: rgb(12 3 3 / 0.34);
+    --shadow-card: 0 2px 8px rgb(12 3 3 / 0.2), 0 18px 48px rgb(12 3 3 / 0.34);
+    --shadow-modal: 0 24px 80px rgb(12 3 3 / 0.5);
     color-scheme: dark;
   }
   html[data-accent="sunrise"] {
@@ -610,8 +610,8 @@ html body::before, html body::after { background-image: none !important; display
 
 
 /* v6.10 — Color back in: teal accent plus a warm highlight; legible floating bars; lamp glow; plain tags. */
-html { --warm: #a3b18a; }
-html[data-theme="light"] { --warm: #6b7f3f; }
+html { --warm: #fcbf49; }
+html[data-theme="light"] { --warm: #a86b00; }
 @media screen {
   /* primary actions in the accent color */
   html body .button:not(.button-secondary):not(.lights-switch), html body .primary { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink, #04222a) !important; }
@@ -763,4 +763,26 @@ body[data-page="shop"] .shop-section-kicker { justify-content:flex-start; text-a
 body[data-page="shop"] .shop-section-kicker h2, body[data-page="shop"] .shop-catalog-heading h2 { margin:0; text-align:left; }
 body[data-page="shop"] .shop-product-image { margin:0 !important; padding:0 !important; border-radius:0 !important; width:100%; }
 html[data-theme="light"] body[data-page="shop"] .shop-product { background:#FFFFFF !important; }
+
+
+/* v8.4 dead space + alignment */
+@media (max-width: 899px) {
+  .page-home .home-hero-watermark { position: absolute !important; top: 4.5rem; left: 0; right: 0; opacity: .06; pointer-events: none; height: auto; }
+  .home-availability { display: none; }
+  .page-home .home-hero { min-height: 0 !important; padding-bottom: 1.5rem; }
+}
+.button, a.button, button.button, .home-text-link { display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; min-height: 2.75rem; }
+:where(.hero-actions, .home-hero-actions, .button-row, .cta-row, .contact-actions, .shop-hero-actions, .project-actions, .card-actions) { display: flex; flex-wrap: wrap; gap: .75rem; align-items: stretch; }
+:where(.hero-actions, .home-hero-actions, .button-row, .cta-row, .shop-hero-actions) > :is(.button, a, button) { flex: 0 1 auto; }
+@media (max-width: 480px) { :where(.hero-actions, .home-hero-actions, .button-row, .cta-row, .shop-hero-actions) > :is(.button, a, button) { flex: 1 1 100%; } }
+:where(.bento-grid, .home-bento-grid, .project-grid, .showcase-grid, .shop-grid, .home-gear-grid) > * { min-width: 0; height: 100%; }
+main section.section:empty, main .section > :empty:not(img, canvas, svg, iframe, [data-shop-lamp-slot], [id]) { display: none; }
+
+
+/* v8.4.1 inner pages follow the palette (inner.css pins them to neutral grey with a higher-specificity :has rule) */
+html[data-accent]:has(body:not(.page-home)) {
+  --inner-bg: var(--home-bg); --inner-text: var(--home-text); --inner-muted: var(--home-muted);
+  --inner-line: var(--home-line); --inner-card: var(--home-card);
+  --color-accent: var(--accent); --color-button-bg: var(--accent);
+}
 
