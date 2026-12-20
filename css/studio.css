@@ -678,3 +678,46 @@ html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stac
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+
+/* v1.0.8 — match the original WhatsApp card interior: no inset dark panel. */
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp {
+  background: linear-gradient(135deg,#35C96B 0%,#168A45 100%) !important;
+  background-color: #25D366 !important;
+  color: #fff !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-stack-card-content,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-stack-card-brand,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-stack-card-detail,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-stack-card-detail p {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-stack-card-brand {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-card-number {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-typing {
+  background: #fff !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-typing i {
+  background: #92929A !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-typing-copy {
+  color: #075E36 !important;
+  -webkit-text-fill-color: #075E36 !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-stack-card-action {
+  background: #09090A !important;
+  border-color: #09090A !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
