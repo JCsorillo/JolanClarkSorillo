@@ -478,6 +478,27 @@ html[data-accent]:not([data-theme="dark"]) body .home-contact { background: tran
 out.append("""
 .page-home .home-hero-watermark { position: absolute !important; left: 0; right: 0; bottom: 0; max-height: 14rem; overflow: hidden; opacity: .05; pointer-events: none; z-index: 0; }
 """)
+out.append("""
+/* v9.3 offer block (paywall-style): benefits, comparison, big CTA, reassurance, FAQ */
+.offer-pitch { display:flex; flex-direction:column; gap:1rem; margin-top:1.1rem; }
+.offer-lead { font-size:1.08rem; font-weight:600; line-height:1.45; margin:0; }
+.offer-benefits { list-style:none; margin:0; padding:0; display:grid; gap:.65rem; }
+.offer-benefits li { position:relative; padding-left:1.7rem; font-size:.95rem; line-height:1.5; }
+.offer-benefits li::before { content:""; position:absolute; left:0; top:.3rem; width:1.05rem; height:1.05rem; border-radius:50%; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.offer-compare { border-radius:1rem; overflow:hidden; border:1px solid var(--color-border); font-size:.86rem; }
+.offer-row { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:.5rem; padding:.65rem .9rem; align-items:center; }
+.offer-row + .offer-row { border-top:1px solid var(--color-border); }
+.offer-head { font-weight:700; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.offer-row .yes { font-weight:700; color: var(--color-text); }
+.offer-row .no { color: var(--color-muted); }
+.offer-price { margin:0; font-size:.92rem; }
+.offer-cta { width:100%; min-height:3.4rem !important; font-size:1.02rem !important; }
+.offer-reassure { margin:-.35rem 0 0; font-size:.82rem; color:var(--color-muted); text-align:center; }
+.offer-faq { border-top:1px solid var(--color-border); padding:.7rem 0; }
+.offer-faq summary { cursor:pointer; font-weight:600; font-size:.93rem; }
+.offer-faq p { margin:.5rem 0 0; font-size:.9rem; color:var(--color-muted); }
+@media (max-width: 520px) { .offer-row { grid-template-columns:1.2fr 1fr 1fr; font-size:.8rem; padding:.55rem .6rem; } }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
