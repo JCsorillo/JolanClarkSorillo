@@ -4,7 +4,7 @@ import colorsys, json
 
 # id, name, best-for, c1, c2, c3, light page tint, dark page tint
 P = [
- ("ocean",   "Ocean Studio",     "Portfolio",  "#0e9fbc", "#4f46e5", "#22c55e", "#e4f3f7", "#08202c"),
+ ("ocean",   "Golden Fields",    "Portfolio",  "#d4a373", "#a3b18a", "#e9edc9", "#fefae0", "#1b1f14"),
  ("sunrise", "Market Sunrise",   "Shop",       "#f59e0b", "#f43f5e", "#8b5cf6", "#fdeeea", "#2a140f"),
  ("neon",    "Neon Arcade",      "Leisure",    "#8b5cf6", "#ec4899", "#22d3ee", "#f1e9ff", "#1a0f33"),
  ("forest",  "Forest Calm",      "Calm",       "#10b981", "#0ea5a4", "#eab308", "#e6f4e8", "#0a2119"),
@@ -234,8 +234,8 @@ out.append("""
 """)
 out.append("""
 /* v6.10 — Color back in: teal accent plus a warm highlight; legible floating bars; lamp glow; plain tags. */
-html { --warm: #f4b740; }
-html[data-theme="light"] { --warm: #b45309; }
+html { --warm: #a3b18a; }
+html[data-theme="light"] { --warm: #6b7f3f; }
 @media screen {
   /* primary actions in the accent color */
   html body .button:not(.button-secondary):not(.lights-switch), html body .primary { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink, #04222a) !important; }

@@ -2,67 +2,67 @@
    Dark modes are deep tinted colours (never pure black); light modes are bright tints (never pure white). */
 @media screen {
   html[data-accent="ocean"] {
-    --accent: #0a7388;
-    --accent-2: #0a7388;
-    --accent-3: #0a7388;
+    --accent: #98632e;
+    --accent-2: #98632e;
+    --accent-3: #98632e;
     --accent-ink: #ffffff;
-    --accent-soft: rgba(10, 115, 136, 0.14);
-    --glow: rgba(10, 115, 136, 0.45);
-    --mix: linear-gradient(#0a7388, #0a7388);
-    --mix-soft: linear-gradient(rgba(10, 115, 136, 0.14), rgba(10, 115, 136, 0.14));
-    --home-bg: #e4f3f7;
-    --home-text: #0e2125;
-    --home-muted: #496065;
-    --home-line: #c6d6da;
-    --home-card: #d5edf3;
-    --color-bg: #e4f3f7;
-    --color-surface: rgba(243, 250, 251, 0.8);
-    --color-raised: rgba(202, 233, 240, 0.9);
-    --color-surface-fallback: #f3fafb;
-    --color-border: rgba(14, 33, 37, 0.12);
-    --color-border-strong: rgba(14, 33, 37, 0.22);
+    --accent-soft: rgba(152, 99, 46, 0.14);
+    --glow: rgba(152, 99, 46, 0.45);
+    --mix: linear-gradient(#98632e, #98632e);
+    --mix-soft: linear-gradient(rgba(152, 99, 46, 0.14), rgba(152, 99, 46, 0.14));
+    --home-bg: #fefae0;
+    --home-text: #25190e;
+    --home-muted: #655749;
+    --home-line: #e0dac3;
+    --home-card: #fbf4d8;
+    --color-bg: #fefae0;
+    --color-surface: rgba(255, 253, 241, 0.8);
+    --color-raised: rgba(249, 240, 211, 0.9);
+    --color-surface-fallback: #fffdf1;
+    --color-border: rgba(37, 25, 14, 0.12);
+    --color-border-strong: rgba(37, 25, 14, 0.22);
     --color-card-top: rgba(255, 255, 255, 0.5);
-    --color-text: #0e2125;
-    --color-muted: #496065;
-    --color-nav: rgba(228, 243, 247, 0.9);
-    --color-nav-scrolled: rgba(228, 243, 247, 0.97);
-    --color-footer: #cfebf1;
-    --shadow-rgb: 14 42 47;
-    --color-shadow: rgb(14 42 47 / 0.12);
-    --shadow-card: 0 2px 8px rgb(14 42 47 / 0.07), 0 18px 48px rgb(14 42 47 / 0.12);
-    --shadow-modal: 0 24px 80px rgb(14 42 47 / 0.22);
+    --color-text: #25190e;
+    --color-muted: #655749;
+    --color-nav: rgba(254, 250, 224, 0.9);
+    --color-nav-scrolled: rgba(254, 250, 224, 0.97);
+    --color-footer: #faf1d5;
+    --shadow-rgb: 47 30 14;
+    --color-shadow: rgb(47 30 14 / 0.12);
+    --shadow-card: 0 2px 8px rgb(47 30 14 / 0.07), 0 18px 48px rgb(47 30 14 / 0.12);
+    --shadow-modal: 0 24px 80px rgb(47 30 14 / 0.22);
     color-scheme: light;
   }
   html[data-accent="ocean"][data-theme="dark"] {
-    --accent: #41d4f1;
-    --accent-2: #41d4f1;
-    --accent-3: #41d4f1;
+    --accent: #d4a373;
+    --accent-2: #d4a373;
+    --accent-3: #d4a373;
     --accent-ink: #0b0b0d;
-    --accent-soft: rgba(65, 212, 241, 0.14);
-    --glow: rgba(65, 212, 241, 0.45);
-    --mix: linear-gradient(#41d4f1, #41d4f1);
-    --mix-soft: linear-gradient(rgba(65, 212, 241, 0.14), rgba(65, 212, 241, 0.14));
-    --home-bg: #08202c;
-    --home-text: #e9f4f7;
-    --home-muted: #a9c1c6;
-    --home-line: #093c4c;
-    --home-card: #092b39;
-    --color-bg: #08202c;
-    --color-surface: rgba(9, 43, 57, 0.82);
-    --color-raised: rgba(9, 51, 66, 0.9);
-    --color-surface-fallback: #082936;
-    --color-border: rgba(169, 193, 198, 0.16);
-    --color-border-strong: rgba(169, 193, 198, 0.28);
-    --color-card-top: rgba(169, 193, 198, 0.07);
-    --color-text: #e9f4f7;
-    --color-muted: #a9c1c6;
-    --color-nav: rgba(8, 32, 44, 0.86);
-    --color-nav-scrolled: rgba(8, 32, 44, 0.95);
-    --color-footer: #061821;
-    --shadow-rgb: 3 11 12;
-    --color-shadow: rgb(3 11 12 / 0.34);
-    --shadow-card: 0 2px 8px rgb(3 11 12 / 0.2), 0 18px 48px rgb(3 11 12 / 0.34);
-    --shadow-modal: 0 24px 80px rgb(3 11 12 / 0.5);
+    --accent-soft: rgba(212, 163, 115, 0.14);
+    --glow: rgba(212, 163, 115, 0.45);
+    --mix: linear-gradient(#d4a373, #d4a373);
+    --mix-soft: linear-gradient(rgba(212, 163, 115, 0.14), rgba(212, 163, 115, 0.14));
+    --home-bg: #1b1f14;
+    --home-text: #f7f0e9;
+    --home-muted: #c6b7a9;
+    --home-line: #443c29;
+    --home-card: #2c2b1d;
+    --color-bg: #1b1f14;
+    --color-surface: rgba(44, 43, 29, 0.82);
+    --color-raised: rgba(55, 51, 34, 0.9);
+    --color-surface-fallback: #28281b;
+    --color-border: rgba(198, 183, 169, 0.16);
+    --color-border-strong: rgba(198, 183, 169, 0.28);
+    --color-card-top: rgba(198, 183, 169, 0.07);
+    --color-text: #f7f0e9;
+    --color-muted: #c6b7a9;
+    --color-nav: rgba(27, 31, 20, 0.86);
+    --color-nav-scrolled: rgba(27, 31, 20, 0.95);
+    --color-footer: #14170f;
+    --shadow-rgb: 12 8 3;
+    --color-shadow: rgb(12 8 3 / 0.34);
+    --shadow-card: 0 2px 8px rgb(12 8 3 / 0.2), 0 18px 48px rgb(12 8 3 / 0.34);
+    --shadow-modal: 0 24px 80px rgb(12 8 3 / 0.5);
     color-scheme: dark;
   }
   html[data-accent="sunrise"] {
@@ -610,8 +610,8 @@ html body::before, html body::after { background-image: none !important; display
 
 
 /* v6.10 — Color back in: teal accent plus a warm highlight; legible floating bars; lamp glow; plain tags. */
-html { --warm: #f4b740; }
-html[data-theme="light"] { --warm: #b45309; }
+html { --warm: #a3b18a; }
+html[data-theme="light"] { --warm: #6b7f3f; }
 @media screen {
   /* primary actions in the accent color */
   html body .button:not(.button-secondary):not(.lights-switch), html body .primary { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink, #04222a) !important; }
