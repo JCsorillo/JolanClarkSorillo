@@ -95,7 +95,7 @@
     const b = e.target.closest("[data-share]");
     if (b) {
       const p = allProducts.find(x => (x.slug || x.id) === b.dataset.share);
-      if (p) doShare(p.title, p.title + " — a pick from Jolan's shop:", SITE + "/shop/#item-" + (p.slug || p.id));
+      if (p) doShare(p.title, p.title + " — a pick from Jolan’s Shop:", SITE + "/shop/p/" + encodeURIComponent(p.slug || p.id) + "/");
       return;
     }
     if (e.target.closest("[data-shop-share-page]")) doShare("Jolan’s Shop", "Gear, tools and software picks from Jolan:", SITE + "/shop/");
