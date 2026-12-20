@@ -24,8 +24,8 @@ const response = await fetch(api, {
 });
 if (!response.ok) throw new Error(`Shop API returned HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
 const payload = await response.json();
-const products = Array.isArray(payload.items) ? payload.items.filter((p) => p.published && safeSlug(p.slug)) : [];
-if (!products.length) throw new Error("No published products returned; refusing to erase existing share pages.");
+if (!Array.isArray(payload.items)) throw new Error("Shop API returned an invalid product list.");
+const products = payload.items.filter((p) => p.published && safeSlug(p.slug));
 
 await mkdir(outputRoot, { recursive: true });
 const expected = new Set();
