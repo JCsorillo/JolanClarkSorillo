@@ -606,3 +606,75 @@ html body #contact-section .contact-stack-card-header,
 html body .home-contact .contact-stack-card-header {
   background: transparent !important; background-color: transparent !important;
 }
+
+
+/* v1.0.7 — restore each contact brand's actual surface treatment.
+   Keep the original stacked-card layout; brand colors must not be flattened by
+   the earlier full-face fallback rules. */
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card {
+  background-image: none !important;
+  background-clip: border-box !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp {
+  background: #25D366 !important;
+  background-color: #25D366 !important;
+  color: #fff !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-viber {
+  background: #7360F2 !important;
+  background-color: #7360F2 !important;
+  color: #fff !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-linkedin {
+  background: #0A66C2 !important;
+  background-color: #0A66C2 !important;
+  color: #fff !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail {
+  position: absolute !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #202124 !important;
+  border-color: #dadce0 !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 0 auto !important;
+  z-index: 1 !important;
+  height: 7px !important;
+  border-radius: 1.6rem 1.6rem 0 0 !important;
+  background: linear-gradient(90deg,#EA4335 0 25%,#FBBC05 25% 50%,#34A853 50% 75%,#4285F4 75% 100%) !important;
+  pointer-events: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail::after {
+  display: none !important;
+  content: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-header,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-content,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-brand,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-detail,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-detail p,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-detail strong,
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-detail span {
+  color: #202124 !important;
+  -webkit-text-fill-color: #202124 !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .gmail-compose {
+  background: #fff !important;
+  color: #202124 !important;
+  border-color: #dadce0 !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .gmail-compose p {
+  color: #5f6368 !important;
+  -webkit-text-fill-color: #5f6368 !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-action {
+  background: #202124 !important;
+  border-color: #202124 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
