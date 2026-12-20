@@ -1518,3 +1518,23 @@ body.page-inner .game-panel {
 .quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .calendar-heading h2{display:none}
 .quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .calendar-days{gap:.25rem}
 .quick-tool-dialog:has(.quick-tool-calendar-panel:not([hidden])) .calendar-days button{padding:.2rem;min-height:2.35rem}
+
+
+/* v1.0.10 — center the Entertainment CTA across the full desktop music card. */
+@media (min-width: 701px) {
+  .page-home #playlists > .local-playlist > .home-music-more {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+  .page-home #playlists > .local-playlist > .home-music-more > a {
+    display: inline-flex !important;
+    width: fit-content !important;
+    margin-inline: auto !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
