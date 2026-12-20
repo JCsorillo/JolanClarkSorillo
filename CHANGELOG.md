@@ -1,3 +1,13 @@
+## [1.6.4] - 2026-12-20
+
+### Fixed
+- Updated the homepage to request the current Studio palette, theme bootstrap and shared theme-control script rather than its previous cached asset versions.
+- Synced the contact routes to the current theme bootstrap version.
+- Corrected the floating theme control's pressed state so Auto is not represented as a manual Light/Dark selection.
+
+### Validation
+- Confirmed homepage and contact-page asset URLs resolve to the updated release assets.
+- Confirmed the dock reports Auto as unpressed and continues to expose the system-following label.
 ## [1.6.3] - 2026-12-20
 
 ### Changed

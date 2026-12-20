@@ -1116,7 +1116,7 @@ function initFloatingDock() {
 
   const dockHtml = `
     <aside class="floating-dock" aria-label="Theme toggle and live clock">
-      <button class="theme-toggle dock-dot-btn" type="button" aria-pressed="${currentTheme === "dark"}" aria-label="Appearance: ${currentTheme === "system" ? "Auto — follows your device" : currentTheme}" title="Appearance: ${currentTheme === "system" ? "Auto — follows your device" : currentTheme}">
+      <button class="theme-toggle dock-dot-btn" type="button" aria-pressed="${currentTheme !== "system"}" aria-label="Appearance: ${currentTheme === "system" ? "Auto — follows your device" : currentTheme}" title="Appearance: ${currentTheme === "system" ? "Auto — follows your device" : currentTheme}">
         ${themeIcon(currentTheme)}
       </button>
       <div class="dock-clock-pill-vertical">
