@@ -450,6 +450,9 @@ html[data-accent="ocean"] .eyebrow, html[data-accent="ocean"] [class*="kicker"] 
 }
 @media (max-width: 1099px) { .sidebar-profile { display: none; } }
 """)
+out.append("""
+body:not([data-page="about"]) .sidebar-avatar { display: none; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))

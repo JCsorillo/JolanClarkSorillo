@@ -826,3 +826,6 @@ html[data-accent="ocean"] .eyebrow, html[data-accent="ocean"] [class*="kicker"] 
 }
 @media (max-width: 1099px) { .sidebar-profile { display: none; } }
 
+
+body:not([data-page="about"]) .sidebar-avatar { display: none; }
+

@@ -1,7 +1,7 @@
 /* sw.js v5.3.4 — lets the site install as an app and open offline.
    Network-first for pages, styles, scripts and data so updates show up right away;
    the cache is only a fallback when the visitor is offline. Music and video are never cached. */
-const CACHE = "jcs-v9.0.4";
+const CACHE = "jcs-v9.1.0";
 const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/img/shop-logo.svg", "/img/shop-share-preview.svg", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js", "/js/main.js", "/js/loader.js", "/css/loader.css", "/css/palettes.css", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.9", "/js/theme.js?v=7.9.2"];
 
 self.addEventListener("install", (event) => {
