@@ -36,6 +36,16 @@ function renderHeader() {
   ).join("");
   return `
     <header class="site-header">
+      <div class="sidebar-profile">
+        <a class="sidebar-avatar" href="/about/" aria-label="About Jolan"><img src="/img/1.webp" alt="Jolan Clark A. Sorillo" width="96" height="96" decoding="async"></a>
+        <strong class="sidebar-name">Jolan Clark A. Sorillo</strong>
+        <span class="sidebar-role">Web &amp; IT Support · Iloilo City</span>
+        <div class="sidebar-social">
+          <a href="https://www.linkedin.com/in/jolan-clark-sorillo-011197256/?originalSubdomain=ph" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${iconSvg("linkedin", 18)}</a>
+          <a href="https://github.com/JCsorillo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${iconSvg("github", 18)}</a>
+          <a href="https://www.facebook.com/larck.sorillo/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">${iconSvg("facebook", 18)}</a>
+        </div>
+      </div>
       <div class="nav-shell">
         <a class="brand" href="/#home" aria-label="Jolan Clark A. Sorillo home"><span>Jolan</span></a>
         <div class="nav-actions">
@@ -387,6 +397,9 @@ function initShell() {
     menu.inert = !isOpen;
     siteHeader.classList.toggle("menu-open", isOpen);
   };
+  const sideMq = matchMedia("(min-width: 1100px)");
+  const syncSide = () => { if (!menu) return; if (sideMq.matches) menu.inert = false; else if (!siteHeader.classList.contains("menu-open")) menu.inert = true; };
+  sideMq.addEventListener("change", syncSide); syncSide();
   const menuIcon = menuToggle?.querySelector('[data-ua-icon="menu"]');
   if (menuIcon) mountUseAnimation(menuIcon, "menu").then((animation) => {
     menuAnimation = animation;

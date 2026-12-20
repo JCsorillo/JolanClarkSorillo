@@ -4,7 +4,7 @@ import colorsys, json
 
 # id, name, best-for, c1, c2, c3, light page tint, dark page tint
 P = [
- ("ocean",   "Navy and Crimson", "Portfolio",  "#d62828", "#fcbf49", "#eae2b7", "#f6f1e0", "#071a28"),
+ ("ocean",   "Cream and Ember",  "Portfolio",  "#ea6a1f", "#fcbf49", "#eae2b7", "#f4f0e8", "#16130f"),
  ("sunrise", "Market Sunrise",   "Shop",       "#f59e0b", "#f43f5e", "#8b5cf6", "#fdeeea", "#2a140f"),
  ("neon",    "Neon Arcade",      "Leisure",    "#8b5cf6", "#ec4899", "#22d3ee", "#f1e9ff", "#1a0f33"),
  ("forest",  "Forest Calm",      "Calm",       "#10b981", "#0ea5a4", "#eab308", "#e6f4e8", "#0a2119"),
@@ -409,6 +409,46 @@ html[data-accent]:has(body:not(.page-home)) {
   --inner-line: var(--home-line); --inner-card: var(--home-card);
   --color-accent: var(--accent); --color-button-bg: var(--accent);
 }
+""")
+out.append("""
+/* v9.0 Classic portfolio: left sidebar, cream canvas, white bento cards, ink buttons, orange accents */
+html[data-accent="ocean"]:not([data-theme="dark"]) { --home-card:#ffffff; --color-raised:#ffffff; --color-surface:#ffffff; --color-surface-fallback:#ffffff; --color-footer:#ece7dc; --color-nav:#ffffff; --color-nav-scrolled:#ffffff; --color-border:rgba(25,22,16,.09); }
+html[data-accent="ocean"][data-theme="dark"] { --home-card:#1f1a14; --color-raised:#26201a; --color-surface:#1f1a14; --color-footer:#100e0b; }
+html[data-accent="ocean"]:not([data-theme="dark"]) body:not([data-page="shop"]) :where(.glass-card, .card, .mx-tile, [class*="-card"]):not(.contact-stack):not(.about-photo) { background:#fff !important; box-shadow:0 1px 2px rgb(25 22 16 / .05), 0 8px 24px rgb(25 22 16 / .05) !important; border:1px solid rgb(25 22 16 / .07) !important; border-radius:1.25rem; }
+html[data-accent="ocean"][data-theme="dark"] body:not([data-page="shop"]) :where(.glass-card, .card, .mx-tile, [class*="-card"]):not(.contact-stack):not(.about-photo) { background:#1f1a14 !important; border:1px solid rgb(255 245 230 / .08) !important; border-radius:1.25rem; }
+/* ink buttons (primary) like the classic portfolio look */
+html[data-accent="ocean"][data-accent="ocean"][data-accent="ocean"] body:not([data-page="shop"]) :where(a.button:not(.button-secondary):not(.ghost), button.button:not(.button-secondary), .home-text-link.is-primary, button.primary) { background:var(--color-text) !important; color:var(--color-bg) !important; border-color:var(--color-text) !important; border-radius:999px; }
+html[data-accent="ocean"] body:not([data-page="shop"]) :where(.button-secondary, .button.ghost, .home-text-link.is-secondary) { border-radius:999px; background:transparent !important; border:1px solid var(--color-border-strong) !important; color:var(--color-text) !important; }
+/* section headings get an orange chip marker */
+html[data-accent="ocean"] .eyebrow, html[data-accent="ocean"] [class*="kicker"] { color: var(--accent); }
+@media (min-width: 1100px) {
+  html body:not(.admin-page) { padding-left: 17.5rem !important; }
+  .site-header { position: fixed !important; inset: 1rem auto 1rem 1rem !important; width: 15rem !important; max-width: 15rem !important; min-width: 0 !important; height: auto !important; border-radius: 1.4rem !important; margin: 0 !important; z-index: 60; display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem .9rem .9rem; border-radius: 1.4rem; background: var(--color-nav) !important; border: 1px solid var(--color-border); box-shadow: 0 10px 40px rgb(25 22 16 / .06); overflow-y: auto; transform: none !important; }
+  .site-header .nav-shell { order: 3; margin-top: auto; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; min-height: 0; width: 100%; max-width: none; position: static !important; backdrop-filter: none; justify-content: space-between; }
+  .site-header .brand, .site-header .menu-toggle { display: none !important; }
+  .site-header .nav-actions { margin-left: 0; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; width: auto !important; flex: 0 0 auto; }
+  html body .site-header .nav-menu a:last-child, html body .site-header .nav-menu a { text-align: left !important; justify-content: flex-start !important; padding: .65rem .9rem !important; min-height: 0 !important; border-radius: .8rem !important; }
+  html body .site-header .nav-menu { background: transparent !important; }
+  html body .site-header .nav-shell, html body .site-header.is-condensed .nav-shell { background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html body .site-header .nav-shell::before, html body .site-header .nav-shell::after { display: none !important; }
+  .sidebar-profile { order: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .3rem; padding-bottom: .9rem; }
+  .sidebar-avatar img { width: 5.2rem; height: 5.2rem; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 5px var(--color-border-strong); }
+  .sidebar-name { font-size: 1.02rem; margin-top: .5rem; }
+  .sidebar-role { font-size: .78rem; color: var(--color-muted); }
+  .sidebar-social { display: flex; gap: .45rem; margin-top: .55rem; }
+  .sidebar-social a { width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--color-text) 6%, transparent); color: var(--color-text); }
+  .sidebar-social a:hover { background: var(--accent); color: #fff; }
+  .site-header .nav-menu { order: 2; position: static !important; display: flex !important; flex-direction: column; gap: .2rem; height: auto !important; max-height: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important; clip-path: none !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; width: 100%; pointer-events: auto; }
+  html body .site-header .nav-menu, html body .site-header .nav-menu::before, html body .site-header .nav-menu::after { background: none !important; box-shadow: none !important; border: 0 !important; }
+  html body .site-header .nav-menu a, html body .site-header .nav-menu a:last-child { background: none !important; color: var(--color-muted) !important; box-shadow: none !important; }
+  .site-header .theme-toggle { width: 2.6rem !important; min-width: 0 !important; height: 2.6rem; border-radius: 50% !important; padding: 0 !important; }
+  .site-header .nav-menu a { background: none !important; border: 0 !important; box-shadow: none !important; justify-content: flex-start; width: 100%; display: flex; align-items: center; padding: .65rem .9rem; border-radius: .8rem; font-weight: 600; font-size: .95rem; color: var(--color-muted) !important; opacity: 1 !important; transform: none !important; }
+  .site-header .nav-menu a:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent) !important; color: var(--color-text) !important; }
+  .site-header .nav-menu a[aria-current="page"], html body .site-header .nav-menu a[aria-current="page"]:last-child { background: color-mix(in srgb, var(--accent) 14%, transparent) !important; color: var(--color-text) !important; box-shadow: inset 3px 0 0 var(--accent); }
+  html { scroll-padding-top: 2rem; }
+  .cookie-consent-banner { left: 17.5rem !important; }
+}
+@media (max-width: 1099px) { .sidebar-profile { display: none; } }
 """)
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
