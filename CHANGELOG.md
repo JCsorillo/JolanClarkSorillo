@@ -1,3 +1,10 @@
+## [6.13.8] - 2026-12-21
+
+- Removed the favorites feature from the local music player on both Home and Leisure: no heart button, favorites filter, saved favorites or favorite markers.
+- Applied the clean frameless seekbar and varied equalizer layout to the Leisure player.
+- Added the music-library target so “See all 30 tracks” jumps directly to the local 30-track player/list, skipping the Spotify embeds.
+- Updated the Leisure stylesheet reference to v1.0.2 and the service-worker cache to jcs-v9.12.0.
+
 ## [6.13.7] - 2026-12-21
 
 - Removed the unnecessary heart/favorite button from the homepage player only.
