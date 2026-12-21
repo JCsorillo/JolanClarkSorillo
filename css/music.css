@@ -266,3 +266,13 @@ html body.page-inner .entertainment-music .eq-bar:nth-child(4) { height:100%; }
 html body.page-inner .entertainment-music .eq-bar:nth-child(5) { height:72%; }
 html body.page-inner .entertainment-music .eq-bar:nth-child(6) { height:54%; }
 html body.page-inner .entertainment-music .eq-bar:nth-child(7) { height:82%; }
+
+
+/* Final removal guard: no favorites UI is part of this public portfolio player. */
+html body .entertainment-music [data-favorites-only],
+html body .entertainment-music .music-favorites-filter,
+html body .entertainment-music [data-favorites-count],
+html body .entertainment-music [data-player-favorite],
+html body .entertainment-music .player-favorite-button {
+  display:none !important;
+}
