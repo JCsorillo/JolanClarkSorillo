@@ -1,3 +1,10 @@
+## [6.13.4] - 2026-12-21
+
+- Moved the full local music player and Spotify embeds from the homepage to the Leisure page; replaced the homepage playlist block with a compact link card.
+- Added track search, saved favorites, Favorites-only filtering, and live result/empty states to the 30-track player.
+- Removed the rectangular input border around the seek slider while preserving the interactive range control and keyboard focus treatment.
+- Added `css/music.css` and bumped the service-worker cache to v9.8.0.
+
 ## [6.13.3] - 2026-12-21
 
 - Reordered the homepage ending to Play some game → What people say → FAQ → Have a problem to solve? The review wall now follows the game preview, and the contact CTA closes the page before the footer.
