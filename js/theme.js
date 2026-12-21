@@ -1,13 +1,13 @@
 /* theme.js v4.5.2 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
-const PALETTES=[["studio", "Black & Gold Elegance", "#8A681B"], ["ocean", "Cream and Ember", "#ea6a1f"], ["sunrise", "Market Sunrise", "#f59e0b"], ["neon", "Neon Arcade", "#8b5cf6"], ["forest", "Forest Calm", "#10b981"], ["aurora", "Aurora", "#3b82f6"], ["rose", "Rose Quartz", "#f43f5e"], ["gold", "Midnight Gold", "#eab308"],["auto","Default (Signal Red)","#a1a1aa"]]
+const PALETTES=[["forest","Forest Green","#0a7753"],["aurora","Cool Blue","#3b82f6"],["neon","Violet","#8b5cf6"],["rose","Rose","#f43f5e"],["mono","Black & White","#171717"]]
 const KEY="jcs_accent",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
-const AUTO="ocean";
+const AUTO="forest";
 const colorOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[2];
 const nameOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[1];
-const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:"auto"}catch{return"auto"}};
+const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:AUTO}catch{return AUTO}};
 let selected=read();
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobile=window.matchMedia("(max-width: 899px), (pointer: coarse)");
@@ -61,9 +61,9 @@ function mount(){
  function hintText(){if(admin)return mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";if(!lightsOn())return mobile.matches?"Lights are off. A reading light follows your scroll; drag to aim it. Tap the cord or the button to switch back on.":"Lights are off. Your mouse is the flashlight. Pull the cord or press Esc to switch back on.";return mobile.matches?"Tap the lamp's pull cord to turn the lights off.":"Pull the cord to turn the lights off. Your mouse becomes a flashlight."}
  let startY=null,delta=0,dragged=false,suppressClick=false;
  function apply(id,persist=true){
-  selected=id;const accent=id==="auto"?AUTO:id;document.documentElement.dataset.accent=accent;
-  if(persist){try{id==="auto"?localStorage.removeItem(KEY):localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette=id==="auto"?"auto":"manual"}
-  name.textContent=id==="auto"?"Default: "+nameOf(AUTO):nameOf(id);
+  selected=id;document.documentElement.dataset.accent=id;
+  if(persist){try{localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette="manual"}
+  name.textContent=nameOf(id);
   index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
   widget.style.setProperty("--lamp-color",colorOf(accent));
   hint.textContent=hintText();
