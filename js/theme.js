@@ -21,7 +21,7 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 <g class="lamp-direct-cord-hit" data-lamp-cord role="button" tabindex="0" aria-label="Pull to turn the lights off"><path class="lamp-direct-cord" d="M153 86 L153 127"/><circle class="lamp-direct-cord-tip" cx="153" cy="134" r="6"/></g>
 </svg>
 </div>
-<div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Cream and Ember</span><span class="lamp-direct-index" data-lamp-index>01 / 07</span></div>
+<div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Forest Green</span><span class="lamp-direct-index" data-lamp-index>01 / 05</span></div>
 <p class="lamp-direct-hint" data-lamp-hint>Pull the cord to switch the site's color mix.</p>
 </section>`;
 function placeHomeSlot(){
@@ -65,7 +65,7 @@ function mount(){
   if(persist){try{localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette="manual"}
   name.textContent=nameOf(id);
   index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
-  widget.style.setProperty("--lamp-color",colorOf(accent));
+  widget.style.setProperty("--lamp-color",colorOf(id));
   hint.textContent=hintText();
   if(!motion.matches){widget.classList.remove("lamp-direct-flash");void widget.offsetWidth;widget.classList.add("lamp-direct-flash")}
  }
