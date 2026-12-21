@@ -1,3 +1,8 @@
+## [6.14.1] - 2026-12-21
+
+- Added a homepage recognition strip with resume-backed education, award, license and training credentials.
+- Updated selected-work copy to explain audience, delivered features and live results without inventing commercial performance metrics.
+
 ## [6.14.0] - 2026-12-21
 
 - Added accessible skeleton cards for the homepage's asynchronously loaded project carousel, with a real error fallback.
