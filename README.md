@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.13.2
+**Current version:** 6.13.3
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,9 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.13.3 — Homepage section order
+- Reordered the homepage ending to Play some game → What people say → FAQ → Have a problem to solve? so reviews appear after the game preview and the contact CTA closes the page.
 
 ### v6.13.2 — Mobile navigation clearance
 - Increased mobile top spacing for the homepage hero and the first content section on inner pages, keeping eyebrow labels and decorative accent lines clear of the floating header.
