@@ -1091,3 +1091,14 @@ html[data-accent]:not([data-theme="dark"]) body .home-contact { background: tran
   html body .thor-favorite-card { grid-template-columns:minmax(0,1fr); }
   html body .thor-favorite-art { min-height:10rem; }
 }
+
+
+/* v9.4.2 — keep the first mobile section clear of the floating navigation. */
+@media (max-width: 760px) {
+  html body.page-home .home-hero {
+    padding-top: clamp(5.5rem, 12vw, 6.25rem) !important;
+  }
+  html body.page-inner .page-main > :first-child {
+    padding-top: clamp(5rem, 10vw, 5.75rem) !important;
+  }
+}
