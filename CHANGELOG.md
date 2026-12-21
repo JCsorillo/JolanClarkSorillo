@@ -1,3 +1,8 @@
+## [6.13.10] - 2026-12-21
+
+- Removed the last unused favorite-related CSS selectors from the shared music stylesheet.
+- Bumped the Leisure stylesheet URL to v1.0.3 and service-worker cache to jcs-v9.14.0.
+
 ## [6.13.9] - 2026-12-21
 
 - Removed the remaining Favorites wording from the Leisure music empty state.
