@@ -92,16 +92,6 @@
 .entertainment-music .music-track-list .music-track {
   grid-template-columns:2.1rem minmax(0,1fr) auto auto;
 }
-.entertainment-music .music-track.is-favorite::after {
-  content:"★";
-  grid-column:4;
-  color:var(--accent);
-  font-size:.9rem;
-}
-
-
-
-
 /* Remove the browser's rectangular input chrome; keep the range slider itself. */
 .entertainment-music .player-seekbar {
   display:block;
@@ -149,19 +139,11 @@
   .entertainment-music .rebuilt-player-top { gap:.75rem; }
 }
 @media(max-width:420px) {
-  .entertainment-music .music-favorites-filter { padding-inline:.7rem; font-size:.82rem; }
   .entertainment-music .music-track-list .music-track { grid-template-columns:1.7rem minmax(0,1fr) auto auto; gap:.4rem; }
 }
 
 
-/* Shared favorite action styling for both the homepage preview and Leisure player. */
-
-
-
-
-
 /* Homepage player visual correction v1.0.1 — keep the original compact controls. */
-html body.page-home .local-playlist .player-favorite-button { display:none !important; }
 html body.page-home .local-playlist .player-seekbar {
   display:block !important;
   flex:1 1 auto !important;
@@ -239,7 +221,6 @@ html body.page-home .local-playlist .eq-bar:nth-child(7) { height:82%; }
 
 
 /* Leisure music player: same clean original player treatment as Home. */
-html body.page-inner .entertainment-music .player-favorite-button { display:none !important; }
 html body.page-inner .entertainment-music .player-seekbar {
   display:block !important; flex:1 1 auto !important; width:100% !important;
   min-width:0 !important; height:.85rem !important; margin:0 !important;
