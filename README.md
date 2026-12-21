@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.13.5
+**Current version:** 6.13.6
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,11 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.13.6 — Restore player controls and correct section precedence
+- Reconnected the homepage lazy music-player initializer so the vinyl, current-track display, seek bar, playback controls, and animated equalizer render again.
+- Corrected the final homepage CSS cascade: Play some games now precedes What people say, followed by FAQ and the contact CTA.
+- Added shared favorite-button styling and refreshed the service-worker cache.
 
 ### v6.13.5 — Restore homepage music and section order
 - Restored the original homepage music presentation with all three Spotify playlist embeds and the Top 15 local tracks.
