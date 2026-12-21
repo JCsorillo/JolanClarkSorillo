@@ -25,7 +25,6 @@ export function initMusic() {
         <strong class="player-track-title" data-player-title>Choose a track</strong>
         <span class="player-track-subtitle" data-player-track-number>Track — of ${tracks.length}</span>
       </div>
-      <button class="player-favorite-button" type="button" data-player-favorite aria-label="Choose a track to save" aria-pressed="false" disabled>♡</button>
       <div class="equalizer-wrapper" data-equalizer aria-hidden="true">${"<span class=\"eq-bar\"></span>".repeat(7)}</div>
     </div>
     <div class="player-seekbar-row">
@@ -62,22 +61,11 @@ export function initMusic() {
   const vinyl = playerUI.querySelector("[data-vinyl]");
   const equalizer = playerUI.querySelector("[data-equalizer]");
   const status = playerUI.querySelector("[data-player-status]");
-  const favoriteButton = playerUI.querySelector("[data-player-favorite]");
   const searchInput = playlist.querySelector("[data-track-search]");
-  const favoritesOnlyButton = playlist.querySelector("[data-favorites-only]");
-  const favoritesCount = playlist.querySelector("[data-favorites-count]");
   const resultsLabel = playlist.querySelector("[data-track-results]");
   const emptyState = playlist.querySelector("[data-track-empty]");
 
   const storageKey = "jcs_local_music_player_v2";
-  const favoritesStorageKey = "jcs_music_favorites_v1";
-  let favorites = new Set();
-  try {
-    const savedFavorites = JSON.parse(localStorage.getItem(favoritesStorageKey) || "[]");
-    if (Array.isArray(savedFavorites)) favorites = new Set(savedFavorites.map(String));
-  } catch {
-    favorites = new Set();
-  }
   let savedState = {};
   try {
     savedState = JSON.parse(localStorage.getItem(storageKey) || localStorage.getItem("jcs_local_music_player_v1") || "{}") || {};
@@ -111,43 +99,17 @@ export function initMusic() {
     return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
   };
 
-  const updateFavoriteButton = () => {
-    const activeTrack = activeIndex >= 0 ? tracks[activeIndex] : null;
-    const trackId = activeTrack?.dataset.track || "";
-    const isFavorite = Boolean(trackId && favorites.has(trackId));
-    favoriteButton.disabled = !activeTrack;
-    favoriteButton.textContent = isFavorite ? "♥" : "♡";
-    favoriteButton.classList.toggle("is-active", isFavorite);
-    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
-    favoriteButton.setAttribute(
-      "aria-label",
-      activeTrack
-        ? `${isFavorite ? "Remove" : "Add"} ${activeTrack.querySelector(".music-track-name").textContent.trim()} ${isFavorite ? "from" : "to"} favorites`
-        : "Choose a track to save"
-    );
-  };
-
-  const saveFavorites = () => {
-    try { localStorage.setItem(favoritesStorageKey, JSON.stringify([...favorites])); } catch {}
-  };
-
   const applyTrackFilters = () => {
     const query = (searchInput?.value || "").trim().toLocaleLowerCase();
-    const favoritesOnly = favoritesOnlyButton?.getAttribute("aria-pressed") === "true";
     let visibleCount = 0;
     tracks.forEach((track) => {
       const name = track.querySelector(".music-track-name").textContent.trim().toLocaleLowerCase();
       const matchesQuery = !query || name.includes(query);
-      const matchesFavorites = !favoritesOnly || favorites.has(track.dataset.track);
-      track.hidden = !(matchesQuery && matchesFavorites);
+      track.hidden = !matchesQuery;
       if (!track.hidden) visibleCount += 1;
-      track.classList.toggle("is-favorite", favorites.has(track.dataset.track));
     });
-    if (favoritesCount) favoritesCount.textContent = String(favorites.size);
     if (resultsLabel) resultsLabel.textContent = `${visibleCount} ${visibleCount === 1 ? "track" : "tracks"}`;
     if (emptyState) emptyState.hidden = visibleCount > 0;
-    if (favoritesOnlyButton) favoritesOnlyButton.classList.toggle("is-active", favoritesOnly);
-    updateFavoriteButton();
   };
 
   const updateSeekProgress = () => {
@@ -222,7 +184,6 @@ export function initMusic() {
     });
     title.textContent = track.querySelector(".music-track-name").textContent.trim();
     trackNumber.textContent = `Track ${index + 1} of ${tracks.length}`;
-    updateFavoriteButton();
     audio.dataset.activeTrack = track.dataset.track;
     audio.src = track.dataset.src;
     audio.load();
@@ -318,27 +279,7 @@ export function initMusic() {
     else audio.pause();
   });
   volume.addEventListener("input", () => { audio.volume = Number(volume.value); savePlayerState(); });
-  favoriteButton.addEventListener("click", () => {
-    if (activeIndex < 0) return;
-    const track = tracks[activeIndex];
-    const trackId = track.dataset.track;
-    const name = track.querySelector(".music-track-name").textContent.trim();
-    if (favorites.has(trackId)) {
-      favorites.delete(trackId);
-      status.textContent = `Removed ${name} from favorites.`;
-    } else {
-      favorites.add(trackId);
-      status.textContent = `Saved ${name} to favorites.`;
-    }
-    saveFavorites();
-    applyTrackFilters();
-  });
   searchInput?.addEventListener("input", applyTrackFilters);
-  favoritesOnlyButton?.addEventListener("click", () => {
-    const enabled = favoritesOnlyButton.getAttribute("aria-pressed") !== "true";
-    favoritesOnlyButton.setAttribute("aria-pressed", String(enabled));
-    applyTrackFilters();
-  });
   seek.addEventListener("input", () => {
     updateSeekProgress();
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
