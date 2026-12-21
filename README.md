@@ -14,6 +14,10 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 - Added a final CSS removal guard for any cached or stale favorites control on the public Leisure music player.
 - Bumped the Leisure stylesheet URL to v1.0.4 and service-worker cache to jcs-v9.15.0.
 
+### v6.13.11 — Remove stale cached Favorites control
+- Added a higher-specificity removal rule for any stale cached Favorites button in the Leisure music search row.
+- Bumped the Leisure stylesheet URL to v1.0.5 and service-worker cache to jcs-v9.16.0.
+
 ### v6.13.10 — Remove obsolete music favorite styling
 - Removed the last unused favorite-related CSS selectors from the shared music stylesheet.
 - Bumped the Leisure stylesheet URL and service-worker cache to ensure the final clean player styles are fetched.
