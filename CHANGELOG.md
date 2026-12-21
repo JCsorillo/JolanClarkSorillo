@@ -1,3 +1,7 @@
+## [6.13.3] - 2026-12-21
+
+- Reordered the homepage ending to Play some game → What people say → FAQ → Have a problem to solve? The review wall now follows the game preview, and the contact CTA closes the page before the footer.
+
 ## [6.13.2] - 2026-12-21
 
 - Fixed mobile hero and first-section spacing so the floating navigation no longer overlaps the introductory label or accent line.
