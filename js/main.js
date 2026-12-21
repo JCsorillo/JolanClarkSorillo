@@ -349,7 +349,7 @@ function initShell() {
   const readThemeMode = () => {
     try {
       const value = localStorage.getItem("jcs_theme_mode");
-      return value === "light" || value === "dark" || value === "system" ? value : "system";
+      return value === "light" || value === "dark" ? value : "system";
     } catch { return "system"; }
   };
   let themeMode = readThemeMode();
@@ -360,7 +360,7 @@ function initShell() {
     root.dataset.themeMode = mode;
     root.dataset.theme = resolvedTheme(mode);
     if (persist) {
-      try { localStorage.setItem("jcs_theme_mode", mode); } catch {}
+      try { mode === "system" ? localStorage.removeItem("jcs_theme_mode") : localStorage.setItem("jcs_theme_mode", mode); } catch {}
     }
     setThemeColor();
     document.querySelectorAll(".theme-toggle").forEach((btn) => {
@@ -1283,7 +1283,7 @@ const runModule = () => {
   });
   import("./lights.js?v=1.0.0").catch(() => {});
   import("./flair.js?v=1.0.0").catch(() => {});
-  import("./theme.js?v=8.4.0").catch((error) => {
+  import("./theme.js?v=8.4.1").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };
