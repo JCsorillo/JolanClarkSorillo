@@ -1,3 +1,8 @@
+## [6.13.11] - 2026-12-21
+
+- Added a final CSS removal guard for any stale favorites filter/button on the public Leisure music player.
+- Bumped the Leisure stylesheet URL to v1.0.4 and service-worker cache to jcs-v9.15.0.
+
 ## [6.13.10] - 2026-12-21
 
 - Removed the last unused favorite-related CSS selectors from the shared music stylesheet.
