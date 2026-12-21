@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.12.0
+**Current version:** 6.13.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,10 +10,19 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 
 ### Changelog
 
-### Current design and quality baseline — v6.12.0
+### v6.13.0 — Site-wide visual and theme consistency
+- Standardized public-page surfaces around black/white light and dark themes while preserving the selected accent color.
+- Changed the default accent to forest green and removed orange/gold options from the color-lamp cycle.
+- Made the appearance preference follow the operating system unless the visitor explicitly chooses Light or Dark; no separate System button is exposed.
+- Balanced shared button padding, icon alignment, mobile CTA sizing and card surfaces.
+- Added the approved visitor-review wall to both Shop routes, with submission routed to the existing Contact review form.
+- Preserved existing page content, project previews, music, games, galleries, reviews, and Shop functionality.
+
+
+### Current design and quality baseline — v6.13.0
 
 - Shared Studio UI layer in `css/overhaul.css`: editorial typography, restrained Bento groupings, neutral surfaces, accessible controls, consistent responsive spacing, page-specific layouts and a reduced-motion fallback.
-- Studio Ember accent palette: coral and mineral teal over neutral light/dark surfaces. First-time visits follow the device appearance preference; visitors can explicitly choose System, Light or Dark.
+- Monochrome light/dark surfaces with restrained selectable accents (green by default). First-time visits and visitors without a saved override follow the device appearance automatically; the single appearance control switches only between manual Light and Dark.
 - A small navigation progress rail supports internal page changes without blocking initial rendering.
 - Admin entry points remain separate and are excluded from the sitemap and crawler indexing. Supabase remains the source of truth for reviews, visitor metrics, Shop inventory and moderation; no database schema change is part of this design release.
 - Existing music, games, project previews, review submission/moderation and Shop editing are retained.
