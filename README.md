@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.13.8
+**Current version:** 6.13.9
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,11 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.13.9 — Finalize direct music-library navigation
+- Removed leftover Favorites wording and unused favorite-only CSS from the Leisure music section.
+- Updated the homepage link to jump straight to the 30-track player and list, skipping the Spotify embeds.
+- Refreshed the Leisure music module reference and service-worker cache.
 
 ### v6.13.8 — Clean music players and direct track-list navigation
 - Removed the public-facing favorites feature from the local music player, including the heart control, Favorites filter, saved-favorites localStorage logic and favorite track markers. Music playback remains local and does not require an account or database.
