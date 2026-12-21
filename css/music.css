@@ -226,3 +226,81 @@
 @media(max-width:760px) {
   .local-playlist .player-favorite-button { flex-basis:2.1rem; width:2.1rem; height:2.1rem; }
 }
+
+
+/* Homepage player visual correction v1.0.1 — keep the original compact controls. */
+html body.page-home .local-playlist .player-favorite-button { display:none !important; }
+html body.page-home .local-playlist .player-seekbar {
+  display:block !important;
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:.85rem !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  -webkit-appearance:none !important;
+  appearance:none !important;
+}
+html body.page-home .local-playlist .player-seekbar:focus,
+html body.page-home .local-playlist .player-seekbar:focus-visible {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+html body.page-home .local-playlist .player-seekbar::-webkit-slider-runnable-track {
+  height:.35rem;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(to right,
+    var(--home-text,var(--inner-text,var(--color-text))) 0,
+    var(--home-text,var(--inner-text,var(--color-text))) var(--seek-progress,0%),
+    var(--home-line,var(--inner-line,var(--color-border))) var(--seek-progress,0%),
+    var(--home-line,var(--inner-line,var(--color-border))) 100%);
+  box-shadow:none;
+}
+html body.page-home .local-playlist .player-seekbar::-moz-range-track {
+  height:.35rem;
+  border:0;
+  border-radius:999px;
+  background:var(--home-line,var(--inner-line,var(--color-border)));
+  box-shadow:none;
+}
+html body.page-home .local-playlist .player-seekbar::-moz-range-progress {
+  height:.35rem;
+  border:0;
+  border-radius:999px;
+  background:var(--home-text,var(--inner-text,var(--color-text)));
+}
+html body.page-home .local-playlist .player-seekbar::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width:.85rem;
+  height:.85rem;
+  margin-top:-.25rem;
+  border:0;
+  border-radius:50%;
+  background:var(--home-text,var(--inner-text,var(--color-text)));
+  box-shadow:none;
+}
+html body.page-home .local-playlist .player-seekbar::-moz-range-thumb {
+  width:.85rem;
+  height:.85rem;
+  border:0;
+  border-radius:50%;
+  background:var(--home-text,var(--inner-text,var(--color-text)));
+  box-shadow:none;
+}
+/* Keep the seven equalizer columns visibly varied even while paused. */
+html body.page-home .local-playlist .eq-bar { transform:scaleY(1); transform-origin:bottom; }
+html body.page-home .local-playlist .eq-bar:nth-child(1) { height:42%; }
+html body.page-home .local-playlist .eq-bar:nth-child(2) { height:68%; }
+html body.page-home .local-playlist .eq-bar:nth-child(3) { height:88%; }
+html body.page-home .local-playlist .eq-bar:nth-child(4) { height:100%; }
+html body.page-home .local-playlist .eq-bar:nth-child(5) { height:72%; }
+html body.page-home .local-playlist .eq-bar:nth-child(6) { height:54%; }
+html body.page-home .local-playlist .eq-bar:nth-child(7) { height:82%; }
