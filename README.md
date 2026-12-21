@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.13.11
+**Current version:** 6.14.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -13,6 +13,12 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 ### v6.13.11 — Remove stale favorites control
 - Added a final CSS removal guard for any cached or stale favorites control on the public Leisure music player.
 - Bumped the Leisure stylesheet URL to v1.0.4 and service-worker cache to jcs-v9.15.0.
+
+### v6.14.0 — Perceived-performance skeleton loading and portfolio audit
+- Added lightweight skeleton cards while the homepage project directory fetches its project data; the placeholders are replaced by real content and fall back cleanly if loading fails.
+- Kept skeleton loading scoped to content that genuinely waits on async data: reviews, video listings, live project previews, and the homepage project directory. Static page content remains immediately readable.
+- Audited the portfolio against the second video: clear business-focused homepage positioning, service pathways, project write-ups, visitor reviews, education/awards, and listed training credentials already exist. No unsupported sales or conversion figures were added.
+- Updated the main script reference and service-worker cache.
 
 ### v6.13.11 — Remove stale cached Favorites control
 - Added a higher-specificity removal rule for any stale cached Favorites button in the Leisure music search row.
