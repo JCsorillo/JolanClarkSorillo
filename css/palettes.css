@@ -961,3 +961,133 @@ html[data-accent]:not([data-theme="dark"]) body .home-contact { background: tran
   }
   html body .contact-stack-card.is-gmail .gmail-compose p:first-child span { color:#5f6368 !important; }
 }
+
+
+/* v9.4.1 — spacing and overflow safeguards across public pages. */
+@media screen {
+  html body :where(.container,.section,.dream-card,.glass-card,.card,.faq-item,.hero-tile,.inner-study-card,.contact-form-panel) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html body :where(.faq-grid,.beyond-grid,.hero-bento,.inner-study-grid,.feature-grid,.card-grid,.project-grid,.resume-grid,.product-grid,.store-grid) {
+    min-width: 0;
+    align-items: stretch;
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+  }
+  html body :where(.faq-grid,.beyond-grid,.hero-bento,.inner-study-grid,.feature-grid,.card-grid,.project-grid,.resume-grid,.product-grid,.store-grid) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html body :where(h1,h2,h3,h4,p,li,small,a,strong,span,label,summary,figcaption) {
+    overflow-wrap: anywhere;
+  }
+  html body :where(img,video,iframe,svg) {
+    max-width: 100%;
+  }
+  html body :where(.section-heading,.reviews-head,.home-contact-layout,.hero-cta-buttons,.review-form-actions,.card-actions,.social-links,.contact-stack-profile) {
+    min-width: 0;
+    flex-wrap: wrap;
+    row-gap: .8rem;
+  }
+  html body :where(.section-heading > div,.home-contact-copy,.contact-stack-profile-copy,.hero-bento > *, .dream-card > *) {
+    min-width: 0;
+  }
+  html body :where(.dream-card,.faq-item,.inner-study-card,.inner-feature-card,.interest-card) {
+    height: auto;
+    overflow-wrap: anywhere;
+  }
+  html body .beyond-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  html body .beyond-grid > .thor-favorite-card {
+    grid-column: 1 / -1;
+  }
+  html body .dream-card {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: clamp(1.1rem,2.5vw,1.7rem);
+  }
+  html body .dream-card > :where(h3,p,ol,ul) { margin-block: 0; }
+  html body .beyond-tags { display:flex; flex-wrap:wrap; align-items:flex-start; gap:.5rem; min-width:0; }
+  html body .beyond-tags .tag { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  html body .beyond-movies {
+    display:grid;
+    gap:.75rem;
+    margin:0;
+    padding-inline-start:1.5rem;
+  }
+  html body .beyond-movies li {
+    min-width:0;
+    padding-inline-start:.15rem;
+    line-height:1.5;
+  }
+  html body .beyond-movies li small {
+    display:block;
+    margin-top:.12rem;
+    color:var(--color-muted);
+    font-size:.78rem;
+    line-height:1.4;
+  }
+  html body .movie-ranking-note { color:var(--color-muted); font-size:.9rem; line-height:1.6; }
+  html body .thor-favorite-card {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    align-items:center;
+    gap:clamp(1rem,3vw,2.2rem);
+    overflow:hidden;
+    border:1px solid color-mix(in srgb,#60a5fa 28%,var(--color-border));
+    background:
+      radial-gradient(ellipse at 15% 45%,rgb(59 130 246 / .16),transparent 58%),
+      linear-gradient(135deg,var(--color-surface),color-mix(in srgb,#172b48 14%,var(--color-surface)));
+  }
+  html body .thor-favorite-art {
+    position:relative;
+    display:grid;
+    min-width:0;
+    min-height:13rem;
+    place-items:center;
+    overflow:hidden;
+    border-radius:1rem;
+    background:radial-gradient(ellipse at center,rgb(59 130 246 / .18),transparent 70%);
+  }
+  html body .thor-favorite-art svg { display:block; width:min(100%,19rem); height:auto; overflow:visible; }
+  html body .thor-bolt-back { opacity:.38; }
+  html body .thor-bolt-front { opacity:.48; }
+  html body .thor-art-word {
+    position:absolute;
+    inset:auto 0 .2rem;
+    color:color-mix(in srgb,#93c5fd 35%,var(--color-text));
+    font-size:clamp(2.8rem,7vw,5.5rem);
+    font-weight:950;
+    letter-spacing:.16em;
+    line-height:.9;
+    text-align:center;
+    opacity:.17;
+    pointer-events:none;
+  }
+  html body .thor-favorite-copy { display:flex; min-width:0; flex-direction:column; gap:.65rem; }
+  html body .thor-kicker {
+    color:#60a5fa;
+    font-size:.72rem;
+    font-weight:850;
+    letter-spacing:.14em;
+    line-height:1.5;
+  }
+  html body .thor-favorite-copy h3 {
+    margin:0;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    line-height:1.02;
+    letter-spacing:-.045em;
+  }
+  html body .thor-favorite-copy p { margin:0; line-height:1.65; }
+  html body .thor-subtitle { color:var(--color-text); font-weight:700; }
+  html body .thor-favorite-copy .beyond-tags { margin-top:.25rem; }
+  html body .thor-favorite-card .tag { border-color:color-mix(in srgb,#60a5fa 25%,var(--color-border)); }
+}
+@media (max-width: 760px) {
+  html body .beyond-grid { grid-template-columns:minmax(0,1fr); }
+  html body .beyond-grid > .thor-favorite-card { grid-column:auto; }
+  html body .thor-favorite-card { grid-template-columns:minmax(0,1fr); }
+  html body .thor-favorite-art { min-height:10rem; }
+}
