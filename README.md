@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.13.6
+**Current version:** 6.13.7
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,12 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.13.7 — Restore original homepage music-player layout
+- Removed the unnecessary favorite-heart control from the homepage player without changing the Leisure page's favorites tools.
+- Removed the rectangular input frame around the duration seek bar while preserving the thin progress track and thumb.
+- Restored varied equalizer bar heights in the idle state; the existing playback animation remains tied to playback state.
+- Refreshed the homepage stylesheet and service-worker cache.
 
 ### v6.13.6 — Restore player controls and correct section precedence
 - Reconnected the homepage lazy music-player initializer so the vinyl, current-track display, seek bar, playback controls, and animated equalizer render again.
