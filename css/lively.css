@@ -1234,6 +1234,19 @@ body.page-inner .game-panel {
   order: 9;
 }
 
+/* Keep the homepage sequence explicit: games first, community reviews after. */
+.page-home .page-main > #reviews {
+  order: 10;
+}
+
+.page-home .page-main > #faq-section {
+  order: 11;
+}
+
+.page-home .page-main > #contact-section {
+  order: 12;
+}
+
 .page-home .page-main > section.container#arcade-preview {
   padding-block: clamp(2rem, 4vw, 3rem);
 }
