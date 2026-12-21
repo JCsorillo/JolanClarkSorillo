@@ -1034,16 +1034,16 @@ async function loadDynamicProjectsGrid() {
 
     const carousel = createProjectCarousel(container);
     carousel.setProjects(orderedProjects);
+    container.setAttribute("aria-busy", "false");
   } catch (err) {
+    container.setAttribute("aria-busy", "false");
     container.classList.add("project-grid-fallback-active");
-    if (!container.children.length) {
-      const fallbackTarget = document.getElementById("case-studies")
-        ? "#case-studies"
-        : document.getElementById("portfolio-section")
-          ? "#portfolio-section"
-          : "/portfolio/#case-studies";
-      container.innerHTML = `<p class="empty-results">Project previews are unavailable right now. <a href="${fallbackTarget}">Browse the project write-ups</a>.</p>`;
-    }
+    const fallbackTarget = document.getElementById("case-studies")
+      ? "#case-studies"
+      : document.getElementById("portfolio-section")
+        ? "#portfolio-section"
+        : "/portfolio/#case-studies";
+    container.innerHTML = `<p class="empty-results">Project previews are unavailable right now. <a href="${fallbackTarget}">Browse the project write-ups</a>.</p>`;
     console.warn("loadDynamicProjectsGrid:", err);
   }
 }
