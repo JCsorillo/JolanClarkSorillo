@@ -541,6 +541,19 @@ html body .gmail-compose { padding: .3rem .8rem !important; }
 html body .gmail-compose p { padding: .3rem 0 !important; margin: 0 !important; }
 @media (max-width: 640px) { html body .contact-stack-card { height: 282px !important; } }
 """)
+out.append("""
+/* v9.6.1 game play buttons: beat the [class*="-card"] tint */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body a.game-card-play {
+  background: #16130f !important; background-color: #16130f !important;
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+  border: 0 !important; border-radius: 999px !important; box-shadow: none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-theme="dark"] body a.game-card-play {
+  background: #f4f0e8 !important; background-color: #f4f0e8 !important;
+  color: #16130f !important; -webkit-text-fill-color: #16130f !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body a.game-card-play:hover { opacity: .88; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
