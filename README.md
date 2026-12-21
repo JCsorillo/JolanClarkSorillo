@@ -10,6 +10,10 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 
 ### Changelog
 
+### v6.13.2 — Mobile navigation clearance
+- Increased mobile top spacing for the homepage hero and the first content section on inner pages, keeping eyebrow labels and decorative accent lines clear of the floating header.
+- Refreshed shared stylesheet references and the service-worker cache for the spacing correction.
+
 ### v6.13.1 — About favorites and layout stability
 - Added a Thor Odinson spotlight exclusively to the About page, highlighting Jolan's all-time favorite Marvel hero with original inline artwork.
 - Kept Ready Player One and The Pope's Exorcist at the top of the personal movie ranking.
