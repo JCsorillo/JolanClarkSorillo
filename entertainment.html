@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="/css/overhaul.css?v=1.0.6">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="/css/studio.css?v=1.0.1"><link rel="stylesheet" href="/css/palettes.css?v=9.4.2">
-  <link rel="stylesheet" href="/css/music.css?v=1.0.0">
+  <link rel="stylesheet" href="/css/music.css?v=1.0.2">
 </head>
 <body class="page-inner" data-page="entertainment">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -247,21 +247,20 @@
 
     <section class="container section entertainment-music" id="music" aria-labelledby="music-title">
       <div class="section-heading reveal">
-        <div><h2 id="music-title">Music</h2><p>Browse the Spotify playlists, search all 30 tracks, and save the songs you want to find again.</p></div>
+        <div><h2 id="music-title">Music</h2><p>Listen to the Spotify playlists or play any of the 30 tracks in my local music collection.</p></div>
       </div>
       <div class="playlist-grid">
         <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">01</span><h3>Playlist 1</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1EIw0ewzGGRaBhkmr3Yk4L?utm_source=generator&amp;si=c6578c038e474ca4"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
         <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">02</span><h3>Playlist 2</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/2Pu1z4MHJCt3JgpvNZsEsM?utm_source=generator&amp;si=35792b9435ec45a6"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
         <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">03</span><h3>Playlist 3</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1csNVGdGEAMhS3sMx7TxbD?utm_source=generator&amp;si=54233c123c014eed"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
       </div>
-      <div class="top-music-heading reveal"><h3>My Top 30 Music</h3></div>
+      <div class="top-music-heading reveal" id="music-library"><h3>My Top 30 Music</h3><p>Choose a track below and use the player controls above the list.</p></div>
       <article class="playlist-card local-playlist reveal" data-local-playlist>
-        <div class="music-library-tools" role="search" aria-label="Search and filter music">
+        <div class="music-library-tools" role="search" aria-label="Search music">
           <label class="music-search-control">
             <span class="visually-hidden">Search tracks</span>
             <input type="search" data-track-search placeholder="Search your 30 tracks…" autocomplete="off">
           </label>
-          <button type="button" class="music-favorites-filter" data-favorites-only aria-pressed="false">♡ Favorites <span data-favorites-count>0</span></button>
           <span class="music-track-results" data-track-results aria-live="polite">30 tracks</span>
         </div>
         <div class="local-player-panel" data-player-ui></div>
