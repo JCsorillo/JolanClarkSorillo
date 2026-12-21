@@ -1,3 +1,16 @@
+## [6.13.0] - 2026-12-21
+
+### Changed
+- Applied the black-and-white surface system with forest green as the default accent across public pages.
+- Removed orange and gold from the color-lamp palette cycle; retained cool blue, violet, rose, monochrome and forest green.
+- Kept automatic OS appearance as the default and manual Light/Dark as the only user-facing theme choices.
+- Added the approved-review wall to the Shop page and preserved the existing review submission flow on Contact.
+- Improved shared CTA alignment, balanced icon spacing and responsive button sizing.
+
+### Validation notes
+- Updated the service-worker cache version to invalidate the previous visual assets.
+- Browser-level interaction and social-preview validation remain to be run after Pages deployment.
+
 ## [1.6.5] - 2026-12-20
 
 ### Fixed
