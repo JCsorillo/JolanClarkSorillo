@@ -200,3 +200,29 @@
   .entertainment-music .music-favorites-filter { padding-inline:.7rem; font-size:.82rem; }
   .entertainment-music .music-track-list .music-track { grid-template-columns:1.7rem minmax(0,1fr) auto auto; gap:.4rem; }
 }
+
+
+/* Shared favorite action styling for both the homepage preview and Leisure player. */
+.local-playlist .player-favorite-button {
+  display:grid;
+  flex:0 0 2.35rem;
+  width:2.35rem;
+  height:2.35rem;
+  place-items:center;
+  padding:0;
+  border:1px solid var(--color-border-strong,var(--color-border));
+  border-radius:50%;
+  background:transparent;
+  color:var(--color-text);
+  font:700 1.35rem/1 inherit;
+  cursor:pointer;
+}
+.local-playlist .player-favorite-button.is-active {
+  color:var(--accent);
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.local-playlist .player-favorite-button:disabled { opacity:.4; cursor:not-allowed; }
+@media(max-width:760px) {
+  .local-playlist .player-favorite-button { flex-basis:2.1rem; width:2.1rem; height:2.1rem; }
+}
