@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.13.0
+**Current version:** 6.13.1
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,14 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.13.1 — About favorites and layout stability
+- Added a Thor Odinson spotlight exclusively to the About page, highlighting Jolan's all-time favorite Marvel hero with original inline artwork.
+- Kept Ready Player One and The Pope's Exorcist at the top of the personal movie ranking.
+- Added all five official Avengers films through Avengers: Doomsday; the four established releases are ordered by worldwide box-office popularity, while Doomsday is marked provisional because it has only just opened.
+- Preserved the previous Pirates of the Caribbean, Harry Potter, Fast & Furious and 300 favorites in a separate list.
+- Added shared spacing, wrapping, grid sizing and overflow safeguards to reduce collisions across public pages.
+
 
 ### v6.13.0 — Site-wide visual and theme consistency
 - Standardized public-page surfaces around black/white light and dark themes while preserving the selected accent color.
