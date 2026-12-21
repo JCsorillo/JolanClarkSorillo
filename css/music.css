@@ -276,3 +276,11 @@ html body .entertainment-music [data-player-favorite],
 html body .entertainment-music .player-favorite-button {
   display:none !important;
 }
+
+
+/* Hard removal guard for stale cached Leisure markup. */
+html body #music .music-library-tools [data-favorites-only],
+html body #music .music-library-tools .music-favorites-filter,
+html body #music .music-library-tools [data-favorites-count] {
+  display: none !important;
+}
