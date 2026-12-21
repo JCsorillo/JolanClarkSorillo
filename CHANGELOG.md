@@ -1,3 +1,15 @@
+## [6.13.1] - 2026-12-21
+
+### Added
+- Added a personal Thor Odinson spotlight on the About page only.
+- Expanded the movie favorites with all five official Avengers films through Avengers: Doomsday while keeping Ready Player One and The Pope's Exorcist at #1 and #2.
+- Preserved other movie and franchise favorites in a separate section.
+
+### Fixed
+- Improved shared spacing and overflow behavior for cards, headings, grids, buttons, tags, and long text across public pages.
+- Added responsive rules for the Thor feature and movie ranking so they stack cleanly on narrow screens.
+- Bumped the service-worker cache to v9.5.0 for the new styles and About page content.
+
 ## [6.13.0] - 2026-12-21
 
 ### Changed
