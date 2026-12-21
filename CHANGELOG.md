@@ -1,3 +1,9 @@
+## [6.13.6] - 2026-12-21
+
+- Restored the homepage music-player module initialization; the spinning vinyl, track title, seek bar, transport controls and equalizer are rendered again.
+- Fixed the overriding legacy CSS rule that placed What people say above Play some games. Final order is music → games → reviews → FAQ → contact.
+- Added homepage favorite-button styling and refreshed the service-worker cache to v9.10.0.
+
 ## [6.13.5] - 2026-12-21
 
 - Restored all three Spotify playlist embeds and the Top 15 local music list to the homepage.
