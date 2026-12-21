@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.13.1
+**Current version:** 6.13.2
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
