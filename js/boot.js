@@ -1,19 +1,11 @@
-/* boot.js v6.1.1 — resolve system/light/dark and palette before first paint. */
+/* boot.js v8.4.2 — system appearance by default; explicit Light/Dark overrides only. */
 (function () {
   var root = document.documentElement;
   var preference = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function readMode() {
     try {
-      // Existing visitors start on the device preference after the Studio redesign.
-      // A manual choice remains available from the theme control afterwards.
-      if (localStorage.getItem("jcs_studio_preferences_v3") !== "1") {
-        // New default: device appearance + the Black & Gold Elegance palette.
-        localStorage.setItem("jcs_theme_mode", "system");
-        localStorage.removeItem("jcs_accent");
-        localStorage.setItem("jcs_studio_preferences_v3", "1");
-      }
       var stored = localStorage.getItem("jcs_theme_mode");
-      return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+      return stored === "light" || stored === "dark" ? stored : "system";
     } catch (e) { return "system"; }
   }
   function applyMode() {
@@ -21,13 +13,13 @@
     root.dataset.themeMode = mode;
     root.dataset.theme = mode === "system" ? (preference && preference.matches ? "dark" : "light") : mode;
   }
+  var valid = /^(forest|aurora|neon|rose|mono)$/;
   try {
     var savedAccent = localStorage.getItem("jcs_accent");
-    var validAccent = /^(studio|ocean|sunrise|neon|forest|aurora|rose|gold)$/.test(savedAccent || "");
-    root.dataset.accent = validAccent ? savedAccent : "ocean";
-    root.dataset.palette = validAccent ? "manual" : "auto";
+    root.dataset.accent = valid.test(savedAccent || "") ? savedAccent : "forest";
+    root.dataset.palette = savedAccent && valid.test(savedAccent) ? "manual" : "auto";
   } catch (e) {
-    root.dataset.accent = "ocean";
+    root.dataset.accent = "forest";
     root.dataset.palette = "auto";
   }
   applyMode();
@@ -39,8 +31,8 @@
   window.addEventListener("storage", function (event) {
     if (event.key === "jcs_theme_mode" || event.key === "jcs_accent") {
       if (event.key === "jcs_accent") {
-        root.dataset.accent = /^(studio|ocean|sunrise|neon|forest|aurora|rose|gold)$/.test(event.newValue || "") ? event.newValue : "ocean";
-        root.dataset.palette = event.newValue ? "manual" : "auto";
+        root.dataset.accent = valid.test(event.newValue || "") ? event.newValue : "forest";
+        root.dataset.palette = event.newValue && valid.test(event.newValue) ? "manual" : "auto";
       }
       applyMode();
     }
