@@ -499,6 +499,18 @@ out.append("""
 .offer-faq p { margin:.5rem 0 0; font-size:.9rem; color:var(--color-muted); }
 @media (max-width: 520px) { .offer-row { grid-template-columns:1.2fr 1fr 1fr; font-size:.8rem; padding:.55rem .6rem; } }
 """)
+out.append("""
+/* v9.4 optical alignment: icon-only controls centered, icon side gets less padding, glyph weight nudges */
+:where(.theme-toggle, .menu-toggle, .back-to-top, .sidebar-social a, .gallery-arrow, [class*="arrow-btn"], [class*="carousel"] button, .slider-btn, .lamp-direct-cord) { display: inline-grid; place-items: center; padding: 0; line-height: 1; }
+:where(.theme-toggle, .menu-toggle, .back-to-top, .sidebar-social a) svg, .back-to-top > * { display: block; margin: 0; }
+.back-to-top { width: 3rem; height: 3rem; border-radius: 50%; }
+.back-to-top svg, .back-to-top span { transform: translateY(-1px); }
+:where(.button, .home-text-link):has(> svg:last-child, > .ua-icon:last-child, > [aria-hidden="true"]:last-child:not(:first-child)) { padding-right: 1.1rem !important; gap: .55rem; }
+:where(.button, .home-text-link):has(> svg:first-child:not(:only-child), > .ua-icon:first-child:not(:only-child)) { padding-left: 1.1rem !important; }
+:where(.button, .home-text-link) > :where(svg, .ua-icon) { width: 1.1em; height: 1.1em; flex: 0 0 auto; display: block; }
+:where(.button, .home-text-link) > [aria-hidden="true"] { display: inline-block; line-height: 1; transform: translateY(-.04em); }
+:where([data-ua-icon="download"], [data-ua-icon="arrow-down"], [data-ua-icon="save"]) { transform: translateY(-1px); }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
