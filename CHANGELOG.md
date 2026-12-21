@@ -1,3 +1,10 @@
+## [6.13.7] - 2026-12-21
+
+- Removed the unnecessary heart/favorite button from the homepage player only.
+- Removed the rectangular frame around the duration slider, preserving the original compact seek track and thumb.
+- Restored the seven varied equalizer bar heights while retaining the existing play-state animation.
+- Bumped the homepage music stylesheet to v1.0.1 and service-worker cache to jcs-v9.11.0.
+
 ## [6.13.6] - 2026-12-21
 
 - Restored the homepage music-player module initialization; the spinning vinyl, track title, seek bar, transport controls and equalizer are rendered again.
