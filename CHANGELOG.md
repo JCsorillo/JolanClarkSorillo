@@ -1,3 +1,10 @@
+## [6.13.5] - 2026-12-21
+
+- Restored all three Spotify playlist embeds and the Top 15 local music list to the homepage.
+- Added the “See all 30 tracks” link to the full Leisure music library.
+- Fixed explicit homepage section ordering so Play some games precedes What people say.
+- Updated the homepage player module to v5.9.0 and the service-worker cache to v9.9.0.
+
 ## [6.13.4] - 2026-12-21
 
 - Moved the full local music player and Spotify embeds from the homepage to the Leisure page; replaced the homepage playlist block with a compact link card.
