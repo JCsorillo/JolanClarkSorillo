@@ -246,7 +246,7 @@
 
     <section class="container section entertainment-music" id="music" aria-labelledby="music-title">
       <div class="section-heading reveal">
-        <div><h2 id="music-title">Music</h2><p>Follow my Spotify playlists, then keep listening with my personal Top 30 of 2026.</p></div>
+        <div><h2 id="music-title">Music</h2><p>Browse the Spotify playlists, search all 30 tracks, and save the songs you want to find again.</p></div>
       </div>
       <div class="playlist-grid">
         <article class="playlist-card reveal"><div class="playlist-card-heading"><span class="playlist-number">01</span><h3>Playlist 1</h3></div><div class="spotify-player-facade" data-spotify-facade data-spotify-src="https://open.spotify.com/embed/playlist/1EIw0ewzGGRaBhkmr3Yk4L?utm_source=generator&amp;si=c6578c038e474ca4"><span>Spotify players appear automatically after you accept media cookies.</span></div></article>
@@ -255,6 +255,14 @@
       </div>
       <div class="top-music-heading reveal"><h3>My Top 30 Music</h3></div>
       <article class="playlist-card local-playlist reveal" data-local-playlist>
+        <div class="music-library-tools" role="search" aria-label="Search and filter music">
+          <label class="music-search-control">
+            <span class="visually-hidden">Search tracks</span>
+            <input type="search" data-track-search placeholder="Search your 30 tracks…" autocomplete="off">
+          </label>
+          <button type="button" class="music-favorites-filter" data-favorites-only aria-pressed="false">♡ Favorites <span data-favorites-count>0</span></button>
+          <span class="music-track-results" data-track-results aria-live="polite">30 tracks</span>
+        </div>
         <div class="local-player-panel" data-player-ui></div>
         <div class="music-track-list">
           <button type="button" class="music-track" data-track="1" data-src="/media/music/1.%20Buenos%20Dias.mp3"><span class="playlist-number">01</span><span class="music-track-name">Buenos Dias</span><span class="music-track-action">Play</span></button>
@@ -287,6 +295,7 @@
           <button type="button" class="music-track" data-track="28" data-src="/media/music/28.%20We%20Don't%20Talk%20Anymore.mp3"><span class="playlist-number">28</span><span class="music-track-name">We Don't Talk Anymore</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="29" data-src="/media/music/29.%20Confident.mp3"><span class="playlist-number">29</span><span class="music-track-name">Confident</span><span class="music-track-action">Play</span></button>
           <button type="button" class="music-track" data-track="30" data-src="/media/music/30.%20So%20Sick.mp3"><span class="playlist-number">30</span><span class="music-track-name">So Sick</span><span class="music-track-action">Play</span></button>
+          <p class="music-empty-state" data-track-empty hidden>No tracks match your search. Try another title or turn off Favorites.</p>
         </div>
       </article>
     </section>
