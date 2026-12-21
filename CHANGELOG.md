@@ -1,3 +1,10 @@
+## [6.14.0] - 2026-12-21
+
+- Added accessible skeleton cards for the homepage's asynchronously loaded project carousel, with a real error fallback.
+- Retained skeleton placeholders for reviews, video listings and live project previews; did not add a blocking full-page spinner/skeleton because the site's core content is server-rendered and already visible.
+- Audited second-video recommendations: business-focused value proposition, services, project case studies, visitor reviews and genuine education/training credentials are already represented. No fabricated revenue, client conversion metrics or certifications added.
+- Bumped the main script reference to v9.0.1 and service-worker cache to jcs-v9.17.0.
+
 ## [6.13.11] - 2026-12-21
 
 - Added a final CSS removal guard for any stale favorites filter/button on the public Leisure music player.
