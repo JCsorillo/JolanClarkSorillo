@@ -936,3 +936,28 @@ html[data-accent]:not([data-theme="dark"]) body .home-contact { background: tran
   html body :where(.review-form-actions,.hero-cta-buttons) > .button { flex:1 1 100%; }
   html body :where(.card-actions) > .button { width:100%; }
 }
+
+
+/* Brand-specific contact cards: preserve their full-face identity in both themes. */
+@media screen {
+  html body .contact-stack-card.is-whatsapp {
+    background:#25D366 !important; color:#fff !important;
+    border:0 !important;
+  }
+  html body .contact-stack-card.is-whatsapp :where(.contact-stack-card-header,.contact-stack-card-content,.contact-stack-card-brand,.contact-stack-card-detail,.contact-stack-card-detail p) {
+    color:#fff !important; -webkit-text-fill-color:#fff !important;
+  }
+  html body .contact-stack-card.is-gmail {
+    background:linear-gradient(#fff,#fff) padding-box,
+      linear-gradient(90deg,#EA4335 0 25%,#FBBC05 25% 50%,#34A853 50% 75%,#4285F4 75% 100%) border-box !important;
+    border:3px solid transparent !important; color:#202124 !important;
+  }
+  html body .contact-stack-card.is-gmail::before {
+    display:block !important; height:5px !important;
+    background:linear-gradient(90deg,#EA4335 0 25%,#FBBC05 25% 50%,#34A853 50% 75%,#4285F4 75% 100%) !important;
+  }
+  html body .contact-stack-card.is-gmail :where(.contact-stack-card-header,.contact-stack-card-content,.contact-stack-card-brand,.contact-stack-card-detail,.contact-stack-card-detail p,.gmail-compose) {
+    color:#202124 !important; -webkit-text-fill-color:#202124 !important;
+  }
+  html body .contact-stack-card.is-gmail .gmail-compose p:first-child span { color:#5f6368 !important; }
+}
