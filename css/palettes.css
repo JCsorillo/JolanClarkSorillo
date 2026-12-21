@@ -887,3 +887,8 @@ html[data-accent]:not([data-theme="dark"]) body .home-contact { background: tran
 :where(.button, .home-text-link) > [aria-hidden="true"] { display: inline-block; line-height: 1; transform: translateY(-.04em); }
 :where([data-ua-icon="download"], [data-ua-icon="arrow-down"], [data-ua-icon="save"]) { transform: translateY(-1px); }
 
+
+/* v9.5.1 home order: games first, then what people say */
+html body.page-home .page-main > #arcade-preview { order: 12 !important; }
+html body.page-home .page-main > #reviews { order: 13 !important; }
+

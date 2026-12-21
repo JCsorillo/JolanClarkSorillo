@@ -511,6 +511,11 @@ out.append("""
 :where(.button, .home-text-link) > [aria-hidden="true"] { display: inline-block; line-height: 1; transform: translateY(-.04em); }
 :where([data-ua-icon="download"], [data-ua-icon="arrow-down"], [data-ua-icon="save"]) { transform: translateY(-1px); }
 """)
+out.append("""
+/* v9.5.1 home order: games first, then what people say */
+html body.page-home .page-main > #arcade-preview { order: 12 !important; }
+html body.page-home .page-main > #reviews { order: 13 !important; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
