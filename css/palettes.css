@@ -1102,3 +1102,13 @@ html[data-accent]:not([data-theme="dark"]) body .home-contact { background: tran
     padding-top: clamp(5rem, 10vw, 5.75rem) !important;
   }
 }
+
+
+/* Homepage order hotfix v1.0.0 — explicit order wins over legacy review overrides. */
+@media screen {
+  html body.page-home .page-main > #playlists { order: 12 !important; }
+  html body.page-home .page-main > #arcade-preview { order: 13 !important; }
+  html body.page-home .page-main > #reviews { order: 14 !important; }
+  html body.page-home .page-main > #faq-section { order: 15 !important; }
+  html body.page-home .page-main > #contact-section { order: 16 !important; }
+}
