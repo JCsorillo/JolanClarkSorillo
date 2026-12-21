@@ -1,3 +1,9 @@
+## [6.13.9] - 2026-12-21
+
+- Removed the remaining Favorites wording from the Leisure music empty state.
+- Changed the homepage “See all 30 tracks” destination to the dedicated local-library anchor, bypassing the Spotify playlist embeds.
+- Versioned the Leisure music-player module and removed unused favorite-only styling.
+
 ## [6.13.8] - 2026-12-21
 
 - Removed the favorites feature from the local music player on both Home and Leisure: no heart button, favorites filter, saved favorites or favorite markers.
