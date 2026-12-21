@@ -516,6 +516,31 @@ out.append("""
 html body.page-home .page-main > #arcade-preview { order: 12 !important; }
 html body.page-home .page-main > #reviews { order: 13 !important; }
 """)
+out.append("""
+/* v9.6 hero clears the floating header; contact card buttons legible + inside their cards */
+@media (max-width: 1099px) {
+  html body.page-home .home-hero { padding-top: clamp(6.75rem, 9vw, 8rem) !important; }
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card-action {
+  min-height: 2.75rem !important; padding: .6rem 1.35rem !important; border-radius: 999px !important;
+  border: 0 !important; margin-top: auto !important; align-self: flex-end !important; box-shadow: none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card:is(.is-viber,.is-linkedin,.is-whatsapp) .contact-stack-card-action {
+  background: #ffffff !important; color: #14171c !important; -webkit-text-fill-color: #14171c !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-viber .contact-stack-card-action { color: #4b3fb8 !important; -webkit-text-fill-color: #4b3fb8 !important; }
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-linkedin .contact-stack-card-action { color: #0a55a8 !important; -webkit-text-fill-color: #0a55a8 !important; }
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-whatsapp .contact-stack-card-action { color: #146c43 !important; -webkit-text-fill-color: #146c43 !important; }
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card:is(.is-viber,.is-linkedin,.is-whatsapp) .contact-stack-card-action:hover { background: #f1f1f4 !important; }
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-action { background: #14171c !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body .contact-stack-card { height: 282px !important; }
+html body .contact-stack-card-content { padding: 1.1rem 1.25rem 1.2rem !important; }
+html body .contact-stack-card-brand { margin-bottom: .75rem !important; }
+html body .contact-stack-card-detail { display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-height: 0; }
+html body .gmail-compose { padding: .3rem .8rem !important; }
+html body .gmail-compose p { padding: .3rem 0 !important; margin: 0 !important; }
+@media (max-width: 640px) { html body .contact-stack-card { height: 282px !important; } }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
