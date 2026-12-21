@@ -1,3 +1,9 @@
+## [6.13.2] - 2026-12-21
+
+- Fixed mobile hero and first-section spacing so the floating navigation no longer overlaps the introductory label or accent line.
+- Applied the shared mobile top-clearance rule across inner pages and the homepage.
+- Bumped the shared palette stylesheet to v9.4.2 and the service-worker cache to v9.6.0.
+
 ## [6.13.1] - 2026-12-21
 
 ### Added
