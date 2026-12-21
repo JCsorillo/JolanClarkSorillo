@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.14.0
+**Current version:** 6.14.1
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -13,6 +13,10 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 ### v6.13.11 — Remove stale favorites control
 - Added a final CSS removal guard for any cached or stale favorites control on the public Leisure music player.
 - Bumped the Leisure stylesheet URL to v1.0.4 and service-worker cache to jcs-v9.15.0.
+
+### v6.14.1 — Make verified credentials easier to spot
+- Added a compact homepage recognition strip using only credentials already listed in the resume: NISU BSIT, Student Researcher of the Year, Dean's List, Professional Driver's License, and BERT/Red Cross Youth training.
+- Reframed the homepage selected-work introduction around audience, delivered features and live results, without claiming unverified revenue or conversion outcomes.
 
 ### v6.14.0 — Perceived-performance skeleton loading and portfolio audit
 - Added lightweight skeleton cards while the homepage project directory fetches its project data; the placeholders are replaced by real content and fall back cleanly if loading fails.
