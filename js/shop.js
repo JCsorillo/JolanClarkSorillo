@@ -22,6 +22,7 @@
   const date = value => new Date(value).toLocaleDateString("en-PH", { month:"short", day:"numeric", year:"numeric" });
   let allProducts = [];
   let activeCategory = "all";
+  let searchTerm = "";
   const root = document.querySelector("[data-shop-grid]");
   const categoryRoot = document.querySelector("[data-shop-categories]");
 
@@ -49,9 +50,11 @@
 
   function renderProducts() {
     if (!root) return;
-    const products = activeCategory === "all" ? allProducts : allProducts.filter(p => String(p.category || "").trim().toLowerCase() === activeCategory);
+    const byCategory = activeCategory === "all" ? allProducts : allProducts.filter(p => String(p.category || "").trim().toLowerCase() === activeCategory);
+    const q = searchTerm.trim().toLowerCase();
+    const products = q ? byCategory.filter(p => [p.title, p.description, p.category].some(v => String(v || "").toLowerCase().includes(q))) : byCategory;
     if (!products.length) {
-      root.innerHTML = '<div class="shop-empty glass-card"><h2>No products in this category yet.</h2><p>Choose another category to browse the collection.</p></div>';
+      root.innerHTML = '<div class="shop-empty glass-card"><h2>' + (q ? 'No products match your search.' : 'No products in this category yet.') + '</h2><p>' + (q ? 'Try a different word or clear the search box.' : 'Choose another category to browse the collection.') + '</p></div>';
       return;
     }
     root.innerHTML = products.map(p => {
@@ -137,5 +140,9 @@
       root.innerHTML = '<p class="shop-error">' + esc(err.message) + '</p>';
     }
   }
+  const searchInput = document.querySelector("[data-shop-search]");
+  const searchForm = document.querySelector("[data-shop-search-form]");
+  if (searchInput) searchInput.addEventListener("input", () => { searchTerm = searchInput.value; renderProducts(); });
+  if (searchForm) searchForm.addEventListener("submit", (e) => { e.preventDefault(); if (searchInput) searchTerm = searchInput.value; renderProducts(); document.getElementById("shop-catalog")?.scrollIntoView({ behavior: "smooth" }); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
 })();
