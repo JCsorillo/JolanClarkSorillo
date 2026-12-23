@@ -1,3 +1,10 @@
+## [6.15.4] - 2026-12-23
+
+- Removed two orphaned CSS declaration blocks from the shared stylesheet and restored balanced parsing.
+- Allowed body containers to shrink below the old 320px minimum to avoid narrow-device horizontal overflow.
+- Fixed the missing closing Contact card wrapper on both mirrored Contact routes.
+- Bumped service-worker cache to jcs-v11.0.5.
+
 ## [6.15.3] - 2026-12-23
 
 - Rebuilt the homepage's first-scroll journey around visitor clarity: a sharper value proposition, three outcome-based service paths, selected project proof, a free first-look review CTA and a transparent three-step process.
