@@ -20,7 +20,7 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 - Reframed the service pathways around three practical needs: build a website or digital tool, improve website/search clarity, or get IT and digital-operations support.
 - Moved the service paths and selected project proof earlier in the homepage, then added a transparent three-step engagement process.
 - Updated Portfolio, About, Contact and Resume page titles, descriptions, H1/opening copy, and internal links to align each page with its search intent.
-- Added explicit Contact and Portfolio next-step guidance, while preserving the site's existing reviews, games, music, project write-ups and page-specific palettes.
+- Added explicit Contact and Portfolio next-step guidance, tightened the Shop product heading and Resume search headline, while preserving existing reviews, games, music, project write-ups and page-specific palettes.
 - Added a lightweight responsive conversion stylesheet and bumped the service-worker cache to jcs-v11.0.4.
 - Applied SEO tutorial principles without changing existing URLs or inventing traffic, ranking, revenue or client outcome claims.
 
