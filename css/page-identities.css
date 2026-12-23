@@ -1,0 +1,384 @@
+/* Page identity system v1.0.0
+   Palette assignments are page-scoped and intentionally override the global accent picker:
+   Shop = Lemon Yellow + Electric Lavender
+   Leisure / Games = Deep Sea Blue + Foam White
+   Main and professional pages = Rose Marble + Chili Red
+   Light/dark mode still follows the existing system preference or explicit user choice. */
+
+/* Premium identity: home, about, portfolio, resume, contact, CICS, NISU and other professional pages. */
+html body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  --premium-bg: #F8F1EF;
+  --premium-surface: #FFFCFA;
+  --premium-raised: #F0E2DE;
+  --premium-ink: #281B1B;
+  --premium-muted: #6F5D5C;
+  --premium-line: rgb(72 39 39 / .14);
+  --premium-accent: #A92F3B;
+  --premium-accent-strong: #84232E;
+  --premium-soft: #E9C9C2;
+  --accent: var(--premium-accent);
+  --accent-2: #C65A60;
+  --accent-3: #DDAFA5;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgb(169 47 59 / .13);
+  --color-accent: var(--premium-accent);
+  --color-link: var(--premium-accent-strong);
+  --color-button-bg: var(--premium-accent);
+  --color-accent-contrast: #FFFFFF;
+  --color-focus: var(--premium-accent);
+  --color-bg: var(--premium-bg);
+  --color-surface: var(--premium-surface);
+  --color-surface-fallback: var(--premium-surface);
+  --color-raised: var(--premium-raised);
+  --color-text: var(--premium-ink);
+  --color-muted: var(--premium-muted);
+  --color-border: var(--premium-line);
+  --color-border-strong: rgb(132 35 46 / .28);
+  --color-card-top: rgb(255 255 255 / .72);
+  --color-nav: rgb(248 241 239 / .9);
+  --color-nav-scrolled: rgb(248 241 239 / .97);
+  --color-footer: #EFE1DD;
+  --home-bg: var(--premium-bg);
+  --home-text: var(--premium-ink);
+  --home-muted: var(--premium-muted);
+  --home-line: var(--premium-line);
+  --home-card: var(--premium-surface);
+  --inner-bg: var(--premium-bg);
+  --inner-text: var(--premium-ink);
+  --inner-muted: var(--premium-muted);
+  --inner-line: var(--premium-line);
+  --inner-card: var(--premium-surface);
+  --studio-bg: var(--premium-bg);
+  --studio-surface: var(--premium-surface);
+  --studio-raised: var(--premium-raised);
+  --studio-ink: var(--premium-ink);
+  --studio-muted: var(--premium-muted);
+  --studio-line: var(--premium-line);
+  --studio-accent: var(--premium-accent);
+  --studio-accent-soft: rgb(169 47 59 / .12);
+  color: var(--premium-ink);
+  background-color: var(--premium-bg);
+}
+html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  --premium-bg: #171112;
+  --premium-surface: #24191A;
+  --premium-raised: #302122;
+  --premium-ink: #F7EFED;
+  --premium-muted: #C8B6B3;
+  --premium-line: rgb(247 239 237 / .13);
+  --premium-accent: #E57B80;
+  --premium-accent-strong: #F09A9E;
+  --premium-soft: #573338;
+  --accent: var(--premium-accent);
+  --accent-2: #C65A60;
+  --accent-3: #DDAFA5;
+  --accent-ink: #211315;
+  --accent-soft: rgb(229 123 128 / .17);
+  --color-accent: var(--premium-accent);
+  --color-link: var(--premium-accent-strong);
+  --color-button-bg: var(--premium-accent);
+  --color-accent-contrast: #211315;
+  --color-focus: #F09A9E;
+  --color-nav: rgb(23 17 18 / .9);
+  --color-nav-scrolled: rgb(23 17 18 / .97);
+  --color-footer: #120D0E;
+  --color-card-top: rgb(255 255 255 / .04);
+  --studio-bg: var(--premium-bg);
+  --studio-surface: var(--premium-surface);
+  --studio-raised: var(--premium-raised);
+  --studio-ink: var(--premium-ink);
+  --studio-muted: var(--premium-muted);
+  --studio-line: var(--premium-line);
+  --studio-accent: var(--premium-accent);
+  --studio-accent-soft: rgb(229 123 128 / .16);
+  color: var(--premium-ink);
+  background-color: var(--premium-bg);
+}
+html:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {
+  background: #F8F1EF;
+}
+html[data-theme="dark"]:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {
+  background: #171112;
+}
+body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) .aurora-background {
+  opacity: .52;
+  filter: saturate(.68);
+}
+body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) :is(a, .inline-link, .case-link):not(.button) {
+  text-decoration-color: color-mix(in srgb, var(--premium-accent) 48%, transparent);
+}
+body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) :is(.button:not(.button-secondary), button.primary) {
+  background: var(--premium-accent);
+  border-color: var(--premium-accent);
+  color: var(--accent-ink);
+}
+
+/* Shop identity: Lemon Yellow is the main field; Electric Lavender is the signature accent. */
+html body[data-page="shop"] {
+  --shop-primary: #6D35C8;
+  --shop-primary-2: #A65CF4;
+  --shop-bg: #FFF9D9;
+  --shop-card: #FFFFFF;
+  --shop-line: #E9DFF4;
+  --shop-ink: #282033;
+  --shop-muted: #70677D;
+  --shop-badge-bg: #F0E5FF;
+  --shop-badge-ink: #6330B4;
+  --shop-lemon: #F8DE3A;
+  --shop-lavender: #B98AF4;
+  --accent: var(--shop-primary);
+  --accent-2: var(--shop-primary-2);
+  --accent-3: var(--shop-lemon);
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgb(109 53 200 / .14);
+  --color-accent: var(--shop-primary);
+  --color-link: #5927A7;
+  --color-button-bg: var(--shop-primary);
+  --color-accent-contrast: #FFFFFF;
+  --color-focus: #6D35C8;
+  --color-bg: var(--shop-bg);
+  --color-surface: var(--shop-card);
+  --color-surface-fallback: var(--shop-card);
+  --color-raised: #FFFDF0;
+  --color-text: var(--shop-ink);
+  --color-muted: var(--shop-muted);
+  --color-border: var(--shop-line);
+  --color-border-strong: #CBB3E9;
+  --color-nav: rgb(255 249 217 / .94);
+  --color-nav-scrolled: rgb(255 249 217 / .98);
+  --color-footer: #F0E6FF;
+  --home-bg: var(--shop-bg);
+  --home-text: var(--shop-ink);
+  --home-muted: var(--shop-muted);
+  --home-line: var(--shop-line);
+  --home-card: var(--shop-card);
+  --studio-bg: var(--shop-bg);
+  --studio-surface: var(--shop-card);
+  --studio-raised: #FFFDF0;
+  --studio-ink: var(--shop-ink);
+  --studio-muted: var(--shop-muted);
+  --studio-line: var(--shop-line);
+  --studio-accent: var(--shop-primary);
+  --studio-accent-soft: rgb(109 53 200 / .14);
+  color: var(--shop-ink);
+  background-color: var(--shop-bg);
+}
+html[data-theme="dark"] body[data-page="shop"] {
+  --shop-primary: #C5A0FF;
+  --shop-primary-2: #9B6CEB;
+  --shop-bg: #191526;
+  --shop-card: #251E35;
+  --shop-line: #403451;
+  --shop-ink: #F8F2FF;
+  --shop-muted: #C8BDD8;
+  --shop-badge-bg: #38284F;
+  --shop-badge-ink: #E4CFFF;
+  --shop-lemon: #F5D94B;
+  --shop-lavender: #C5A0FF;
+  --accent-ink: #241633;
+  --accent-soft: rgb(197 160 255 / .18);
+  --color-link: #E0C7FF;
+  --color-accent-contrast: #241633;
+  --color-focus: #E0C7FF;
+  --color-raised: #302741;
+  --color-nav: rgb(25 21 38 / .94);
+  --color-nav-scrolled: rgb(25 21 38 / .98);
+  --color-footer: #171222;
+  --studio-bg: var(--shop-bg);
+  --studio-surface: var(--shop-card);
+  --studio-raised: var(--color-raised);
+  --studio-ink: var(--shop-ink);
+  --studio-muted: var(--shop-muted);
+  --studio-line: var(--shop-line);
+  --studio-accent: var(--shop-primary);
+  --studio-accent-soft: rgb(197 160 255 / .18);
+}
+html:has(body[data-page="shop"]) { background: #FFF9D9; }
+html[data-theme="dark"]:has(body[data-page="shop"]) { background: #191526; }
+body[data-page="shop"] .aurora-background {
+  opacity: .35;
+  filter: saturate(.8);
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero {
+  background: linear-gradient(118deg, #F8DE3A 0%, #FFE96C 56%, #E6D2FF 100%) !important;
+  color: #282033 !important;
+  border: 1px solid #E9D5A1 !important;
+  box-shadow: 0 14px 38px rgb(109 53 200 / .12) !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero :is(h1,p,span) {
+  color: #282033 !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button {
+  background: #6D35C8 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: #6D35C8 !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button.button-secondary {
+  background: transparent !important;
+  color: #4D278A !important;
+  -webkit-text-fill-color: #4D278A !important;
+  border: 1px solid #6D35C8 !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-search-btn,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-category.is-active,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-product .button,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-promo .button {
+  background: var(--shop-primary) !important;
+  color: var(--accent-ink) !important;
+  -webkit-text-fill-color: var(--accent-ink) !important;
+  border-color: var(--shop-primary) !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-product .button.button-secondary {
+  background: transparent !important;
+  color: var(--shop-primary) !important;
+  -webkit-text-fill-color: var(--shop-primary) !important;
+  border-color: var(--shop-primary) !important;
+}
+body[data-page="shop"] :is(.shop-section-kicker h2,.shop-catalog-heading h2,.shop-sale-price,.shop-savings,.shop-questions summary) {
+  color: var(--shop-primary) !important;
+}
+body[data-page="shop"] .shop-product,
+body[data-page="shop"] .shop-faq-item,
+body[data-page="shop"] .shop-catalog-heading,
+body[data-page="shop"] .shop-catalog-grid,
+body[data-page="shop"] .shop-promo {
+  background-color: var(--shop-card) !important;
+  border-color: var(--shop-line) !important;
+}
+body[data-page="shop"] .shop-disclosure {
+  background: var(--shop-badge-bg) !important;
+  color: var(--shop-badge-ink) !important;
+}
+body[data-page="shop"] .shop-brand-lockup {
+  background: var(--shop-card) !important;
+}
+body[data-page="shop"] .shop-brand-lockup span {
+  color: var(--shop-primary) !important;
+}
+body[data-page="shop"] .shop-search {
+  background: var(--shop-card);
+  border: 1px solid var(--shop-line);
+}
+body[data-page="shop"] .shop-search input { color: var(--shop-ink) !important; }
+body[data-page="shop"] .shop-search-btn:hover { filter: brightness(.94); }
+body[data-page="shop"] .shop-trust-points span {
+  border-color: color-mix(in srgb, var(--shop-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--shop-lavender) 16%, transparent);
+  color: var(--shop-ink) !important;
+}
+body[data-page="shop"] .shop-promo {
+  border-style: dashed !important;
+  border-color: var(--shop-primary) !important;
+}
+@media (max-width: 640px) {
+  body[data-page="shop"] .shop-hero { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Leisure / Games identity: Deep Sea Blue + Foam White. Keep the existing arcade layout and interactions. */
+html body:is([data-page="entertainment"],[data-page="game"]) {
+  --lz-bg: #EEF6FA;
+  --lz-card: #FFFFFF;
+  --lz-text: #102B3D;
+  --lz-muted: #526C7B;
+  --lz-line: rgb(16 43 61 / .16);
+  --lz-accent: #0D5274;
+  --lz-pink: #4C9BBE;
+  --lz-cyan: #8BC9DF;
+  --lz-yellow: #DCEEF5;
+  --lz-shadow: rgb(13 82 116 / .18);
+  --accent: var(--lz-accent);
+  --accent-2: var(--lz-pink);
+  --accent-3: var(--lz-cyan);
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgb(13 82 116 / .13);
+  --color-accent: var(--lz-accent);
+  --color-link: #0A4868;
+  --color-button-bg: var(--lz-accent);
+  --color-accent-contrast: #FFFFFF;
+  --color-focus: #0D5274;
+  --color-bg: var(--lz-bg);
+  --color-surface: var(--lz-card);
+  --color-surface-fallback: var(--lz-card);
+  --color-raised: #E3F0F6;
+  --color-text: var(--lz-text);
+  --color-muted: var(--lz-muted);
+  --color-border: var(--lz-line);
+  --color-border-strong: rgb(13 82 116 / .34);
+  --color-nav: rgb(238 246 250 / .92);
+  --color-nav-scrolled: rgb(238 246 250 / .98);
+  --color-footer: #E1EDF3;
+  --home-bg: var(--lz-bg);
+  --home-text: var(--lz-text);
+  --home-muted: var(--lz-muted);
+  --home-line: var(--lz-line);
+  --home-card: var(--lz-card);
+  background-color: var(--lz-bg) !important;
+  color: var(--lz-text);
+  background-image: linear-gradient(145deg, rgb(255 255 255 / .85), transparent 52%) !important;
+}
+html[data-theme="dark"] body:is([data-page="entertainment"],[data-page="game"]) {
+  --lz-bg: #071B2A;
+  --lz-card: #102D40;
+  --lz-text: #F0F7FA;
+  --lz-muted: #B4C9D4;
+  --lz-line: rgb(207 229 239 / .16);
+  --lz-accent: #7CC6E2;
+  --lz-pink: #A9DCEB;
+  --lz-cyan: #4B9BBF;
+  --lz-yellow: #D9EDF4;
+  --lz-shadow: rgb(0 0 0 / .3);
+  --accent-ink: #082033;
+  --accent-soft: rgb(124 198 226 / .16);
+  --color-link: #A9DCEB;
+  --color-accent-contrast: #082033;
+  --color-focus: #A9DCEB;
+  --color-raised: #183B50;
+  --color-nav: rgb(7 27 42 / .92);
+  --color-nav-scrolled: rgb(7 27 42 / .98);
+  --color-footer: #05131E;
+  background-color: var(--lz-bg) !important;
+  background-image: linear-gradient(145deg, rgb(255 255 255 / .04), transparent 55%) !important;
+}
+html:has(body:is([data-page="entertainment"],[data-page="game"])) { background: #EEF6FA; }
+html[data-theme="dark"]:has(body:is([data-page="entertainment"],[data-page="game"])) { background: #071B2A; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body:is([data-page="entertainment"],[data-page="game"]) {
+  background-image: linear-gradient(145deg, rgb(255 255 255 / .85), transparent 52%) !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body:is([data-page="entertainment"],[data-page="game"]) {
+  background-image: linear-gradient(145deg, rgb(255 255 255 / .04), transparent 55%) !important;
+}
+body:is([data-page="entertainment"],[data-page="game"]) .giant-clock-panel {
+  background: linear-gradient(145deg, #0D5274, #153F58) !important;
+  color: #FFFFFF !important;
+  border-color: rgb(13 82 116 / .28) !important;
+}
+body:is([data-page="entertainment"],[data-page="game"]) :is(.game-card,.fun-tile,.quick-tool-card,.calendar-panel,.tool-card) {
+  background: var(--lz-card) !important;
+  border: 1px solid var(--lz-line) !important;
+  border-radius: 1.1rem !important;
+  box-shadow: 0 12px 32px var(--lz-shadow) !important;
+}
+body:is([data-page="entertainment"],[data-page="game"]) :is(.game-card,.fun-tile):hover {
+  border-color: var(--lz-accent) !important;
+}
+body:is([data-page="entertainment"],[data-page="game"]) :is(.game-card-play,.fun-btn) {
+  background: var(--lz-accent) !important;
+  border-color: var(--lz-accent) !important;
+  color: var(--accent-ink) !important;
+}
+body:is([data-page="entertainment"],[data-page="game"]) :is(.eyebrow,[class*="kicker"]) {
+  color: var(--lz-accent) !important;
+}
+body:is([data-page="entertainment"],[data-page="game"]) :is(h1,h2) {
+  text-transform: none;
+  letter-spacing: -.045em;
+}
+body:is([data-page="entertainment"],[data-page="game"]) .fun-ball {
+  background: radial-gradient(circle at 32% 28%, #6FAAC2, #0B3046 68%);
+}
+
+/* Do not allow global palette values to bleed into page-specific identity variables. */
+body[data-page="shop"] :is(.shop-product,.shop-faq-item,.shop-catalog-heading,.shop-catalog-grid,.shop-promo) {
+  color: var(--shop-ink);
+}
