@@ -1,3 +1,10 @@
+## [6.15.6] - 2026-12-23
+
+- Centered remaining mobile contact and service links, and fixed wrapping of Resume date/skill entries.
+- Added admin dashboard responsive label/button rules to prevent ellipsized text from disappearing on narrow screens.
+- Brought static product-share page into the Shop's lemon/lavender palette and made product copy and CTAs wrap responsively.
+- Bumped service-worker cache to jcs-v11.0.7.
+
 ## [6.15.5] - 2026-12-23
 
 - Added shared wrapping and min-width safeguards for public pages, action labels, player text and long content.
