@@ -485,8 +485,8 @@
 
 /* Design-polish pass (17 tips): one place, token driven. */
 @media screen {
-  /* 5 · buttons stay on one line; groups wrap instead */
-  .button, .btn { white-space: nowrap; }
+  /* 5 · action labels wrap cleanly on small screens */
+  .button, .btn { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center; }
   .button-row, .card-actions, .hero-actions { flex-wrap: wrap; }
   /* 7 · slashed zeros wherever digits are monospaced */
   code, pre, kbd, samp, .mono, .giant-clock-digits, .giant-clock-sub, .player-time-text,
