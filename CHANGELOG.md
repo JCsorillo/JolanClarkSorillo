@@ -1,3 +1,8 @@
+## [6.15.2] - 2026-12-23
+
+- Updated the color lamp to display each page's assigned palette and prevent accidental global palette changes. The reading-light interaction remains available.
+- Bumped the theme module to v4.5.3 and service-worker cache to jcs-v11.0.3.
+
 ## [6.15.1] - 2026-12-23
 
 - Matched browser theme-color metadata to each assigned page identity.
