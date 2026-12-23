@@ -1,3 +1,10 @@
+## [6.15.7] - 2026-12-23
+
+- Removed the remaining global no-wrap button rule from the generator and generated palette stylesheet; shared polish buttons and filters now wrap.
+- Fixed mobile Leisure calendar month/timezone labels.
+- Updated the static product-share page and regeneration template to use the Shop lemon/lavender identity and responsive text/actions.
+- Bumped service-worker cache to jcs-v11.0.8.
+
 ## [6.15.6] - 2026-12-23
 
 - Centered remaining mobile contact and service links, and fixed wrapping of Resume date/skill entries.
