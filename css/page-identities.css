@@ -660,3 +660,55 @@ html body .home-process-number {
     transition:none !important;
   }
 }
+
+
+/* Final alignment pass v1.1.1 — center standalone actions without boxing plain text. */
+html body[data-page] .contact-stack-card-action {
+  align-self:center !important;
+  margin-inline:auto !important;
+  text-align:center !important;
+}
+html body[data-page] .section-heading > .inline-link {
+  text-align:center;
+}
+html body[data-page] .home-service-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.65rem 1rem;
+}
+html body[data-page="resume"] .entry-heading {
+  min-width:0;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.25rem 1rem;
+}
+html body[data-page="resume"] .entry-heading span {
+  min-width:0;
+  max-width:100%;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+html body[data-page="resume"] .skills-list,
+html body[data-page="resume"] .skills-list div,
+html body[data-page="resume"] .resume-section {
+  min-width:0;
+  max-width:100%;
+}
+@media(max-width:760px) {
+  html body[data-page] .section-heading > .inline-link {
+    align-self:center;
+    margin-inline:auto;
+  }
+  html body[data-page] .home-service-actions {
+    justify-content:center;
+  }
+  html body[data-page] .home-service-actions > a {
+    text-align:center;
+  }
+  html body[data-page="shop"] .shop-product-meta {
+    justify-content:center;
+    align-items:center;
+  }
+}
