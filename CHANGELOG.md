@@ -1,3 +1,9 @@
+## [6.15.1] - 2026-12-23
+
+- Matched browser theme-color metadata to each assigned page identity.
+- Improved the Shop search title and description with natural, product-relevant wording.
+- Refreshed sitemap last-modified dates and excluded Leisure/Game routes that intentionally use noindex.
+
 ## [6.15.0] - 2026-12-23
 
 - Applied page-scoped brand palettes: Shop uses Lemon Yellow + Electric Lavender; Leisure and Games use Deep Sea Blue + Foam White; Home and professional pages use Rose Marble + Chili Red.
