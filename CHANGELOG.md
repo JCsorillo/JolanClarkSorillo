@@ -1,3 +1,12 @@
+## [6.15.5] - 2026-12-23
+
+- Added shared wrapping and min-width safeguards for public pages, action labels, player text and long content.
+- Added responsive wrapping for the Leisure quick-tool launcher and game status/control areas.
+- Removed pill/circular borders and shadows from plain metadata labels while retaining interactive filter/button affordances.
+- Centered text-link/action groups on mobile and removed the border capsule from section-heading inline links.
+- Allowed the stacked contact-card content to scroll internally rather than cut off long details.
+- Bumped service-worker cache to jcs-v11.0.6.
+
 ## [6.15.4] - 2026-12-23
 
 - Removed two orphaned CSS declaration blocks from the shared stylesheet and restored balanced parsing.
