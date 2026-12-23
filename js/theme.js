@@ -5,10 +5,16 @@ const PALETTES=[["signal","Ink & Signal","#1f4fe0"],["forest","Forest Green","#0
 const KEY="jcs_accent2",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
 const AUTO="signal";
-const colorOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[2];
-const nameOf=id=>(PALETTES.find(([k])=>k===id)||PALETTES[0])[1];
+const PAGE_PRESETS={
+ home:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},about:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},portfolio:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},resume:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},contact:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},cics:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},nisu:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},legal:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},privacy:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},404:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},
+ shop:{id:"neon",name:"Lemon Yellow + Electric Lavender",color:"#6D35C8"},
+ entertainment:{id:"ocean",name:"Deep Sea Blue + Foam White",color:"#0D5274"},game:{id:"ocean",name:"Deep Sea Blue + Foam White",color:"#0D5274"}
+};
+const pagePreset=PAGE_PRESETS[document.body?.dataset.page]||null;
+const colorOf=id=>pagePreset?pagePreset.color:(PALETTES.find(([k])=>k===id)||PALETTES[0])[2];
+const nameOf=id=>pagePreset?pagePreset.name:(PALETTES.find(([k])=>k===id)||PALETTES[0])[1];
 const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:AUTO}catch{return AUTO}};
-let selected=read();
+let selected=pagePreset?pagePreset.id:read();
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobile=window.matchMedia("(max-width: 899px), (pointer: coarse)");
 const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget aria-label="Website color lamp">
@@ -58,18 +64,19 @@ function mount(){
  const cord=widget.querySelector("[data-lamp-cord]"),name=widget.querySelector("[data-lamp-name]"),index=widget.querySelector("[data-lamp-index]"),hint=widget.querySelector("[data-lamp-hint]");
  const lightsOn=()=>!window.__jcsLights||window.__jcsLights.isOn();
  const act=()=>{if(admin||!window.__jcsLights)advance();else window.__jcsLights.toggle()};
- function hintText(){if(admin)return mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";if(!lightsOn())return mobile.matches?"Lights are off. A reading light follows your scroll; drag to aim it. Tap the cord or the button to switch back on.":"Lights are off. Your mouse is the flashlight. Pull the cord or press Esc to switch back on.";return mobile.matches?"Tap the lamp's pull cord to turn the lights off.":"Pull the cord to turn the lights off. Your mouse becomes a flashlight."}
+ function hintText(){if(admin)return mobile.matches?"Tap the lamp's pull cord to switch the site's color mix.":"Pull the cord down and release to switch the site's color mix.";if(!lightsOn())return mobile.matches?"Lights are off. A reading light follows your scroll; drag to aim it. Tap the cord or the button to switch back on.":"Lights are off. Your mouse is the flashlight. Pull the cord or press Esc to switch back on.";if(pagePreset)return mobile.matches?"This page keeps its assigned palette. Tap the cord to turn the reading light off.":"This page keeps its assigned palette. Pull the cord to turn the reading light off.";return mobile.matches?"Tap the lamp's pull cord to turn the lights off.":"Pull the cord to turn the lights off. Your mouse becomes a flashlight."}
  let startY=null,delta=0,dragged=false,suppressClick=false;
  function apply(id,persist=true){
+  if(pagePreset){id=pagePreset.id;persist=false}
   selected=id;document.documentElement.dataset.accent=id;
   if(persist){try{localStorage.setItem(KEY,id)}catch{}document.documentElement.dataset.palette="manual"}
   name.textContent=nameOf(id);
-  index.textContent=String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
+  index.textContent=pagePreset?"FIXED":String(PALETTES.findIndex(([key])=>key===id)+1).padStart(2,"0")+" / "+String(PALETTES.length).padStart(2,"0");
   widget.style.setProperty("--lamp-color",colorOf(id));
   hint.textContent=hintText();
   if(!motion.matches){widget.classList.remove("lamp-direct-flash");void widget.offsetWidth;widget.classList.add("lamp-direct-flash")}
  }
- function advance(){const n=(PALETTES.findIndex(([id])=>id===selected)+1)%PALETTES.length;apply(PALETTES[n][0])}
+ function advance(){if(pagePreset)return;const n=(PALETTES.findIndex(([id])=>id===selected)+1)%PALETTES.length;apply(PALETTES[n][0])}
  function reset(){widget.classList.remove("is-pulling");cord.style.transform=""}
  cord.addEventListener("pointerdown",e=>{if(mobile.matches)return;startY=e.clientY;delta=0;dragged=false;cord.setPointerCapture?.(e.pointerId);widget.classList.add("is-pulling","is-dragging");e.preventDefault()});
  cord.addEventListener("pointermove",e=>{if(startY===null)return;delta=Math.max(0,Math.min(90,e.clientY-startY));if(delta>8)dragged=true;cord.style.transform=`translateY(${delta}px)`});
