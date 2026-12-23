@@ -1,3 +1,11 @@
+## [6.15.0] - 2026-12-23
+
+- Applied page-scoped brand palettes: Shop uses Lemon Yellow + Electric Lavender; Leisure and Games use Deep Sea Blue + Foam White; Home and professional pages use Rose Marble + Chili Red.
+- Added coordinated light/dark variants that preserve system appearance and manual Light/Dark behavior.
+- Replaced the Shop's previous orange hero treatment and refreshed its logo and social preview to the assigned yellow/lavender identity.
+- Added the page identity stylesheet to public route documents and the service-worker cache.
+- Audited the traffic tutorial recommendations. Search Console ranking-position and competitor keyword opportunities require verified account data; no fabricated traffic or ranking claims were made.
+
 ## [6.14.1] - 2026-12-21
 
 - Added a homepage recognition strip with resume-backed education, award, license and training credentials.
