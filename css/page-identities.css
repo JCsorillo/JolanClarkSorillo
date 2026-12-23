@@ -382,3 +382,47 @@ body:is([data-page="entertainment"],[data-page="game"]) .fun-ball {
 body[data-page="shop"] :is(.shop-product,.shop-faq-item,.shop-catalog-heading,.shop-catalog-grid,.shop-promo) {
   color: var(--shop-ink);
 }
+
+/* Dark Shop hero retains the same yellow/lavender identity with deeper contrast. */
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero {
+  background: linear-gradient(118deg, #3A2D16 0%, #3A2B4F 58%, #302342 100%) !important;
+  border-color: #675080 !important;
+  color: #FFF9E8 !important;
+  box-shadow: 0 14px 38px rgb(0 0 0 / .28) !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero :is(h1,p,span) {
+  color: #FFF9E8 !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button {
+  background: #F5D94B !important;
+  color: #241633 !important;
+  -webkit-text-fill-color: #241633 !important;
+  border-color: #F5D94B !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button.button-secondary {
+  background: transparent !important;
+  color: #E5D1FF !important;
+  -webkit-text-fill-color: #E5D1FF !important;
+  border-color: #C5A0FF !important;
+}
+/* Override the previous orange marketplace canvas and the previous purple arcade grid. */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent]:has(body[data-page="shop"]) { background: #FFF9D9 !important; }
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent]:has(body[data-page="shop"]) { background: #191526 !important; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent]:has(body:is([data-page="entertainment"],[data-page="game"])) { background: #EEF6FA !important; }
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent]:has(body:is([data-page="entertainment"],[data-page="game"])) { background: #071B2A !important; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body:is([data-page="entertainment"],[data-page="game"]) a.game-card-play {
+  background: #0D5274 !important;
+  background-color: #0D5274 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: #102B3D !important;
+  box-shadow: 3px 3px 0 #102B3D !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body:is([data-page="entertainment"],[data-page="game"]) a.game-card-play {
+  background: #A9DCEB !important;
+  background-color: #A9DCEB !important;
+  color: #082033 !important;
+  -webkit-text-fill-color: #082033 !important;
+  border-color: #A9DCEB !important;
+  box-shadow: 3px 3px 0 #020D16 !important;
+}
