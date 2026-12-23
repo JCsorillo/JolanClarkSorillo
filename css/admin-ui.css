@@ -316,3 +316,40 @@ a{color:inherit}
 .adm-todo-row { display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; align-items: center; font-size: .82rem; }
 .adm-todo-row em { grid-column: 2; font-style: normal; opacity: .65; font-size: .75rem; }
 .adm-todo-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* Admin responsive text safety v1.0.1 — keep dashboard labels readable on phones. */
+#adm-app, #adm-app :where(main,section,article,aside,div,form,fieldset,nav) {
+  min-width:0;
+  max-width:100%;
+}
+#adm-app :where(h1,h2,h3,h4,p,li,label,small,strong,em,span,td,th) {
+  overflow-wrap:break-word;
+}
+#adm-app :where(button,.adm-btn,.bar-actions .icon-action,.adm-comment button) {
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+#adm-app .adm-bar-row em,
+#adm-app .adm-todo-row strong {
+  min-width:0;
+  max-width:100%;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.4;
+}
+#adm-app .adm-tip {
+  max-width:min(16rem,calc(100vw - 2rem));
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+@media(max-width:560px) {
+  #adm-app .adm-tile { grid-template-columns:minmax(0,1fr) auto; }
+  #adm-app .adm-tile > * { min-width:0; }
+}
