@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.15.3
+**Current version:** 6.15.4
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,13 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.15.4 — Repair shared CSS and Contact markup
+
+- Removed two orphaned duplicate CSS declaration blocks that left the shared stylesheet with two unmatched closing braces and could invalidate later rules.
+- Removed the hard 320px minimum page width so narrow viewports can shrink without forcing horizontal overflow.
+- Corrected the missing closing container on both Contact route copies so the FAQ and review sections no longer nest inside the contact-method card.
+- Refreshed the service-worker cache to jcs-v11.0.5.
 
 ### v6.13.11 — Remove stale favorites control
 - Added a final CSS removal guard for any cached or stale favorites control on the public Leisure music player.
