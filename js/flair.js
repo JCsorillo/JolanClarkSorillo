@@ -85,3 +85,31 @@ if (!reduce) {
     draw();
   }
 }
+
+
+/* v1.1.0 signature motion (Awwwards critic: creativity): hero headline word reveal + cursor ring on desktop */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  const h1 = document.querySelector(".page-home h1#home-title, .page-home .home-hero h1");
+  if (h1 && !h1.dataset.fxWords) {
+    h1.dataset.fxWords = "1";
+    const label = h1.textContent.trim();
+    h1.setAttribute("aria-label", label);
+    const words = label.split(/\s+/);
+    h1.innerHTML = words.map((w, i) => '<span class="fx-word" aria-hidden="true"><span style="--i:' + i + '">' + w.replace(/[<>&]/g, "") + "</span></span>").join(" ");
+  }
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const ring = document.createElement("div");
+  ring.className = "fx-cursor";
+  ring.setAttribute("aria-hidden", "true");
+  document.body.append(ring);
+  let x = -100, y = -100, tx = -100, ty = -100, on = false;
+  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; if (!on) { on = true; x = tx; y = ty; ring.classList.add("is-on"); tick(); } });
+  document.addEventListener("pointerleave", () => ring.classList.remove("is-on"));
+  document.addEventListener("pointerover", (e) => {
+    const t = e.target.closest ? e.target.closest("a, button, summary, input, textarea, select, [role=button], .project-carousel-card") : null;
+    ring.classList.toggle("is-link", !!t);
+  });
+  function tick() { x += (tx - x) * 0.18; y += (ty - y) * 0.18; ring.style.transform = "translate3d(" + (x - 18) + "px," + (y - 18) + "px,0)"; requestAnimationFrame(tick); }
+})();

@@ -626,6 +626,28 @@ out.append("""
   body[data-page="shop"] :is(.shop-category-section, .shop-catalog-section) { padding-block:.75rem 0 !important; }
 }
 """)
+out.append("""
+/* v10.3 Usability (Awwwards critic): every tap target is at least 44x44 */
+html body :is(.brand, .theme-toggle, .menu-toggle, .project-carousel-arrow, .motion-action, .game-carousel-buttons button, .footer-olj, .footer-socials a, .sidebar-social a, .back-to-top) { min-width:44px !important; min-height:44px !important; }
+html body :is(.footer-nav-link, .cookie-preferences-button, .game-filter, .case-link, .clock-format-toggle, .button-text-underline, .document-toc-link, .game-library-count, .game-arcade-all-link, .inline-link) { min-height:44px !important; display:inline-flex; align-items:center; }
+html body :is(.footer-nav-link, .document-toc-link, .case-link) { justify-content:flex-start; }
+html body summary { min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+.game-carousel-dots button { position:relative; }
+.game-carousel-dots button::before { content:""; position:absolute; inset:-18px -8px; }
+html body .site-footer .footer-legal-links button.cookie-preferences-button, html body .site-footer .footer-legal-links .cookie-preferences-button { display:inline-flex !important; align-items:center; min-height:44px !important; padding-block:.5rem !important; }
+html body .footer-legal-links a { display:inline-flex; align-items:center; min-height:44px; }
+.resume-header address a { display:inline-block; padding:.7rem .15rem; }
+""")
+out.append("""
+/* v10.4 signature motion */
+.page-home h1 .fx-word { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.12em; margin-bottom:-.12em; }
+.page-home h1 .fx-word > span { display:inline-block; transform:translateY(105%); animation:fxWordUp .8s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * 90ms + 120ms); }
+@keyframes fxWordUp { to { transform:translateY(0); } }
+.fx-cursor { position:fixed; top:0; left:0; z-index:9999; width:36px; height:36px; margin:0; border:1.5px solid var(--accent); border-radius:50%; pointer-events:none; opacity:0; transition:opacity .25s ease, width .25s ease, height .25s ease, background .25s ease, margin .25s ease; will-change:transform; mix-blend-mode:normal; }
+.fx-cursor.is-on { opacity:.75; }
+.fx-cursor.is-link { width:56px; height:56px; margin:-10px 0 0 -10px; background:color-mix(in srgb, var(--accent) 14%, transparent); opacity:1; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .fx-cursor { display:none !important; } .page-home h1 .fx-word > span { animation:none; transform:none; } }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
