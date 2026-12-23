@@ -712,3 +712,18 @@ html body[data-page="resume"] .resume-section {
     align-items:center;
   }
 }
+
+/* Small calendar header labels remain readable in a 320px viewport. */
+html body[data-page="entertainment"] .calendar-month-row {
+  min-width:0;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.25rem .55rem;
+}
+html body[data-page="entertainment"] :is(.calendar-month-label,.calendar-timezone,.calendar-eyebrow) {
+  max-width:100%;
+  min-width:0;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+}
