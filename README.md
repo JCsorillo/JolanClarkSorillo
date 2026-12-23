@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.15.4
+**Current version:** 6.15.5
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,16 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.15.5 — Cross-page wrapping, controls and plain-label cleanup
+
+- Added shared min-width and wrapping safeguards to prevent long headings, links, buttons, music titles and labels from being clipped across public pages.
+- Fixed the Leisure quick-tool launcher at narrow widths and made its labels wrap rather than truncate.
+- Improved game status rows, answer forms, result overlays and game navigation for phone widths.
+- Removed capsule borders, shadows and circular number badges from plain-text credential, process and category labels; kept actual interactive filter buttons and action controls intact.
+- Centered mobile text-link/action groups and removed the decorative bordered tile treatment from section-heading inline links.
+- Allowed contact-card content to scroll internally when a long address or instruction cannot fit within the stacked card face.
+- Refreshed the service-worker cache to jcs-v11.0.6.
 
 ### v6.15.4 — Repair shared CSS and Contact markup
 
