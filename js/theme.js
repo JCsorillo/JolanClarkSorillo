@@ -1,4 +1,4 @@
-/* theme.js v4.5.2 — homepage hero lamp; tap on mobile, pull on desktop. */
+/* theme.js v4.5.3 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
 const PALETTES=[["signal","Ink & Signal","#1f4fe0"],["forest","Forest Green","#0a7753"],["aurora","Cool Blue","#3b82f6"],["neon","Violet","#8b5cf6"],["rose","Rose","#f43f5e"],["mono","Black & White","#171717"]]
@@ -17,10 +17,10 @@ const read=()=>{try{const v=localStorage.getItem(KEY);return valid(v)?v:AUTO}cat
 let selected=pagePreset?pagePreset.id:read();
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobile=window.matchMedia("(max-width: 899px), (pointer: coarse)");
-const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget aria-label="Website color lamp">
+const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget aria-label="Assigned page palette and reading light">
 <div class="lamp-direct-scene">
 <div class="lamp-direct-beam" aria-hidden="true"></div>
-<svg class="lamp-direct-art" viewBox="45 15 150 225" role="img" aria-label="Illustrated desk lamp. Tap its pull cord to change the website color.">
+<svg class="lamp-direct-art" viewBox="45 15 150 225" role="img" aria-label="Illustrated desk lamp. Tap its pull cord to toggle the reading light.">
 <ellipse class="lamp-direct-shadow" cx="105" cy="220" rx="48" ry="8"/><path class="lamp-direct-base" d="M61 215 Q105 202 149 215 Q105 229 61 215Z"/>
 <path class="lamp-direct-arm" d="M105 207 L82 132 L119 82"/><circle class="lamp-direct-joint" cx="82" cy="132" r="6"/>
 <path class="lamp-direct-shade" d="M83 49 Q119 28 155 49 L170 81 Q119 98 68 81Z"/><path class="lamp-direct-shade-edge" d="M68 81 Q119 98 170 81"/>
@@ -28,7 +28,7 @@ const markup=`<section class="lamp-theme-widget lamp-direct" data-lamp-widget ar
 </svg>
 </div>
 <div class="lamp-direct-meta"><span class="lamp-direct-dot"></span><span data-lamp-name>Forest Green</span><span class="lamp-direct-index" data-lamp-index>01 / 05</span></div>
-<p class="lamp-direct-hint" data-lamp-hint>Pull the cord to switch the site's color mix.</p>
+<p class="lamp-direct-hint" data-lamp-hint>This page keeps its assigned palette. Pull the cord to toggle the reading light.</p>
 </section>`;
 function placeHomeSlot(){
  const slot=document.querySelector("[data-home-lamp-slot]");if(!slot||document.body.dataset.page!=="home")return;
