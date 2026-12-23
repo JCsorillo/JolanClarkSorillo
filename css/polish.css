@@ -590,7 +590,7 @@ html[data-accent] .btn-primary {
   box-shadow: 0 9px 22px -15px var(--glow, var(--color-shadow));
 }
 .button, .button-secondary, .filter-button, .platform-chip { transition-timing-function: var(--ease-standard); }
-:where(.button, .button-secondary, .filter-button, .platform-chip) { white-space: nowrap; line-height: 1.25; }
+:where(.button, .button-secondary, .filter-button, .platform-chip) { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center; line-height:1.35; }
 .home-hero-links { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
 .home-hero-links > * { max-width:100%; }
 .page-home .home-hero h1 {
