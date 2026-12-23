@@ -13,13 +13,13 @@
     root.dataset.themeMode = mode;
     root.dataset.theme = mode === "system" ? (preference && preference.matches ? "dark" : "light") : mode;
   }
-  var valid = /^(forest|aurora|neon|rose|mono)$/;
+  var valid = /^(signal|forest|aurora|neon|rose|mono)$/;
   try {
-    var savedAccent = localStorage.getItem("jcs_accent");
-    root.dataset.accent = valid.test(savedAccent || "") ? savedAccent : "forest";
+    var savedAccent = localStorage.getItem("jcs_accent2");
+    root.dataset.accent = valid.test(savedAccent || "") ? savedAccent : "signal";
     root.dataset.palette = savedAccent && valid.test(savedAccent) ? "manual" : "auto";
   } catch (e) {
-    root.dataset.accent = "forest";
+    root.dataset.accent = "signal";
     root.dataset.palette = "auto";
   }
   applyMode();
@@ -29,9 +29,9 @@
     else if (preference.addListener) preference.addListener(onPreferenceChange);
   }
   window.addEventListener("storage", function (event) {
-    if (event.key === "jcs_theme_mode" || event.key === "jcs_accent") {
-      if (event.key === "jcs_accent") {
-        root.dataset.accent = valid.test(event.newValue || "") ? event.newValue : "forest";
+    if (event.key === "jcs_theme_mode" || event.key === "jcs_accent2") {
+      if (event.key === "jcs_accent2") {
+        root.dataset.accent = valid.test(event.newValue || "") ? event.newValue : "signal";
         root.dataset.palette = event.newValue && valid.test(event.newValue) ? "manual" : "auto";
       }
       applyMode();
