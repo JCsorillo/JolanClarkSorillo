@@ -3,7 +3,7 @@
 - Rebuilt the homepage's first-scroll journey around visitor clarity: a sharper value proposition, three outcome-based service paths, selected project proof, a free first-look review CTA and a transparent three-step process.
 - Moved the service paths and featured project proof before the longer About/experience section.
 - Updated Portfolio, About, Contact and Resume titles, descriptions and opening copy to align the title tag, H1 and first paragraph with each page's intent.
-- Added Portfolio and Contact next-step guidance and a responsive conversion stylesheet.
+- Added Portfolio and Contact next-step guidance, aligned the Shop heading and Resume headline with their page intent, and added a responsive conversion stylesheet.
 - Preserved existing page-specific color identities, user content, music, games, reviews and project details. No fake urgency, pricing, traffic lifts or guaranteed rankings were added.
 - Bumped the service-worker cache to jcs-v11.0.4 and precached css/conversion.css.
 
