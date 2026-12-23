@@ -835,6 +835,34 @@ body[data-page="entertainment"] #fun-corner .section-heading p:last-child { max-
 .fun-swatch:focus-visible span, .fun-swatch:hover span { display:block; position:absolute; transform:translateY(2.4rem); }
 .fun-swatch { position:relative; }
 """)
+out.append("""
+/* v11.0.1 mobile hero: compact, gap before the next card, no muddy bottom glow */
+@media (max-width: 1099px) {
+  html[data-accent="signal"] body.page-home .home-hero { margin-bottom:1.5rem !important; background: radial-gradient(40rem 22rem at 90%% -10%%, rgba(54,96,255,.42), transparent 62%%), #0b1630 !important; }
+  html[data-accent="signal"] body.page-home .page-main { gap:0; }
+}
+@media (max-width: 640px) {
+  html[data-accent="signal"] body.page-home .home-hero { padding:1.4rem 1.1rem 1.5rem !important; margin-top:5.5rem !important; border-radius:1.4rem !important; }
+  html[data-accent="signal"] body.page-home .home-hero h1 { font-size:clamp(2.1rem, 10.5vw, 2.7rem); line-height:1; margin-block:.5rem .75rem; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-name { font-size:.7rem; letter-spacing:.12em; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-summary { font-size:.98rem; line-height:1.55; margin-bottom:.9rem; }
+  html[data-accent="signal"] body.page-home .home-hero .hero-chips { gap:.4rem; margin-bottom:1rem; }
+  html[data-accent="signal"] body.page-home .home-hero .hero-chips li { font-size:.76rem; padding:.28rem .6rem; border-radius:999px; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-links { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.9rem; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-links > a { flex:1 1 calc(50%% - .25rem); min-height:44px; padding:.55rem .8rem !important; font-size:.88rem; justify-content:center; text-align:center; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-links > a.is-primary { flex-basis:100%%; font-size:1rem; min-height:48px; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-meta { gap:.15rem; font-size:.82rem; margin:0 0 .5rem; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-meta span { font-size:.82rem; }
+  html[data-accent="signal"] body.page-home .home-hero .home-live-strip { margin:0; }
+}
+""")
+out.append("""
+@media (max-width: 640px) {
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-links > a { flex:1 1 calc(50% - .25rem) !important; }
+  html[data-accent="signal"] body.page-home .home-hero .home-hero-links > a.is-primary { flex:1 1 100% !important; }
+}
+html[data-accent="signal"] body.page-home .home-hero::before, html[data-accent="signal"] body.page-home .home-hero::after { background:none !important; box-shadow:none !important; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
