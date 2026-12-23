@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.15.1
+**Current version:** 6.15.2
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -13,6 +13,10 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 ### v6.13.11 — Remove stale favorites control
 - Added a final CSS removal guard for any cached or stale favorites control on the public Leisure music player.
 - Bumped the Leisure stylesheet URL to v1.0.4 and service-worker cache to jcs-v9.15.0.
+
+### v6.15.2 — Keep page identities fixed in the lamp control
+- The color lamp now reports the page's assigned palette and no longer cycles global accent colors on Shop, Leisure, or professional pages. Its pull-cord remains available for the reading-light effect.
+- Versioned the updated theme module and refreshed the service-worker cache.
 
 ### v6.15.1 — Finish palette rollout and search hygiene
 - Updated browser theme-color metadata to match the premium, Shop, and Leisure page identities.
