@@ -863,6 +863,27 @@ out.append("""
 }
 html[data-accent="signal"] body.page-home .home-hero::before, html[data-accent="signal"] body.page-home .home-hero::after { background:none !important; box-shadow:none !important; }
 """)
+out.append("""
+/* v11.2 — alignment & de-boxing pass. Beats page-identities.css (loads after) with stacked attribute selectors. */
+/* 1 · Action rows sit at the start, not centred */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page] :is(.home-hero-links,.review-links,.role-pathway-cta,.portfolio-intro-actions,.game-back-row,.inner-project-actions,.home-service-actions,.home-music-more) {
+  justify-content:flex-start !important; text-align:left !important;
+}
+html body[data-page][data-page][data-page] .section-heading > .inline-link { align-self:flex-start !important; margin-inline:0 !important; text-align:left !important; }
+html body[data-page][data-page][data-page] .contact-stack-card-action { align-self:flex-start !important; margin-inline:0 !important; }
+html body[data-page="shop"][data-page] .shop-product-meta { justify-content:flex-start !important; }
+/* 2 · Home game preview: one column so the Play button is never squeezed */
+html body .game-carousel { grid-template-columns:minmax(0,1fr) !important; }
+html body .game-preview-actions, html body .game-carousel-controls { grid-column:1 !important; justify-content:flex-start; }
+html body .game-preview-play { white-space:nowrap; width:auto !important; min-width:0; }
+/* 3 · Labels are plain text, not circled */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page] :is(.anime-tag,.anime-tag-badge,.tag,.project-preview-chip,.project-preview-category,.game-card-index,.contact-availability,.contact-card-number,.shop-faq-note,.bfar-capstone-tags span,.game-preview-caption span,.hero-chips li) {
+  background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; min-height:0 !important; width:auto !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page] :is(.anime-tag,.tag,.project-preview-chip,.bfar-capstone-tags span) { color:var(--color-muted) !important; }
+html body[data-page][data-page] :is(.tag-list,.project-preview-chips,.bfar-capstone-tags,.tags) { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; align-items:baseline; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page] .inner-card-link { background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; min-height:0 !important; text-decoration:underline !important; text-underline-offset:.22em; justify-content:flex-start !important; text-align:left !important; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))

@@ -33,6 +33,7 @@ import { shareLink } from "./share.js?v=5.8.0";
       const day = new Date().toISOString().slice(0, 10);
       const stats = store.get("jcs_visit_day") === day ? await rpc("get_stats") : await rpc("record_visit", { p_visitor: vid() });
       store.set("jcs_visit_day", day);
+      if (!stats || !Number.isFinite(Number(stats.unique_visitors))) return;
       slots().forEach((el) => {
         el.innerHTML = '<span class="vc-dot" aria-hidden="true"></span>' + fmt(stats.unique_visitors) + (stats.unique_visitors === 1 ? " visitor" : " visitors");
         el.hidden = false;
