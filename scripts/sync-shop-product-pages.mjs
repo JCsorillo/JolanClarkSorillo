@@ -76,20 +76,26 @@ for (const product of products) {
 <meta property="product:category" content="${safeCategory}">
 ${price ? `<meta property="product:price:amount" content="${escapeHtml(String(product.price_php))}"><meta property="product:price:currency" content="PHP">` : ""}
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#0d100e;color:#f4f7f4}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px}
-main{width:min(100%,760px);overflow:hidden;border:1px solid #294631;border-radius:28px;background:#151c17;box-shadow:0 24px 80px #0008}
-header{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #ffffff18;font-weight:800;font-size:19px}
-header img{width:42px;height:42px;border-radius:12px}
-article{padding:clamp(18px,4vw,34px)}.product-image{display:block;width:100%;max-height:480px;object-fit:contain;aspect-ratio:1/1;background:#0b0e0c;border-radius:18px}
-.category{margin:22px 0 8px;color:#77f17a;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-h1{margin:0;font-size:clamp(27px,5vw,42px);line-height:1.1;letter-spacing:-.035em}
-.description{color:#c4cec6;font-size:16px;line-height:1.7;white-space:pre-wrap}
-.price{font-size:25px;font-weight:850;color:#7cff75;margin:18px 0}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-a.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:800}
-.primary{background:#65ee6a;color:#08130a}.secondary{border:1px solid #526558;color:#f4f7f4}
-footer{padding:0 24px 24px;color:#87968b;font-size:12px}
+:root{color-scheme:light;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#FFF9D9;color:#282033}
+*{box-sizing:border-box}
+html,body{min-width:0}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:clamp(12px,3vw,28px);background:#FFF9D9}
+main{width:min(100%,760px);min-width:0;max-width:100%;overflow:hidden;border:1px solid #E9DFF4;border-radius:28px;background:#FFFFFF;box-shadow:0 24px 80px rgb(109 53 200 / .12)}
+header{display:flex;min-width:0;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #E9DFF4;font-weight:800;font-size:19px}
+header img{width:42px;height:42px;border-radius:12px;flex:none}
+header span{min-width:0;overflow-wrap:anywhere}
+article{min-width:0;padding:clamp(16px,4vw,34px);overflow-wrap:anywhere}
+.product-image{display:block;width:100%;max-width:100%;max-height:480px;object-fit:contain;aspect-ratio:1/1;background:#FFFDF0;border-radius:18px}
+.category{margin:22px 0 8px;color:#6D35C8;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;overflow-wrap:anywhere}
+h1{min-width:0;margin:0;font-size:clamp(27px,5vw,42px);line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere}
+.description{min-width:0;max-width:100%;color:#70677D;font-size:16px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.price{font-size:25px;font-weight:850;color:#6D35C8;margin:18px 0;overflow-wrap:anywhere}
+.actions{display:flex;min-width:0;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+a.button{display:inline-flex;flex:1 1 13rem;min-width:0;max-width:100%;align-items:center;justify-content:center;min-height:50px;padding:.7rem 1rem;border-radius:.9rem;text-decoration:none;font-weight:800;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35}
+.primary{background:#6D35C8;color:#FFFFFF}
+.secondary{border:1px solid #CBB3E9;background:#FFFFFF;color:#5927A7}
+footer{padding:0 clamp(16px,4vw,24px) 24px;color:#70677D;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:420px){header{padding:16px;gap:10px}article{padding:16px}a.button{flex-basis:100%;width:100%}}
 </style>
 </head>
 <body>
