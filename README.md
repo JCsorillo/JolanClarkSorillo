@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.15.0
+**Current version:** 6.15.1
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -13,6 +13,11 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 ### v6.13.11 — Remove stale favorites control
 - Added a final CSS removal guard for any cached or stale favorites control on the public Leisure music player.
 - Bumped the Leisure stylesheet URL to v1.0.4 and service-worker cache to jcs-v9.15.0.
+
+### v6.15.1 — Finish palette rollout and search hygiene
+- Updated browser theme-color metadata to match the premium, Shop, and Leisure page identities.
+- Refined Shop title and meta description around actual curated product categories instead of generic affiliate wording.
+- Refreshed sitemap last-modified dates for updated pages and removed Leisure and Game routes from the XML sitemap because both intentionally declare noindex.
 
 ### v6.15.0 — Assign distinct page color identities
 - Applied the requested page-scoped palettes: Lemon Yellow + Electric Lavender for Shop; Deep Sea Blue + Foam White for Leisure and Games; Rose Marble + Chili Red for the homepage and professional pages.
