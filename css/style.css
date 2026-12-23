@@ -4794,29 +4794,24 @@ html:has(body.page-home) {
   color: #ffffff !important;
 }
 
-/* Contact Button as solid White Button at bottom of hamburger list */
+/* Contact button in the hamburger menu: one complete, centered rule. */
 .nav-menu a[href="/contact/"],
 .page-home .nav-menu a[href="/contact/"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 0 !important;
+  border-radius: var(--radius-control) !important;
   background: #ffffff !important;
   color: #000000 !important;
   font-size: 1.05rem !important;
   font-weight: 700 !important;
-  border-radius: var(--radius-pill) !important;
-  border-left: none !important;
-/* Removed an orphaned duplicate contact-link declaration that broke the stylesheet parse. */
-
-.nav-menu a[href="/contact/"]:hover,
-.page-home .nav-menu a[href="/contact/"]:hover {
-  background: #f0f0f0 !important;
-  color: #000000 !important;
-  transform: translateY(-1px) !important;
-}
-  justify-content: center !important;
-  text-align: center !important;
-  margin-top: 0.5rem !important;
+  text-align: center;
   box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25) !important;
 }
-
 .nav-menu a[href="/contact/"]:hover,
 .page-home .nav-menu a[href="/contact/"]:hover {
   background: #f0f0f0 !important;
