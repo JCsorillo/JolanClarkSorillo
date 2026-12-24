@@ -1153,18 +1153,22 @@ function initConsent(forceOpen = false) {
 
   const existing = document.querySelector(".cookie-consent-banner");
   if (forceOpen) existing?.remove();
-  if (!readConsent() || forceOpen) {
+  // Shown once only: after the first visit Spotify simply stays blocked until the footer "Media preferences" is used.
+  let seen = false;
+  try { seen = localStorage.getItem("jcs_consent_seen") === "1"; } catch {}
+  if ((!readConsent() && !seen) || forceOpen) {
+    try { localStorage.setItem("jcs_consent_seen", "1"); } catch {}
     if (!document.querySelector(".cookie-consent-banner")) {
       document.body.insertAdjacentHTML("beforeend", `
         <aside class="cookie-consent-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
           <div class="cookie-consent-copy">
             <span class="cookie-consent-eyebrow">YOUR PRIVACY</span>
             <strong id="cookie-consent-title">Spotify media preferences</strong>
-            <p id="cookie-consent-description">Spotify playlists stay blocked until you allow them. Your choice is saved in this browser and can be changed any time.</p>
+            <p id="cookie-consent-description">Spotify stays blocked until you allow it. Change this any time in the footer.</p>
           </div>
           <div class="cookie-consent-actions">
-            <button type="button" class="button button-secondary" data-cookie-choice="essential">Keep Spotify blocked</button>
-            <button type="button" class="button" data-cookie-choice="all">Allow Spotify players</button>
+            <button type="button" class="button button-secondary" data-cookie-choice="essential">Keep blocked</button>
+            <button type="button" class="button" data-cookie-choice="all">Allow Spotify</button>
           </div>
         </aside>`);
       requestAnimationFrame(() => {

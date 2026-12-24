@@ -1265,3 +1265,16 @@ html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accen
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body a.home-text-link.is-muted { background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:.5rem 0 !important; width:auto !important; flex:0 0 auto !important; min-height:44px; justify-content:flex-start !important; text-align:left !important; text-decoration:underline !important; text-underline-offset:.25em; text-decoration-thickness:1px; color:inherit; font-weight:600; }
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .home-hero-links { gap:.15rem 1.4rem !important; align-items:center; }
 
+
+/* v11.2.2 — compact one-time privacy bar instead of a 200px card */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner { padding:.6rem .75rem !important; gap:.5rem !important; display:flex !important; flex-direction:column; border-radius:16px !important; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner .cookie-consent-eyebrow { display:none !important; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner strong { font-size:.95rem; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner p { margin:.1rem 0 0 !important; font-size:.82rem !important; line-height:1.35 !important; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner .cookie-consent-actions { display:flex !important; gap:.5rem !important; flex-wrap:nowrap !important; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner .cookie-consent-actions .button { flex:1 1 0; min-height:44px; padding:.45rem .6rem !important; font-size:.88rem !important; white-space:nowrap !important; }
+@media (min-width:760px){
+  html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner { flex-direction:row; align-items:center; justify-content:space-between; }
+  html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner .cookie-consent-actions { flex:0 0 auto; }
+}
+
