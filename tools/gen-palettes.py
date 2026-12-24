@@ -884,6 +884,11 @@ html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accen
 html body[data-page][data-page] :is(.tag-list,.project-preview-chips,.bfar-capstone-tags,.tags) { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; align-items:baseline; }
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page] .inner-card-link { background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; min-height:0 !important; text-decoration:underline !important; text-underline-offset:.22em; justify-content:flex-start !important; text-align:left !important; }
 """)
+out.append("""
+/* v11.2.1 — secondary hero actions are plain underlined text links */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body a.home-text-link.is-muted { background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:.5rem 0 !important; width:auto !important; flex:0 0 auto !important; min-height:44px; justify-content:flex-start !important; text-align:left !important; text-decoration:underline !important; text-underline-offset:.25em; text-decoration-thickness:1px; color:inherit; font-weight:600; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .home-hero-links { gap:.15rem 1.4rem !important; align-items:center; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
