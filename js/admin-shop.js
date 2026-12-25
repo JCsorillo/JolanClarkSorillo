@@ -76,14 +76,9 @@
       const affiliateCount = items.filter(p => !!p.is_affiliate).length;
       const overview = $("adm-shop-overview");
       if (overview) {
-        const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
-        const liveItems = items.filter(p => !!p.published);
-        const listed = liveItems.reduce((t, p) => t + (Number(p.price_php) || 0), 0);
-        const discounts = items.map(p => { const o = Number(p.price_note), n = Number(p.price_php); return Number.isFinite(o) && o > n && n > 0 ? (1 - n / o) * 100 : null; }).filter(v => v != null);
-        const avgDiscount = discounts.length ? Math.round(discounts.reduce((a, b) => a + b, 0) / discounts.length) : 0;
         const tiles = [
-          [String(items.length), "Total products", ""], [String(liveCount), "Published", "good"], [String(draftCount), "Drafts", draftCount ? "warn" : ""],
-          [String(categoryCount), "Categories", ""], [peso(listed), "Listed value", ""], [avgDiscount + "%", "Average discount", ""]
+          [String(items.length), "Recommendations", ""], [String(liveCount), "Published", "good"], [String(draftCount), "Drafts", draftCount ? "warn" : ""],
+          [String(categoryCount), "Categories", ""], [String(affiliateCount), "Affiliate links", ""]
         ];
         overview.replaceChildren();
         tiles.forEach(([value, label, tone]) => {
