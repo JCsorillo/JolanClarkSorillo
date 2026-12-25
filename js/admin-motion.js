@@ -69,7 +69,7 @@
   }
 
   /* ---------- views with a blur cross-fade ---------- */
-  const names = ["overview", "reviews", "shop"];
+  const names = ["overview", "reviews", "shop", "pos", "inventory", "sales"];
   const sec = (n) => document.getElementById("adm-sec-" + n);
   let view = null, token = 0;
   const anim = (el, frames, opts) => (reduce() ? { finished: Promise.resolve(), cancel() {} } : el.animate(frames, opts));
