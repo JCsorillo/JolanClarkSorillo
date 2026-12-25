@@ -1,4 +1,4 @@
-/* High-craft micro-interactions v1.0.2
+/* High-craft micro-interactions v1.0.3
    Progressive enhancement only: no behavior is required for core navigation, forms or content. */
 export function initHighCraftInteractions() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -12,7 +12,7 @@ export function initHighCraftInteractions() {
 
   // 1. Toggle squash: a short, tactile press response without changing control state.
   document.addEventListener("pointerdown", (event) => {
-    const control = event.target.closest(".theme-toggle, .menu-toggle, .filter-button, .game-filter-list button, .project-carousel-arrow, .project-carousel-dot, .calendar-day, [role='tab']");
+    const control = event.target.closest(".theme-toggle, .menu-toggle, .filter-button, .game-filter-list button, .project-carousel-arrow, .project-carousel-dot, .calendar-day, .shop-category, [role='tab']");
     if (!control || reducedMotion.matches || control.disabled || typeof control.animate !== "function") return;
     control.animate(
       [{ transform: "scale(1)" }, { transform: "scaleX(.91) scaleY(1.07)" }, { transform: "scale(1)" }],
@@ -22,11 +22,11 @@ export function initHighCraftInteractions() {
 
   // 4. Tap-pill glide: FLIP the newly selected filter/tab from the old active position.
   document.addEventListener("click", (event) => {
-    const next = event.target.closest(".filter-button, .game-filter-list button, [role='tab']");
+    const next = event.target.closest(".filter-button, .game-filter-list button, .shop-category, [role='tab']");
     if (!next || reducedMotion.matches || typeof next.animate !== "function") return;
     const group = next.parentElement;
     if (!group) return;
-    const previous = group.querySelector(".filter-button[aria-pressed='true'], .game-filter-list button[aria-pressed='true'], [role='tab'][aria-selected='true']");
+    const previous = group.querySelector(".filter-button[aria-pressed='true'], .game-filter-list button[aria-pressed='true'], .shop-category[aria-pressed='true'], [role='tab'][aria-selected='true']");
     if (!previous || previous === next) return;
     const from = previous.getBoundingClientRect();
     const to = next.getBoundingClientRect();
@@ -62,8 +62,8 @@ export function initHighCraftInteractions() {
   }
 
   // 8. Search expand: focused search fields gain room without forcing page overflow.
-  document.querySelectorAll("#store-search, .command-search, #adm-shop-search").forEach((input) => {
-    input.addEventListener("focus", () => input.closest(".store-search, .modal-card, .adm-shop-toolbar")?.classList.add("micro-search-focused"));
+  document.querySelectorAll("#store-search, #shop-search, .command-search, #adm-shop-search").forEach((input) => {
+    input.addEventListener("focus", () => input.closest(".store-search, .shop-search, .modal-card, .adm-shop-toolbar")?.classList.add("micro-search-focused"));
     input.addEventListener("blur", () => input.closest(".store-search, .modal-card, .adm-shop-toolbar")?.classList.remove("micro-search-focused"));
   });
 
