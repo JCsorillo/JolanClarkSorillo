@@ -1,4 +1,4 @@
-/* High-craft micro-interactions v1.0.6 */
+/* High-craft micro-interactions v1.0.7 */
 .theme-toggle, .menu-toggle, .filter-button, .game-filter-list button,
 .project-carousel-arrow, .project-carousel-dot, .calendar-day, [role="tab"] {
   -webkit-tap-highlight-color: transparent;
@@ -177,4 +177,29 @@ pre { max-width: 100%; overflow-x: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   :where(button, .button, [role="button"], input, select, textarea) { transition: none !important; }
+}
+
+/* Cross-document navigation: native View Transitions where supported, with no artificial loading delay. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: jcs-page-exit .16s cubic-bezier(.2,.75,.25,1) both;
+}
+::view-transition-new(root) {
+  animation: jcs-page-enter .26s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes jcs-page-exit {
+  to { opacity: .72; transform: translateY(-3px) scale(.997); }
+}
+@keyframes jcs-page-enter {
+  from { opacity: .72; transform: translateY(7px) scale(.997); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
