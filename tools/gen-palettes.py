@@ -908,6 +908,14 @@ html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accen
 @media (max-width:899px){ body.page-home .home-hero h1 .fx-word > span { animation:none !important; transform:none !important; } body.page-home .home-hero h1 .fx-word { overflow:visible !important; } }
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body.page-home .home-hero h1 .fx-word { padding-bottom:.2em !important; margin-bottom:-.2em !important; }
 """)
+out.append("""
+/* v12.0.1 — resume contact links flow inline; CCTV pad buttons never overlap */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .resume-header address { display:flex; flex-wrap:wrap; align-items:baseline; gap:.1rem .6rem; line-height:1.6; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .resume-header address a { display:inline; padding:0 !important; min-height:0 !important; position:relative; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .resume-header address a::after { content:""; position:absolute; inset:-.8rem -.3rem; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cctv-ptz-pad { display:grid !important; grid-template-columns:repeat(3,44px) !important; grid-auto-rows:44px !important; gap:8px !important; justify-content:center; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cctv-ptz-pad button { width:44px !important; height:44px !important; min-height:0 !important; min-width:0 !important; padding:0 !important; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
