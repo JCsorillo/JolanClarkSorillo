@@ -1,3 +1,11 @@
+## [6.16.1] - 2026-12-25
+
+- Completed the shared cross-page design polish layer for public routes using the common site shell.
+- Added palette-aware highlight/selection contrast, balanced heading wrapping, overflow-safe long copy, eased control transitions and a compact one-line button-label utility.
+- Preserved Shop product-card geometry, purchase CTA sizing, green palette and disclosure readability; no catalog, pricing, affiliate or product behavior changed.
+- Kept viewport sizing and grouped fades opt-in where automatic application could alter page layout; reduced-motion support remains respected.
+- Bumped shared microinteraction CSS to v1.0.4 and service-worker cache to jcs-v12.0.6.
+
 ## [6.16.0] - 2026-12-25
 
 - Applied the design-audit layer site-wide through the shared microinteraction module, including Shop.
