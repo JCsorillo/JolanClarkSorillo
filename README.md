@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.16.2
+**Current version:** 6.16.3
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,11 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.16.3 — Align shared interaction asset versions
+
+- Aligned the main-module import, interaction module stylesheet request and service-worker precache entries with the final shared asset versions.
+- Bumped interaction module to v1.0.4 and service-worker cache to `jcs-v12.0.8`.
 
 ### v6.16.2 — Preserve storefront hover behavior in final polish
 
