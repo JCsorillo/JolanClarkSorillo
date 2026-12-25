@@ -781,3 +781,7 @@ html.adm-unlock-loading body{overflow:hidden!important}
   #adm-login-loading :is(i,b,small,span){animation:none}
   #adm-login-loading{animation:none}
 }
+
+#adm-app .adm-dashboard-actions svg{display:block!important;width:1.2rem!important;height:1.2rem!important;max-width:none!important;flex:none!important}
+#adm-app .adm-dashboard-greeting>h1::before,
+#adm-app .adm-dashboard-greeting>h1::after{display:none!important;content:none!important}
