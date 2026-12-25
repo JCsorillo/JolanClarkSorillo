@@ -1,3 +1,12 @@
+## [6.15.8] - 2026-12-25
+
+- Added accessible high-craft interaction polish: toggle squash, magnetic-button compatibility, tap-pill glide, origin-aware command palette, focused search expansion and subtle velocity tilt.
+- Reused existing skeleton handoff/loading states and scroll-progress behavior rather than duplicating them.
+- Added hold-to-confirm for destructive admin deletions; keyboard activation remains available through the existing explicit confirmation dialog.
+- Added an opt-in liquid-heart interaction hook only for explicitly marked like controls; did not restore removed music favorites.
+- Added the new interaction assets to the service-worker core cache and bumped the cache to jcs-v12.0.2.
+- Respected reduced-motion preferences and kept core controls functional without the effects.
+
 ## [6.15.7] - 2026-12-23
 
 - Removed the remaining global no-wrap button rule from the generator and generated palette stylesheet; shared polish buttons and filters now wrap.
