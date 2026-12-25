@@ -797,3 +797,9 @@ html.adm-unlock-loading body{overflow:hidden!important}
 @keyframes posProg{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 .pos-charge.is-done{background:var(--ok)!important;color:#06210f!important}
 @media(prefers-reduced-motion:reduce){.pos-charge.is-busy::after{animation:none;width:100%}}
+/* own-product tools are opt-in */
+.app:not(.own-tools-on) :is(#adm-sec-register,#adm-sec-stock,#adm-sec-salesdash,[data-nav="register"],[data-nav="stock"],[data-nav="salesdash"]){display:none!important}
+.own-tools-card{margin-top:1rem}
+.own-tools-label{display:flex;gap:.8rem;align-items:flex-start;cursor:pointer}
+.own-tools-label input{width:1.4rem;height:1.4rem;margin-top:.15rem;flex:none;accent-color:var(--accent)}
+.own-tools-text{display:grid;gap:.25rem;min-width:0}.own-tools-text small{color:var(--muted);line-height:1.45}

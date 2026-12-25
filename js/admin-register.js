@@ -1,4 +1,4 @@
-/* Admin POS + Inventory + Sales dashboard v1.0.1 (window.AdminRegister)
+/* Admin POS + Inventory + Sales dashboard v1.1.0 (window.AdminRegister)
    Talks to the admin-pos edge function through the shared rpc() from admin.js. All markup is built with DOM APIs (CSP: no inline styles/scripts). */
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -305,9 +305,29 @@
     built = true;
   }
 
+  /* Opt-in switch: affiliate products are tracked as clicks in the analytics panels; POS + inventory are only for products Larck owns. */
+  const PREF = "jcs_admin_own_tools";
+  const enabled = () => { try { return localStorage.getItem(PREF) === "1"; } catch { return false; } };
+  const setClass = (on) => { const app = $("adm-app"); if (app) app.classList.toggle("own-tools-on", on); };
+  let toggleBuilt = false;
+  function buildToggle() {
+    const anchor = $("adm-sec-register"); if (!anchor || toggleBuilt) return;
+    const card = el("section", "card own-tools-card"); card.id = "adm-own-tools"; card.setAttribute("aria-label", "Own-product tools");
+    const label = el("label", "own-tools-label"), cb = input("checkbox", { id: "adm-own-tools-toggle" });
+    const text = el("span", "own-tools-text"); text.append(el("b", "", "I sell my own products (POS & inventory)"), el("small", "", "Off by default. Affiliate products are tracked as clicks in the analytics above, since you don't hold their stock. Turn this on when you have products of your own to sell and count."));
+    cb.checked = enabled(); label.append(cb, text); card.append(label); anchor.before(card); toggleBuilt = true;
+    cb.addEventListener("change", async () => {
+      try { localStorage.setItem(PREF, cb.checked ? "1" : "0"); } catch { /* preference just won't persist */ }
+      setClass(cb.checked);
+      if (cb.checked) { if (!built) build(); try { await loadAll(); } catch (e) { say("POS and inventory could not load: " + e.message); } }
+    });
+  }
+
   window.AdminRegister = {
     async init(rpcFn, confirmFn, sayFn, whenFn) {
       rpc = rpcFn; confirmAction = confirmFn; say = sayFn; when = whenFn;
+      buildToggle(); setClass(enabled());
+      if (!enabled()) return;
       if (!built) build();
       try { await loadAll(); } catch (e) { say("POS and inventory could not load: " + e.message); }
     },
