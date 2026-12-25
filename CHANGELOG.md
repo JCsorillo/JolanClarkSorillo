@@ -1,3 +1,8 @@
+## [6.16.3] - 2026-12-25
+
+- Aligned the main-module import, interaction module stylesheet request and service-worker precache entries with the final shared asset versions.
+- Bumped interaction module to v1.0.4 and service-worker cache to jcs-v12.0.8.
+
 ## [6.16.2] - 2026-12-25
 
 - Preserved the existing Shop product-card hover lift after the cross-page polish pass; removed the unnecessary transform override.
