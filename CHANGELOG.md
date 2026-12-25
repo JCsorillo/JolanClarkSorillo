@@ -1,3 +1,10 @@
+## [6.16.4] - 2026-12-25
+
+- Extended the shared design-polish layer to standalone routes (BFAR capstone preview and shop product detail) that do not load the common site shell.
+- Aligned the main/admin interaction bootstraps with microinteractions v1.0.5 and stylesheet v1.0.6.
+- Preserved Shop-specific palette, product-card behavior, catalog layout and purchase CTA rules.
+- Bumped service-worker cache to jcs-v12.0.9.
+
 ## [6.16.3] - 2026-12-25
 
 - Aligned the main-module import, interaction module stylesheet request and service-worker precache entries with the final shared asset versions.
