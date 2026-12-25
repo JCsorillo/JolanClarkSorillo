@@ -6,7 +6,7 @@ export function initHighCraftInteractions() {
     const link = document.createElement("link");
     link.id = "microinteraction-styles";
     link.rel = "stylesheet";
-    link.href = "/css/microinteractions.css?v=1.0.6";
+    link.href = "/css/microinteractions.css?v=1.0.7";
     document.head.append(link);
   }
 
