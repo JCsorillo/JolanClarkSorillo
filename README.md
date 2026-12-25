@@ -1,12 +1,18 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.17.0
+**Current version:** 6.17.1
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
 **Typical response time:** ~24 hours
 
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
+
+### v6.17.1 — Admin mobile layout and login transition
+
+- Rebuilt the mobile dashboard header to prevent narrow vertical greeting text.
+- Replaced the inline passphrase loading indicator with a full-screen dashboard skeleton shown only after credentials are accepted.
+- The dashboard stays hidden until initial data and affiliate management sections finish loading.
 
 ### Changelog
 
