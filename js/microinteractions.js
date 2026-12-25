@@ -1,4 +1,4 @@
-/* High-craft micro-interactions v1.0.0
+/* High-craft micro-interactions v1.0.1
    Progressive enhancement only: no behavior is required for core navigation, forms or content. */
 export function initHighCraftInteractions() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -6,7 +6,7 @@ export function initHighCraftInteractions() {
     const link = document.createElement("link");
     link.id = "microinteraction-styles";
     link.rel = "stylesheet";
-    link.href = "/css/microinteractions.css?v=1.0.0";
+    link.href = "/css/microinteractions.css?v=1.0.1";
     document.head.append(link);
   }
 
