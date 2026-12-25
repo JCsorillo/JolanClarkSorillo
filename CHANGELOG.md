@@ -1,3 +1,10 @@
+## [6.16.0] - 2026-12-25
+
+- Applied the design-audit layer site-wide through the shared microinteraction module, including Shop.
+- Added Shop category press/selection feedback and search focus treatment while preserving product grid, pricing, affiliate links, category navigation, CTA sizing and green storefront identity.
+- Updated Shop product depth to accent-tinted shadows without changing product card structure or interactions.
+- Bumped shared microinteraction assets to v1.0.3 and service-worker cache to jcs-v12.0.5.
+
 ## [6.15.9] - 2026-12-25
 
 - Applied a scoped 17-point design-polish audit: accent-tinted surface depth, slashed-zero code numerals, palette-aware keyboard focus, responsive button labels, opt-in grouped reveal timing, hanging punctuation and an `svh` viewport utility.
