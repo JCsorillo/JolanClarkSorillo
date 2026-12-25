@@ -19,10 +19,10 @@
   to { opacity: 1; transform: scale(1); }
 }
 .micro-tilting {
-  transform: perspective(900px) rotateX(var(--micro-tilt-x, 0deg)) rotateY(var(--micro-tilt-y, 0deg));
+  rotate: var(--micro-tilt-axis-x, 1) var(--micro-tilt-axis-y, 0) 0 var(--micro-tilt-angle, 0deg);
   transform-style: preserve-3d;
-  transition: transform .16s ease-out;
-  will-change: transform;
+  transition: rotate .16s ease-out;
+  will-change: rotate;
 }
 [data-liquid-heart] { transform-origin: center; }
 [data-liquid-heart].is-liked { color: #ef476f; }
