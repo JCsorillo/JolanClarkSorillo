@@ -23,7 +23,8 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 - Applied shared design-system polish through the global microinteraction module used by public pages: accent-tinted depth, keyboard focus, code numerals, grouped reveal support, hanging punctuation and viewport-section utility.
 - Extended tactile toggle and selected-pill feedback to the Shop category controls and added a restrained focus treatment to Shop search.
 - Kept the Shop product grid, product details, pricing hierarchy, affiliate links, category layout and CTA sizing intact; used accent-tinted shadows within its existing green palette.
-- Bumped microinteraction assets to v1.0.3 and service-worker cache to `jcs-v12.0.5`.
+- Initialized the same progressive enhancement layer on both admin entry points without changing authentication, destructive-confirmation safeguards or admin workflows.
+- Bumped microinteraction assets to v1.0.3 and service-worker cache to `jcs-v12.0.6`.
 
 ### v6.15.9 — Apply 17-point design polish audit
 
