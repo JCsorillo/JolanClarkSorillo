@@ -85,8 +85,7 @@
   let reviews = [], filter = "all", last30 = [];
   let loginPending = false;
   const setLoginLoading = (loading) => {
-    const form = $("adm-login"), button = form?.querySelector('button[type="submit"]'), panel = $("adm-login-loading");
-    if (panel) panel.hidden = !loading;
+    const form = $("adm-login"), button = form?.querySelector('button[type="submit"]');
     if (button) { button.disabled = loading; button.classList.toggle("is-loading", loading); button.querySelector("span").textContent = loading ? "Verifying access…" : "Unlock console"; }
     if (form) form.setAttribute("aria-busy", String(loading));
   };
@@ -231,11 +230,15 @@
     const firstUnlock = !sessionReady;
     const authScreen = $("adm-auth"), app = $("adm-app");
     if (firstUnlock) {
-      app.hidden = false;
-      app.classList.add("is-loading");
-      app.setAttribute("aria-busy", "true");
+      // Keep the dashboard completely hidden until every first-screen data request finishes.
+      // The full-viewport skeleton replaces the login card; no dashboard content leaks below it.
       showDashboardSkeleton();
-      authScreen.classList.add("unlock-pending");
+      authScreen.classList.add("is-auth-loading");
+      const panel = $("adm-login-loading");
+      if (panel) panel.hidden = false;
+    } else {
+      app.setAttribute("aria-busy", "true");
+      app.classList.add("is-loading");
     }
     try {
       const d = await rpc({ action: "overview" });
@@ -245,25 +248,28 @@
       if (window.AdminPOS) await window.AdminPOS.init(rpc, confirmAction, say, when);
       if (firstUnlock) {
         sessionReady = true;
-        authScreen.classList.add("unlock-success");
+        authScreen.hidden = true;
+        authScreen.classList.remove("is-auth-loading");
+        if ($("adm-login-loading")) $("adm-login-loading").hidden = true;
+        app.hidden = false;
         app.classList.remove("is-loading");
         app.classList.add("is-entering");
         app.removeAttribute("aria-busy");
-        window.setTimeout(() => {
-          authScreen.hidden = true;
-          authScreen.classList.remove("unlock-pending", "unlock-success");
-        }, 420);
         window.setTimeout(() => app.classList.remove("is-entering"), 700);
       } else {
-        authScreen.hidden = true;
-        app.hidden = false;
+        app.classList.remove("is-loading");
+        app.removeAttribute("aria-busy");
       }
     } catch (error) {
       if (firstUnlock) {
+        authScreen.classList.remove("is-auth-loading");
+        if ($("adm-login-loading")) $("adm-login-loading").hidden = true;
         app.hidden = true;
         app.classList.remove("is-loading", "is-entering");
         app.removeAttribute("aria-busy");
-        authScreen.classList.remove("unlock-pending", "unlock-success");
+      } else {
+        app.classList.remove("is-loading");
+        app.removeAttribute("aria-busy");
       }
       throw error;
     }
