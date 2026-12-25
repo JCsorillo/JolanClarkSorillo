@@ -1,3 +1,9 @@
+## [6.17.4] - 2026-12-25
+
+- Completed parity between `/admin/` and `/admin.html`: both now include the Affiliate activity, Product performance and Click activity sections and their dashboard navigation.
+- Extended the admin motion/navigation controller to recognize all six dashboard views so the affiliate shortcuts open their matching sections.
+- Added the updated motion controller to the service-worker core cache and bumped the cache to jcs-v12.0.16.
+
 ## [6.17.3] - 2026-12-25
 
 - Completed the admin header isolation and loading-shell refinements: the skeleton now includes all six mobile navigation placeholders, all five Shop-manager KPI placeholders, and the search/filter row.
