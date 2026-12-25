@@ -503,3 +503,281 @@ a{color:inherit}
 #adm-app[hidden]{display:none!important}
 #adm-app.is-loading{visibility:visible;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#adm-auth .adm-login-loading:not([hidden]),#adm-auth .adm-login-loading::after{animation:none!important}}
+
+
+/* Admin dashboard header + faithful post-auth skeleton v1.0.0.
+   Do not reuse generic .bar styles here: the greeting and controls have isolated layout contracts. */
+#adm-app .adm-dashboard-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"greeting actions";
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:.75rem!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0 0 1.15rem!important;
+  padding:0 0 1rem!important;
+  border:0!important;
+  border-bottom:1px solid var(--line)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#adm-app .adm-dashboard-greeting{
+  grid-area:greeting;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:center!important;
+  justify-items:start!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  position:static!important;
+  background:transparent!important;
+  color:var(--text)!important;
+  overflow:visible!important;
+}
+#adm-app .adm-dashboard-greeting>.eyebrow{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--muted)!important;
+  white-space:normal!important;
+  writing-mode:horizontal-tb!important;
+}
+#adm-app .adm-dashboard-greeting>h1{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:.12rem 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--text)!important;
+  font-size:clamp(1.35rem,2.5vw,2rem)!important;
+  font-weight:800!important;
+  line-height:1.16!important;
+  letter-spacing:-.04em!important;
+  text-align:left!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  hyphens:none!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  transform:none!important;
+  overflow:visible!important;
+}
+#adm-app .adm-dashboard-actions{
+  grid-area:actions;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  justify-self:end!important;
+  gap:.45rem!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  position:static!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+#adm-app .adm-dashboard-actions .icon-action{
+  display:grid!important;
+  flex:0 0 auto!important;
+  place-items:center!important;
+  width:2.75rem!important;
+  height:2.75rem!important;
+  min-width:2.75rem!important;
+  min-height:2.75rem!important;
+  max-width:none!important;
+  padding:0!important;
+  white-space:nowrap!important;
+}
+@media(max-width:680px){
+  #adm-app .adm-dashboard-header{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"greeting" "actions";
+    align-items:start!important;
+    justify-items:stretch!important;
+    row-gap:.7rem!important;
+  }
+  #adm-app .adm-dashboard-greeting,
+  #adm-app .adm-dashboard-greeting>h1{width:100%!important;max-width:100%!important}
+  #adm-app .adm-dashboard-greeting>h1{font-size:clamp(1.35rem,6vw,1.8rem)!important}
+  #adm-app .adm-dashboard-actions{justify-self:start!important;justify-content:flex-start!important}
+  #adm-app .adm-dashboard-actions .icon-action{width:2.55rem!important;height:2.55rem!important;min-width:2.55rem!important;min-height:2.55rem!important}
+}
+
+/* Full-screen loading transition; the placeholder repeats the real dashboard's hierarchy and breakpoints. */
+html.adm-unlock-loading,
+html.adm-unlock-loading body{overflow:hidden!important}
+#adm-auth.is-auth-loading .auth-mobile-brand,
+#adm-auth.is-auth-loading .auth-card>*{visibility:hidden!important}
+#adm-auth.is-auth-loading{visibility:hidden!important}
+#adm-login-loading[hidden]{display:none!important}
+#adm-login-loading:not([hidden]){
+  position:fixed!important;
+  z-index:10000!important;
+  inset:0!important;
+  display:block!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:100svh!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:var(--color-bg,var(--bg,#f4f5f3))!important;
+  color:var(--text,#172126)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  animation:adm-loading-screen-in .18s ease-out both;
+}
+.adm-loading-layout{
+  display:grid;
+  grid-template-columns:15.5rem minmax(0,1fr);
+  min-height:100%;
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.adm-loading-side{
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+  position:sticky;
+  top:0;
+  width:auto;
+  height:100dvh;
+  min-height:100svh;
+  padding:1.4rem 1rem;
+  border-right:1px solid var(--line);
+  background:var(--panel);
+}
+.adm-loading-brand{display:flex;align-items:center;gap:.7rem;padding:.1rem .25rem}
+.adm-loading-brand>i{width:2.65rem;height:2.65rem;flex:none;border-radius:.8rem}
+.adm-loading-brand>span{display:grid;gap:.4rem;flex:1}
+.adm-loading-brand b,.adm-loading-brand small{display:block;height:.65rem;border-radius:99px}
+.adm-loading-brand b{width:7.5rem}.adm-loading-brand small{width:5rem;height:.45rem}
+.adm-loading-nav{display:grid;gap:.55rem}
+.adm-loading-nav>i{height:2.55rem;border-radius:.75rem}
+.adm-loading-nav>i:first-child{height:2.75rem}
+.adm-loading-lock{display:block;height:2.65rem;margin-top:auto;border:1px solid var(--line);border-radius:.8rem}
+.adm-loading-main{
+  width:100%;
+  max-width:1100px;
+  min-width:0;
+  margin-inline:auto;
+  padding:1.6rem clamp(1rem,3vw,2.5rem) 3rem;
+}
+.adm-loading-header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"greeting actions";
+  align-items:center;
+  gap:.75rem;
+  width:100%;
+  min-height:4.1rem;
+  margin:0 0 1.15rem;
+  padding:0 0 1rem;
+  border-bottom:1px solid var(--line);
+}
+.adm-loading-greeting{display:grid;gap:.45rem;min-width:0}
+.adm-loading-greeting>i{display:block;width:min(10rem,42%);height:.5rem;border-radius:99px}
+.adm-loading-greeting>b{display:block;width:min(19rem,68%);height:1.8rem;border-radius:.55rem}
+.adm-loading-actions{display:flex;gap:.45rem}
+.adm-loading-actions>i{display:block;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:.9rem}
+.adm-loading-mobile-nav{display:none}
+.adm-loading-tiles{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.75rem;
+  margin-bottom:1rem;
+}
+.adm-loading-tiles>i{display:block;height:7rem;border-radius:1.1rem}
+.adm-loading-dash{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-bottom:1rem}
+.adm-loading-card{min-width:0;padding:1.1rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--panel);box-shadow:var(--shadow)}
+.adm-loading-card-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.9rem}
+.adm-loading-card-head>i{height:.8rem;border-radius:99px}
+.adm-loading-card-head>i:first-child{width:10rem}.adm-loading-card-head>i:last-child{width:6rem}
+.adm-loading-chart-plot{
+  width:100%;
+  height:clamp(10rem,22vw,14rem);
+  border-radius:.75rem;
+  background:linear-gradient(180deg,transparent 0 24%,var(--line) 24.5%,transparent 25% 49%,var(--line) 49.5%,transparent 50% 74%,var(--line) 74.5%,transparent 75%);
+}
+.adm-loading-note{display:block;width:65%;height:.5rem;margin-top:.75rem;border-radius:99px}
+.adm-loading-donut{display:grid;justify-items:center;align-content:start;gap:.75rem;min-height:15rem}
+.adm-loading-donut>i{width:8.5rem;height:8.5rem;border:1.1rem solid var(--line);border-right-color:var(--accent);border-radius:50%;background:transparent}
+.adm-loading-donut>b{width:4rem;height:.8rem;border-radius:99px}
+.adm-loading-donut>span{width:80%;height:.55rem;border-radius:99px}
+.adm-loading-reviews,.adm-loading-shop,.adm-loading-affiliate{margin-top:1rem}
+.adm-loading-review-row{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.55rem .75rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.adm-loading-review-row>i{grid-row:1/span 2;width:2.5rem;height:2.5rem;border-radius:50%}
+.adm-loading-review-row>span{height:.65rem;width:75%;border-radius:99px}
+.adm-loading-review-row>span:last-child{width:45%}
+.adm-loading-shop-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.8rem 0}
+.adm-loading-shop-kpis>i{height:3.7rem;border-radius:.75rem}
+.adm-loading-product-row{display:grid;grid-template-columns:3rem minmax(0,1fr) 5rem;gap:.7rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
+.adm-loading-product-row>i{width:3rem;height:3rem;border-radius:.65rem}
+.adm-loading-product-row>span,.adm-loading-product-row>b{height:.65rem;border-radius:99px}
+.adm-loading-mobile-nav>i{height:2.6rem;border-radius:99px}
+.adm-loading-caption{position:fixed;z-index:2;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));margin:0;padding:.55rem .8rem;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--muted);font-size:.75rem}
+#adm-login-loading :is(i,b,small,span){animation:adm-loading-shimmer 1.35s ease-in-out infinite;background:linear-gradient(100deg,var(--line) 18%,color-mix(in srgb,var(--panel) 76%,white) 37%,var(--line) 58%);background-size:220% 100%}
+@keyframes adm-loading-shimmer{to{background-position-x:-220%}}
+@keyframes adm-loading-screen-in{from{opacity:0}to{opacity:1}}
+@media(min-width:640px){
+  .adm-loading-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .adm-loading-shop-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:900px){
+  .adm-loading-dash{grid-template-columns:minmax(0,2fr) minmax(15rem,1fr)}
+  .adm-loading-tiles>i{height:6.8rem}
+}
+@media(max-width:899px){
+  .adm-loading-layout{display:block}
+  .adm-loading-side{display:none}
+  .adm-loading-main{padding:1rem .75rem 3rem}
+  .adm-loading-mobile-nav{display:flex;gap:.45rem;overflow:hidden;margin:.1rem 0 1rem}
+  .adm-loading-mobile-nav>i{flex:0 0 5.6rem}
+}
+@media(max-width:680px){
+  .adm-loading-header{grid-template-columns:minmax(0,1fr);grid-template-areas:"greeting" "actions";gap:.7rem}
+  .adm-loading-greeting>b{width:min(17rem,78%)}
+}
+@media(max-width:420px){
+  .adm-loading-tiles>i{height:6.3rem}
+  .adm-loading-card{padding:.9rem}
+  .adm-loading-chart-plot{height:10rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #adm-login-loading :is(i,b,small,span){animation:none}
+  #adm-login-loading{animation:none}
+}
