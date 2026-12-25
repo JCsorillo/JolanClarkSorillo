@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.17.1
+**Current version:** 6.17.2
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -13,6 +13,13 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 - Rebuilt the mobile dashboard header to prevent narrow vertical greeting text.
 - Replaced the inline passphrase loading indicator with a full-screen dashboard skeleton shown only after credentials are accepted.
 - The dashboard stays hidden until initial data and affiliate management sections finish loading.
+
+### v6.17.2 — Admin greeting and dashboard-matched skeleton
+
+- Replaced the generic admin header with an isolated responsive greeting/actions layout.
+- Rebuilt the post-auth skeleton to mirror the real dashboard sidebar, navigation, KPI grid, chart/reviews overview, Shop manager and affiliate analytics panels.
+- Moved the skeleton outside the login form and removed leftover inline placeholder markup.
+- Synchronized both admin entry points and refreshed the relevant asset and service-worker versions.
 
 ### Changelog
 
