@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a0c16">
 <title>Admin — Jolan Clark A. Sorillo</title><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="/css/loader.css?v=5.8.0"><script src="/js/boot.js?v=11.3.0"></script><script src="/js/loader.js?v=5.9.0"></script>
-<link rel="stylesheet" href="/css/tokens.css?v=5.8.0"><link rel="stylesheet" href="/css/theme.css?v=5.10.0"><link rel="stylesheet" href="/css/admin-ui.css?v=7.13.0">
+<link rel="stylesheet" href="/css/tokens.css?v=5.8.0"><link rel="stylesheet" href="/css/theme.css?v=5.10.0"><link rel="stylesheet" href="/css/admin-ui.css?v=7.14.0">
 <link rel="stylesheet" href="/css/lamp-theme.css?v=5.10.0"><script src="/js/theme.js?v=11.0.0" defer></script>
   <link rel="stylesheet" href="/css/overhaul.css?v=1.0.6">
   <meta name="color-scheme" content="light dark">
@@ -26,11 +26,33 @@
       <label for="adm-pass">Admin passphrase</label>
       <div class="field"><svg class="field-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><input id="adm-pass" type="password" autocomplete="current-password" placeholder="Your passphrase" required><button type="button" id="adm-eye" class="eye" aria-label="Show passphrase" aria-pressed="false">Show</button></div>
       <button type="submit" class="primary"><span>Unlock console</span><span aria-hidden="true">→</span></button>
-      <div class="adm-login-loading" id="adm-login-loading" role="status" aria-live="polite" hidden><p>Preparing your admin dashboard…</p><div class="adm-skeleton-grid" aria-hidden="true"><span class="adm-skeleton-tile"></span><span class="adm-skeleton-tile"></span><span class="adm-skeleton-tile"></span></div><div class="adm-skeleton-chart" aria-hidden="true"></div></div>
+      <div class="adm-skeleton-chart" aria-hidden="true"></div></div>
       <p class="msg" id="adm-login-msg" role="alert" aria-live="polite"></p><p class="secure"><i aria-hidden="true"></i>Five wrong tries lock access for 15 minutes.</p><a href="/" class="back">← Back to site</a>
     </form>
   </main>
 </div>
+  <section class="adm-login-loading" id="adm-login-loading" role="status" aria-live="polite" aria-label="Preparing admin dashboard" hidden>
+    <div class="adm-loading-layout" aria-hidden="true">
+      <aside class="adm-loading-side">
+        <div class="adm-loading-brand"><i></i><span><b></b><small></small></span></div>
+        <div class="adm-loading-nav"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <i class="adm-loading-lock"></i>
+      </aside>
+      <div class="adm-loading-main">
+        <header class="adm-loading-header"><div class="adm-loading-greeting"><i></i><b></b></div><div class="adm-loading-actions"><i></i><i></i><i></i></div></header>
+        <nav class="adm-loading-mobile-nav"><i></i><i></i><i></i><i></i></nav>
+        <div class="adm-loading-tiles"><i></i><i></i><i></i><i></i></div>
+        <div class="adm-loading-dash">
+          <section class="adm-loading-card adm-loading-chart"><div class="adm-loading-card-head"><i></i><i></i></div><div class="adm-loading-chart-plot"></div><i class="adm-loading-note"></i></section>
+          <section class="adm-loading-card adm-loading-donut"><i></i><b></b><span></span><span></span></section>
+        </div>
+        <section class="adm-loading-card adm-loading-reviews"><div class="adm-loading-card-head"><i></i><i></i></div><div class="adm-loading-review-row"><i></i><span></span><span></span></div><div class="adm-loading-review-row"><i></i><span></span><span></span></div><div class="adm-loading-review-row"><i></i><span></span><span></span></div></section>
+        <section class="adm-loading-card adm-loading-shop"><div class="adm-loading-card-head"><i></i><i></i></div><div class="adm-loading-shop-kpis"><i></i><i></i><i></i><i></i></div><div class="adm-loading-product-row"><i></i><span></span><b></b></div><div class="adm-loading-product-row"><i></i><span></span><b></b></div></section>
+        <section class="adm-loading-card adm-loading-affiliate"><div class="adm-loading-card-head"><i></i><i></i></div><div class="adm-loading-shop-kpis"><i></i><i></i><i></i><i></i></div><div class="adm-loading-product-row"><i></i><span></span><b></b></div></section>
+      </div>
+    </div>
+    <p class="adm-loading-caption">Preparing your admin dashboard…</p>
+  </section>
 <div class="app" id="adm-app" hidden>
   <aside class="side">
     <div class="side-brand"><span class="mark">JC</span><div><b>Admin console</b><small>jolanclarksorillo.site</small></div></div>
@@ -46,11 +68,11 @@
     <button type="button" id="adm-lock" class="side-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Lock console</button>
   </aside>
   <div class="main">
-    <header class="bar"><div><p class="eyebrow" id="adm-date"></p><h1 id="adm-hello">Overview</h1></div><div class="bar-actions">
+    <header class="adm-dashboard-header"><div class="adm-dashboard-greeting"><p class="eyebrow" id="adm-date"></p><h1 id="adm-hello">Overview</h1></div><div class="adm-dashboard-actions">
         <a class="ghost icon-action" href="/" aria-label="Go to main site" title="Main site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></a>
         <button type="button" id="adm-refresh" class="ghost icon-action" aria-label="Refresh dashboard" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 16a8 8 0 0 0 13.5 2A8 8 0 0 0 18.8 7L20 12M4 12a8 8 0 0 1 13.5-6"/></svg></button>
         <button type="button" id="adm-lock2" class="ghost icon-action only-mobile" aria-label="Lock admin console" title="Lock console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button>
-      </div></header>
+      </div>
     <nav class="adm-mobile-nav" aria-label="Dashboard sections"><a href="#adm-sec-overview" data-nav="overview">Overview</a><a href="#adm-sec-reviews" data-nav="reviews">Reviews</a><a href="#adm-sec-shop" data-nav="shop">Shop manager</a><a href="#adm-sec-pos" data-nav="pos">Activity</a><a href="#adm-sec-inventory" data-nav="inventory">Product performance</a><a href="#adm-sec-sales" data-nav="sales">Clicks</a></nav>
     <section id="adm-sec-overview" aria-label="Overview"><div class="tiles" id="adm-tiles"></div><div class="dash"><div class="card wide"><div class="card-head"><h2>Visitors, last 30 days</h2><div class="legend"><span><i class="dot-a"></i>Views</span><span><i class="dot-b"></i>New visitors</span></div></div><div id="adm-chart" class="linechart" role="img" aria-label="Line chart of daily views and new visitors"></div><p class="note">Manila time. Tap or hover a point to see the day.</p></div><div class="card"><div class="card-head"><h2>Reviews overview</h2></div><div id="adm-donut" class="donut-wrap"></div></div></div></section>
     <section id="adm-sec-reviews" class="card" aria-label="Reviews"><div class="card-head"><h2>Reviews</h2><div class="tabs" id="adm-tabs" role="tablist" aria-label="Filter reviews"></div></div><div id="adm-reviews" class="reviews"></div></section>
