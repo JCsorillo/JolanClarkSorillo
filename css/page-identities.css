@@ -903,3 +903,100 @@ body:is([data-page="entertainment"],[data-page="game"]) :is(.game-card,.fun-tile
 body:is([data-page="entertainment"],[data-page="game"]) :is(.game-card-play,.fun-btn){background:var(--lz-accent) !important;border-color:var(--lz-accent) !important;color:var(--accent-ink) !important;}
 body:is([data-page="entertainment"],[data-page="game"]) .giant-clock-panel{background:linear-gradient(135deg,#145E61,#167D7A) !important;border-color:rgb(22 125 122 / .3) !important;color:#fff !important;}
 html[data-theme="dark"] body:is([data-page="entertainment"],[data-page="game"]) .giant-clock-panel{background:linear-gradient(135deg,#173D43,#1D6866) !important;}
+
+
+/* Shop conversion palette v2.1.0 — three intentional colors:
+   page canvas (cool porcelain), product surface (clean white), action (confident cobalt).
+   Neutral ink is reserved for readable text; no competing decorative accent palette. */
+html body[data-page="shop"]{
+  --shop-primary:#315FE8;
+  --shop-primary-2:#315FE8;
+  --shop-bg:#F2F4F7;
+  --shop-card:#FFFFFF;
+  --shop-line:#E1E6ED;
+  --shop-ink:#202B3A;
+  --shop-muted:#687587;
+  --shop-badge-bg:#E8EEFF;
+  --shop-badge-ink:#254BC2;
+  --shop-lemon:#315FE8;
+  --shop-lavender:#315FE8;
+  --accent:#315FE8; --accent-2:#315FE8; --accent-3:#315FE8;
+  --accent-ink:#FFFFFF; --accent-soft:rgb(49 95 232 / .12);
+  --color-accent:#315FE8; --color-link:#254BC2; --color-button-bg:#315FE8;
+  --color-accent-contrast:#FFFFFF; --color-focus:#315FE8;
+  --color-bg:#F2F4F7; --color-surface:#FFFFFF; --color-surface-fallback:#FFFFFF;
+  --color-raised:#E9EDF3; --color-text:#202B3A; --color-muted:#687587;
+  --color-border:#E1E6ED; --color-border-strong:#C6D0DF;
+  --color-nav:rgb(242 244 247 / .94); --color-nav-scrolled:rgb(242 244 247 / .98);
+  --color-footer:#E9EDF3;
+  --home-bg:#F2F4F7; --home-text:#202B3A; --home-muted:#687587; --home-line:#E1E6ED; --home-card:#FFFFFF;
+  --studio-bg:#F2F4F7; --studio-surface:#FFFFFF; --studio-raised:#E9EDF3;
+  --studio-ink:#202B3A; --studio-muted:#687587; --studio-line:#E1E6ED; --studio-accent:#315FE8;
+  background-color:#F2F4F7 !important;
+  color:#202B3A;
+  background-image:
+    radial-gradient(ellipse 58rem 34rem at 92% -10%,rgb(49 95 232 / .09),transparent 68%),
+    linear-gradient(180deg,#F2F4F7 0%,#F7F8FA 58%,#EEF1F5 100%) !important;
+  background-attachment:fixed;
+}
+html[data-theme="dark"] body[data-page="shop"]{
+  --shop-primary:#91AAFF; --shop-primary-2:#91AAFF;
+  --shop-bg:#111827; --shop-card:#1B2636; --shop-line:#344155;
+  --shop-ink:#F1F5FB; --shop-muted:#AAB6C8;
+  --shop-badge-bg:#26365D; --shop-badge-ink:#C7D4FF;
+  --shop-lemon:#91AAFF; --shop-lavender:#91AAFF;
+  --accent:#91AAFF; --accent-2:#91AAFF; --accent-3:#91AAFF;
+  --accent-ink:#111827; --accent-soft:rgb(145 170 255 / .16);
+  --color-accent:#91AAFF; --color-link:#B8C8FF; --color-button-bg:#91AAFF;
+  --color-accent-contrast:#111827; --color-focus:#B8C8FF;
+  --color-bg:#111827; --color-surface:#1B2636; --color-surface-fallback:#1B2636;
+  --color-raised:#253247; --color-text:#F1F5FB; --color-muted:#AAB6C8;
+  --color-border:#344155; --color-border-strong:#4A5A72;
+  --color-nav:rgb(17 24 39 / .94); --color-nav-scrolled:rgb(17 24 39 / .98);
+  --color-footer:#0B1220;
+  --home-bg:#111827; --home-text:#F1F5FB; --home-muted:#AAB6C8; --home-line:#344155; --home-card:#1B2636;
+  --studio-bg:#111827; --studio-surface:#1B2636; --studio-raised:#253247;
+  --studio-ink:#F1F5FB; --studio-muted:#AAB6C8; --studio-line:#344155; --studio-accent:#91AAFF;
+  background-color:#111827 !important;
+  background-image:
+    radial-gradient(ellipse 58rem 34rem at 92% -10%,rgb(91 125 235 / .14),transparent 68%),
+    linear-gradient(180deg,#111827 0%,#172235 58%,#0D1422 100%) !important;
+}
+html:has(body[data-page="shop"]){background:#F2F4F7 !important;}
+html[data-theme="dark"]:has(body[data-page="shop"]){background:#111827 !important;}
+/* Single focal action color: use cobalt for purchase, search, category selection and price emphasis. */
+html body[data-page="shop"] :is(.shop-search-btn,.shop-category.is-active,.shop-product .button:not(.button-secondary),.shop-promo .button:not(.button-secondary),.shop-hero .button:not(.button-secondary)){
+  background:#315FE8 !important; border-color:#315FE8 !important; color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html body[data-page="shop"] :is(.shop-section-kicker h2,.shop-catalog-heading h2,.shop-sale-price,.shop-savings,.shop-questions summary,.shop-brand-lockup span){
+  color:#315FE8 !important;
+}
+html body[data-page="shop"] :is(.shop-product,.shop-faq-item,.shop-catalog-heading,.shop-catalog-grid,.shop-promo,.shop-search,.shop-brand-lockup){
+  background-color:#FFFFFF !important; border-color:#E1E6ED !important;
+}
+html body[data-page="shop"] .shop-hero{
+  background:linear-gradient(125deg,#E7EDFF 0%,#F1F4FF 100%) !important;
+  color:#202B3A !important; border:1px solid #D8E2FF !important;
+  box-shadow:0 18px 44px rgb(34 62 130 / .09) !important;
+}
+html body[data-page="shop"] .shop-hero :is(h1,p,span){color:#202B3A !important;}
+html body[data-page="shop"] .shop-hero .button.button-secondary{
+  background:transparent !important; color:#254BC2 !important; -webkit-text-fill-color:#254BC2 !important;
+  border:1px solid #315FE8 !important;
+}
+html[data-theme="dark"] body[data-page="shop"] :is(.shop-product,.shop-faq-item,.shop-catalog-heading,.shop-catalog-grid,.shop-promo,.shop-search,.shop-brand-lockup){
+  background-color:#1B2636 !important; border-color:#344155 !important;
+}
+html[data-theme="dark"] body[data-page="shop"] .shop-hero{
+  background:linear-gradient(125deg,#202D49 0%,#1B2636 100%) !important;
+  border-color:#3B4D70 !important; color:#F1F5FB !important;
+}
+html[data-theme="dark"] body[data-page="shop"] .shop-hero :is(h1,p,span){color:#F1F5FB !important;}
+html[data-theme="dark"] body[data-page="shop"] :is(.shop-search-btn,.shop-category.is-active,.shop-product .button:not(.button-secondary),.shop-promo .button:not(.button-secondary),.shop-hero .button:not(.button-secondary)){
+  background:#91AAFF !important; border-color:#91AAFF !important; color:#111827 !important; -webkit-text-fill-color:#111827 !important;
+}
+html[data-theme="dark"] body[data-page="shop"] .shop-hero .button.button-secondary{
+  background:transparent !important; color:#C7D4FF !important; -webkit-text-fill-color:#C7D4FF !important;
+  border-color:#91AAFF !important;
+}
