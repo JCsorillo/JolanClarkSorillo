@@ -432,3 +432,24 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce) {
   #adm-confirm-yes.is-holding { animation:none; background-size:100% 100%,100% 100%; }
 }
+
+/* Cross-page design polish parity v1.0.4 — admin keeps its dedicated console visual system. */
+:where(.adm-shell, .auth, .adm-main) :where(h1, h2, h3) { text-wrap: balance; }
+:where(.adm-shell, .auth, .adm-main) :where(p, li, .adm-muted, small) { overflow-wrap: anywhere; }
+:where(.adm-shell, .auth, .adm-main) :where(mark, .text-highlight, [data-highlight]) {
+  padding-inline: .12em;
+  border-radius: .2em;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: inherit;
+}
+:where(.adm-shell, .auth, .adm-main) :where(code, kbd, samp, pre) {
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-synthesis: none;
+}
+:where(.adm-shell, .auth, .adm-main) :where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.adm-shell, .auth, .adm-main) :where(button, a, input, select, textarea) { transition: none !important; }
+}
