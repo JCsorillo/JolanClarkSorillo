@@ -1,3 +1,12 @@
+## [6.17.2] - 2026-12-25
+
+- Removed the generic admin `.bar` header dependency and rebuilt the greeting/actions with an isolated responsive layout; the greeting now retains horizontal writing direction and full available width.
+- Corrected the login transition markup by moving the loading shell outside the passphrase form and removing the orphaned inline skeleton fragment.
+- Replaced the undersized placeholder with a structural mirror of the actual dashboard: sidebar, greeting/actions, mobile navigation, four KPI cards, chart/reviews overview, review rows, Shop manager and affiliate activity panels.
+- Matched skeleton breakpoints to the dashboard's actual two/four-column KPI and chart/donut layouts, including the mobile sidebar/navigation behavior.
+- Synchronized both admin routes and their affiliate analytics scripts.
+- Bumped admin CSS to v7.14.0, admin JavaScript to v5.12.0 and service-worker cache to jcs-v12.0.14.
+
 ## [6.17.1] - 2026-12-25
 
 - Rebuilt the admin mobile dashboard header with a constrained two-column grid so the greeting stays readable and cannot collapse into a narrow vertical strip.
