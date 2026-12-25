@@ -10,6 +10,12 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 
 ### Changelog
 
+### v6.16.4 — Load the shared polish layer on every route
+
+- Added the versioned shared microinteraction stylesheet directly to every public page, the game route, the BFAR preview and both admin entry points so visual polish is present even when page scripts are delayed or unavailable.
+- Kept Shop-specific green palette, product-card hover, catalog layout, pricing, affiliate links, category controls and purchase CTA sizing protected by the existing storefront guardrails.
+- Reused the existing v1.0.6 shared stylesheet and refreshed the service-worker cache to `jcs-v12.0.10`.
+
 ### v6.16.4 — Extend design polish to standalone routes
 
 - Aligned the public and admin interaction bootstraps with microinteractions v1.0.5 and shared polish CSS v1.0.6.
