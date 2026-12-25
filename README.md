@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.17.3
+**Current version:** 6.17.4
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -26,6 +26,12 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 - Extended the dashboard-matched login skeleton to cover all six mobile navigation items and the five Shop manager summary cards plus search/filter controls.
 - Verified the greeting and dashboard layout in headless Chromium fixtures at 320px, 393px, 691px and 980px viewport widths.
 - Confirmed no horizontal overflow and a horizontal writing mode for the greeting at each test width.
+
+### v6.17.4 — Admin route parity
+
+- Added the Affiliate activity, Product performance and Click activity sections to both admin routes.
+- Enabled the animated section-navigation controller for all six dashboard views.
+- Refreshed the service-worker cache for the updated admin motion script.
 
 ### Changelog
 
