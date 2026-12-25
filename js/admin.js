@@ -26,8 +26,58 @@
   const confirmAction = (title, copy, yes = "Yes, delete") => new Promise((resolve) => {
     const d = $("adm-confirm");
     if (!d || typeof d.showModal !== "function") { resolve(window.confirm(copy)); return; }
-    $("adm-confirm-title").textContent = title; $("adm-confirm-copy").textContent = copy; $("adm-confirm-yes").textContent = yes;
-    d.addEventListener("close", () => resolve(d.returnValue === "confirm"), { once: true }); d.showModal();
+    const confirmButton = $("adm-confirm-yes");
+    const requiresHold = /^Delete\\b/i.test(title);
+    confirmButton.dataset.holdRequired = String(requiresHold);
+    confirmButton.dataset.holdLabel = yes;
+    confirmButton.textContent = requiresHold ? "Press and hold to delete" : yes;
+    confirmButton.classList.remove("is-holding", "is-hold-ready");
+    confirmButton.style.removeProperty("--hold-progress");
+    if (!confirmButton.dataset.holdBound) {
+      let holdTimer = 0, progressTimer = 0, holdStarted = false, holdReady = false, holdStartAt = 0;
+      const clearHold = () => {
+        window.clearTimeout(holdTimer); window.clearInterval(progressTimer);
+        confirmButton.classList.remove("is-holding", "is-hold-ready");
+        confirmButton.style.removeProperty("--hold-progress");
+        holdStarted = false; holdReady = false;
+        confirmButton.textContent = confirmButton.dataset.holdLabel || "Yes, continue";
+      };
+      confirmButton.addEventListener("pointerdown", (event) => {
+        if (confirmButton.dataset.holdRequired !== "true" || (event.pointerType === "mouse" && event.button !== 0)) return;
+        holdStarted = true; holdReady = false; holdStartAt = performance.now();
+        confirmButton.classList.add("is-holding");
+        confirmButton.setPointerCapture?.(event.pointerId);
+        progressTimer = window.setInterval(() => {
+          const progress = Math.min(1, (performance.now() - holdStartAt) / 800);
+          confirmButton.style.setProperty("--hold-progress", String(progress));
+        }, 16);
+        holdTimer = window.setTimeout(() => {
+          holdReady = true;
+          confirmButton.classList.add("is-hold-ready");
+          confirmButton.textContent = "Release to confirm";
+          window.clearInterval(progressTimer);
+        }, 800);
+      });
+      confirmButton.addEventListener("pointerup", () => {
+        if (!holdStarted) return;
+        window.clearTimeout(holdTimer); window.clearInterval(progressTimer);
+        if (!holdReady) clearHold();
+      });
+      confirmButton.addEventListener("pointercancel", clearHold);
+      confirmButton.addEventListener("lostpointercapture", () => {
+        if (holdStarted && !holdReady) clearHold();
+      });
+      confirmButton.addEventListener("click", (event) => {
+        if (confirmButton.dataset.holdRequired === "true" && event.detail !== 0 && !holdReady) {
+          event.preventDefault(); event.stopImmediatePropagation(); clearHold(); return;
+        }
+        clearHold();
+      });
+      d.addEventListener("close", clearHold);
+      confirmButton.dataset.holdBound = "true";
+    }
+    d.addEventListener("close", () => resolve(d.returnValue === "confirm"), { once: true });
+    d.showModal();
   });
 
   const NS = "http://www.w3.org/2000/svg";
