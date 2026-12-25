@@ -6,7 +6,7 @@ export function initHighCraftInteractions() {
     const link = document.createElement("link");
     link.id = "microinteraction-styles";
     link.rel = "stylesheet";
-    link.href = "/css/microinteractions.css?v=1.0.2";
+    link.href = "/css/microinteractions.css?v=1.0.3";
     document.head.append(link);
   }
 
@@ -64,7 +64,7 @@ export function initHighCraftInteractions() {
   // 8. Search expand: focused search fields gain room without forcing page overflow.
   document.querySelectorAll("#store-search, #shop-search, .command-search, #adm-shop-search").forEach((input) => {
     input.addEventListener("focus", () => input.closest(".store-search, .shop-search, .modal-card, .adm-shop-toolbar")?.classList.add("micro-search-focused"));
-    input.addEventListener("blur", () => input.closest(".store-search, .modal-card, .adm-shop-toolbar")?.classList.remove("micro-search-focused"));
+    input.addEventListener("blur", () => input.closest(".store-search, .shop-search, .modal-card, .adm-shop-toolbar")?.classList.remove("micro-search-focused"));
   });
 
   // 9. Velocity tilt: subtle pointer-momentum tilt on content cards only (desktop fine pointers).
