@@ -110,7 +110,7 @@
       if (summary) {
         summary.replaceChildren();
         const strong = node("strong", "", String(affiliateCount) + " affiliate listings");
-        summary.append(strong, document.createTextNode(" · " + (items.length ? "Inventory is up to date." : "Add a product to start building your shop.") + " Product questions appear inside each listing below."));
+        summary.append(strong, document.createTextNode(" · " + (items.length ? "Affiliate catalog is up to date." : "Add a product to start building your shop.") + " Product questions appear inside each listing below."));
       }
       const root = $("adm-shop-items"); root.replaceChildren();
       if (!items.length) { root.append(node("p", "adm-empty", "No products yet. Add your first affiliate recommendation.")); return; }
