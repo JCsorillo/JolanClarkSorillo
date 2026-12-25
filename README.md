@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.17.2
+**Current version:** 6.17.3
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -20,6 +20,12 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 - Rebuilt the post-auth skeleton to mirror the real dashboard sidebar, navigation, KPI grid, chart/reviews overview, Shop manager and affiliate analytics panels.
 - Moved the skeleton outside the login form and removed leftover inline placeholder markup.
 - Synchronized both admin entry points and refreshed the relevant asset and service-worker versions.
+
+### v6.17.3 — Admin skeleton fidelity and mobile validation
+
+- Extended the dashboard-matched login skeleton to cover all six mobile navigation items and the five Shop manager summary cards plus search/filter controls.
+- Verified the greeting and dashboard layout in headless Chromium fixtures at 320px, 393px, 691px and 980px viewport widths.
+- Confirmed no horizontal overflow and a horizontal writing mode for the greeting at each test width.
 
 ### Changelog
 
