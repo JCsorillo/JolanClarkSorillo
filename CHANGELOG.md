@@ -4,7 +4,7 @@
 - Reused existing skeleton handoff/loading states and scroll-progress behavior rather than duplicating them.
 - Added hold-to-confirm for destructive admin deletions; keyboard activation remains available through the existing explicit confirmation dialog.
 - Added an opt-in liquid-heart interaction hook only for explicitly marked like controls; did not restore removed music favorites.
-- Added the new interaction assets to the service-worker core cache and bumped the cache to jcs-v12.0.2.
+- Added the new interaction assets to the service-worker core cache and bumped the cache to jcs-v12.0.3.
 - Respected reduced-motion preferences and kept core controls functional without the effects.
 
 ## [6.15.7] - 2026-12-23
