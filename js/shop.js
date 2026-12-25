@@ -60,7 +60,7 @@
     root.innerHTML = products.map(p => {
       const link = esc(p.link_url || "#");
       const target = p.link_url ? 'target="_blank" rel="' + (p.is_affiliate ? "sponsored " : "") + 'noopener noreferrer"' : "";
-      const photo = p.image_url ? '<a class="shop-product-image" href="' + link + '" ' + target + ' aria-label="Open ' + esc(p.title) + '"><img src="' + esc(p.image_url) + '" alt="' + esc(p.title) + '" loading="lazy"></a>' : '<div class="shop-product-image shop-product-image-empty" aria-hidden="true"><span>✦</span></div>';
+      const photo = '<button class="shop-product-image shop-product-open" type="button" data-open-product="' + esc(p.id) + '" aria-label="View details for ' + esc(p.title) + '">' + (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy">' : '<span class="shop-product-image-empty" aria-hidden="true">✦</span>') + '</button>';
       const salePrice = p.price_php != null && p.price_php !== "" ? Number(p.price_php) : null;
       const originalRaw = p.price_note == null ? "" : String(p.price_note).trim();
       const originalPrice = originalRaw !== "" && Number.isFinite(Number(originalRaw)) ? Number(originalRaw) : null;
@@ -69,11 +69,11 @@
         ? '<div class="shop-price-block"><span class="shop-sale-label">' + (hasDiscount ? Math.round((1 - salePrice / originalPrice) * 100) + "% OFF" : "SALE") + '</span><strong class="shop-sale-price">' + money(salePrice) + '</strong>' + (originalPrice != null ? '<small class="shop-original-price">Original price: <s>' + money(originalPrice) + '</s></small>' : originalRaw ? '<small class="shop-original-price">Original price: ' + esc(originalRaw) + '</small>' : "") + (hasDiscount ? '<span class="shop-savings">Save ' + money(originalPrice - salePrice) + '</span>' : "") + '</div>'
         : originalRaw ? '<div class="shop-price-block"><small class="shop-original-price">' + esc(originalRaw) + '</small></div>' : "";
       const affiliate = p.is_affiliate ? '<span class="shop-affiliate-note">Affiliate link. I may earn a commission at no extra cost to you.</span>' : "";
-      const title = p.link_url ? '<a class="shop-product-title-link" href="' + link + '" ' + target + '>' + esc(p.title) + '</a>' : esc(p.title);
+      const title = '<button class="shop-product-title-link shop-product-open" type="button" data-open-product="' + esc(p.id) + '">' + esc(p.title) + '</button>';
       return '<article class="shop-product glass-card" id="item-' + esc(p.slug || p.id) + '" data-product="' + esc(p.id) + '">' +
         photo + '<div class="shop-product-body"><p class="eyebrow">' + esc(p.category || "Recommendation") + '</p>' +
         '<h2>' + title + '</h2><p class="shop-product-description">' + esc(p.description) + '</p>' +
-        '<div class="shop-product-meta">' + (price ? '<strong>' + price + '</strong>' : "") + (p.link_url ? '<a class="button" href="' + link + '" ' + target + '>' + esc(p.link_label || "View product") + '</a>' : "") + '<button class="button button-secondary shop-share" type="button" data-share="' + esc(p.slug || p.id) + '" aria-label="Share ' + esc(p.title) + '">Share</button></div>' + affiliate +
+        '<div class="shop-product-meta">' + (price ? '<strong>' + price + '</strong>' : "") + (p.link_url ? '<button class="button shop-product-open" type="button" data-open-product="' + esc(p.id) + '">View details</button>' : "") + '<button class="button button-secondary shop-share" type="button" data-share="' + esc(p.slug || p.id) + '" aria-label="Share ' + esc(p.title) + '">Share</button></div>' + affiliate +
         '<details class="shop-questions"><summary>Questions &amp; comments <span class="shop-question-hint">Ask about this product</span></summary><div class="shop-questions-content" aria-label="Questions about ' + esc(p.title) + '"><div class="shop-comment-list" data-comment-list="' + esc(p.id) + '"><p class="shop-loading">Loading questions…</p></div>' +
         '<form class="shop-comment-form" data-comment-form="' + esc(p.id) + '"><label>Your name<input name="name" maxlength="60" required autocomplete="name"></label><label>Ask about this product<textarea name="message" minlength="5" maxlength="500" rows="3" required placeholder="Is this product good? What should I know before buying?"></textarea></label><div class="shop-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><button class="button button-secondary" type="submit">Post question</button><p class="shop-comment-status" role="status" aria-live="polite"></p><small>Questions are visible for 30 days, then automatically removed.</small></form></div></details></div></article>';
     }).join("");
@@ -94,6 +94,45 @@
     });
   }
 
+
+  let productDialog = null;
+  function ensureProductDialog() {
+    if (productDialog) return productDialog;
+    productDialog = document.createElement("dialog");
+    productDialog.className = "shop-product-dialog";
+    productDialog.setAttribute("aria-labelledby", "shop-dialog-title");
+    productDialog.innerHTML = '<form method="dialog" class="shop-dialog-shell"><button class="shop-dialog-close" value="close" aria-label="Close product details">×</button><div class="shop-dialog-content"></div></form>';
+    document.body.append(productDialog);
+    productDialog.addEventListener("click", e => { if (e.target === productDialog) productDialog.close(); });
+    return productDialog;
+  }
+  function trackProduct(productId, eventType) {
+    return request({ action: "shop-track", product_id: productId, event_type: eventType }).catch(() => null);
+  }
+  function openProduct(product) {
+    const dialog = ensureProductDialog();
+    const content = dialog.querySelector(".shop-dialog-content");
+    const price = product.price_php != null && product.price_php !== "" ? money(product.price_php) : "See current price at the retailer";
+    const original = product.price_note ? '<small class="shop-dialog-original">Reference price: ' + esc(product.price_note) + '</small>' : "";
+    const affiliate = product.is_affiliate ? '<p class="shop-affiliate-note">Affiliate link: I may earn a commission at no extra cost to you.</p>' : "";
+    content.innerHTML = (product.image_url ? '<img class="shop-dialog-image" src="' + esc(product.image_url) + '" alt="' + esc(product.title) + '">' : "") +
+      '<p class="eyebrow">' + esc(product.category || "Recommendation") + '</p><h2 id="shop-dialog-title">' + esc(product.title) + '</h2>' +
+      '<p class="shop-dialog-description">' + esc(product.description || "A product recommendation selected by Jolan.") + '</p>' +
+      '<div class="shop-dialog-price"><strong>' + esc(price) + '</strong>' + original + '</div>' + affiliate +
+      (product.link_url ? '<a class="button shop-dialog-visit" href="' + esc(product.link_url) + '" target="_blank" rel="' + (product.is_affiliate ? "sponsored " : "") + 'noopener noreferrer" data-outbound-product="' + esc(product.id) + '">' + esc(product.link_label || "Visit retailer") + ' ↗</a>' : '<p class="shop-no-comments">A retailer link has not been added yet.</p>');
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+    trackProduct(product.id, "detail_view");
+  }
+  document.addEventListener("click", e => {
+    const open = e.target.closest("[data-open-product]");
+    if (open) {
+      const product = allProducts.find(p => p.id === open.dataset.openProduct);
+      if (product) openProduct(product);
+      return;
+    }
+    const outbound = e.target.closest("[data-outbound-product]");
+    if (outbound) trackProduct(outbound.dataset.outboundProduct, "outbound_click");
+  });
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-share]");
     if (b) {
