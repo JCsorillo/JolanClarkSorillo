@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.16.4
+**Current version:** 6.16.5
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,13 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.16.5 — Smooth cross-page navigation
+
+- Added native cross-document View Transitions for supported browsers: a short outgoing fade and a subtle incoming rise, with no forced wait before navigation.
+- Kept the existing lightweight top progress rail as the fallback where native page transitions are unavailable; async skeleton placeholders remain scoped to content that actually waits for data.
+- Respected reduced-motion preferences and applied the transition through the shared stylesheet so the Shop and standalone product routes receive it without changing product layout or controls.
+- Bumped shared microinteraction CSS to v1.0.7 and service-worker cache to `jcs-v12.0.11`.
 
 ### v6.16.4 — Load the shared polish layer on every route
 
