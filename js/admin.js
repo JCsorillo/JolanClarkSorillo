@@ -34,33 +34,27 @@
     confirmButton.classList.remove("is-holding", "is-hold-ready");
     confirmButton.style.removeProperty("--hold-progress");
     if (!confirmButton.dataset.holdBound) {
-      let holdTimer = 0, progressTimer = 0, holdStarted = false, holdReady = false, holdStartAt = 0;
+      let holdTimer = 0, holdStarted = false, holdReady = false;
       const clearHold = () => {
-        window.clearTimeout(holdTimer); window.clearInterval(progressTimer);
+        window.clearTimeout(holdTimer);
         confirmButton.classList.remove("is-holding", "is-hold-ready");
-        confirmButton.style.removeProperty("--hold-progress");
         holdStarted = false; holdReady = false;
         confirmButton.textContent = confirmButton.dataset.holdLabel || "Yes, continue";
       };
       confirmButton.addEventListener("pointerdown", (event) => {
         if (confirmButton.dataset.holdRequired !== "true" || (event.pointerType === "mouse" && event.button !== 0)) return;
-        holdStarted = true; holdReady = false; holdStartAt = performance.now();
+        holdStarted = true; holdReady = false;
         confirmButton.classList.add("is-holding");
         confirmButton.setPointerCapture?.(event.pointerId);
-        progressTimer = window.setInterval(() => {
-          const progress = Math.min(1, (performance.now() - holdStartAt) / 800);
-          confirmButton.style.setProperty("--hold-progress", String(progress));
-        }, 16);
         holdTimer = window.setTimeout(() => {
           holdReady = true;
           confirmButton.classList.add("is-hold-ready");
           confirmButton.textContent = "Release to confirm";
-          window.clearInterval(progressTimer);
         }, 800);
       });
       confirmButton.addEventListener("pointerup", () => {
         if (!holdStarted) return;
-        window.clearTimeout(holdTimer); window.clearInterval(progressTimer);
+        window.clearTimeout(holdTimer);
         if (!holdReady) clearHold();
       });
       confirmButton.addEventListener("pointercancel", clearHold);
