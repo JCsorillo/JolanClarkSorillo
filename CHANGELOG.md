@@ -1,3 +1,11 @@
+## [6.17.1] - 2026-12-25
+
+- Rebuilt the admin mobile dashboard header with a constrained two-column grid so the greeting stays readable and cannot collapse into a narrow vertical strip.
+- Reworked successful admin login: the dashboard remains hidden while data loads; a full-screen dashboard-shaped skeleton replaces the login card after credentials are verified.
+- Removed the inline login-form skeleton that appeared underneath the passphrase field.
+- The dashboard is revealed only after overview, shop manager and affiliate analytics initialization complete; failed loads return to the login form without exposing partial dashboard content.
+- Bumped admin assets and service-worker cache to jcs-v12.0.13.
+
 ## [6.17.0] - 2026-12-25
 
 - Fixed the admin dashboard's mobile greeting/header flex sizing so the greeting cannot collapse into a narrow vertical strip.
