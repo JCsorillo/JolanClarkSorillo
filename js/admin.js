@@ -4,6 +4,7 @@
   const URL = "https://gngthfsnqsjynribsbsv.supabase.co";
   const KEY = "sb_publishable_pZSQzOHXAmMvZu9GidcdMw_eQvD-u1p";
   const ENDPOINT = URL + "/functions/v1/admin-console";
+  const POS_ENDPOINT = URL + "/functions/v1/admin-pos";
   const H = { "Content-Type": "application/json", apikey: KEY };
   const $ = (id) => document.getElementById(id);
   let session = ""; /* Theme preference is resolved consistently by boot.js. */
@@ -11,7 +12,8 @@
   const rpc = async (body) => {
     const headers = { ...H };
     if (session) headers["x-admin-session"] = session;
-    const res = await fetch(ENDPOINT, { method: "POST", headers, body: JSON.stringify(body), cache: "no-store" });
+    const target = /^(inv|pos)-/.test(String(body.action)) ? POS_ENDPOINT : ENDPOINT;
+    const res = await fetch(target, { method: "POST", headers, body: JSON.stringify(body), cache: "no-store" });
     const data = await res.json().catch(() => ({}));
     if (res.status === 401 && session) { session = ""; location.reload(); }
     if (!res.ok) throw new Error(data.error || "Server error " + res.status);
@@ -197,6 +199,7 @@
       greet();
       render(d);
       if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
+      if (window.AdminPOS) await window.AdminPOS.init(rpc, confirmAction, say, when);
       if (firstUnlock) {
         sessionReady = true;
         authScreen.classList.add("unlock-success");

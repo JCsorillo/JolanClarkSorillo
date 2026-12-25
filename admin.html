@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a0c16">
 <title>Admin — Jolan Clark A. Sorillo</title><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="stylesheet" href="/css/loader.css?v=5.8.0"><script src="/js/boot.js?v=11.3.0"></script><script src="/js/loader.js?v=5.9.0"></script>
-<link rel="stylesheet" href="/css/tokens.css?v=5.8.0"><link rel="stylesheet" href="/css/theme.css?v=5.10.0"><link rel="stylesheet" href="/css/admin-ui.css?v=7.8.0">
+<link rel="stylesheet" href="/css/tokens.css?v=5.8.0"><link rel="stylesheet" href="/css/theme.css?v=5.10.0"><link rel="stylesheet" href="/css/admin-ui.css?v=7.9.0">
 <link rel="stylesheet" href="/css/lamp-theme.css?v=5.10.0"><script src="/js/theme.js?v=11.0.0" defer></script>
   <link rel="stylesheet" href="/css/overhaul.css?v=1.0.6">
   <meta name="color-scheme" content="light dark">
@@ -37,6 +37,9 @@
       <a href="#adm-sec-overview" class="on" data-nav="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Overview</a>
       <a href="#adm-sec-reviews" data-nav="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Reviews <span id="adm-pending" class="badge"></span></a>
       <a href="#adm-sec-shop" data-nav="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2-5H5L3 9zM5 9v11h14V9M9 20v-6h6v6"/></svg>Shop manager</a>
+      <a href="#adm-sec-pos" data-nav="pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg>Register (POS)</a>
+      <a href="#adm-sec-inventory" data-nav="inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Inventory</a>
+      <a href="#adm-sec-sales" data-nav="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sales dashboard</a>
       <a href="/" aria-label="Return to the main website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>View site</a>
     </nav>
     <button type="button" id="adm-lock" class="side-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Lock console</button>
@@ -47,7 +50,7 @@
         <button type="button" id="adm-refresh" class="ghost icon-action" aria-label="Refresh dashboard" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 16a8 8 0 0 0 13.5 2A8 8 0 0 0 18.8 7L20 12M4 12a8 8 0 0 1 13.5-6"/></svg></button>
         <button type="button" id="adm-lock2" class="ghost icon-action only-mobile" aria-label="Lock admin console" title="Lock console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button>
       </div></header>
-    <nav class="adm-mobile-nav" aria-label="Dashboard sections"><a href="#adm-sec-overview" data-nav="overview">Overview</a><a href="#adm-sec-reviews" data-nav="reviews">Reviews</a><a href="#adm-sec-shop" data-nav="shop">Shop manager</a></nav>
+    <nav class="adm-mobile-nav" aria-label="Dashboard sections"><a href="#adm-sec-overview" data-nav="overview">Overview</a><a href="#adm-sec-reviews" data-nav="reviews">Reviews</a><a href="#adm-sec-shop" data-nav="shop">Shop manager</a><a href="#adm-sec-pos" data-nav="pos">POS</a><a href="#adm-sec-inventory" data-nav="inventory">Inventory</a><a href="#adm-sec-sales" data-nav="sales">Sales</a></nav>
     <section id="adm-sec-overview" aria-label="Overview"><div class="tiles" id="adm-tiles"></div><div class="dash"><div class="card wide"><div class="card-head"><h2>Visitors, last 30 days</h2><div class="legend"><span><i class="dot-a"></i>Views</span><span><i class="dot-b"></i>New visitors</span></div></div><div id="adm-chart" class="linechart" role="img" aria-label="Line chart of daily views and new visitors"></div><p class="note">Manila time. Tap or hover a point to see the day.</p></div><div class="card"><div class="card-head"><h2>Reviews overview</h2></div><div id="adm-donut" class="donut-wrap"></div></div></div></section>
     <section id="adm-sec-reviews" class="card" aria-label="Reviews"><div class="card-head"><h2>Reviews</h2><div class="tabs" id="adm-tabs" role="tablist" aria-label="Filter reviews"></div></div><div id="adm-reviews" class="reviews"></div></section>
     <section id="adm-sec-shop" class="card adm-shop-section" aria-label="Shop manager">
@@ -84,9 +87,12 @@
       </div><div class="adm-btns"><button class="primary" type="submit" id="adm-product-save">Save product</button><button class="ghost" type="button" id="adm-product-cancel">Cancel</button></div><p class="note" id="adm-product-status" role="status" aria-live="polite"></p></form>
       <div id="adm-shop-items" class="adm-shop-items"><p class="adm-empty">Loading products…</p></div>
     </section>
+    <section id="adm-sec-pos" class="card adm-pos-section" aria-label="Point of sale"></section>
+    <section id="adm-sec-inventory" class="card adm-inv-section" aria-label="Inventory"></section>
+    <section id="adm-sec-sales" class="card adm-sales-section" aria-label="Sales dashboard"></section>
     <p class="msg" id="adm-msg" role="status"></p>
   </div>
 </div>
 <dialog id="adm-confirm" class="adm-confirm" aria-labelledby="adm-confirm-title"><form method="dialog" class="adm-confirm-card"><p class="eyebrow">Please confirm</p><h2 id="adm-confirm-title">Are you sure?</h2><p id="adm-confirm-copy">This action cannot be undone.</p><div class="adm-btns"><button type="submit" value="cancel" class="ghost">No, go back</button><button type="submit" value="confirm" class="primary" id="adm-confirm-yes">Yes, continue</button></div></form></dialog>
-<script src="/js/admin-shop.js?v=10.2.0"></script><script src="/js/admin.js?v=5.8.0"></script><script src="/js/admin-motion.js?v=5.8.0"></script>
+<script src="/js/admin-shop.js?v=10.2.0"></script><script src="/js/admin-pos.js?v=1.0.0"></script><script src="/js/admin.js?v=5.9.0"></script><script src="/js/admin-motion.js?v=5.8.0"></script>
 </body></html>
