@@ -1,3 +1,10 @@
+## [6.15.9] - 2026-12-25
+
+- Applied a scoped 17-point design-polish audit: accent-tinted surface depth, slashed-zero code numerals, palette-aware keyboard focus, responsive button labels, opt-in grouped reveal timing, hanging punctuation and an `svh` viewport utility.
+- Confirmed core public-page title, description, canonical, Open Graph and social-preview metadata already exist; retained existing metadata rather than duplicating tags.
+- Preserved page-specific palettes, content, reduced-motion support and existing navigation; no new site sections or features were removed.
+- Bumped microinteraction assets to v1.0.2 and service-worker cache to jcs-v12.0.4.
+
 ## [6.15.8] - 2026-12-25
 
 - Added accessible high-craft interaction polish: toggle squash, magnetic-button compatibility, tap-pill glide, origin-aware command palette, focused search expansion and subtle velocity tilt.
