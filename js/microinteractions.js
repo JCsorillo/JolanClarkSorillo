@@ -41,7 +41,7 @@ export function initHighCraftInteractions() {
 
   // 7. Origin-aware command palette: open motion grows from the invoking pointer/keyboard focus.
   let pointer = null;
-  document.addEventListener("pointerdown", (event) => { pointer = { x: event.clientX, y: event.clientY }; }, { passive: true });
+  document.addEventListener("pointerdown", (event) => { pointer = { x: event.clientX, y: event.clientY, at: performance.now() }; }, { passive: true });
   const palette = document.getElementById("command-palette");
   if (palette && "MutationObserver" in window) {
     const observer = new MutationObserver(() => {
@@ -49,8 +49,9 @@ export function initHighCraftInteractions() {
       const rect = palette.getBoundingClientRect();
       const active = document.activeElement;
       const focusRect = active && active !== document.body ? active.getBoundingClientRect?.() : null;
-      const originX = pointer ? pointer.x - rect.left : focusRect ? focusRect.left + focusRect.width / 2 - rect.left : rect.width / 2;
-      const originY = pointer ? pointer.y - rect.top : focusRect ? focusRect.top + focusRect.height / 2 - rect.top : 0;
+      const recentPointer = pointer && performance.now() - pointer.at < 1200 ? pointer : null;
+      const originX = recentPointer ? recentPointer.x - rect.left : focusRect ? focusRect.left + focusRect.width / 2 - rect.left : rect.width / 2;
+      const originY = recentPointer ? recentPointer.y - rect.top : focusRect ? focusRect.top + focusRect.height / 2 - rect.top : 0;
       palette.style.setProperty("--micro-origin-x", `${Math.max(0, Math.min(rect.width, originX))}px`);
       palette.style.setProperty("--micro-origin-y", `${Math.max(0, Math.min(rect.height, originY))}px`);
       palette.classList.remove("micro-origin-open");
@@ -69,7 +70,7 @@ export function initHighCraftInteractions() {
   // 9. Velocity tilt: subtle pointer-momentum tilt on content cards only (desktop fine pointers).
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   if (finePointer.matches && !reducedMotion.matches) {
-    const cards = document.querySelectorAll(".store-card, .product-card, .interest-card, .contact-card, .home-gear-card");
+    const cards = document.querySelectorAll(".store-card, .product-card, .interest-card, .home-gear-card");
     cards.forEach((card) => {
       let last = null;
       let frame = 0;
