@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.16.5
+**Current version:** 6.17.0
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -10,7 +10,7 @@ A client-facing portfolio and project showcase hosted on GitHub Pages. It presen
 
 ### Changelog
 
-### v6.16.5 — Smooth cross-page navigation
+### v6.17.0 — Smooth cross-page navigation
 
 - Added native cross-document View Transitions for supported browsers: a short outgoing fade and a subtle incoming rise, with no forced wait before navigation.
 - Kept the existing lightweight top progress rail as the fallback where native page transitions are unavailable; async skeleton placeholders remain scoped to content that actually waits for data.
