@@ -225,6 +225,7 @@
       render(d);
       if (window.AdminShop) await window.AdminShop.init(rpc, confirmAction, say, when);
       if (window.AdminPOS) await window.AdminPOS.init(rpc, confirmAction, say, when);
+      if (window.AdminRegister) await window.AdminRegister.init(rpc, confirmAction, say, when);
       if (firstUnlock) {
         sessionReady = true;
         if ($("adm-login-loading")) $("adm-login-loading").hidden = true;

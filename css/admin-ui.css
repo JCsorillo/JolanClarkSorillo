@@ -792,3 +792,8 @@ html.adm-unlock-loading body{overflow:hidden!important}
 .adm-loading-shop-controls>i{display:block;height:2.75rem;border:1px solid var(--line);border-radius:.75rem}
 #adm-login-loading .adm-loading-donut>i{background:transparent!important}
 @media(max-width:560px){.adm-loading-shop-controls{grid-template-columns:minmax(0,1fr) 9rem;gap:.45rem}}
+.pos-charge{position:relative;overflow:hidden}
+.pos-charge.is-busy::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:40%;background:var(--on-accent,#0b1630);opacity:.55;animation:posProg 1s ease-in-out infinite}
+@keyframes posProg{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.pos-charge.is-done{background:var(--ok)!important;color:#06210f!important}
+@media(prefers-reduced-motion:reduce){.pos-charge.is-busy::after{animation:none;width:100%}}
