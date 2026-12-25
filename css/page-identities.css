@@ -727,3 +727,179 @@ html body[data-page="entertainment"] :is(.calendar-month-label,.calendar-timezon
   white-space:normal !important;
   overflow-wrap:anywhere;
 }
+
+
+/* Premium visual identity v2.0.0 — coordinated three-colour systems + atmospheric page canvases.
+   Main/professional: Evergreen / Jade / Antique Gold.
+   Shop: Aubergine / Saffron / Sage.
+   Leisure: Deep Ocean / Lagoon / Coral.
+   Surfaces remain neutral for legibility; theme.js continues to own light/dark selection. */
+
+/* Main portfolio and professional pages */
+html body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  --premium-bg:#F2F1EA;
+  --premium-surface:#FCFBF7;
+  --premium-raised:#E7E9E1;
+  --premium-ink:#172C29;
+  --premium-muted:#64736D;
+  --premium-line:rgb(31 67 58 / .15);
+  --premium-accent:#246B5B;
+  --premium-accent-strong:#185344;
+  --premium-soft:#D6B875;
+  --accent:#246B5B; --accent-2:#D6B875; --accent-3:#8DB7A5;
+  --accent-ink:#FFFFFF; --accent-soft:rgb(36 107 91 / .14);
+  --color-accent:#246B5B; --color-link:#185344; --color-button-bg:#246B5B;
+  --color-accent-contrast:#FFFFFF; --color-focus:#246B5B;
+  --color-bg:#F2F1EA; --color-surface:#FCFBF7; --color-surface-fallback:#FCFBF7;
+  --color-raised:#E7E9E1; --color-text:#172C29; --color-muted:#64736D;
+  --color-border:rgb(31 67 58 / .15); --color-border-strong:rgb(31 67 58 / .27);
+  --color-card-top:rgb(255 255 255 / .72);
+  --color-nav:rgb(242 241 234 / .91); --color-nav-scrolled:rgb(242 241 234 / .97);
+  --color-footer:#E5E8DF;
+  --home-bg:#F2F1EA; --home-text:#172C29; --home-muted:#64736D;
+  --home-line:rgb(31 67 58 / .15); --home-card:#FCFBF7;
+  --inner-bg:#F2F1EA; --inner-text:#172C29; --inner-muted:#64736D;
+  --inner-line:rgb(31 67 58 / .15); --inner-card:#FCFBF7;
+  --studio-bg:#F2F1EA; --studio-surface:#FCFBF7; --studio-raised:#E7E9E1;
+  --studio-ink:#172C29; --studio-muted:#64736D; --studio-line:rgb(31 67 58 / .15);
+  --studio-accent:#246B5B; --studio-accent-soft:rgb(36 107 91 / .13);
+  color:#172C29; background-color:#F2F1EA;
+}
+html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  --premium-bg:#101B19; --premium-surface:#192824; --premium-raised:#223630;
+  --premium-ink:#EDF3EF; --premium-muted:#A8B9B0; --premium-line:rgb(209 230 218 / .14);
+  --premium-accent:#78B9A3; --premium-accent-strong:#A1D2BE; --premium-soft:#D6B875;
+  --accent:#78B9A3; --accent-2:#D6B875; --accent-3:#A1D2BE; --accent-ink:#10211C;
+  --accent-soft:rgb(120 185 163 / .17);
+  --color-accent:#78B9A3; --color-link:#A1D2BE; --color-button-bg:#78B9A3;
+  --color-accent-contrast:#10211C; --color-focus:#A1D2BE;
+  --color-bg:#101B19; --color-surface:#192824; --color-surface-fallback:#192824;
+  --color-raised:#223630; --color-text:#EDF3EF; --color-muted:#A8B9B0;
+  --color-border:rgb(209 230 218 / .14); --color-border-strong:rgb(209 230 218 / .25);
+  --color-card-top:rgb(255 255 255 / .05);
+  --color-nav:rgb(16 27 25 / .91); --color-nav-scrolled:rgb(16 27 25 / .97);
+  --color-footer:#0B1412;
+  --home-bg:#101B19; --home-text:#EDF3EF; --home-muted:#A8B9B0;
+  --home-line:rgb(209 230 218 / .14); --home-card:#192824;
+  --inner-bg:#101B19; --inner-text:#EDF3EF; --inner-muted:#A8B9B0;
+  --inner-line:rgb(209 230 218 / .14); --inner-card:#192824;
+  --studio-bg:#101B19; --studio-surface:#192824; --studio-raised:#223630;
+  --studio-ink:#EDF3EF; --studio-muted:#A8B9B0; --studio-line:rgb(209 230 218 / .14);
+  --studio-accent:#78B9A3; --studio-accent-soft:rgb(120 185 163 / .16);
+  color:#EDF3EF; background-color:#101B19;
+}
+html:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {background:#F2F1EA;}
+html[data-theme="dark"]:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {background:#101B19;}
+body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  background-image:
+    radial-gradient(ellipse 58rem 35rem at 8% -12%,rgb(141 183 165 / .23),transparent 68%),
+    radial-gradient(ellipse 48rem 30rem at 100% 42%,rgb(214 184 117 / .14),transparent 72%),
+    linear-gradient(180deg,#F2F1EA 0%,#F7F6F1 52%,#ECEFE8 100%) !important;
+  background-attachment:fixed;
+}
+html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  background-image:
+    radial-gradient(ellipse 58rem 35rem at 8% -12%,rgb(66 135 111 / .22),transparent 68%),
+    radial-gradient(ellipse 48rem 30rem at 100% 42%,rgb(214 184 117 / .08),transparent 72%),
+    linear-gradient(180deg,#101B19 0%,#14221E 58%,#0D1715 100%) !important;
+}
+
+/* Shop: elevated editorial storefront — Aubergine / Saffron / Sage */
+html body[data-page="shop"] {
+  --shop-primary:#76502F; --shop-primary-2:#D29A42; --shop-bg:#F5F0E5;
+  --shop-card:#FFFCF5; --shop-line:#E5D9C5; --shop-ink:#30271F; --shop-muted:#786B5C;
+  --shop-badge-bg:#EEE4D1; --shop-badge-ink:#62452C; --shop-lemon:#D9B66F; --shop-lavender:#A7B69A;
+  --accent:#76502F; --accent-2:#D29A42; --accent-3:#A7B69A; --accent-ink:#FFFFFF;
+  --accent-soft:rgb(118 80 47 / .14);
+  --color-accent:#76502F; --color-link:#654225; --color-button-bg:#76502F;
+  --color-accent-contrast:#FFFFFF; --color-focus:#A46C35;
+  --color-bg:#F5F0E5; --color-surface:#FFFCF5; --color-surface-fallback:#FFFCF5;
+  --color-raised:#EEE7D9; --color-text:#30271F; --color-muted:#786B5C;
+  --color-border:#E5D9C5; --color-border-strong:#CDBB9D;
+  --color-nav:rgb(245 240 229 / .93); --color-nav-scrolled:rgb(245 240 229 / .98);
+  --color-footer:#EAE2D2;
+  --home-bg:#F5F0E5; --home-text:#30271F; --home-muted:#786B5C; --home-line:#E5D9C5; --home-card:#FFFCF5;
+  --studio-bg:#F5F0E5; --studio-surface:#FFFCF5; --studio-raised:#EEE7D9;
+  --studio-ink:#30271F; --studio-muted:#786B5C; --studio-line:#E5D9C5; --studio-accent:#76502F;
+  color:#30271F; background-color:#F5F0E5;
+}
+html[data-theme="dark"] body[data-page="shop"] {
+  --shop-primary:#D7B27A; --shop-primary-2:#E3B85F; --shop-bg:#211C18;
+  --shop-card:#2D261F; --shop-line:#4B3D30; --shop-ink:#F6F0E7; --shop-muted:#C1B3A1;
+  --shop-badge-bg:#3C3025; --shop-badge-ink:#F0D6A9; --shop-lemon:#E3B85F; --shop-lavender:#9EAF91;
+  --accent:#D7B27A; --accent-2:#E3B85F; --accent-3:#9EAF91; --accent-ink:#241B12;
+  --accent-soft:rgb(215 178 122 / .17);
+  --color-accent:#D7B27A; --color-link:#E8C994; --color-button-bg:#D7B27A;
+  --color-accent-contrast:#241B12; --color-focus:#E8C994;
+  --color-bg:#211C18; --color-surface:#2D261F; --color-surface-fallback:#2D261F;
+  --color-raised:#3A3027; --color-text:#F6F0E7; --color-muted:#C1B3A1;
+  --color-border:#4B3D30; --color-border-strong:#66523E;
+  --color-nav:rgb(33 28 24 / .93); --color-nav-scrolled:rgb(33 28 24 / .98);
+  --color-footer:#191511;
+  --home-bg:#211C18; --home-text:#F6F0E7; --home-muted:#C1B3A1; --home-line:#4B3D30; --home-card:#2D261F;
+  --studio-bg:#211C18; --studio-surface:#2D261F; --studio-raised:#3A3027;
+  --studio-ink:#F6F0E7; --studio-muted:#C1B3A1; --studio-line:#4B3D30; --studio-accent:#D7B27A;
+  color:#F6F0E7; background-color:#211C18;
+}
+html:has(body[data-page="shop"]){background:#F5F0E5;}
+html[data-theme="dark"]:has(body[data-page="shop"]){background:#211C18;}
+body[data-page="shop"]{
+  background-image:radial-gradient(ellipse 52rem 32rem at 92% -8%,rgb(167 182 154 / .25),transparent 68%),radial-gradient(ellipse 42rem 30rem at 0% 48%,rgb(210 154 66 / .12),transparent 70%),linear-gradient(180deg,#F5F0E5,#FAF7F0 55%,#EFE8DA) !important;
+  background-attachment:fixed;
+}
+html[data-theme="dark"] body[data-page="shop"]{
+  background-image:radial-gradient(ellipse 52rem 32rem at 92% -8%,rgb(158 175 145 / .16),transparent 68%),radial-gradient(ellipse 42rem 30rem at 0% 48%,rgb(227 184 95 / .09),transparent 70%),linear-gradient(180deg,#211C18,#29221C 60%,#1A1612) !important;
+}
+/* Stronger storefront hero and buttons, without changing product content or layout. */
+body[data-page="shop"] .shop-hero{background:linear-gradient(118deg,#E8DCC5 0%,#F1E7D5 58%,#DCE4D5 100%) !important;color:#30271F !important;border:1px solid #D9C9AC !important;box-shadow:0 18px 48px rgb(72 54 34 / .12) !important;}
+body[data-page="shop"] .shop-hero :is(h1,p,span){color:#30271F !important;}
+body[data-page="shop"] .shop-hero .button{background:#76502F !important;color:#fff !important;border-color:#76502F !important;}
+body[data-page="shop"] .shop-hero .button.button-secondary{background:transparent !important;color:#654225 !important;border-color:#76502F !important;}
+body[data-page="shop"] .shop-product,body[data-page="shop"] .shop-faq-item,body[data-page="shop"] .shop-catalog-heading,body[data-page="shop"] .shop-catalog-grid,body[data-page="shop"] .shop-promo{background-color:var(--shop-card) !important;border-color:var(--shop-line) !important;}
+body[data-page="shop"] .shop-search{background:var(--shop-card);border-color:var(--shop-line);}
+body[data-page="shop"] .shop-disclosure{background:var(--shop-badge-bg) !important;color:var(--shop-badge-ink) !important;}
+html[data-theme="dark"] body[data-page="shop"] .shop-hero{background:linear-gradient(118deg,#3C3024 0%,#463A2A 58%,#2E3B30 100%) !important;border-color:#65513B !important;color:#F6F0E7 !important;}
+html[data-theme="dark"] body[data-page="shop"] .shop-hero :is(h1,p,span){color:#F6F0E7 !important;}
+html[data-theme="dark"] body[data-page="shop"] .shop-hero .button{background:#D7B27A !important;color:#241B12 !important;border-color:#D7B27A !important;}
+html[data-theme="dark"] body[data-page="shop"] .shop-hero .button.button-secondary{background:transparent !important;color:#E8C994 !important;border-color:#D7B27A !important;}
+
+/* Leisure and games: Deep Ocean / Lagoon / Coral */
+html body:is([data-page="entertainment"],[data-page="game"]) {
+  --lz-bg:#EAF2F1; --lz-card:#F9FCFB; --lz-text:#17343A; --lz-muted:#5E7779;
+  --lz-line:rgb(23 72 76 / .16); --lz-accent:#167D7A; --lz-pink:#F08A72;
+  --lz-cyan:#69BDB5; --lz-yellow:#D8E9E4;
+  --accent:#167D7A; --accent-2:#F08A72; --accent-3:#69BDB5; --accent-ink:#FFFFFF;
+  --accent-soft:rgb(22 125 122 / .14);
+  --color-accent:#167D7A; --color-link:#116764; --color-button-bg:#167D7A;
+  --color-accent-contrast:#FFFFFF; --color-focus:#167D7A;
+  --color-bg:#EAF2F1; --color-surface:#F9FCFB; --color-surface-fallback:#F9FCFB;
+  --color-raised:#DCEAE6; --color-text:#17343A; --color-muted:#5E7779;
+  --color-border:rgb(23 72 76 / .16); --color-border-strong:rgb(23 72 76 / .3);
+  --color-nav:rgb(234 242 241 / .93); --color-nav-scrolled:rgb(234 242 241 / .98); --color-footer:#DDEAE7;
+  --home-bg:#EAF2F1; --home-text:#17343A; --home-muted:#5E7779; --home-line:rgb(23 72 76 / .16); --home-card:#F9FCFB;
+  background-color:#EAF2F1 !important; color:#17343A;
+  background-image:radial-gradient(ellipse 56rem 34rem at 90% -10%,rgb(105 189 181 / .25),transparent 68%),radial-gradient(ellipse 44rem 28rem at 0% 50%,rgb(240 138 114 / .12),transparent 70%),linear-gradient(180deg,#EAF2F1,#F5F9F7 55%,#E2EEEA) !important;
+  background-attachment:fixed;
+}
+html[data-theme="dark"] body:is([data-page="entertainment"],[data-page="game"]) {
+  --lz-bg:#0D2026; --lz-card:#173139; --lz-text:#ECF5F2; --lz-muted:#A8C2BD;
+  --lz-line:rgb(206 231 224 / .15); --lz-accent:#69C9BE; --lz-pink:#F39A82;
+  --lz-cyan:#319B94; --lz-yellow:#28474A;
+  --accent:#69C9BE; --accent-2:#F39A82; --accent-3:#319B94; --accent-ink:#102522;
+  --accent-soft:rgb(105 201 190 / .17);
+  --color-accent:#69C9BE; --color-link:#8AD9D0; --color-button-bg:#69C9BE;
+  --color-accent-contrast:#102522; --color-focus:#8AD9D0;
+  --color-bg:#0D2026; --color-surface:#173139; --color-surface-fallback:#173139;
+  --color-raised:#204149; --color-text:#ECF5F2; --color-muted:#A8C2BD;
+  --color-border:rgb(206 231 224 / .15); --color-border-strong:rgb(206 231 224 / .28);
+  --color-nav:rgb(13 32 38 / .93); --color-nav-scrolled:rgb(13 32 38 / .98); --color-footer:#08171B;
+  --home-bg:#0D2026; --home-text:#ECF5F2; --home-muted:#A8C2BD; --home-line:rgb(206 231 224 / .15); --home-card:#173139;
+  background-color:#0D2026 !important;
+  background-image:radial-gradient(ellipse 56rem 34rem at 90% -10%,rgb(49 155 148 / .2),transparent 68%),radial-gradient(ellipse 44rem 28rem at 0% 50%,rgb(243 154 130 / .08),transparent 70%),linear-gradient(180deg,#0D2026,#11282F 58%,#09191E) !important;
+}
+html:has(body:is([data-page="entertainment"],[data-page="game"])){background:#EAF2F1;}
+html[data-theme="dark"]:has(body:is([data-page="entertainment"],[data-page="game"])){background:#0D2026;}
+body:is([data-page="entertainment"],[data-page="game"]) :is(.game-card,.fun-tile,.quick-tool-card,.calendar-panel,.tool-card){background:var(--lz-card) !important;border:1px solid var(--lz-line) !important;box-shadow:0 14px 36px rgb(15 65 65 / .1) !important;}
+body:is([data-page="entertainment"],[data-page="game"]) :is(.game-card-play,.fun-btn){background:var(--lz-accent) !important;border-color:var(--lz-accent) !important;color:var(--accent-ink) !important;}
+body:is([data-page="entertainment"],[data-page="game"]) .giant-clock-panel{background:linear-gradient(135deg,#145E61,#167D7A) !important;border-color:rgb(22 125 122 / .3) !important;color:#fff !important;}
+html[data-theme="dark"] body:is([data-page="entertainment"],[data-page="game"]) .giant-clock-panel{background:linear-gradient(135deg,#173D43,#1D6866) !important;}
