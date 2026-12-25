@@ -1,4 +1,4 @@
-/* High-craft micro-interactions v1.0.2 */
+/* High-craft micro-interactions v1.0.3 */
 .theme-toggle, .menu-toggle, .filter-button, .game-filter-list button,
 .project-carousel-arrow, .project-carousel-dot, .calendar-day, [role="tab"] {
   -webkit-tap-highlight-color: transparent;
@@ -91,4 +91,33 @@ pre { max-width: 100%; overflow-x: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-fade-group] > * { transition: none !important; }
+}
+
+/* Storefront-specific polish: preserve the shop's green identity, product layout and CTA sizing. */
+.shop-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.shop-search input {
+  min-width: 0;
+  transition: box-shadow .22s cubic-bezier(.2,.75,.25,1), border-color .22s ease;
+}
+.shop-category {
+  white-space: nowrap;
+  transform-origin: center;
+}
+.shop-product {
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent, #22c55e) 7%, transparent);
+}
+.shop-product:hover {
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--accent, #22c55e) 15%, transparent);
+}
+.shop-product-meta .button,
+.shop-promo .button,
+.shop-hero-actions .button,
+.shop-search-btn {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-search input { transition: none !important; }
 }
