@@ -1,3 +1,10 @@
+## [6.17.3] - 2026-12-25
+
+- Completed the admin header isolation and loading-shell refinements: the skeleton now includes all six mobile navigation placeholders, all five Shop-manager KPI placeholders, and the search/filter row.
+- Kept the skeleton's sidebar, header, navigation, KPI, chart/donut and management-panel breakpoints aligned with the live dashboard structure.
+- Ran headless Chromium layout regression checks at 320×740, 393×852, 691×1536 and 980×1536 CSS pixels. The greeting remained horizontal, action buttons stayed separate, and no horizontal overflow was detected.
+- Updated the service-worker cache to jcs-v12.0.15.
+
 ## [6.17.2] - 2026-12-25
 
 - Removed the generic admin `.bar` header dependency and rebuilt the greeting/actions with an isolated responsive layout; the greeting now retains horizontal writing direction and full available width.
