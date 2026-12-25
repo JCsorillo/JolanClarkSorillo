@@ -1,3 +1,10 @@
+## [6.16.5] - 2026-12-25
+
+- Added native cross-document View Transitions for supported browsers with a short exit fade and subtle incoming rise; no artificial navigation delay is introduced.
+- Retained the existing top progress rail as a fallback and kept skeleton loading limited to genuinely asynchronous content.
+- Respected reduced-motion preferences and applied the effect through the shared stylesheet, including the Shop and standalone product route, without changing product layout or controls.
+- Bumped shared microinteraction CSS to v1.0.7 and service-worker cache to jcs-v12.0.11.
+
 ## [6.16.4] - 2026-12-25
 
 - Extended the shared design-polish layer to standalone routes (BFAR capstone preview and shop product detail) that do not load the common site shell.
