@@ -205,34 +205,13 @@
   };
 
   let sessionReady = false;
-  const showDashboardSkeleton = () => {
-    const tiles = $("adm-tiles"); tiles.replaceChildren();
-    for (let i = 0; i < 4; i++) {
-      const tile = el("div", "adm-skeleton-tile");
-      tiles.append(tile);
-    }
-    const chart = $("adm-chart");
-    if (chart) { chart.replaceChildren(el("i", "adm-skeleton-chart")); }
-    const donut = $("adm-donut");
-    if (donut) { donut.replaceChildren(el("i", "adm-skeleton-donut")); }
-    const reviews = $("adm-reviews");
-    if (reviews) {
-      reviews.replaceChildren();
-      for (let i = 0; i < 3; i++) {
-        const row = el("div", "adm-skeleton-review");
-        row.append(el("i", "avatar"), el("i", "line"), el("i", "line short"), el("i", "line body"));
-        reviews.append(row);
-      }
-    }
-  };
-
   const load = async () => {
     const firstUnlock = !sessionReady;
     const authScreen = $("adm-auth"), app = $("adm-app");
     if (firstUnlock) {
       // Keep the dashboard completely hidden until every first-screen data request finishes.
       // The full-viewport skeleton replaces the login card; no dashboard content leaks below it.
-      showDashboardSkeleton();
+      document.documentElement.classList.add("adm-unlock-loading");
       authScreen.classList.add("is-auth-loading");
       const panel = $("adm-login-loading");
       if (panel) panel.hidden = false;
@@ -248,9 +227,10 @@
       if (window.AdminPOS) await window.AdminPOS.init(rpc, confirmAction, say, when);
       if (firstUnlock) {
         sessionReady = true;
-        authScreen.hidden = true;
-        authScreen.classList.remove("is-auth-loading");
         if ($("adm-login-loading")) $("adm-login-loading").hidden = true;
+        authScreen.classList.remove("is-auth-loading");
+        authScreen.hidden = true;
+        document.documentElement.classList.remove("adm-unlock-loading");
         app.hidden = false;
         app.classList.remove("is-loading");
         app.classList.add("is-entering");
@@ -262,8 +242,9 @@
       }
     } catch (error) {
       if (firstUnlock) {
-        authScreen.classList.remove("is-auth-loading");
         if ($("adm-login-loading")) $("adm-login-loading").hidden = true;
+        authScreen.classList.remove("is-auth-loading");
+        document.documentElement.classList.remove("adm-unlock-loading");
         app.hidden = true;
         app.classList.remove("is-loading", "is-entering");
         app.removeAttribute("aria-busy");
