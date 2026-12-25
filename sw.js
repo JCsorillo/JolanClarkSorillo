@@ -1,8 +1,8 @@
 /* sw.js v5.3.4 — lets the site install as an app and open offline.
    Network-first for pages, styles, scripts and data so updates show up right away;
    the cache is only a fallback when the visitor is offline. Music and video are never cached. */
-const CACHE = "jcs-v12.0.10";
-const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/img/shop-logo.svg", "/img/shop-share-preview.svg", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js?v=11.3.0", "/js/main.js", "/js/microinteractions.js?v=1.0.5", "/js/init-microinteractions.js?v=1.0.1", "/css/microinteractions.css?v=1.0.6", "/js/loader.js", "/css/loader.css", "/css/palettes.css?v=12.0.1", "/css/page-identities.css?v=1.0.0", "/css/conversion.css?v=1.0.0", "/css/music.css?v=1.0.5", "/js/music.js?v=5.9.0", "/js/page-index.js?v=5.9.1", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.9", "/js/theme.js?v=8.4.2"];
+const CACHE = "jcs-v12.0.11";
+const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/img/shop-logo.svg", "/img/shop-share-preview.svg", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js?v=11.3.0", "/js/main.js", "/js/microinteractions.js?v=1.0.5", "/js/init-microinteractions.js?v=1.0.1", "/css/microinteractions.css?v=1.0.7", "/js/loader.js", "/css/loader.css", "/css/palettes.css?v=12.0.1", "/css/page-identities.css?v=1.0.0", "/css/conversion.css?v=1.0.0", "/css/music.css?v=1.0.5", "/js/music.js?v=5.9.0", "/js/page-index.js?v=5.9.1", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.9", "/js/theme.js?v=8.4.2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
