@@ -1,8 +1,8 @@
 /* sw.js v5.3.4 — lets the site install as an app and open offline.
    Network-first for pages, styles, scripts and data so updates show up right away;
    the cache is only a fallback when the visitor is offline. Music and video are never cached. */
-const CACHE = "jcs-v11.2.2";
-const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/img/shop-logo.svg", "/img/shop-share-preview.svg", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js?v=8.4.2", "/js/main.js", "/js/loader.js", "/css/loader.css", "/css/palettes.css?v=11.2.2", "/css/page-identities.css?v=1.0.0", "/css/conversion.css?v=1.0.0", "/css/music.css?v=1.0.5", "/js/music.js?v=5.9.0", "/js/page-index.js?v=5.9.1", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.9", "/js/theme.js?v=8.4.2"];
+const CACHE = "jcs-v11.3.0";
+const CORE = ["/", "/about/", "/portfolio/", "/resume/", "/contact/", "/shop/", "/img/shop-logo.svg", "/img/shop-share-preview.svg", "/entertainment/", "/cics/", "/nisu/", "/game/", "/legal/", "/privacy/", "/css/modern.css", "/js/modern.js", "/js/boot.js?v=11.3.0", "/js/main.js", "/js/loader.js", "/css/loader.css", "/css/palettes.css?v=11.3.0", "/css/page-identities.css?v=1.0.0", "/css/conversion.css?v=1.0.0", "/css/music.css?v=1.0.5", "/js/music.js?v=5.9.0", "/js/page-index.js?v=5.9.1", "/css/theme.css", "/css/overhaul.css", "/css/studio.css?v=1.0.9", "/js/theme.js?v=8.4.2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));

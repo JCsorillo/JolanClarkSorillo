@@ -1,4 +1,4 @@
-/* boot.js v8.4.2 — system appearance by default; explicit Light/Dark overrides only. */
+/* boot.js v8.5.0 — system appearance by default; explicit Light/Dark overrides only. */
 (function () {
   var root = document.documentElement;
   var preference = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -22,6 +22,13 @@
     root.dataset.accent = "signal";
     root.dataset.palette = "auto";
   }
+  // Assigned page palettes (mirrors theme.js PAGE_PRESETS) are applied before first paint so nothing flashes.
+  try {
+    var seg = (location.pathname.split("/")[1] || "home").replace(/\.html$/, "");
+    var assigned = seg === "shop" ? "neon" : (seg === "entertainment" || seg === "game") ? "ocean" :
+      /^(home|index|about|portfolio|resume|contact|cics|nisu|legal|privacy|404)$/.test(seg) ? "rose" : "";
+    if (assigned) root.dataset.accent = assigned;
+  } catch (e) {}
   applyMode();
   if (preference) {
     var onPreferenceChange = function () { if (readMode() === "system") applyMode(); };

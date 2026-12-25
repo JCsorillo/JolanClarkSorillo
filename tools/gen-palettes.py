@@ -902,6 +902,12 @@ html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accen
   html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cookie-consent-banner .cookie-consent-actions { flex:0 0 auto; }
 }
 """)
+out.append("""
+/* v11.3.0 — hero headline: no colliding letters, no clipped descenders */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body.page-home .home-hero h1 { letter-spacing:-.03em !important; line-height:1.06 !important; padding-bottom:.08em; }
+@media (max-width:899px){ body.page-home .home-hero h1 .fx-word > span { animation:none !important; transform:none !important; } body.page-home .home-hero h1 .fx-word { overflow:visible !important; } }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body.page-home .home-hero h1 .fx-word { padding-bottom:.2em !important; margin-bottom:-.2em !important; }
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
