@@ -415,15 +415,20 @@ a{color:inherit}
 
 /* Destructive confirmation: deliberate hold progress with keyboard fallback. */
 #adm-confirm-yes.is-holding {
-  background-image: linear-gradient(color-mix(in srgb, currentColor 18%, transparent), color-mix(in srgb, currentColor 18%, transparent));
+  background-image:
+    linear-gradient(color-mix(in srgb, currentColor 18%, transparent), color-mix(in srgb, currentColor 18%, transparent)),
+    linear-gradient(110deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--accent2)));
   background-repeat: no-repeat;
-  background-size: 0% 100%;
+  background-size: 0% 100%, 100% 100%;
   animation: adm-hold-fill .8s linear forwards;
   cursor: progress;
 }
 #adm-confirm-yes.is-hold-ready {
-  background-size: 100% 100%;
+  background-size: 100% 100%, 100% 100%;
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-@keyframes adm-hold-fill { to { background-size: 100% 100%; } }
+@keyframes adm-hold-fill { to { background-size: 100% 100%, 100% 100%; } }
+@media(prefers-reduced-motion:reduce) {
+  #adm-confirm-yes.is-holding { animation:none; background-size:100% 100%,100% 100%; }
+}
