@@ -1,3 +1,9 @@
+## [6.16.2] - 2026-12-25
+
+- Preserved the existing Shop product-card hover lift after the cross-page polish pass; removed the unnecessary transform override.
+- Kept product-card shadows, catalog layout, prices, category navigation, affiliate links and CTA sizing unchanged.
+- Bumped shared microinteraction CSS to v1.0.5 and service-worker cache to jcs-v12.0.7.
+
 ## [6.16.1] - 2026-12-25
 
 - Completed the shared cross-page design polish layer for public routes using the common site shell.
