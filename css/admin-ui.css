@@ -785,3 +785,10 @@ html.adm-unlock-loading body{overflow:hidden!important}
 #adm-app .adm-dashboard-actions svg{display:block!important;width:1.2rem!important;height:1.2rem!important;max-width:none!important;flex:none!important}
 #adm-app .adm-dashboard-greeting>h1::before,
 #adm-app .adm-dashboard-greeting>h1::after{display:none!important;content:none!important}
+
+/* Keep the Shop-manager skeleton's five summary cards and search/filter row in the same grid as the live manager. */
+.adm-loading-shop-summary{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}
+.adm-loading-shop-controls{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:.65rem;margin:.8rem 0}
+.adm-loading-shop-controls>i{display:block;height:2.75rem;border:1px solid var(--line);border-radius:.75rem}
+#adm-login-loading .adm-loading-donut>i{background:transparent!important}
+@media(max-width:560px){.adm-loading-shop-controls{grid-template-columns:minmax(0,1fr) 9rem;gap:.45rem}}
