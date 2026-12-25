@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.16.0
+**Current version:** 6.16.1
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,14 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.16.1 — Complete cross-page design polish pass
+
+- Completed the shared design polish layer for every public route that loads the common site shell, including Home, Portfolio, About, Resume, Contact, Leisure, Shop, CICS, NISU, Game, Legal, Privacy and the 404 page.
+- Added palette-aware highlight and text selection contrast, balanced heading wrapping, long-copy overflow protection, consistent eased control transitions and a compact one-line label utility.
+- Preserved page-specific layouts and motion preferences; layout-sensitive fade grouping and full-viewport sizing remain opt-in instead of forcing unrelated sections to full screen.
+- Kept Shop product-card geometry and purchase CTAs intact, retained its green accent family, and made the affiliate disclosure at least 0.75rem for legibility.
+- Refreshed shared microinteraction CSS to v1.0.4 and service-worker cache to `jcs-v12.0.6`.
 
 ### v6.16.0 — Apply design audit site-wide, including storefront-safe polish
 
