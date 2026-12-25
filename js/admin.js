@@ -32,7 +32,6 @@
     confirmButton.dataset.holdLabel = yes;
     confirmButton.textContent = requiresHold ? "Press and hold to delete" : yes;
     confirmButton.classList.remove("is-holding", "is-hold-ready");
-    confirmButton.style.removeProperty("--hold-progress");
     if (!confirmButton.dataset.holdBound) {
       let holdTimer = 0, holdStarted = false, holdReady = false;
       const clearHold = () => {
