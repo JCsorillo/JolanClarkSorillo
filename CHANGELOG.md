@@ -1,3 +1,13 @@
+## [6.17.0] - 2026-12-25
+
+- Fixed the admin dashboard's mobile greeting/header flex sizing so the greeting cannot collapse into a narrow vertical strip.
+- Reframed Shop management as an affiliate recommendation catalog; removed retail valuation and discount-summary metrics.
+- Replaced the POS, stock inventory and sales interface with affiliate activity, product performance and retailer-click analytics.
+- Added privacy-minimal product detail-view and outbound-click events without collecting visitor identifiers, checkout, payment, order or physical-stock records.
+- Product cards now open an on-site detail dialog first; visiting the retailer is a separate, tracked outbound action.
+- Preserved product editing, image uploads, categories, publishing, questions/comments, affiliate disclosures and external retailer checkout.
+- Bumped the service-worker cache to jcs-v12.0.12.
+
 ## [6.16.5] - 2026-12-25
 
 - Added native cross-document View Transitions for supported browsers with a short exit fade and subtle incoming rise; no artificial navigation delay is introduced.
