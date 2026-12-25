@@ -1278,7 +1278,7 @@ const runModule = () => {
   try { initConsent(); } catch (e) { console.error("initConsent error:", e); }
   try { initSpotifyFacades(); } catch (e) { console.error("initSpotifyFacades error:", e); }
   try { initGlobalMediaCoordinator(); } catch (e) { console.error("initGlobalMediaCoordinator error:", e); }
-  import("./microinteractions.js?v=1.0.4").then(({ initHighCraftInteractions }) => initHighCraftInteractions()).catch((error) => {
+  import("./microinteractions.js?v=1.0.5").then(({ initHighCraftInteractions }) => initHighCraftInteractions()).catch((error) => {
     console.error("Could not load high-craft interactions.", error);
   });
   Promise.all([projectLoad, document.fonts?.ready].filter(Boolean)).then(scheduleHashAlignment);
