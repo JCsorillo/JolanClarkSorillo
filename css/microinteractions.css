@@ -1,4 +1,4 @@
-/* High-craft micro-interactions v1.0.1 */
+/* High-craft micro-interactions v1.0.2 */
 .theme-toggle, .menu-toggle, .filter-button, .game-filter-list button,
 .project-carousel-arrow, .project-carousel-dot, .calendar-day, [role="tab"] {
   -webkit-tap-highlight-color: transparent;
@@ -38,4 +38,57 @@ button.is-loading::after, button[aria-busy="true"]::after {
 @media (prefers-reduced-motion: reduce) {
   .micro-tilting, .command-palette.micro-origin-open .modal-card,
   button.is-loading::after, button[aria-busy="true"]::after { animation: none !important; transition: none !important; }
+}
+
+/* Design-polish audit layer v1.0.2 — scoped, theme-aware, and progressive. */
+/* Keep the existing design system's accent hue consistent across emphasis and depth. */
+:where(.card, .glass-card, .project-card, .skill-card, .contact-card, .store-card, .product-card, .collection-card, .home-gear-card) {
+  --micro-accent-shadow: color-mix(in srgb, var(--accent, var(--color-accent, #4263eb)) 24%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.card, .glass-card, .project-card, .skill-card, .contact-card, .store-card, .product-card, .collection-card, .home-gear-card):hover {
+    box-shadow: 0 20px 48px -30px var(--micro-accent-shadow, transparent);
+  }
+}
+/* Code remains legible at small sizes and distinguishes zero from capital O. */
+:where(code, kbd, samp, pre, .code-block, .code-sample) {
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+pre { max-width: 100%; overflow-x: auto; }
+/* Buttons keep icon/label alignment without forcing long labels off-screen. */
+:where(button, .button, [role="button"]) {
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+:where(button, .button, [role="button"]) > :where(svg, .icon) { flex: 0 0 auto; }
+:where(button, .button, [role="button"]) > :where(span, .button-label) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* One clear focus treatment, tied to the active page palette. Never hide keyboard focus. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-focus, var(--accent, #4263eb));
+  outline-offset: 3px;
+}
+/* Grouped reveal transitions avoid staggered opacity collisions when content overlaps. */
+[data-fade-group] > * {
+  transition-property: opacity, transform;
+  transition-duration: .32s;
+  transition-timing-function: cubic-bezier(.2,.75,.25,1);
+}
+/* Hang opening/closing quote glyphs where supported; preserve normal flow elsewhere. */
+:where(blockquote, q, .quote, .testimonial-quote) {
+  hanging-punctuation: first last;
+}
+/* Use small viewport units for stable full-screen sections on mobile browser chrome. */
+:where(.viewport-section, [data-viewport-section]) {
+  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-fade-group] > * { transition: none !important; }
 }
