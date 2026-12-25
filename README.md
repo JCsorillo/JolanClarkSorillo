@@ -1,6 +1,6 @@
 ## Jolan Clark A. Sorillo Portfolio
 
-**Current version:** 6.15.7
+**Current version:** 6.15.8
 
 ![response time](https://img.shields.io/badge/response%20time-24%20h-blue)
 
@@ -9,6 +9,14 @@
 A client-facing portfolio and project showcase hosted on GitHub Pages. It presents responsive web projects, practical digital tools, IT support, customer operations, SEO foundations, selected recommendations, music and games. The site uses semantic HTML, modular CSS and vanilla JavaScript without a front-end framework or build step.
 
 ### Changelog
+
+### v6.15.8 — Add accessible high-craft interactions
+
+- Added toggle squash, tap-pill glide, origin-aware command palette motion, focused search expansion and subtle velocity tilt.
+- Reused the existing magnetic-button, skeleton handoff and scroll-progress systems rather than duplicating them.
+- Added hold-to-confirm for destructive admin deletions, while preserving keyboard confirmation.
+- Added an opt-in liquid-heart interaction hook only for explicitly marked like controls; did not restore removed music favorites.
+- Respected reduced-motion preferences and added the interaction assets to the service-worker cache.
 
 ### v6.15.7 — Prevent future truncation regressions
 
