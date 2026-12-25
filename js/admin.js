@@ -27,7 +27,7 @@
     const d = $("adm-confirm");
     if (!d || typeof d.showModal !== "function") { resolve(window.confirm(copy)); return; }
     const confirmButton = $("adm-confirm-yes");
-    const requiresHold = /^Delete\\b/i.test(title);
+    const requiresHold = /^Delete\b/i.test(title);
     confirmButton.dataset.holdRequired = String(requiresHold);
     confirmButton.dataset.holdLabel = yes;
     confirmButton.textContent = requiresHold ? "Press and hold to delete" : yes;
