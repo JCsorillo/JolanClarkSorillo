@@ -87,16 +87,19 @@ export function initHighCraftInteractions() {
         const tiltY = Math.max(-3.5, Math.min(3.5, x * 2.8 + vx * 7));
         if (frame) cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          card.style.setProperty("--micro-tilt-x", `${tiltX.toFixed(2)}deg`);
-          card.style.setProperty("--micro-tilt-y", `${tiltY.toFixed(2)}deg`);
+          const angle = Math.hypot(tiltX, tiltY);
+          card.style.setProperty("--micro-tilt-axis-x", angle ? String(tiltY / angle) : "1");
+          card.style.setProperty("--micro-tilt-axis-y", angle ? String(tiltX / angle) : "0");
+          card.style.setProperty("--micro-tilt-angle", `${Math.min(4.5, angle).toFixed(2)}deg`);
           card.classList.add("micro-tilting");
         });
       }, { passive: true });
       const reset = () => {
         last = null;
         card.classList.remove("micro-tilting");
-        card.style.removeProperty("--micro-tilt-x");
-        card.style.removeProperty("--micro-tilt-y");
+        card.style.removeProperty("--micro-tilt-axis-x");
+        card.style.removeProperty("--micro-tilt-axis-y");
+        card.style.removeProperty("--micro-tilt-angle");
       };
       card.addEventListener("pointerleave", reset, { passive: true });
       card.addEventListener("pointercancel", reset, { passive: true });
