@@ -1,4 +1,4 @@
-/* High-craft micro-interactions v1.0.3
+/* High-craft micro-interactions v1.0.4
    Progressive enhancement only: no behavior is required for core navigation, forms or content. */
 export function initHighCraftInteractions() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
