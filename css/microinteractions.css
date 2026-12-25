@@ -1,4 +1,4 @@
-/* High-craft micro-interactions v1.0.3 */
+/* High-craft micro-interactions v1.0.4 */
 .theme-toggle, .menu-toggle, .filter-button, .game-filter-list button,
 .project-carousel-arrow, .project-carousel-dot, .calendar-day, [role="tab"] {
   -webkit-tap-highlight-color: transparent;
@@ -40,7 +40,7 @@ button.is-loading::after, button[aria-busy="true"]::after {
   button.is-loading::after, button[aria-busy="true"]::after { animation: none !important; transition: none !important; }
 }
 
-/* Design-polish audit layer v1.0.2 — scoped, theme-aware, and progressive. */
+/* Design-polish audit layer v1.0.4 — scoped, theme-aware, and progressive. */
 /* Keep the existing design system's accent hue consistent across emphasis and depth. */
 :where(.card, .glass-card, .project-card, .skill-card, .contact-card, .store-card, .product-card, .collection-card, .home-gear-card) {
   --micro-accent-shadow: color-mix(in srgb, var(--accent, var(--color-accent, #4263eb)) 24%, transparent);
@@ -120,4 +120,65 @@ pre { max-width: 100%; overflow-x: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .shop-search input { transition: none !important; }
+}
+
+/* Cross-page completion pass v1.0.4. Keep the shared rules palette-aware and opt-in where layout intent is unknown. */
+:where(mark, .text-highlight, [data-highlight]) {
+  padding-inline: .12em;
+  border-radius: .2em;
+  background: color-mix(in srgb, var(--accent, var(--color-accent, #4263eb)) 24%, transparent);
+  color: inherit;
+  text-decoration-thickness: .12em;
+  text-underline-offset: .16em;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent, var(--color-accent, #4263eb)) 30%, transparent);
+  color: inherit;
+}
+:where(.page-main, main) :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+:where(.page-main, main) :where(p, li) {
+  overflow-wrap: anywhere;
+}
+:where(button, .button, [role="button"]) > .button-label {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+:where(.eyebrow, .caption, .meta, .fine-print, small) {
+  text-size-adjust: 100%;
+}
+:where(.page-main, main) :where(.section, section) {
+  scroll-margin-top: clamp(5rem, 8vw, 7rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, .button, [role="button"], input, select, textarea) {
+    transition-timing-function: cubic-bezier(.2,.75,.25,1);
+  }
+}
+@media (max-width: 420px) {
+  :where(button, .button, [role="button"]) { max-width: 100%; }
+  :where(.page-main, main) :where(h1, h2) { overflow-wrap: anywhere; }
+}
+/* Storefront guardrails: keep existing green identity, one-line purchase CTAs and product-card behavior. */
+.page-inner[data-page="shop"] .shop-product,
+.page-inner[data-page="shop"] .shop-product:hover {
+  transform: none;
+}
+.page-inner[data-page="shop"] .shop-product-meta .button,
+.page-inner[data-page="shop"] .shop-promo .button,
+.page-inner[data-page="shop"] .shop-hero-actions .button,
+.page-inner[data-page="shop"] .shop-search-btn {
+  white-space: nowrap;
+  text-overflow: clip;
+}
+.page-inner[data-page="shop"] .shop-affiliate-note {
+  font-size: max(.75rem, .72rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .button, [role="button"], input, select, textarea) { transition: none !important; }
 }
