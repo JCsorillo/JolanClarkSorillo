@@ -1,0 +1,41 @@
+/* High-craft micro-interactions v1.0.0 */
+.theme-toggle, .menu-toggle, .filter-button, .game-filter-list button,
+.project-carousel-arrow, .project-carousel-dot, .calendar-day, [role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+}
+.filter-button, .game-filter-list button, [role="tab"] {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+#store-search, .command-search, #adm-shop-search {
+  transition: width .24s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, border-color .2s ease;
+}
+.store-search:focus-within { width: min(100%, 25rem); }
+.command-palette .modal-card { transform-origin: var(--micro-origin-x, 50%) var(--micro-origin-y, 0); }
+.command-palette.micro-origin-open .modal-card {
+  animation: micro-origin-pop .28s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes micro-origin-pop {
+  from { opacity: .65; transform: scale(.965); }
+  to { opacity: 1; transform: scale(1); }
+}
+.micro-tilting {
+  transform: perspective(900px) rotateX(var(--micro-tilt-x, 0deg)) rotateY(var(--micro-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .16s ease-out;
+  will-change: transform;
+}
+[data-liquid-heart] { transform-origin: center; }
+[data-liquid-heart].is-liked { color: #ef476f; }
+[data-liquid-heart].is-liked svg { fill: currentColor; }
+button.is-loading, button[aria-busy="true"] { position: relative; overflow: hidden; }
+button.is-loading::after, button[aria-busy="true"]::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 3px;
+  background: linear-gradient(90deg, transparent, currentColor 45%, transparent);
+  transform: translateX(-100%); animation: micro-button-progress 1.1s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes micro-button-progress { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .micro-tilting, .command-palette.micro-origin-open .modal-card,
+  button.is-loading::after, button[aria-busy="true"]::after { animation: none !important; transition: none !important; }
+}
