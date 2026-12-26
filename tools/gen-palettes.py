@@ -930,6 +930,15 @@ html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accen
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body :is(h1,h2){letter-spacing:-.02em}
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body ::selection{background:rgba(200,162,78,.45)}
 """)
+
+out.append("""
+/* v13.0.1 — home game carousel: small dots, visible prev/next arrows */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .game-carousel-buttons{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:.75rem !important;width:100% !important;max-width:100% !important;flex-wrap:nowrap !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .game-carousel-buttons > button{flex:0 0 44px !important;width:44px !important;height:44px !important;min-width:44px !important;min-height:44px !important;border-radius:50% !important;padding:0 !important;display:inline-grid !important;place-items:center !important;opacity:1 !important;visibility:visible !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .game-carousel-dots{display:flex !important;flex:1 1 auto !important;min-width:0 !important;align-items:center !important;justify-content:center !important;gap:.55rem !important;flex-wrap:wrap !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .game-carousel-dots button{width:10px !important;height:10px !important;min-width:10px !important;min-height:10px !important;padding:0 !important;border-radius:999px !important;flex:0 0 auto !important;transition:width .25s ease !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .game-carousel-dots button[aria-current="true"]{width:26px !important}
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
