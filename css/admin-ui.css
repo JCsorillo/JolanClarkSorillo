@@ -831,3 +831,4 @@ html[data-theme="dark"] body{
 }
 .auth-card,.adm-card,.adm-panel,.adm-stat-card{border-color:var(--line);}
 .mark{background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.lamp-admin-display .lamp-direct-meta,.lamp-admin-display .lamp-direct-hint{display:none!important}

@@ -2,25 +2,25 @@
    Palette assignments are page-scoped and intentionally override the global accent picker:
    Shop = Lemon Yellow + Electric Lavender
    Leisure / Games = Deep Sea Blue + Foam White
-   Main and professional pages = Rose Marble + Chili Red
+   Main and professional pages = Midnight Sapphire (sapphire, champagne, teal)
    Light/dark mode still follows the existing system preference or explicit user choice. */
 
 /* Premium identity: home, about, portfolio, resume, contact, CICS, NISU and other professional pages. */
 html body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
-  --premium-bg: #F8F1EF;
-  --premium-surface: #FFFCFA;
-  --premium-raised: #F0E2DE;
-  --premium-ink: #281B1B;
-  --premium-muted: #6F5D5C;
-  --premium-line: rgb(72 39 39 / .14);
-  --premium-accent: #A92F3B;
-  --premium-accent-strong: #84232E;
-  --premium-soft: #E9C9C2;
+  --premium-bg: #F5F2EA;
+  --premium-surface: #FFFEFB;
+  --premium-raised: #ECE8DC;
+  --premium-ink: #101A33;
+  --premium-muted: #566079;
+  --premium-line: rgb(16 26 51 / .14);
+  --premium-accent: #2D4FC4;
+  --premium-accent-strong: #1F3A9E;
+  --premium-soft: #DCE3F7;
   --accent: var(--premium-accent);
-  --accent-2: #C65A60;
-  --accent-3: #DDAFA5;
+  --accent-2: #B8902F;
+  --accent-3: #E5CF9A;
   --accent-ink: #FFFFFF;
-  --accent-soft: rgb(169 47 59 / .13);
+  --accent-soft: rgb(45 79 196 / .13);
   --color-accent: var(--premium-accent);
   --color-link: var(--premium-accent-strong);
   --color-button-bg: var(--premium-accent);
@@ -33,11 +33,11 @@ html body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):no
   --color-text: var(--premium-ink);
   --color-muted: var(--premium-muted);
   --color-border: var(--premium-line);
-  --color-border-strong: rgb(132 35 46 / .28);
+  --color-border-strong: rgb(31 58 158 / .28);
   --color-card-top: rgb(255 255 255 / .72);
-  --color-nav: rgb(248 241 239 / .9);
-  --color-nav-scrolled: rgb(248 241 239 / .97);
-  --color-footer: #EFE1DD;
+  --color-nav: rgb(245 242 234 / .9);
+  --color-nav-scrolled: rgb(245 242 234 / .97);
+  --color-footer: #E9E5D8;
   --home-bg: var(--premium-bg);
   --home-text: var(--premium-ink);
   --home-muted: var(--premium-muted);
@@ -55,33 +55,33 @@ html body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):no
   --studio-muted: var(--premium-muted);
   --studio-line: var(--premium-line);
   --studio-accent: var(--premium-accent);
-  --studio-accent-soft: rgb(169 47 59 / .12);
+  --studio-accent-soft: rgb(45 79 196 / .12);
   color: var(--premium-ink);
   background-color: var(--premium-bg);
 }
 html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
-  --premium-bg: #171112;
-  --premium-surface: #24191A;
-  --premium-raised: #302122;
-  --premium-ink: #F7EFED;
-  --premium-muted: #C8B6B3;
-  --premium-line: rgb(247 239 237 / .13);
-  --premium-accent: #E57B80;
-  --premium-accent-strong: #F09A9E;
-  --premium-soft: #573338;
+  --premium-bg: #0A1124;
+  --premium-surface: #121B33;
+  --premium-raised: #1A2544;
+  --premium-ink: #EEF1FA;
+  --premium-muted: #A9B4D0;
+  --premium-line: rgb(238 241 250 / .13);
+  --premium-accent: #8FA6FF;
+  --premium-accent-strong: #B4C3FF;
+  --premium-soft: #26335E;
   --accent: var(--premium-accent);
-  --accent-2: #C65A60;
-  --accent-3: #DDAFA5;
-  --accent-ink: #211315;
-  --accent-soft: rgb(229 123 128 / .17);
+  --accent-2: #D9B867;
+  --accent-3: #8A7035;
+  --accent-ink: #0A1124;
+  --accent-soft: rgb(143 166 255 / .17);
   --color-accent: var(--premium-accent);
   --color-link: var(--premium-accent-strong);
   --color-button-bg: var(--premium-accent);
-  --color-accent-contrast: #211315;
-  --color-focus: #F09A9E;
-  --color-nav: rgb(23 17 18 / .9);
-  --color-nav-scrolled: rgb(23 17 18 / .97);
-  --color-footer: #120D0E;
+  --color-accent-contrast: #0A1124;
+  --color-focus: #B4C3FF;
+  --color-nav: rgb(10 17 36 / .9);
+  --color-nav-scrolled: rgb(10 17 36 / .97);
+  --color-footer: #060B18;
   --color-card-top: rgb(255 255 255 / .04);
   --studio-bg: var(--premium-bg);
   --studio-surface: var(--premium-surface);
@@ -90,15 +90,15 @@ html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="
   --studio-muted: var(--premium-muted);
   --studio-line: var(--premium-line);
   --studio-accent: var(--premium-accent);
-  --studio-accent-soft: rgb(229 123 128 / .16);
+  --studio-accent-soft: rgb(143 166 255 / .16);
   color: var(--premium-ink);
   background-color: var(--premium-bg);
 }
 html:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {
-  background: #F8F1EF;
+  background: #F5F2EA;
 }
 html[data-theme="dark"]:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {
-  background: #171112;
+  background: #0A1124;
 }
 body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) .aurora-background {
   opacity: .52;

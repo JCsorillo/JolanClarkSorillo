@@ -6,7 +6,8 @@ const KEY="jcs_accent2",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
 const AUTO="signal";
 const PAGE_PRESETS={
- home:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},about:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},portfolio:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},resume:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},contact:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},cics:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},nisu:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},legal:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},privacy:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},404:{id:"rose",name:"Rose Marble + Chili Red",color:"#A92F3B"},
+ home:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},about:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},portfolio:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},resume:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},contact:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},cics:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},nisu:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},legal:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},privacy:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},404:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},
+ admin:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},
  shop:{id:"neon",name:"Lemon Yellow + Electric Lavender",color:"#6D35C8"},
  entertainment:{id:"ocean",name:"Deep Sea Blue + Foam White",color:"#0D5274"},game:{id:"ocean",name:"Deep Sea Blue + Foam White",color:"#0D5274"}
 };

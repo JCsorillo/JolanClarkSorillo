@@ -10,6 +10,7 @@ P = [
  ("forest",  "Forest Calm",      "Calm",       "#10b981", "#0ea5a4", "#eab308", "#e6f4e8", "#0a2119"),
  ("aurora",  "Aurora",           "Creative",   "#3b82f6", "#a855f7", "#34d399", "#e7efff", "#0c1a35"),
  ("rose",    "Rose Quartz",      "Soft",       "#f43f5e", "#fb923c", "#a78bfa", "#ffe8ee", "#2a1020"),
+ ("premium", "Midnight Sapphire", "Premium",   "#3f5fd8", "#c8a24e", "#2c9c94", "#f5f2ea", "#0a1124"),
  ("gold",    "Midnight Gold",    "Premium",    "#eab308", "#6366f1", "#06b6d4", "#eef0f7", "#0e1530"),
 ]
 
@@ -725,7 +726,7 @@ html[data-accent="signal"][data-theme="dark"] {
 html[data-accent="signal"] body:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]):not(.admin-page) { background: var(--home-bg); }
 /* primary buttons: signal yellow with ink text */
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]):not(.admin-page) :where(a.button:not(.button-secondary):not(.ghost):not(.button-text-underline), button.button:not(.button-secondary), .home-text-link.is-primary, button.primary) {
-  background:#ffc400 !important; color:#0b1630 !important; -webkit-text-fill-color:#0b1630 !important; border:0 !important; border-radius:999px !important; box-shadow:none !important; font-weight:700;
+  background:linear-gradient(180deg,#dcbc6a,#c3993f) !important; color:#0b1630 !important; -webkit-text-fill-color:#0b1630 !important; border:0 !important; border-radius:999px !important; box-shadow:none !important; font-weight:700;
 }
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]):not(.admin-page) :where(a.button:not(.button-secondary):not(.ghost):not(.button-text-underline), button.button:not(.button-secondary), .home-text-link.is-primary, button.primary):hover { background:#ffd24d !important; }
 html[data-accent="signal"] body:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]):not(.admin-page) :where(.button-secondary, .button.ghost, .home-text-link.is-secondary) { border-radius:999px; background:transparent !important; border:1.5px solid var(--color-border-strong) !important; color:var(--color-text) !important; }
@@ -915,6 +916,19 @@ html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accen
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .resume-header address a::after { content:""; position:absolute; inset:-.8rem -.3rem; }
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cctv-ptz-pad { display:grid !important; grid-template-columns:repeat(3,44px) !important; grid-auto-rows:44px !important; gap:8px !important; justify-content:center; }
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cctv-ptz-pad button { width:44px !important; height:44px !important; min-height:0 !important; min-width:0 !important; padding:0 !important; }
+""")
+
+out.append("""
+/* v13.0.0 — Midnight Sapphire: three colours (sapphire, champagne, teal) on every page except Shop and Leisure */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body{background-image:radial-gradient(60rem 38rem at 8% -6%,rgba(63,95,216,.16),transparent 62%),radial-gradient(52rem 34rem at 96% 4%,rgba(200,162,78,.17),transparent 60%),radial-gradient(46rem 30rem at 50% 108%,rgba(44,156,148,.11),transparent 62%)!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"][data-theme="dark"] body{background-image:radial-gradient(60rem 38rem at 8% -6%,rgba(79,115,255,.24),transparent 62%),radial-gradient(52rem 34rem at 96% 4%,rgba(214,176,92,.15),transparent 60%),radial-gradient(46rem 30rem at 50% 108%,rgba(52,190,180,.12),transparent 62%)!important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(63,95,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(63,95,216,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0,transparent 72%)}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"][data-theme="dark"] body::before{background-image:linear-gradient(rgba(160,180,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,180,255,.05) 1px,transparent 1px)}
+@media (max-width:899px){html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body{background-attachment:scroll!important}}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body :is(.card,.project-card,.review-card,.inner-card,.game-card){box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -22px rgba(20,32,80,.45)}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"][data-theme="dark"] body :is(.card,.project-card,.review-card,.inner-card,.game-card){box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -24px rgba(0,0,0,.7)}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body :is(h1,h2){letter-spacing:-.02em}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent="premium"] body ::selection{background:rgba(200,162,78,.45)}
 """)
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS

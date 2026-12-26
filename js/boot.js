@@ -26,7 +26,7 @@
   try {
     var seg = (location.pathname.split("/")[1] || "home").replace(/\.html$/, "");
     var assigned = seg === "shop" ? "neon" : (seg === "entertainment" || seg === "game") ? "ocean" :
-      /^(home|index|about|portfolio|resume|contact|cics|nisu|legal|privacy|404)$/.test(seg) ? "rose" : "";
+      /^(home|index|about|portfolio|resume|contact|cics|nisu|legal|privacy|404|admin)$/.test(seg) ? "premium" : "";
     if (assigned) root.dataset.accent = assigned;
   } catch (e) {}
   applyMode();
