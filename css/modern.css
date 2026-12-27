@@ -1148,7 +1148,7 @@
 .bfar-capstone-copy .bfar-capstone-lead { color: var(--color-text); font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 650; line-height: 1.45; }
 .bfar-capstone-tags { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.1rem 0 1.25rem; }
 .bfar-capstone-tags span { padding: .48rem .8rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-text); font-size: .82rem; font-weight: 600; }
-.bfar-capstone-copy .bfar-capstone-note { margin: 1rem 0 0; padding: .9rem 1rem; border-left: 3px solid var(--accent, #238ca6); border-radius: 0 .8rem .8rem 0; background: rgba(80, 150, 175, .09); font-size: .88rem; }
+.bfar-capstone-copy .bfar-capstone-note { margin: 1rem 0 0; padding: .9rem 1rem; border: 1px solid var(--color-border); border-radius: .8rem; background: var(--color-surface); font-size: .88rem; }
 .bfar-capstone-mark { position: relative; display: grid; place-items: center; min-height: 250px; isolation: isolate; }
 .bfar-capstone-orbit { position: absolute; border: 1px solid rgba(40, 145, 170, .28); border-radius: 50%; }
 .bfar-orbit-one { width: min(100%, 250px); aspect-ratio: 1; }
@@ -1167,36 +1167,10 @@
 }
 
 
-/* BFAR capstone portfolio contribution details */
-.bfar-process-heading { margin: 1.35rem 0 .45rem; font-size: 1.05rem; }
-.bfar-contribution { margin: 1.1rem 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: 1rem; background: rgba(70,130,160,.06); }
-.bfar-contribution-heading { display:flex; justify-content:space-between; align-items:center; gap:.75rem; font-size:.9rem; }
-.bfar-contribution-heading span { color:var(--color-muted); font-size:.84rem; font-weight:600; text-transform:none; letter-spacing:0; }
-.bfar-contribution-bar { display:flex; overflow:hidden; height:13px; margin:.8rem 0; border-radius:99px; background:var(--color-border); }
-.bfar-contribution-bar span { display:block; height:100%; }
-.bfar-contribution-own { width:45%; background:#168b9c; }
-.bfar-contribution-template { width:15%; background:#e4a34b; }
-.bfar-contribution-ai { width:40%; background:#7771bd; }
-.bfar-contribution-legend { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
-.bfar-contribution-legend span { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; color:var(--color-muted); font-size:.75rem; }
-.bfar-contribution-legend i { width:9px; height:9px; border-radius:50%; }
-.bfar-contribution-legend i.own { background:#168b9c; }
-.bfar-contribution-legend i.template { background:#e4a34b; }
-.bfar-contribution-legend i.ai { background:#7771bd; }
-.bfar-contribution-legend strong { color:var(--color-text); }
-.bfar-contribution p,.bfar-capstone-private-note { margin:.7rem 0 0; color:var(--color-muted); font-size:.78rem; line-height:1.55; }
-@media(max-width:520px){.bfar-contribution-legend{grid-template-columns:1fr;gap:.4rem}.bfar-contribution-heading{align-items:flex-start;flex-direction:column}}
-
-
-/* BFAR capstone contribution breakdown on the portfolio page */
+/* BFAR capstone process and archived-project notes */
 .bfar-process-heading { margin: 1.1rem 0 .65rem; font-size: 1rem; }
-.bfar-capstone-breakdown { display: grid; gap: .4rem; margin: 1rem 0; }
-.bfar-breakdown-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-text); font-size: .84rem; }
-.bfar-breakdown-row strong { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
-.bfar-breakdown-track { height: 7px; overflow: hidden; border-radius: 999px; background: var(--color-border); }
-.bfar-breakdown-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #188da5, #3778db); }
 .bfar-capstone-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; margin-top: 1rem; }
-.case-note { margin-top: .8rem; padding: .75rem .9rem; border-left: 3px solid var(--accent, #238ca6); border-radius: 0 .7rem .7rem 0; background: rgba(80,150,175,.08); color: var(--color-muted); font-size: .86rem; line-height: 1.6; }
+.case-note { margin-top: .8rem; padding: .75rem .9rem; border: 1px solid var(--color-border); border-radius: .7rem; background: var(--color-surface); color: var(--color-muted); font-size: .86rem; line-height: 1.6; }
 @media (max-width: 700px) {
   .bfar-capstone-actions { align-items: flex-start; flex-direction: column; }
   .bfar-breakdown-row { font-size: .78rem; }
@@ -1204,12 +1178,12 @@
 
 
 /* Static portfolio cover for archived projects without a public live URL */
-.project-preview-summary-frame { display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 42%, rgba(56,168,185,.22), transparent 44%), linear-gradient(145deg, #e8f2f4, #cbdce6 55%, #b8cddd); }
+.project-preview-summary-frame { display: grid; place-items: center; overflow: hidden; background: var(--color-raised); }
 .project-preview-summary-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; width: 100%; height: 100%; color: #173444; text-align: center; }
-.project-preview-summary-orbit { position: absolute; width: 68%; aspect-ratio: 1; border: 1px solid rgba(22,112,140,.28); border-radius: 50%; box-shadow: 0 0 0 24px rgba(22,112,140,.045), 0 0 0 52px rgba(22,112,140,.035); }
-.project-preview-summary-mark { position: relative; display: grid; place-items: center; width: 108px; height: 108px; border: 1px solid rgba(22,112,140,.35); border-radius: 30px; background: rgba(255,255,255,.58); box-shadow: 0 18px 42px rgba(20,70,95,.14); font-size: 3rem; font-weight: 850; }
+.project-preview-summary-orbit { display: none; }
+.project-preview-summary-mark { position: relative; display: grid; place-items: center; width: 88px; height: 88px; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); box-shadow: none; color: var(--color-text); font-size: 2.5rem; font-weight: 750; }
 .project-preview-summary-name { position: relative; font-size: clamp(1.2rem, 4vw, 1.8rem); font-weight: 800; letter-spacing: -.04em; }
-.project-preview-summary-label, .project-preview-summary-status { position: relative; font-size: .68rem; font-weight: 750; letter-spacing: .16em; }
+.project-preview-summary-label, .project-preview-summary-status { position: relative; font-size: .84rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .project-preview-summary-status { margin-top: .3rem; color: #416878; }
 
 

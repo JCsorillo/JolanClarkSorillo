@@ -275,11 +275,10 @@ export function createProjectCarousel(container) {
             ${summaryOnly ? `
               <div class="project-preview-frame project-preview-summary-frame" role="img" aria-label="${escapeHtml(title)} project summary; no public live preview">
                 <div class="project-preview-summary-art">
-                  <span class="project-preview-summary-orbit"></span>
                   <span class="project-preview-summary-mark">${escapeHtml(letter)}</span>
                   <span class="project-preview-summary-name">${escapeHtml(title)}</span>
-                  <span class="project-preview-summary-label">ACADEMIC CAPSTONE</span>
-                  <span class="project-preview-summary-status">PRIVATE ARCHIVE, REBUILD PLANNED</span>
+                  <span class="project-preview-summary-label">Academic capstone</span>
+                  <span class="project-preview-summary-status">Private archive; rebuild planned</span>
                 </div>
               </div>` : `
               <a class="project-preview-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} live site">
