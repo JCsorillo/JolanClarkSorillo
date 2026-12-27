@@ -30,12 +30,12 @@ export function createProjectCarousel(container) {
       <div class="project-carousel-track"></div>
     </div>
     <div class="project-carousel-controls">
-      <button class="project-carousel-arrow project-carousel-prev" type="button" aria-label="Previous project">${iconSvg("arrow-up-right", 20)}</button>
+      <button class="project-carousel-arrow project-carousel-prev" type="button" aria-label="Previous project">${iconSvg("chevron-left", 20)}</button>
       <div class="project-carousel-pagination">
         <div class="project-carousel-dots" aria-label="Choose a project"></div>
         <span class="project-carousel-count" aria-hidden="true"></span>
       </div>
-      <button class="project-carousel-arrow project-carousel-next" type="button" aria-label="Next project">${iconSvg("arrow-up-right", 20)}</button>
+      <button class="project-carousel-arrow project-carousel-next" type="button" aria-label="Next project">${iconSvg("chevron-right", 20)}</button>
     </div>
     <div class="project-carousel-info" aria-live="off"></div>
     <p class="project-carousel-announcement visually-hidden" aria-live="polite" aria-atomic="true"></p>`;

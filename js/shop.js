@@ -119,7 +119,7 @@
       '<p class="eyebrow">' + esc(product.category || "Recommendation") + '</p><h2 id="shop-dialog-title">' + esc(product.title) + '</h2>' +
       '<p class="shop-dialog-description">' + esc(product.description || "A product recommendation selected by Jolan.") + '</p>' +
       '<div class="shop-dialog-price"><strong>' + esc(price) + '</strong>' + original + '</div>' + affiliate +
-      (product.link_url ? '<a class="button shop-dialog-visit" href="' + esc(product.link_url) + '" target="_blank" rel="' + (product.is_affiliate ? "sponsored " : "") + 'noopener noreferrer" data-outbound-product="' + esc(product.id) + '">' + esc(product.link_label || "Visit retailer") + ' ↗</a>' : '<p class="shop-no-comments">A retailer link has not been added yet.</p>');
+      (product.link_url ? '<a class="button shop-dialog-visit" href="' + esc(product.link_url) + '" target="_blank" rel="' + (product.is_affiliate ? "sponsored " : "") + 'noopener noreferrer" data-outbound-product="' + esc(product.id) + '">' + esc(product.link_label || "Visit retailer") + '</a>' : '<p class="shop-no-comments">A retailer link has not been added yet.</p>');
     if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
     trackProduct(product.id, "detail_view");
   }
