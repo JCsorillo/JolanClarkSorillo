@@ -14,16 +14,9 @@
   overflow:hidden;
   border:1px solid var(--color-border);
   border-radius:1.25rem;
-  background:linear-gradient(155deg,var(--color-surface),color-mix(in srgb,var(--accent) 3%,var(--color-surface)));
-  box-shadow:0 12px 30px color-mix(in srgb,var(--color-text) 5%,transparent);
+  background:var(--color-surface);
+  box-shadow:none;
   transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
-}
-.home-service-card::before {
-  position:absolute;
-  inset:0 0 auto;
-  height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));
-  content:"";
 }
 .home-service-card:hover,
 .home-service-card:focus-within {

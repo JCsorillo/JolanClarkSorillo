@@ -62,9 +62,9 @@
 }
 
 .project-preview-slide.is-active .project-preview-link {
-  border-color: transparent;
-  background: linear-gradient(135deg, #f5a524, #ef4a8b 52%, #8b5cf6);
-  box-shadow: 0 0.8rem 2.4rem rgba(239, 74, 139, 0.2);
+  border: 2px solid rgba(160, 160, 170, 0.42);
+  background: #101013;
+  box-shadow: none;
 }
 
 .project-preview-frame {
@@ -102,28 +102,13 @@
   display: grid;
   overflow: hidden;
   place-items: center;
-  background:
-    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--color-accent, #398ea6) 15%, transparent), transparent 48%),
-    linear-gradient(155deg, var(--color-surface, #f5f4f6), var(--color-background, #fff) 68%, var(--color-surface, #f5f4f6));
+  background: var(--color-surface, #fff);
   color: var(--color-text, #222);
 }
 
 .project-preview-skeleton::after {
-  position: absolute;
-  inset: -70% -40%;
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.07) 50%, transparent 58%);
-  content: "";
-  animation: project-preview-shimmer 1.8s linear infinite;
-}
-
-.project-preview-skeleton > span {
-  font-size: clamp(4rem, 10vw, 7rem);
-  font-weight: 750;
-  letter-spacing: -0.08em;
-}
-
-@keyframes project-preview-shimmer {
-  to { transform: translateX(50%); }
+  display: none;
+  content: none;
 }
 
 .project-preview-unavailable {
