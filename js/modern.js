@@ -1,9 +1,8 @@
-/* modern.js v4.14.1 — motion + mobile polish. Safe to fail: nothing here is required for content. */
+/* modern.js v4.14.2 — motion + mobile polish. Safe to fail: nothing here is required for content. */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const parallax = !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const doc = document.documentElement;
-  const SPOT = ".glass-card, .card, .skill-card, .inner-card-index, .inner-feature-card, .inner-study-card, .interest-card, .home-gear-card, .store-card, .product-card, .collection-card, .how-ai-step";
 
   /* 1. Scroll progress bar + aurora parallax (one rAF-throttled listener) */
   const bar = document.createElement("div");
@@ -25,31 +24,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   onScroll();
-
-  /* 2. Spotlight that follows the pointer / finger on cards */
-  const mark = (root) => root.querySelectorAll(SPOT).forEach((el) => el.classList.add("mx-spot"));
-  mark(document);
-  new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => {
-    if (n.nodeType !== 1) return;
-    if (n.matches?.(SPOT)) n.classList.add("mx-spot");
-    mark(n);
-  }))).observe(document.body, { childList: true, subtree: true });
-
-  let lit = null;
-  const light = (e) => {
-    const card = e.target.closest?.(".mx-spot");
-    if (lit && lit !== card) lit.classList.remove("mx-lit");
-    lit = card || null;
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--mx-y", `${e.clientY - r.top}px`);
-    card.classList.add("mx-lit");
-  };
-  document.addEventListener("pointermove", light, { passive: true });
-  document.addEventListener("pointerdown", light, { passive: true });
-  document.addEventListener("pointerup", (e) => { if (e.pointerType === "touch" && lit) setTimeout(() => lit && lit.classList.remove("mx-lit"), 500); }, { passive: true });
-  document.addEventListener("pointerleave", () => lit && lit.classList.remove("mx-lit"));
 
   /* 3. Staggered reveal for anything that isn't already a .reveal tile */
   if (!reduce && "IntersectionObserver" in window) {
@@ -131,44 +105,8 @@
   const weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   if (weak) root.classList.add("mx-lite");
 
-  if (!document.querySelector(".mx-bg")) {
-    const bg = document.createElement("div");
-    bg.className = "mx-bg";
-    bg.setAttribute("aria-hidden", "true");
-    bg.innerHTML = '<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i><i class="ribbon"></i><i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i><i class="shape s4"></i>';
-    document.body.prepend(bg);
-  }
+  // The page background stays flat; no injected glow layer.
   document.addEventListener("visibilitychange", () => root.classList.toggle("mx-hidden", document.hidden));
-
-  // Soft cursor glow (mouse only)
-  if (!reduce && window.matchMedia("(hover: hover)").matches) {
-    const glow = document.createElement("div");
-    glow.className = "mx-cursor";
-    glow.setAttribute("aria-hidden", "true");
-    document.body.appendChild(glow);
-    let gx = 0, gy = 0, raf = 0;
-    window.addEventListener("pointermove", (e) => {
-      gx = e.clientX; gy = e.clientY;
-      glow.classList.add("is-on");
-      if (!raf) raf = requestAnimationFrame(() => { glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)"; raf = 0; });
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
-
-    // 3D tilt angles on cards
-    document.addEventListener("pointermove", (e) => {
-      const c = e.target.closest?.(".mx-spot");
-      if (!c) return;
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      c.style.setProperty("--mx-ry", (x * 6).toFixed(2) + "deg");
-      c.style.setProperty("--mx-rx", (-y * 6).toFixed(2) + "deg");
-    }, { passive: true });
-    document.addEventListener("pointerout", (e) => {
-      const c = e.target.closest?.(".mx-spot");
-      if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--mx-rx", "0deg"); c.style.setProperty("--mx-ry", "0deg"); }
-    });
-  }
 
   // Button ripple
   document.addEventListener("pointerdown", (e) => {
