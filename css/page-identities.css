@@ -1402,3 +1402,28 @@ html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data
   background-color:#0A1124 !important;
   background-image:none !important;
 }
+
+
+/* v1.3.0 — use ordinary sentence-case labels in the clock, camera demo and games. */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(.clock-location,.clock-timezone-note,.calendar-timezone,.calendar-eyebrow,.cctv-camera-label,.cctv-demo-badge,.cctv-demo-state,[data-cctv-position],.game-card-index,.game-start-kicker) {
+  font-family:inherit !important;
+  font-size:.84rem !important;
+  font-weight:600 !important;
+  line-height:1.4 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cctv-demo-badge {
+  display:inline !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  color:var(--color-muted) !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .cctv-demo-state {
+  color:var(--color-muted) !important;
+  background:none !important;
+  border:0 !important;
+}
