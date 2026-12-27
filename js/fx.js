@@ -40,24 +40,6 @@ export function initScrollReveals() {
   });
 }
 
-function initPointerAccents() {
-  if (reducedMotion.matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const cards = document.querySelectorAll(
-    ".page-home .skill-card, .page-home .playlist-card, .page-home .interest-card, .page-home .cctv-card, .page-home .home-gear-card",
-  );
-  cards.forEach((card) => {
-    if (card.dataset.motionAccent === "true") return;
-    card.dataset.motionAccent = "true";
-    card.addEventListener("pointermove", (event) => {
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
-      card.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
-      card.classList.add("is-pointer-active");
-    });
-    card.addEventListener("pointerleave", () => card.classList.remove("is-pointer-active"));
-  });
-}
-
 function initHeroMarquee() {
   const hero = document.querySelector(".home-hero");
   const watermark = document.querySelector(".home-hero-watermark");
@@ -225,7 +207,6 @@ export function initMotion() {
   initScrollReveals();
   if (motionInitialized) return;
   motionInitialized = true;
-  initPointerAccents();
   initCctvDemo();
   initHeroMarquee();
 }

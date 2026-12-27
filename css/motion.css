@@ -63,18 +63,6 @@
   transform: translateY(-3px);
 }
 
-.page-home .skill-card.is-pointer-active,
-.page-home .playlist-card.is-pointer-active,
-.page-home .interest-card.is-pointer-active,
-.page-home .cctv-card.is-pointer-active,
-.page-home .home-gear-card.is-pointer-active {
-  background-image: radial-gradient(
-    330px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    color-mix(in srgb, var(--home-text) 8%, transparent),
-    transparent 74%
-  );
-}
-
 .motion-action,
 .page-home .credential-chip,
 .page-home .interest-note,
