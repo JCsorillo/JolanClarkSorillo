@@ -21,7 +21,7 @@
     "contribution": {
       "role": "Front-End Developer & UI Designer",
       "backend": "Back-end development was handled by a teammate.",
-      "processNote": "My retrospective estimate of the front-end development process: approximately 45% original coding, code modifications, and improvements; 15% adapting a downloaded template; and 40% AI assistance. AI assistance mainly came from Blackbox AI and Gemini for troubleshooting, code suggestions, and debugging. These are approximate personal estimates, not measured code authorship statistics."
+      "processNote": "I adapted a downloaded starter template and made substantial front-end code changes and improvements. I used Blackbox AI and Gemini for troubleshooting, code review and suggestions, then evaluated, integrated and tested the changes myself. My teammate handled the back end."
     },
     "previewType": "project-summary-only",
     "previewNotice": "No public live demo. The original project is kept as a private reference; a redesigned version is planned."
