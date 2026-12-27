@@ -158,7 +158,7 @@ function initStaticIcons() {
     const icon = {
       WhatsApp: "whatsapp",
       Viber: "viber",
-      Email: "mail",
+      Email: "gmail",
       Social: "message-circle",
     }[heading.textContent.trim()];
     if (icon) heading.insertAdjacentHTML("afterbegin", iconSvg(icon, 24));

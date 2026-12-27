@@ -335,7 +335,7 @@ const contactCards = [
   {
     id: "gmail",
     name: "Gmail",
-    icon: "mail",
+    icon: "gmail",
     className: "is-gmail",
     detail: `<div class="gmail-compose"><p><span>To:</span> Jolan Clark A. Sorillo</p><p>Remote work inquiry</p><p>Use email for project details, attachments or longer enquiries.</p></div>`,
     link: "mailto:sorillojolanclark@gmail.com?subject=Remote%20work%20inquiry",

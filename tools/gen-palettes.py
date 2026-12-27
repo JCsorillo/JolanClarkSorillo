@@ -961,6 +961,16 @@ html.jcs-boot-done::before,html.jcs-boot-done::after{opacity:0 !important;transi
 @keyframes jcs-skel-pulse{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){html.jcs-booting::after{animation:none}}
 """)
+
+out.append("""
+/* v13.3.0 — Gmail card keeps Google colours: four-colour top line, multicolour logo, red action, colour signature line */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(#contact-section,.home-contact,.contact-stack-mount,.contact-stack) .contact-stack-card.is-gmail::before{display:block !important;content:"" !important;position:absolute !important;inset:0 0 auto 0 !important;height:7px !important;border-radius:1.6rem 1.6rem 0 0 !important;background:linear-gradient(90deg,#ea4335 0 25%,#fbbc05 25% 50%,#34a853 50% 75%,#4285f4 75% 100%) !important;pointer-events:none}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(#contact-section,.home-contact,.contact-stack-mount,.contact-stack) .contact-stack-card.is-gmail .gmail-compose::after{display:block !important;content:"" !important;position:absolute !important;left:.7rem !important;right:.7rem !important;bottom:.3rem !important;height:3px !important;border-radius:99px !important;background:linear-gradient(90deg,#ea4335 0 25%,#fbbc05 25% 50%,#34a853 50% 75%,#4285f4 75% 100%) !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .contact-stack-card.is-gmail .icon-gmail{width:28px !important;height:28px !important;color:initial !important;fill:initial !important;stroke:none !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .contact-stack-card.is-gmail .icon-gmail *{stroke:none !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-action{background:#d93025 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .contact-stack-card.is-gmail .gmail-compose{border-color:#dadce0 !important}
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
