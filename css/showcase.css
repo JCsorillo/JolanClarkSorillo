@@ -747,3 +747,5 @@ html body.page-home .site-footer {
   margin-top: 0 !important;
   border-top: 0 !important;
 }
+
+.project-directory-fallback-card .project-directory-fallback-action { margin-top:auto; color:var(--color-accent); font-size:.9rem; font-style:normal; font-weight:650; }
