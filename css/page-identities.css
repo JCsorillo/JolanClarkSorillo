@@ -1003,3 +1003,84 @@ html body .aurora-background .aurora-blob {
   animation: none !important;
   filter: none !important;
 }
+
+
+/* v1.2.1 — Shop uses two neutral surfaces and one cobalt action colour. */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] {
+  --shop-bg:#F2F4F7; --shop-card:#FFFFFF; --shop-line:#D9E0E9;
+  --shop-ink:#202B3A; --shop-muted:#5F6B7A;
+  --shop-primary:#315FE8; --shop-primary-2:#315FE8;
+  --shop-badge-bg:#E9EDF3; --shop-badge-ink:#344155;
+  --shop-lemon:#E9EDF3; --shop-lavender:#E9EDF3;
+  --accent:#315FE8; --accent-2:#315FE8; --accent-3:#315FE8; --accent-ink:#FFFFFF;
+  --accent-soft:rgb(49 95 232 / .10);
+  --color-accent:#315FE8; --color-link:#244BC0; --color-button-bg:#315FE8;
+  --color-accent-contrast:#FFFFFF; --color-focus:#315FE8;
+  --color-bg:#F2F4F7; --color-surface:#FFFFFF; --color-surface-fallback:#FFFFFF;
+  --color-raised:#E9EDF3; --color-text:#202B3A; --color-muted:#5F6B7A;
+  --color-border:#D9E0E9; --color-border-strong:#B8C3D2;
+  --color-card-top:transparent;
+  --color-nav:rgb(242 244 247 / .96); --color-nav-scrolled:rgb(242 244 247 / .99);
+  --color-footer:#E9EDF3;
+  --home-bg:#F2F4F7; --home-text:#202B3A; --home-muted:#5F6B7A; --home-line:#D9E0E9; --home-card:#FFFFFF;
+  --studio-bg:#F2F4F7; --studio-surface:#FFFFFF; --studio-raised:#E9EDF3;
+  --studio-ink:#202B3A; --studio-muted:#5F6B7A; --studio-line:#D9E0E9; --studio-accent:#315FE8;
+  --studio-accent-soft:rgb(49 95 232 / .10);
+  background-color:#F2F4F7 !important; background-image:none !important; color:#202B3A;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] {
+  --shop-bg:#111827; --shop-card:#1B2636; --shop-line:#344256;
+  --shop-ink:#F1F5F9; --shop-muted:#B6C1D0;
+  --shop-primary:#91AAFF; --shop-primary-2:#91AAFF;
+  --shop-badge-bg:#253247; --shop-badge-ink:#DCE5F2;
+  --shop-lemon:#253247; --shop-lavender:#253247;
+  --accent:#91AAFF; --accent-2:#91AAFF; --accent-3:#91AAFF; --accent-ink:#101827;
+  --accent-soft:rgb(145 170 255 / .14);
+  --color-accent:#91AAFF; --color-link:#B5C5FF; --color-button-bg:#91AAFF;
+  --color-accent-contrast:#101827; --color-focus:#B5C5FF;
+  --color-bg:#111827; --color-surface:#1B2636; --color-surface-fallback:#1B2636;
+  --color-raised:#253247; --color-text:#F1F5F9; --color-muted:#B6C1D0;
+  --color-border:#344256; --color-border-strong:#53647B;
+  --color-nav:rgb(17 24 39 / .96); --color-nav-scrolled:rgb(17 24 39 / .99);
+  --color-footer:#0D1421;
+  --home-bg:#111827; --home-text:#F1F5F9; --home-muted:#B6C1D0; --home-line:#344256; --home-card:#1B2636;
+  --studio-bg:#111827; --studio-surface:#1B2636; --studio-raised:#253247;
+  --studio-ink:#F1F5F9; --studio-muted:#B6C1D0; --studio-line:#344256; --studio-accent:#91AAFF;
+  --studio-accent-soft:rgb(145 170 255 / .14);
+  background-color:#111827 !important; background-image:none !important; color:#F1F5F9;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero {
+  background:#FFFFFF !important; border:1px solid #D9E0E9 !important;
+  box-shadow:none !important; color:#202B3A !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero :is(h1,p,span) { color:#202B3A !important; }
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button {
+  background:#315FE8 !important; border-color:#315FE8 !important; color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button.button-secondary {
+  background:#FFFFFF !important; border-color:#B8C3D2 !important; color:#202B3A !important;
+  -webkit-text-fill-color:#202B3A !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] :is(.shop-product,.shop-faq-item,.shop-catalog-heading,.shop-catalog-grid,.shop-promo,.shop-search) {
+  background:#FFFFFF !important; border-color:#D9E0E9 !important; color:#202B3A;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] :is(.shop-category.is-active,.shop-search-btn,.shop-product .button,.shop-promo .button) {
+  background:#315FE8 !important; border-color:#315FE8 !important; color:#FFFFFF !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero {
+  background:#1B2636 !important; border-color:#344256 !important; color:#F1F5F9 !important; box-shadow:none !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero :is(h1,p,span) { color:#F1F5F9 !important; }
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button,
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] :is(.shop-category.is-active,.shop-search-btn,.shop-product .button,.shop-promo .button) {
+  background:#91AAFF !important; border-color:#91AAFF !important; color:#101827 !important;
+  -webkit-text-fill-color:#101827 !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] .shop-hero .button.button-secondary {
+  background:transparent !important; border-color:#53647B !important; color:#F1F5F9 !important;
+  -webkit-text-fill-color:#F1F5F9 !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] :is(.shop-product,.shop-faq-item,.shop-catalog-heading,.shop-catalog-grid,.shop-promo,.shop-search) {
+  background:#1B2636 !important; border-color:#344256 !important; color:#F1F5F9;
+}
