@@ -832,3 +832,51 @@ html[data-theme="dark"] body{
 .auth-card,.adm-card,.adm-panel,.adm-stat-card{border-color:var(--line);}
 .mark{background:linear-gradient(135deg,var(--accent),var(--accent2));}
 .lamp-admin-display .lamp-direct-meta,.lamp-admin-display .lamp-direct-hint{display:none!important}
+
+/* v7.17.0 — plain admin login artwork; no ambient glows or ornamental rings. */
+html body[data-page="admin"] {
+  background:var(--bg) !important;
+  background-image:none !important;
+}
+html body[data-page="admin"] .auth-art {
+  border:1px solid var(--line) !important;
+  background:var(--panel2) !important;
+  color:var(--text) !important;
+}
+html body[data-page="admin"] .auth-art .mark {
+  background:var(--accent) !important;
+  color:var(--on-accent) !important;
+  border:0 !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+html body[data-page="admin"] .auth-art p {
+  color:var(--muted) !important;
+}
+html body[data-page="admin"] .auth-art .art-chips {
+  gap:.35rem .8rem !important;
+}
+html body[data-page="admin"] .auth-art .art-chips li {
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  color:var(--muted) !important;
+  font-size:.9rem !important;
+  font-weight:500 !important;
+}
+html body[data-page="admin"] :is(.orb,.ring) {
+  display:none !important;
+  background:none !important;
+  box-shadow:none !important;
+  filter:none !important;
+  animation:none !important;
+}
+html body[data-page="admin"] .auth-card .eyebrow,
+html body[data-page="admin"] .adm-group-divider .eyebrow {
+  font-size:.84rem !important;
+  font-weight:600 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
