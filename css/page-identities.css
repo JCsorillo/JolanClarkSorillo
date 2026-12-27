@@ -1159,3 +1159,55 @@ html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stac
 html body .mx-marquee-row span::before {
   content:"•" !important;
 }
+
+
+/* v1.2.6 — simplify cards and labels across public pages without removing useful content. */
+html body :is(.eyebrow,.credential-label,.interest-kicker,.category-tag,.inner-stat-label,.game-start-kicker,.game-card-index,.game-group h4,.dock-city,.document-toc h2,.home-service-index,.home-process-number,.shop-product-body .eyebrow) {
+  text-transform:none !important;
+  letter-spacing:0 !important;
+}
+html body :is(.eyebrow,.credential-label,.interest-kicker,.category-tag,.inner-stat-label,.game-start-kicker,.game-card-index,.shop-product-body .eyebrow) {
+  font-size:.82rem !important;
+}
+html body.page-home .home-service-card {
+  background:var(--color-surface) !important;
+  box-shadow:none !important;
+}
+html body.page-home .home-service-card::before {
+  display:none !important;
+  content:none !important;
+}
+html body.page-home .home-service-card:hover,
+html body.page-home .home-service-card:focus-within {
+  transform:translateY(-2px);
+  border-color:var(--color-border-strong) !important;
+  box-shadow:none !important;
+}
+html body.page-home .home-service-index {
+  color:var(--color-muted) !important;
+  font-size:.82rem !important;
+  font-weight:650 !important;
+}
+html body.page-home .home-process-number {
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  color:var(--color-muted) !important;
+  font-size:.82rem !important;
+  font-weight:650 !important;
+  font-variant-numeric:tabular-nums;
+  place-items:initial !important;
+}
+html body.page-home .home-review-offer {
+  border:1px solid var(--color-border) !important;
+  background:var(--color-surface) !important;
+}
+html body[data-page="shop"] .shop-promo {
+  border:1px solid var(--color-border) !important;
+  border-radius:1rem !important;
+  box-shadow:none !important;
+}
