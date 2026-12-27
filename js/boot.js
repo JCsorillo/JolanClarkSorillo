@@ -45,3 +45,21 @@
     }
   });
 })();
+
+// Layout-shaped skeleton on every load; CSS lives in palettes.css. Removed once the page has loaded (min 450ms so it reads as smooth, 3.5s safety cap).
+(function () {
+  var root = document.documentElement;
+  var seg = (location.pathname.split("/")[1] || "home").replace(/\.html$/, "");
+  if (seg === "admin") return;
+  root.classList.add("jcs-booting");
+  var start = Date.now(), done = false;
+  function finish() {
+    if (done) return; done = true;
+    root.classList.add("jcs-boot-done");
+    setTimeout(function () { root.classList.remove("jcs-booting", "jcs-boot-done"); }, 450);
+  }
+  function whenReady() { setTimeout(finish, Math.max(0, 450 - (Date.now() - start))); }
+  if (document.readyState === "complete") whenReady(); else window.addEventListener("load", whenReady);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { done = false; finish(); } });
+  setTimeout(finish, 3500);
+})();

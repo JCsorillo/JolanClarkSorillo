@@ -184,16 +184,16 @@ pre { max-width: 100%; overflow-x: auto; }
   navigation: auto;
 }
 ::view-transition-old(root) {
-  animation: jcs-page-exit .16s cubic-bezier(.2,.75,.25,1) both;
+  animation: jcs-page-exit .2s cubic-bezier(.2,.75,.25,1) both;
 }
 ::view-transition-new(root) {
-  animation: jcs-page-enter .26s cubic-bezier(.2,.75,.25,1) both;
+  animation: jcs-page-enter .42s cubic-bezier(.2,.75,.25,1) both;
 }
 @keyframes jcs-page-exit {
-  to { opacity: .72; transform: translateY(-3px) scale(.997); }
+  to { opacity: 0; transform: translateY(-8px) scale(.992); }
 }
 @keyframes jcs-page-enter {
-  from { opacity: .72; transform: translateY(7px) scale(.997); }
+  from { opacity: 0; transform: translateY(16px) scale(.996); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {

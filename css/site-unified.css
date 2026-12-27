@@ -2,10 +2,11 @@
    Loaded by css/style.css on every page using the shared site shell.
    One source of truth for the theme reveal, header, FAQ, contact CTA and footer. */
 
+/* Theme switch: circle grows from the toggle. Scoped by a class so page-navigation fades never override it. */
 @supports (view-transition-name: root) {
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) {
-    animation: theme-circle-reveal 680ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  html.is-theme-switching::view-transition-old(root) { animation: none !important; z-index: 1; }
+  html.is-theme-switching::view-transition-new(root) {
+    animation: theme-circle-reveal 720ms cubic-bezier(0.2, 0.75, 0.25, 1) both !important; z-index: 2;
   }
 }
 @keyframes theme-circle-reveal {

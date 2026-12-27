@@ -448,8 +448,10 @@ function initShell() {
     root.style.setProperty("--theme-transition-y", `${originY}px`);
     root.style.setProperty("--theme-transition-radius", `${radius}px`);
     themeTransitionRunning = true;
+    root.classList.add("is-theme-switching");
     const clearTransitionState = () => {
       themeTransitionRunning = false;
+      root.classList.remove("is-theme-switching");
       root.style.removeProperty("--theme-transition-x");
       root.style.removeProperty("--theme-transition-y");
       root.style.removeProperty("--theme-transition-radius");
