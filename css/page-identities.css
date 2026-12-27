@@ -1363,3 +1363,42 @@ html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data
   background-color:#0A1124 !important;
   background-image:none !important;
 }
+
+
+/* v1.2.9 — correct the body-level palette target so accent rules cannot restore ivory. */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  --premium-bg:#F4F6F7 !important;
+  --premium-surface:#FFFFFF !important;
+  --premium-raised:#E9EEF4 !important;
+  --color-bg:#F4F6F7 !important;
+  --color-surface:#FFFFFF !important;
+  --color-surface-fallback:#FFFFFF !important;
+  --color-raised:#E9EEF4 !important;
+  --home-bg:#F4F6F7 !important;
+  --home-card:#FFFFFF !important;
+  --inner-bg:#F4F6F7 !important;
+  --inner-card:#FFFFFF !important;
+  --studio-bg:#F4F6F7 !important;
+  --studio-surface:#FFFFFF !important;
+  --studio-raised:#E9EEF4 !important;
+  background-color:#F4F6F7 !important;
+  background-image:none !important;
+}
+html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
+  --premium-bg:#0A1124 !important;
+  --premium-surface:#121B33 !important;
+  --premium-raised:#1A2544 !important;
+  --color-bg:#0A1124 !important;
+  --color-surface:#121B33 !important;
+  --color-surface-fallback:#121B33 !important;
+  --color-raised:#1A2544 !important;
+  --home-bg:#0A1124 !important;
+  --home-card:#121B33 !important;
+  --inner-bg:#0A1124 !important;
+  --inner-card:#121B33 !important;
+  --studio-bg:#0A1124 !important;
+  --studio-surface:#121B33 !important;
+  --studio-raised:#1A2544 !important;
+  background-color:#0A1124 !important;
+  background-image:none !important;
+}
