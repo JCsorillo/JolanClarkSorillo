@@ -58,7 +58,7 @@ for (const product of products) {
 <title>${safeTitle} | Jolan's Shop</title>
 <meta name="description" content="${safeDescription}">
 <link rel="canonical" href="${safeUrl}">
-<link rel="icon" type="image/svg+xml" href="/img/shop-logo.svg">
+<link rel="icon" type="image/svg+xml" href="/img/shop-logo.svg?v=2.0.0">
 <meta name="theme-color" content="#F2F4F7">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Jolan's Shop">
@@ -101,7 +101,7 @@ footer{padding:0 clamp(16px,4vw,24px) 24px;color:var(--muted);font-size:12px;ove
 </head>
 <body>
 <main>
-<header><img src="/img/shop-logo.svg" alt=""><span>Jolan's Shop</span></header>
+<header><img src="/img/shop-logo.svg?v=2.0.0" alt=""><span>Jolan's Shop</span></header>
 <article>
 <img class="product-image" src="${safeImage}" alt="${safeTitle}" fetchpriority="high">
 <p class="category">${safeCategory}</p>
