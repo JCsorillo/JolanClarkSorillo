@@ -60,7 +60,7 @@
     root.innerHTML = products.map(p => {
       const link = esc(p.link_url || "#");
       const target = p.link_url ? 'target="_blank" rel="' + (p.is_affiliate ? "sponsored " : "") + 'noopener noreferrer"' : "";
-      const photo = '<button class="shop-product-image shop-product-open" type="button" data-open-product="' + esc(p.id) + '" aria-label="View details for ' + esc(p.title) + '">' + (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy">' : '<span class="shop-product-image-empty" aria-hidden="true">✦</span>') + '</button>';
+      const photo = '<button class="shop-product-image shop-product-open" type="button" data-open-product="' + esc(p.id) + '" aria-label="View details for ' + esc(p.title) + '">' + (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="" loading="lazy">' : '<span class="shop-product-image-empty" aria-hidden="true">No photo</span>') + '</button>';
       const salePrice = p.price_php != null && p.price_php !== "" ? Number(p.price_php) : null;
       const originalRaw = p.price_note == null ? "" : String(p.price_note).trim();
       const originalPrice = originalRaw !== "" && Number.isFinite(Number(originalRaw)) ? Number(originalRaw) : null;

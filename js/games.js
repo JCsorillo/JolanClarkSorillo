@@ -1009,7 +1009,7 @@ export function initEntertainmentGames() {
     const movesLabel = panel.querySelector("[data-memory-moves]");
     const live = panel.querySelector("[data-memory-live]");
     const reset = panel.querySelector("[data-memory-reset]");
-    const symbols = ["◆", "●", "▲", "★", "■", "✦"];
+    const symbols = ["◆", "●", "▲", "■", "⬟", "⬢"];
     let cards = [];
     let flipped = [];
     let matched = new Set();
