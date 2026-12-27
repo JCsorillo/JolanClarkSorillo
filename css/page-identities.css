@@ -994,3 +994,12 @@ html[data-theme="dark"] body[data-page="shop"] .shop-hero .button.button-seconda
   background:transparent !important; color:#C7D4FF !important; -webkit-text-fill-color:#C7D4FF !important;
   border-color:#91AAFF !important;
 }
+
+
+/* v1.2.0 — remove ambient aurora/glow artwork on every page. Keep backgrounds flat and content-led. */
+html body .aurora-background,
+html body .aurora-background .aurora-blob {
+  display: none !important;
+  animation: none !important;
+  filter: none !important;
+}
