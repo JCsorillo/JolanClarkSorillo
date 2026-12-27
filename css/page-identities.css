@@ -1140,3 +1140,16 @@ html body .gmail-compose::after {
   display:none !important;
   content:none !important;
 }
+
+
+/* v1.2.4 — enforce the clean Gmail card edge after all page-specific styles. */
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail::before {
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
+html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .gmail-compose::after {
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
