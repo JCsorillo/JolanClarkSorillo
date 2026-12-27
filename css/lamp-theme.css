@@ -146,3 +146,10 @@ html body.page-inner #play{
   justify-content:center!important;text-align:center!important;align-self:center!important
  }
 }
+
+
+/* v1.5.2 — keep the interactive lamp, remove ambient glow and blur effects. */
+.lamp-direct-beam { display:none !important; background:none !important; filter:none !important; }
+.lamp-direct-art { filter:none !important; }
+.lamp-direct-dot { box-shadow:none !important; }
+.lamp-direct-cord-hit:focus-visible { filter:none !important; }
