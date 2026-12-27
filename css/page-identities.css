@@ -737,9 +737,9 @@ html body[data-page="entertainment"] :is(.calendar-month-label,.calendar-timezon
 
 /* Main portfolio and professional pages */
 html body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
-  --premium-bg:#F2F1EA;
-  --premium-surface:#FCFBF7;
-  --premium-raised:#E7E9E1;
+  --premium-bg:#F4F6F7;
+  --premium-surface:#FFFFFF;
+  --premium-raised:#E9EEEF;
   --premium-ink:#172C29;
   --premium-muted:#64736D;
   --premium-line:rgb(31 67 58 / .15);
@@ -750,20 +750,20 @@ html body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):no
   --accent-ink:#FFFFFF; --accent-soft:rgb(36 107 91 / .14);
   --color-accent:#246B5B; --color-link:#185344; --color-button-bg:#246B5B;
   --color-accent-contrast:#FFFFFF; --color-focus:#246B5B;
-  --color-bg:#F2F1EA; --color-surface:#FCFBF7; --color-surface-fallback:#FCFBF7;
-  --color-raised:#E7E9E1; --color-text:#172C29; --color-muted:#64736D;
+  --color-bg:#F4F6F7; --color-surface:#FFFFFF; --color-surface-fallback:#FFFFFF;
+  --color-raised:#E9EEEF; --color-text:#172C29; --color-muted:#64736D;
   --color-border:rgb(31 67 58 / .15); --color-border-strong:rgb(31 67 58 / .27);
   --color-card-top:rgb(255 255 255 / .72);
-  --color-nav:rgb(242 241 234 / .91); --color-nav-scrolled:rgb(242 241 234 / .97);
-  --color-footer:#E5E8DF;
-  --home-bg:#F2F1EA; --home-text:#172C29; --home-muted:#64736D;
-  --home-line:rgb(31 67 58 / .15); --home-card:#FCFBF7;
-  --inner-bg:#F2F1EA; --inner-text:#172C29; --inner-muted:#64736D;
-  --inner-line:rgb(31 67 58 / .15); --inner-card:#FCFBF7;
-  --studio-bg:#F2F1EA; --studio-surface:#FCFBF7; --studio-raised:#E7E9E1;
+  --color-nav:rgb(244 246 247 / .91); --color-nav-scrolled:rgb(244 246 247 / .97);
+  --color-footer:#E6EBEC;
+  --home-bg:#F4F6F7; --home-text:#172C29; --home-muted:#64736D;
+  --home-line:rgb(31 67 58 / .15); --home-card:#FFFFFF;
+  --inner-bg:#F4F6F7; --inner-text:#172C29; --inner-muted:#64736D;
+  --inner-line:rgb(31 67 58 / .15); --inner-card:#FFFFFF;
+  --studio-bg:#F4F6F7; --studio-surface:#FFFFFF; --studio-raised:#E9EEEF;
   --studio-ink:#172C29; --studio-muted:#64736D; --studio-line:rgb(31 67 58 / .15);
   --studio-accent:#246B5B; --studio-accent-soft:rgb(36 107 91 / .13);
-  color:#172C29; background-color:#F2F1EA;
+  color:#172C29; background-color:#F4F6F7;
 }
 html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
   --premium-bg:#101B19; --premium-surface:#192824; --premium-raised:#223630;
@@ -788,40 +788,36 @@ html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="
   --studio-accent:#78B9A3; --studio-accent-soft:rgb(120 185 163 / .16);
   color:#EDF3EF; background-color:#101B19;
 }
-html:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {background:#F2F1EA;}
+html:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {background:#F4F6F7;}
 html[data-theme="dark"]:has(body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"])) {background:#101B19;}
 body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
   background-image:
-    radial-gradient(ellipse 58rem 35rem at 8% -12%,rgb(141 183 165 / .23),transparent 68%),
-    radial-gradient(ellipse 48rem 30rem at 100% 42%,rgb(214 184 117 / .14),transparent 72%),
-    linear-gradient(180deg,#F2F1EA 0%,#F7F6F1 52%,#ECEFE8 100%) !important;
+    linear-gradient(180deg,#F4F6F7 0%,#F8FAFA 52%,#EDF1F2 100%) !important;
   background-attachment:fixed;
 }
 html[data-theme="dark"] body[data-page]:not([data-page="shop"]):not([data-page="entertainment"]):not([data-page="game"]) {
   background-image:
-    radial-gradient(ellipse 58rem 35rem at 8% -12%,rgb(66 135 111 / .22),transparent 68%),
-    radial-gradient(ellipse 48rem 30rem at 100% 42%,rgb(214 184 117 / .08),transparent 72%),
     linear-gradient(180deg,#101B19 0%,#14221E 58%,#0D1715 100%) !important;
 }
 
 /* Shop: elevated editorial storefront — Aubergine / Saffron / Sage */
 html body[data-page="shop"] {
-  --shop-primary:#76502F; --shop-primary-2:#D29A42; --shop-bg:#F5F0E5;
+  --shop-primary:#76502F; --shop-primary-2:#D29A42; --shop-bg:#F6F6F8;
   --shop-card:#FFFCF5; --shop-line:#E5D9C5; --shop-ink:#30271F; --shop-muted:#786B5C;
   --shop-badge-bg:#EEE4D1; --shop-badge-ink:#62452C; --shop-lemon:#D9B66F; --shop-lavender:#A7B69A;
   --accent:#76502F; --accent-2:#D29A42; --accent-3:#A7B69A; --accent-ink:#FFFFFF;
   --accent-soft:rgb(118 80 47 / .14);
   --color-accent:#76502F; --color-link:#654225; --color-button-bg:#76502F;
   --color-accent-contrast:#FFFFFF; --color-focus:#A46C35;
-  --color-bg:#F5F0E5; --color-surface:#FFFCF5; --color-surface-fallback:#FFFCF5;
+  --color-bg:#F6F6F8; --color-surface:#FFFCF5; --color-surface-fallback:#FFFCF5;
   --color-raised:#EEE7D9; --color-text:#30271F; --color-muted:#786B5C;
   --color-border:#E5D9C5; --color-border-strong:#CDBB9D;
   --color-nav:rgb(245 240 229 / .93); --color-nav-scrolled:rgb(245 240 229 / .98);
   --color-footer:#EAE2D2;
-  --home-bg:#F5F0E5; --home-text:#30271F; --home-muted:#786B5C; --home-line:#E5D9C5; --home-card:#FFFCF5;
-  --studio-bg:#F5F0E5; --studio-surface:#FFFCF5; --studio-raised:#EEE7D9;
+  --home-bg:#F6F6F8; --home-text:#30271F; --home-muted:#786B5C; --home-line:#E5D9C5; --home-card:#FFFCF5;
+  --studio-bg:#F6F6F8; --studio-surface:#FFFCF5; --studio-raised:#EEE7D9;
   --studio-ink:#30271F; --studio-muted:#786B5C; --studio-line:#E5D9C5; --studio-accent:#76502F;
-  color:#30271F; background-color:#F5F0E5;
+  color:#30271F; background-color:#F6F6F8;
 }
 html[data-theme="dark"] body[data-page="shop"] {
   --shop-primary:#D7B27A; --shop-primary-2:#E3B85F; --shop-bg:#211C18;
@@ -841,14 +837,14 @@ html[data-theme="dark"] body[data-page="shop"] {
   --studio-ink:#F6F0E7; --studio-muted:#C1B3A1; --studio-line:#4B3D30; --studio-accent:#D7B27A;
   color:#F6F0E7; background-color:#211C18;
 }
-html:has(body[data-page="shop"]){background:#F5F0E5;}
+html:has(body[data-page="shop"]){background:#F6F6F8;}
 html[data-theme="dark"]:has(body[data-page="shop"]){background:#211C18;}
 body[data-page="shop"]{
-  background-image:radial-gradient(ellipse 52rem 32rem at 92% -8%,rgb(167 182 154 / .25),transparent 68%),radial-gradient(ellipse 42rem 30rem at 0% 48%,rgb(210 154 66 / .12),transparent 70%),linear-gradient(180deg,#F5F0E5,#FAF7F0 55%,#EFE8DA) !important;
+  background-image:linear-gradient(180deg,#F6F6F8,#FAF7F0 55%,#EFE8DA) !important;
   background-attachment:fixed;
 }
 html[data-theme="dark"] body[data-page="shop"]{
-  background-image:radial-gradient(ellipse 52rem 32rem at 92% -8%,rgb(158 175 145 / .16),transparent 68%),radial-gradient(ellipse 42rem 30rem at 0% 48%,rgb(227 184 95 / .09),transparent 70%),linear-gradient(180deg,#211C18,#29221C 60%,#1A1612) !important;
+  background-image:linear-gradient(180deg,#211C18,#29221C 60%,#1A1612) !important;
 }
 /* Stronger storefront hero and buttons, without changing product content or layout. */
 body[data-page="shop"] .shop-hero{background:linear-gradient(118deg,#E8DCC5 0%,#F1E7D5 58%,#DCE4D5 100%) !important;color:#30271F !important;border:1px solid #D9C9AC !important;box-shadow:0 18px 48px rgb(72 54 34 / .12) !important;}
@@ -878,7 +874,7 @@ html body:is([data-page="entertainment"],[data-page="game"]) {
   --color-nav:rgb(234 242 241 / .93); --color-nav-scrolled:rgb(234 242 241 / .98); --color-footer:#DDEAE7;
   --home-bg:#EAF2F1; --home-text:#17343A; --home-muted:#5E7779; --home-line:rgb(23 72 76 / .16); --home-card:#F9FCFB;
   background-color:#EAF2F1 !important; color:#17343A;
-  background-image:radial-gradient(ellipse 56rem 34rem at 90% -10%,rgb(105 189 181 / .25),transparent 68%),radial-gradient(ellipse 44rem 28rem at 0% 50%,rgb(240 138 114 / .12),transparent 70%),linear-gradient(180deg,#EAF2F1,#F5F9F7 55%,#E2EEEA) !important;
+  background-image:linear-gradient(180deg,#EAF2F1,#F5F9F7 55%,#E2EEEA) !important;
   background-attachment:fixed;
 }
 html[data-theme="dark"] body:is([data-page="entertainment"],[data-page="game"]) {
@@ -895,7 +891,7 @@ html[data-theme="dark"] body:is([data-page="entertainment"],[data-page="game"]) 
   --color-nav:rgb(13 32 38 / .93); --color-nav-scrolled:rgb(13 32 38 / .98); --color-footer:#08171B;
   --home-bg:#0D2026; --home-text:#ECF5F2; --home-muted:#A8C2BD; --home-line:rgb(206 231 224 / .15); --home-card:#173139;
   background-color:#0D2026 !important;
-  background-image:radial-gradient(ellipse 56rem 34rem at 90% -10%,rgb(49 155 148 / .2),transparent 68%),radial-gradient(ellipse 44rem 28rem at 0% 50%,rgb(243 154 130 / .08),transparent 70%),linear-gradient(180deg,#0D2026,#11282F 58%,#09191E) !important;
+  background-image:linear-gradient(180deg,#0D2026,#11282F 58%,#09191E) !important;
 }
 html:has(body:is([data-page="entertainment"],[data-page="game"])){background:#EAF2F1;}
 html[data-theme="dark"]:has(body:is([data-page="entertainment"],[data-page="game"])){background:#0D2026;}
@@ -935,7 +931,6 @@ html body[data-page="shop"]{
   background-color:#F2F4F7 !important;
   color:#202B3A;
   background-image:
-    radial-gradient(ellipse 58rem 34rem at 92% -10%,rgb(49 95 232 / .09),transparent 68%),
     linear-gradient(180deg,#F2F4F7 0%,#F7F8FA 58%,#EEF1F5 100%) !important;
   background-attachment:fixed;
 }
@@ -959,7 +954,6 @@ html[data-theme="dark"] body[data-page="shop"]{
   --studio-ink:#F1F5FB; --studio-muted:#AAB6C8; --studio-line:#344155; --studio-accent:#91AAFF;
   background-color:#111827 !important;
   background-image:
-    radial-gradient(ellipse 58rem 34rem at 92% -10%,rgb(91 125 235 / .14),transparent 68%),
     linear-gradient(180deg,#111827 0%,#172235 58%,#0D1422 100%) !important;
 }
 html:has(body[data-page="shop"]){background:#F2F4F7 !important;}
