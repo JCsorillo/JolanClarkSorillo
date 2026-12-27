@@ -1084,3 +1084,25 @@ html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data
 html[data-theme="dark"][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] :is(.shop-product,.shop-faq-item,.shop-catalog-heading,.shop-catalog-grid,.shop-promo,.shop-search) {
   background:#1B2636 !important; border-color:#344256 !important; color:#F1F5F9;
 }
+
+
+/* v1.2.2 — flatten modern.css ambient radials and standardize small page labels. */
+html[data-accent] body[data-page] {
+  background-image:none !important;
+  background-color:var(--color-bg) !important;
+}
+html body :is(.document-toc h2,.dock-city,.game-group h4) {
+  text-transform:none !important;
+  letter-spacing:0 !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body[data-page="shop"] :is(.shop-section-kicker h2,.shop-catalog-heading h2) {
+  text-transform:none !important;
+  letter-spacing:0 !important;
+  font-size:clamp(1.2rem,2vw,1.45rem) !important;
+  color:var(--color-text) !important;
+}
+html body.page-home .home-hero-meta i {
+  background:var(--color-accent) !important;
+  box-shadow:none !important;
+  animation:none !important;
+}
