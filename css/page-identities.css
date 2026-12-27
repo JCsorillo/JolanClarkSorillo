@@ -1153,3 +1153,9 @@ html body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stac
   content:none !important;
   background:none !important;
 }
+
+
+/* v1.2.5 — ensure legacy marquee styles use a simple dot, not sparkle glyphs. */
+html body .mx-marquee-row span::before {
+  content:"•" !important;
+}
