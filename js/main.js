@@ -894,7 +894,7 @@ async function loadDynamicProductsGrid() {
         ? `<button class="button button-secondary demo-launch" type="button" data-demo-id="${escapeHtml(item.id)}" aria-controls="demo-modal">${escapeHtml(item.linkText || "Launch Demo")}</button>`
         : (item.linkUrl && /^https?:\/\//i.test(String(item.linkUrl))
             ? `<a class="button button-secondary" href="${escapeHtml(item.linkUrl)}" target="_blank" rel="${isAffiliate ? 'sponsored ' : ''}noopener noreferrer">${escapeHtml(item.linkText || "View")}</a>`
-            : `<span class="button button-secondary button-disabled">${iconSvg("arrow-up-right", 20)} ${escapeHtml(item.linkText || "View")}</span>`
+            : `<span class="button button-secondary button-disabled">${escapeHtml(item.linkText || "View")}</span>`
           );
 
       return `
