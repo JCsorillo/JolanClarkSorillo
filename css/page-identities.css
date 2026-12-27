@@ -1211,3 +1211,116 @@ html body[data-page="shop"] .shop-promo {
   border-radius:1rem !important;
   box-shadow:none !important;
 }
+
+
+/* v1.2.7 — remove the remaining ambient template effects and normalize metadata. */
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .mx-bg,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .mx-cursor {
+  display:none !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  animation:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .mx-spot::after,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .mx-ring::before,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .how-ai-step::after,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .dream-bike-stage::before {
+  display:none !important;
+  content:none !important;
+  background:none !important;
+  box-shadow:none !important;
+  filter:none !important;
+  animation:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .vc-dot {
+  background:var(--color-muted) !important;
+  box-shadow:none !important;
+  animation:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .dream-list li::before {
+  content:"–" !important;
+  color:var(--color-muted) !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .mx-tile small {
+  display:block !important;
+  font-family:inherit !important;
+  font-size:.84rem !important;
+  font-weight:600 !important;
+  line-height:1.4 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(.case-tag,.case-card dt,.bfar-emblem-sub,.bfar-capstone-year,.project-preview-summary-label,.project-preview-summary-status,.bfar-contribution-heading span) {
+  font-family:inherit !important;
+  font-size:.84rem !important;
+  font-weight:600 !important;
+  line-height:1.4 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .case-card {
+  background:var(--color-surface) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  box-shadow:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(.case-note,.bfar-capstone-note,.portfolio-intro-note) {
+  border:1px solid var(--color-border) !important;
+  border-left:1px solid var(--color-border) !important;
+  border-radius:.9rem !important;
+  background:var(--color-surface) !important;
+  box-shadow:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .dream-bike {
+  background:var(--color-surface) !important;
+  border:1px solid var(--color-border) !important;
+  box-shadow:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .dream-bike-stage img {
+  animation:none !important;
+  filter:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .project-preview-summary-frame {
+  background:var(--color-raised) !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .project-preview-summary-orbit {
+  display:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .project-preview-summary-mark {
+  border:1px solid var(--color-border) !important;
+  border-radius:1rem !important;
+  background:var(--color-surface) !important;
+  box-shadow:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .project-preview-summary-label,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .project-preview-summary-status {
+  font-size:.84rem !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .bfar-capstone-orbit {
+  display:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .bfar-capstone-emblem {
+  border:1px solid var(--color-border) !important;
+  border-radius:1rem !important;
+  background:var(--color-surface) !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(.bfar-emblem-label,.bfar-emblem-sub,.bfar-capstone-year) {
+  letter-spacing:0 !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .bfar-contribution,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .bfar-capstone-breakdown {
+  display:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .home-hero-copy > *,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .hero-chips li,
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .home-hero-portrait {
+  animation:none !important;
+  filter:none !important;
+}
+html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .home-hero-portrait {
+  transform:none !important;
+}
