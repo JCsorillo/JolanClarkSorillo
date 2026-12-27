@@ -1106,3 +1106,37 @@ html body.page-home .home-hero-meta i {
   box-shadow:none !important;
   animation:none !important;
 }
+
+
+/* v1.2.3 — remove remaining glow/spotlight effects and small uppercase storefront labels. */
+html body :is(.glass-card,.project-card,.skill-card,.hero-tile)::before {
+  display:none !important;
+  background:none !important;
+  opacity:0 !important;
+}
+html body .cursor-glow,
+html body .mx-cursor {
+  display:none !important;
+  opacity:0 !important;
+  filter:none !important;
+}
+html body[data-page="shop"] .shop-product-body .eyebrow {
+  font-size:.82rem !important;
+  font-weight:600 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+html body :is(.contact-stack-card.is-gmail,.gmail-compose)::before,
+html body .gmail-compose::after {
+  background:none !important;
+  border-top:0 !important;
+  box-shadow:none !important;
+}
+html body .contact-stack-card.is-gmail::before {
+  display:none !important;
+  content:none !important;
+}
+html body .gmail-compose::after {
+  display:none !important;
+  content:none !important;
+}
