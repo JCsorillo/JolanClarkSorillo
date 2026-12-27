@@ -1488,3 +1488,16 @@ html body[data-page="resume"] #resume-print .resume-section h2 {
   letter-spacing:0 !important;
   text-transform:none !important;
 }
+
+
+/* v1.4.1 — use readable sentence-case labels throughout the interface. */
+html body :is(.game-status-row>div span,.game-personal-best span,.accent-bar-label,.bfar-contribution-heading span) {
+  font-size:.84rem !important;
+  font-weight:600 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+html body :is(.eyebrow,.home-hero-name)::before {
+  display:none !important;
+  content:none !important;
+}

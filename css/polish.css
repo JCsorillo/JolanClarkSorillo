@@ -74,15 +74,13 @@ textarea:focus-visible, select:focus-visible {
   margin-bottom: 1.1rem;
   color: var(--color-muted);
   font-size: .88rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .page-home .home-hero-name::before {
-  width: 1.8rem;
-  height: 2px;
-  background: var(--accent);
-  content: "";
+  display: none;
+  content: none;
 }
 .page-home .home-hero h1 {
   max-width: 10ch;

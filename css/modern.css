@@ -59,12 +59,8 @@
     gap: 0.55rem;
   }
   .eyebrow::before {
-    content: "";
-    width: 1.6rem;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    font-size: 0;
+    display: none;
+    content: none;
   }
 
   /* ---------- 3. Cards: border, surface, depth, gaps ---------- */
@@ -1175,7 +1171,7 @@
 .bfar-process-heading { margin: 1.35rem 0 .45rem; font-size: 1.05rem; }
 .bfar-contribution { margin: 1.1rem 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: 1rem; background: rgba(70,130,160,.06); }
 .bfar-contribution-heading { display:flex; justify-content:space-between; align-items:center; gap:.75rem; font-size:.9rem; }
-.bfar-contribution-heading span { color:var(--color-muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; }
+.bfar-contribution-heading span { color:var(--color-muted); font-size:.84rem; font-weight:600; text-transform:none; letter-spacing:0; }
 .bfar-contribution-bar { display:flex; overflow:hidden; height:13px; margin:.8rem 0; border-radius:99px; background:var(--color-border); }
 .bfar-contribution-bar span { display:block; height:100%; }
 .bfar-contribution-own { width:45%; background:#168b9c; }
