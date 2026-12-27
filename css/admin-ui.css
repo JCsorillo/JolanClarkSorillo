@@ -880,3 +880,6 @@ html body[data-page="admin"] .adm-group-divider .eyebrow {
   letter-spacing:0 !important;
   text-transform:none !important;
 }
+.lamp-admin-display .lamp-direct-art{filter:none!important}.lamp-admin-display .lamp-direct-beam{display:none!important}
+.lamp-direct.lamp-admin-display{top:38%!important}.secure i{background:var(--accent)!important;box-shadow:none!important;animation:none!important}
+html body .lamp-direct.lamp-admin-display{top:34%!important}
