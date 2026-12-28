@@ -494,7 +494,7 @@ function initQuickNavigation() {
   floatingNav.dataset.quickNavigation = "";
   floatingNav.innerHTML = `
     <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top" title="Back to top">
-      <span aria-hidden="true">↑</span>
+      <svg class="icon icon-20" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-up"></use></svg>
     </button>
     ${isHomePage ? renderQuickNavigation() : ""}`;
   document.body.append(floatingNav);
