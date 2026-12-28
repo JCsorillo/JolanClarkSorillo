@@ -43,6 +43,9 @@ import { shareLink } from "./share.js?v=5.8.0";
 
   /* ---- Shared review form and approved-review wall on applicable pages ---- */
   const reviews = () => {
+    // The Shop has its own shopper-review table, form and moderation flow.
+    // Never render portfolio/client testimonials on the storefront, even if legacy markup is present.
+    if (document.body?.dataset.page === "shop") return;
     const roots = document.querySelectorAll("[data-reviews]");
     if (!roots.length) return;
     const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
