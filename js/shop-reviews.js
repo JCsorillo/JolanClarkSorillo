@@ -1,5 +1,7 @@
-/* Shop reviews v1.0.0 — shopper feedback only; never reads public.reviews. */
+/* Shop reviews v1.1.0 — shopper feedback only; never reads public.reviews. */
+// This module is deliberately restricted to the storefront's independent review section.
 (() => {
+ if(document.body?.dataset.page!=="shop")return;
  const root=document.querySelector("[data-shop-reviews]");if(!root)return;
  const API="https://gngthfsnqsjynribsbsv.supabase.co/functions/v1/admin-console",KEY="sb_publishable_pZSQzOHXAmMvZu9GidcdMw_eQvD-u1p";
  const request=async body=>{const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify(body),cache:"no-store"});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Shop reviews are temporarily unavailable.");return data;};
