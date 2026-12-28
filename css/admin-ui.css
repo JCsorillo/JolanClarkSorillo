@@ -10,7 +10,8 @@ html[data-accent="indigo"]  { --accent-2: #9333ea; }
 html[data-accent="emerald"] { --accent-2: #0284c7; }
 html[data-accent="orange"]  { --accent-2: #dc2626; }
 html[data-accent="crimson"] { --accent-2: #ea580c; }
-html[data-accent="mono"]    { --accent-2: #52525b; }
+html[data-accent="mono"]    { --accent-2: #536DF5; }
+html[data-accent="mono"][data-theme="dark"] { --accent-2: #91A4FF; }
 html[data-accent="navy"][data-theme="dark"]    { --accent-2: #818cf8; }
 html[data-accent="indigo"][data-theme="dark"]  { --accent-2: #c084fc; }
 html[data-accent="emerald"][data-theme="dark"] { --accent-2: #38bdf8; }

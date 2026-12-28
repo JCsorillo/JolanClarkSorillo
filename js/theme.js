@@ -1,7 +1,7 @@
 /* theme.js v4.5.3 — homepage hero lamp; tap on mobile, pull on desktop. */
 (() => {
 "use strict";
-const PALETTES=[["signal","Ink & Signal","#1f4fe0"],["forest","Forest Green","#0a7753"],["aurora","Cool Blue","#3b82f6"],["neon","Violet","#8b5cf6"],["rose","Rose","#f43f5e"],["mono","Black & White","#171717"]]
+const PALETTES=[["signal","Ink & Signal","#1f4fe0"],["forest","Forest Green","#0a7753"],["aurora","Cool Blue","#3b82f6"],["neon","Violet","#8b5cf6"],["rose","Rose","#f43f5e"],["mono","Black & White + Periwinkle","#536DF5"]]
 const KEY="jcs_accent2",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
 const AUTO="signal";
