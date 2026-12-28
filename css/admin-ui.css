@@ -1119,3 +1119,14 @@ html body[data-page="admin"] .own-tools-card {
     padding:.75rem;
   }
 }
+/* Dedicated moderation queue for customer/shopper reviews. */
+html body:has(#adm-app) .adm-shop-reviews { margin-top:1.5rem; padding-top:1.4rem; border-top:1px solid var(--line); }
+html body:has(#adm-app) .adm-shop-reviews-head { display:flex; align-items:end; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+html body:has(#adm-app) .adm-shop-reviews-head h3 { margin:.2rem 0; }
+html body:has(#adm-app) .adm-shop-reviews-head p { margin:.3rem 0 0; color:var(--muted); }
+html body:has(#adm-app) .adm-shop-review-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+html body:has(#adm-app) .adm-shop-review { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:.85rem; background:var(--panel); }
+html body:has(#adm-app) .adm-shop-review-top { display:flex; justify-content:space-between; align-items:center; gap:.75rem; flex-wrap:wrap; }
+html body:has(#adm-app) .adm-shop-review-rating { margin:.5rem 0; color:var(--accent); font-weight:700; }
+html body:has(#adm-app) .adm-shop-review p { margin:.5rem 0; overflow-wrap:anywhere; }
+@media(max-width:700px) { html body:has(#adm-app) .adm-shop-review-list { grid-template-columns:1fr; } }

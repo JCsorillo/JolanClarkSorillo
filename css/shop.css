@@ -175,3 +175,28 @@
 .shop-dialog-original{color:var(--color-muted)}
 .shop-dialog-visit{display:flex;justify-content:center;width:100%;margin-top:1rem}
 @media(prefers-reduced-motion:reduce){.shop-product-dialog{scroll-behavior:auto}}
+/* Shop reviews v1.0.0 — shopper-only review stream, separate from portfolio testimonials. */
+html body[data-page="shop"] .shop-reviews-section { display:grid; gap:1.5rem; }
+html body[data-page="shop"] .shop-reviews-head { display:flex; align-items:end; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+html body[data-page="shop"] .shop-reviews-head h2 { margin:.25rem 0 .5rem; }
+html body[data-page="shop"] .shop-reviews-head p { max-width:48rem; }
+html body[data-page="shop"] .shop-review-summary { margin:0; color:var(--muted); font-weight:600; }
+html body[data-page="shop"] .shop-review-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; align-items:start; }
+html body[data-page="shop"] .shop-review-card { min-width:0; }
+html body[data-page="shop"] .shop-review-product { display:block; margin:.35rem 0; color:var(--accent); font-weight:650; }
+html body[data-page="shop"] .shop-review-empty { grid-column:1/-1; padding:1.2rem; border:1px dashed var(--color-border,var(--line)); border-radius:1rem; color:var(--muted); }
+html body[data-page="shop"] .shop-review-form-wrap { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(1.2rem,3vw,2.5rem); padding:clamp(1.2rem,3vw,2rem); border-radius:1.1rem; background:var(--color-surface,var(--panel)); }
+html body[data-page="shop"] .shop-review-form-wrap h3 { margin-top:0; }
+html body[data-page="shop"] .shop-review-form { display:grid; gap:.85rem; min-width:0; }
+html body[data-page="shop"] .shop-review-form label { display:grid; gap:.35rem; color:var(--text); font-weight:600; }
+html body[data-page="shop"] .shop-review-form input:not([type=radio]),html body[data-page="shop"] .shop-review-form textarea { width:100%; min-width:0; padding:.75rem .85rem; border:1px solid var(--line); border-radius:.65rem; background:var(--bg); color:var(--text); }
+html body[data-page="shop"] .shop-review-rating { border:0; padding:0; margin:0; }
+html body[data-page="shop"] .shop-rating-stars { display:flex; flex-direction:row-reverse; justify-content:flex-end; gap:.25rem; }
+html body[data-page="shop"] .shop-rating-stars input { position:absolute; opacity:0; pointer-events:none; }
+html body[data-page="shop"] .shop-rating-stars label { display:block; cursor:pointer; color:var(--muted); font-size:1.65rem; line-height:1.2; }
+html body[data-page="shop"] .shop-rating-stars label:hover,html body[data-page="shop"] .shop-rating-stars label:hover~label,html body[data-page="shop"] .shop-rating-stars input:checked~label { color:#E7B83E; }
+html body[data-page="shop"] .shop-rating-stars input:focus-visible+label { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+html body[data-page="shop"] .shop-review-honeypot { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip-path:inset(50%)!important; }
+html body[data-page="shop"] .shop-review-status { min-height:1.3em; margin:0; color:var(--muted); }
+@media(max-width:760px) { html body[data-page="shop"] .shop-review-list { grid-template-columns:repeat(2,minmax(0,1fr)); } html body[data-page="shop"] .shop-review-form-wrap { grid-template-columns:1fr; } }
+@media(max-width:520px) { html body[data-page="shop"] .shop-review-list { grid-template-columns:1fr; } }
