@@ -1292,7 +1292,7 @@ const runModule = () => {
   });
   import("./lights.js?v=1.0.0").catch(() => {});
   import("./flair.js?v=1.1.0").catch(() => {});
-  import("./theme.js?v=11.0.0").catch((error) => {
+  import("./theme.js?v=11.1.0").catch((error) => {
     console.error("Could not load the color palette switcher.", error);
   });
 };
