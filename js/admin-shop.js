@@ -142,6 +142,33 @@
       applyShopFilters(items);
     }
     refreshShop = load;
+    const shopReviewRoot = $("adm-shop-review-list");
+    const shopReviewFilter = $("adm-shop-review-filter");
+    const loadShopReviews = async () => {
+      if (!shopReviewRoot) return;
+      shopReviewRoot.replaceChildren(node("p","adm-meta","Loading shopper reviews…"));
+      try {
+        const data = await rpc({ action:"shop-review-admin-list" });
+        const rows = data.reviews || [], filter = shopReviewFilter?.value || "pending";
+        const shown = rows.filter(r => filter === "all" || (filter === "approved" ? r.approved : !r.approved));
+        shopReviewRoot.replaceChildren();
+        if (!shown.length) { shopReviewRoot.append(node("p","adm-meta",filter === "pending" ? "No shopper reviews waiting for approval." : "No shopper reviews in this view yet.")); return; }
+        shown.forEach(review => {
+          const card=node("article","adm-shop-review"),head=node("div","adm-shop-review-top");
+          head.append(node("strong","",review.name),node("span","adm-meta",when(review.created_at)));
+          card.append(head,node("div","adm-shop-review-rating","★".repeat(Number(review.rating))+"☆".repeat(5-Number(review.rating))+" · "+review.rating+"/5"));
+          card.append(node("small","adm-meta",review.product_title?"Product: "+review.product_title:"General shop experience"),node("p","",review.message));
+          const actions=node("div","adm-btns"),toggle=node("button","",review.approved?"Hide":"Approve");
+          toggle.type="button";
+          toggle.onclick=async()=>{toggle.disabled=true;try{await rpc({action:"shop-review-moderate",id:review.id,reviewAction:review.approved?"hide":"approve"});await loadShopReviews();say(review.approved?"Shopper review hidden.":"Shopper review approved.",true);}catch(e){say(e.message);toggle.disabled=false;}};
+          const remove=node("button","del","Delete");remove.type="button";
+          remove.onclick=async()=>{if(!await ask(confirmAction,"Delete shopper review?","This permanently deletes "+review.name+"'s shop review. It will not affect portfolio/client reviews."))return;try{await rpc({action:"shop-review-moderate",id:review.id,reviewAction:"delete"});await loadShopReviews();say("Shopper review deleted.",true);}catch(e){say(e.message);}};
+          actions.append(toggle,remove);card.append(actions);shopReviewRoot.append(card);
+        });
+      } catch(error) { shopReviewRoot.replaceChildren(node("p","adm-meta",error.message)); }
+    };
+    shopReviewFilter?.addEventListener("change",loadShopReviews);
+    await loadShopReviews();
     categorySelect().addEventListener("change", () => {
       const custom = categorySelect().value === "__custom__";
       $("adm-product-category-custom-wrap").hidden = !custom;
