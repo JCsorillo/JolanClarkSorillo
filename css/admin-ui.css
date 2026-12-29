@@ -1130,3 +1130,20 @@ html body:has(#adm-app) .adm-shop-review-top { display:flex; justify-content:spa
 html body:has(#adm-app) .adm-shop-review-rating { margin:.5rem 0; color:var(--accent); font-weight:700; }
 html body:has(#adm-app) .adm-shop-review p { margin:.5rem 0; overflow-wrap:anywhere; }
 @media(max-width:700px) { html body:has(#adm-app) .adm-shop-review-list { grid-template-columns:1fr; } }
+
+/* v7.17.0 bento overview: cards stretch to equal height and fill their space */
+.dash{align-items:stretch}
+.dash>.card{display:flex;flex-direction:column}
+.dash>.card .linechart{flex:1 1 auto;min-height:15rem}
+.dash>.card .donut-wrap{flex:1 1 auto;align-content:space-evenly;gap:1.2rem}
+.adm-donut{width:clamp(150px,60%,200px);height:auto;aspect-ratio:1}
+.adm-dlist{gap:0}
+.adm-dlist div{padding:.7rem 0}
+.adm-dlist div:first-child{padding-top:.7rem;border-top:1px solid var(--line)}
+.own-tools-card{padding:.8rem 1rem;display:flex;align-items:center}
+.own-tools-card .own-tools-label{align-items:center;width:100%}
+.own-tools-card .own-tools-label small,.own-tools-card .own-tools-label span+span{font-size:.82rem}
+@media(min-width:900px){
+ #adm-sec-overview .tiles{margin-bottom:1rem}
+ #adm-sec-overview .dash{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+}

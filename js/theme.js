@@ -6,8 +6,8 @@ const KEY="jcs_accent2",valid=v=>PALETTES.some(([id])=>id===v);
 const seg=(location.pathname.split("/")[1]||"").replace(/\.html$/,"");
 const AUTO="signal";
 const PAGE_PRESETS={
- home:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},about:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},portfolio:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},resume:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},contact:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},cics:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},nisu:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},legal:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},privacy:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},404:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},
- admin:{id:"premium",name:"Midnight Sapphire",color:"#3F5FD8"},
+ home:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},about:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},portfolio:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},resume:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},contact:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},cics:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},nisu:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},legal:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},privacy:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},404:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},
+ admin:{id:"premium",name:"Mono Indigo",color:"#4F46E5"},
  shop:{id:"neon",name:"Lemon Yellow + Electric Lavender",color:"#6D35C8"},
  entertainment:{id:"ocean",name:"Deep Sea Blue + Foam White",color:"#0D5274"},game:{id:"ocean",name:"Deep Sea Blue + Foam White",color:"#0D5274"}
 };
