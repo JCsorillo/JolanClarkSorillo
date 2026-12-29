@@ -887,14 +887,14 @@ html body .lamp-direct.lamp-admin-display{top:34%!important}
 
 /* Admin console v3.0.0 — graphite dashboard with one high-visibility accent. */
 :root {
-  --bg:#F3F4F6;
+  --bg:#F2F2F1;
   --panel:#FFFFFF;
-  --panel2:#EAECF1;
-  --text:#161A22;
-  --muted:#626A79;
+  --panel2:#E7E7E5;
+  --text:#141416;
+  --muted:#62625C;
   --line:rgb(22 27 36 / .12);
-  --accent:#536DF5;
-  --accent2:#536DF5;
+  --accent:#4F46E5;
+  --accent2:#4F46E5;
   --on-accent:#FFFFFF;
   --ok:#15803D;
   --warn:#B45309;
@@ -902,15 +902,15 @@ html body .lamp-direct.lamp-admin-display{top:34%!important}
   --shadow:0 8px 24px rgb(16 24 40 / .055);
 }
 html[data-theme="dark"] {
-  --bg:#0B1020;
-  --panel:#111A2D;
-  --panel2:#18233B;
-  --text:#F5F7FF;
-  --muted:#A7B2C8;
-  --line:rgb(232 238 255 / .12);
-  --accent:#91A4FF;
-  --accent2:#91A4FF;
-  --on-accent:#0B1020;
+  --bg:#0B0B0D;
+  --panel:#141417;
+  --panel2:#1D1D21;
+  --text:#F4F3F1;
+  --muted:#A09E99;
+  --line:rgb(244 243 241 / .12);
+  --accent:#818CF8;
+  --accent2:#818CF8;
+  --on-accent:#0B0B0D;
   --ok:#4ADE80;
   --warn:#FBBF24;
   --bad:#FB7185;

@@ -989,6 +989,15 @@ html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accen
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body :is(#contact-section,.home-contact,.contact-stack-mount) .contact-stack-card.is-gmail .contact-stack-card-action{background:#d93025 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 html[data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent][data-accent] body .contact-stack-card.is-gmail .gmail-compose{border-color:#dadce0 !important}
 """)
+out.append("""
+/* v13.6.0 bento: masonry flow so uneven cards leave no empty gaps */
+@media (min-width:700px){
+.dream-grid,.inner-feature-grid{display:block !important;column-count:2;column-gap:1rem}
+.inner-feature-grid{column-count:3}
+.dream-grid>*,.inner-feature-grid>*{break-inside:avoid;margin:0 0 1rem !important;width:100%;display:block}
+}
+@media (min-width:700px) and (max-width:979px){.inner-feature-grid{column-count:2}}
+""")
 open("css/palettes.css","w").write("\n".join(out)+"\n")
 # swatches for JS
 json.dump([{"id":p[0],"name":p[1],"use":p[2],"c":[p[3],p[4],p[5]]} for p in P], open("/tmp/claude-0/palettes.json","w"))
