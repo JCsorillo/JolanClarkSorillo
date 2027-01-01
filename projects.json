@@ -27,6 +27,32 @@
     "previewNotice": "No public live demo. The original project is kept as a private reference; a redesigned version is planned."
   },
   {
+    "title": "ZeroAngler",
+    "category": "Fishing Forecast & Trip-Planning Web App",
+    "year": "2026–2027",
+    "status": "Live Deployment",
+    "description": "An installable, Philippines-first fishing companion that brings local weather, modeled tides, moon phases, solunar fishing windows, gear guidance and a private trip journal into one responsive web app.",
+    "features": [
+      "Location-aware weather, tide and solunar planning windows",
+      "Private saved fishing spots, trip journal and local-first data with backup and restore",
+      "Installable PWA with offline-aware support and an angler community"
+    ],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "PWA",
+      "Supabase",
+      "GitHub Pages"
+    ],
+    "url": "https://jcsorillo.github.io/ZeroAngler/",
+    "linkText": "Open ZeroAngler",
+    "contribution": {
+      "role": "Full-Stack Web App Development",
+      "backend": "Supabase-backed community and supporting services; local-first personal fishing data."
+    }
+  },
+  {
     "title": "SK-Bangkal",
     "category": "Barangay SK Website",
     "year": "2025",
@@ -327,5 +353,25 @@
     ],
     "url": "https://jcsorillo.github.io/Tricia/",
     "linkText": "Visit Live Site"
+  },
+  {
+    "title": "Saber Badminton Club",
+    "category": "Community Badminton Club Website",
+    "year": "2024–2026",
+    "status": "Live Deployment",
+    "description": "A compact club website that introduces the group, explains how to join a session, and gives players a simple courtside scoreboard.",
+    "features": [
+      "Club introduction and session information",
+      "Badminton rules, court etiquette and player essentials",
+      "Interactive two-side scoreboard with undo, reset and configurable game points"
+    ],
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "url": "https://jcsorillo.github.io/Saber-Badminton-Club/",
+    "linkText": "Open club website"
   }
 ]
