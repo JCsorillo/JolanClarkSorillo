@@ -1025,16 +1025,13 @@ async function loadDynamicProjectsGrid() {
     const pageProjects = document.body?.dataset.page === "home"
       ? projects.filter((project) => project.title !== "BFAR Estancia")
       : projects;
-    const isPortfolioPage = document.body?.dataset.page === "portfolio";
-    // Keep the established SK Bangkal opening slide, place ZeroAngler second,
-    // and reserve the final slide for the newest club website addition.
-    const featuredTitles = isPortfolioPage ? ["SK-Bangkal", "ZeroAngler"] : ["SK-Bangkal"];
+    // Keep the project showcase order consistent on the homepage and portfolio:
+    // SK Bangkal first, ZeroAngler second, and Saber Badminton Club last.
+    const featuredTitles = ["SK-Bangkal", "ZeroAngler"];
     const featured = featuredTitles
       .map((title) => pageProjects.find((project) => project.title === title))
       .filter(Boolean);
-    const finalProject = isPortfolioPage
-      ? pageProjects.find((project) => project.title === "Saber Badminton Club")
-      : null;
+    const finalProject = pageProjects.find((project) => project.title === "Saber Badminton Club");
     const remaining = pageProjects
       .filter((project) => !featured.includes(project) && project !== finalProject)
       .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), undefined, { sensitivity: "base" }));
