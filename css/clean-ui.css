@@ -117,7 +117,8 @@ html body[data-page]:not([data-page="admin"]) :where(
 
 /* Controls are consistent in size without changing their established colours. */
 html body[data-page]:not([data-page="admin"]) :where(
-  button,.button,[role="button"],input,select,textarea
+  .button,[role="button"],input,select,textarea,
+  button:not(.theme-toggle):not(.menu-toggle):not(.project-carousel-arrow):not(.project-carousel-dot):not(.back-to-top):not(.scroll-top)
 ) {
   border-radius: var(--clean-control-radius);
 }
