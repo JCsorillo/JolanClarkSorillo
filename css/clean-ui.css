@@ -1,0 +1,178 @@
+/* Clean UI v1.0.0
+   Shared visual cleanup: calmer surfaces, consistent rhythm and readable content.
+   Preserves each page's selected palette and purpose-specific components. */
+
+:root {
+  --clean-content-width: 78rem;
+  --clean-gutter: clamp(1rem, 3.5vw, 2rem);
+  --clean-section-space: clamp(2.4rem, 4.5vw, 3.8rem);
+  --clean-grid-gap: clamp(.75rem, 1.5vw, 1.1rem);
+  --clean-radius: .95rem;
+  --clean-control-radius: .7rem;
+}
+
+/* Predictable page width and less exaggerated vertical gaps. */
+html body[data-page]:not([data-page="admin"]) .page-main {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+html body[data-page]:not([data-page="admin"]) .page-main > .container,
+html body[data-page]:not([data-page="admin"]) .page-main > section.container {
+  width: min(calc(100% - 2 * var(--clean-gutter)), var(--clean-content-width));
+  max-width: var(--clean-content-width);
+  margin-inline: auto;
+}
+html body[data-page]:not([data-page="admin"]) .page-main > section.container:not(.home-hero) {
+  padding-block: var(--clean-section-space);
+}
+html body[data-page]:not([data-page="admin"]) .section-heading {
+  align-items: start;
+  gap: .75rem;
+  margin-bottom: clamp(1rem, 2vw, 1.6rem);
+}
+html body[data-page]:not([data-page="admin"]) :is(h1,h2,h3,h4) {
+  text-wrap: balance;
+  letter-spacing: -.025em;
+}
+html body[data-page]:not([data-page="admin"]) h1 {
+  line-height: 1.06;
+}
+html body[data-page]:not([data-page="admin"]) :is(h2,h3) {
+  line-height: 1.16;
+}
+html body[data-page]:not([data-page="admin"]) :is(p,li,dd) {
+  text-wrap: pretty;
+}
+html body[data-page]:not([data-page="admin"]) .lead,
+html body[data-page]:not([data-page="admin"]) .section-heading > p {
+  max-width: 66ch;
+  line-height: 1.62;
+}
+
+/* Neutral, consistent card surfaces. Brand-specific cards and preview devices
+   are intentionally excluded so their useful identity remains intact. */
+html body[data-page]:not([data-page="admin"]) :where(
+  .card,.glass-card,.project-card,.feature-card,.review-card,.skill-card,
+  .interest-card,.playlist-card,.home-gear-card,.home-gear-panel,
+  .resume-section,.inner-feature-card,.inner-study-card,.inner-step-card,
+  .inner-stat-card,.case-card,.game-catalogue-card,.faq-item,
+  .store-card,.product-card,.collection-card,.contact-form-panel
+) {
+  min-width: 0;
+  border: 1px solid var(--color-border, rgba(0,0,0,.12));
+  border-radius: var(--clean-radius);
+  background: var(--color-surface, #fff);
+  box-shadow: none;
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  .card,.glass-card,.project-card,.feature-card,.review-card,.skill-card,
+  .interest-card,.playlist-card,.home-gear-card,.home-gear-panel,
+  .resume-section,.inner-feature-card,.inner-study-card,.inner-step-card,
+  .inner-stat-card,.case-card,.game-catalogue-card,.faq-item,
+  .store-card,.product-card,.collection-card,.contact-form-panel
+)::before {
+  box-shadow: none;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html body[data-page]:not([data-page="admin"]) :where(
+    .project-card,.feature-card,.skill-card,.interest-card,.home-gear-card,
+    .inner-feature-card,.inner-study-card,.inner-step-card,.case-card,
+    .game-catalogue-card,.store-card,.product-card,.collection-card
+  ) {
+    transition: border-color .16s ease, background-color .16s ease;
+  }
+  html body[data-page]:not([data-page="admin"]) :where(
+    .project-card,.feature-card,.skill-card,.interest-card,.home-gear-card,
+    .inner-feature-card,.inner-study-card,.inner-step-card,.case-card,
+    .game-catalogue-card,.store-card,.product-card,.collection-card
+  ):hover {
+    transform: none;
+    border-color: color-mix(in srgb, var(--accent, #536df5) 38%, var(--color-border, #ddd));
+    box-shadow: none;
+  }
+}
+
+/* Even grid gaps without forcing every content type into identical columns. */
+html body[data-page]:not([data-page="admin"]) :where(
+  .home-service-grid,.home-gear-grid,.inner-feature-grid,.inner-study-grid,
+  .inner-step-grid,.inner-stat-grid,.case-grid,.game-catalogue,
+  .project-directory-fallback,.review-grid,.reviews-grid
+) {
+  gap: var(--clean-grid-gap);
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  .home-service-card,.home-gear-card,.inner-feature-card,.inner-study-card,
+  .inner-step-card,.inner-stat-card,.case-card,.game-catalogue-card,
+  .project-card,.review-card
+) {
+  overflow-wrap: anywhere;
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  .home-service-card,.home-gear-card,.inner-feature-card,.inner-study-card,
+  .inner-step-card,.inner-stat-card,.case-card,.game-catalogue-card
+) {
+  padding: clamp(1rem, 1.7vw, 1.35rem);
+}
+
+/* Controls are consistent in size without changing their established colours. */
+html body[data-page]:not([data-page="admin"]) :where(
+  button,.button,[role="button"],input,select,textarea
+) {
+  border-radius: var(--clean-control-radius);
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  input,select,textarea
+) {
+  min-width: 0;
+  max-width: 100%;
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  button,.button,[role="button"]
+) {
+  min-height: 2.65rem;
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  button,.button,[role="button"]
+):focus-visible,
+html body[data-page]:not([data-page="admin"]) :where(
+  input,select,textarea
+):focus-visible {
+  outline: 2px solid var(--color-focus, var(--accent, #536df5));
+  outline-offset: 3px;
+}
+
+/* Keep media tidy and prevent long URLs/code from widening mobile layouts. */
+html body[data-page]:not([data-page="admin"]) :where(
+  img,video,iframe
+) {
+  max-width: 100%;
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  pre,code,.url,.email-address
+) {
+  overflow-wrap: anywhere;
+}
+html body[data-page]:not([data-page="admin"]) :where(
+  .site-footer,.page-main
+) {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  html body[data-page]:not([data-page="admin"]) .page-main > section.container:not(.home-hero) {
+    padding-block: clamp(2rem, 6vw, 2.7rem);
+  }
+  html body[data-page]:not([data-page="admin"]) .section-heading {
+    margin-bottom: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body[data-page]:not([data-page="admin"]) *,
+  html body[data-page]:not([data-page="admin"]) *::before,
+  html body[data-page]:not([data-page="admin"]) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
