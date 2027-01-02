@@ -1,4 +1,4 @@
-/* Clean UI v1.0.1
+/* Clean UI v1.0.2
    Shared visual cleanup: calmer surfaces, consistent rhythm and readable content.
    Preserves each page's selected palette and purpose-specific components. */
 
@@ -145,10 +145,12 @@ html body[data-page]:not([data-page="admin"]) :where(
 
 /* Keep media tidy and prevent long URLs/code from widening mobile layouts. */
 html body[data-page]:not([data-page="admin"]) :where(
-  img,video,iframe
+  img,video
 ) {
   max-width: 100%;
 }
+/* Embedded project previews intentionally exceed their phone frame and are
+   scaled by showcase.js. Never constrain iframe width at the global level. */
 html body[data-page]:not([data-page="admin"]) :where(
   pre,code,.url,.email-address
 ) {
